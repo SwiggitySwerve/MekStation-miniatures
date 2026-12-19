@@ -9,7 +9,7 @@ import { makeFixture, sha } from './fixture.mjs';
 test('buildPack writes bundles that are their members joined end to end, plus index, manifests and credits', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  const result = await buildPack({ src, sources: sourcesPath, out, tag: 'pack-1' });
+  const result = await buildPack({ src, sources: sourcesPath, out, tag: 'pack-1', format: 1 });
 
   const names = readdirSync(out).sort();
   assert.deepEqual(names, [
@@ -49,7 +49,7 @@ test('buildPack refuses a file whose size disagrees with the manifest', async ()
   const { root, src, sourcesPath } = makeFixture();
   writeFileSync(join(src, 'miniatures/alpha-a2.studio.glb'), Buffer.alloc(14));
   await assert.rejects(
-    buildPack({ src, sources: sourcesPath, out: join(root, 'out'), tag: 'pack-1' }),
+    buildPack({ src, sources: sourcesPath, out: join(root, 'out'), tag: 'pack-1', format: 1 }),
     /miniatures\/alpha-a2\.studio\.glb.*bytes/,
   );
 });
@@ -62,7 +62,7 @@ test('buildPack refuses a file whose SHA-256 disagrees with the manifest, and le
   writeFileSync(p, buf);
   const out = join(root, 'out');
   await assert.rejects(
-    buildPack({ src, sources: sourcesPath, out, tag: 'pack-1' }),
+    buildPack({ src, sources: sourcesPath, out, tag: 'pack-1', format: 1 }),
     /miniature-mounts\/trial-beta-one\.webp.*sha256/,
   );
   assert.equal(existsSync(join(out, 'index.json')), false);
@@ -72,18 +72,18 @@ test('buildPack refuses a missing file and an unlisted extra file', async () => 
   const a = makeFixture();
   const { rmSync } = await import('node:fs');
   rmSync(join(a.src, 'miniatures/beta-b2.board.glb'));
-  await assert.rejects(buildPack({ src: a.src, sources: a.sourcesPath, out: join(a.root, 'out'), tag: 'pack-1' }), /beta-b2\.board\.glb/);
+  await assert.rejects(buildPack({ src: a.src, sources: a.sourcesPath, out: join(a.root, 'out'), tag: 'pack-1', format: 1 }), /beta-b2\.board\.glb/);
 
   const b = makeFixture();
   writeFileSync(join(b.src, 'miniatures/stray.glb'), 'x');
-  await assert.rejects(buildPack({ src: b.src, sources: b.sourcesPath, out: join(b.root, 'out'), tag: 'pack-1' }), /stray\.glb/);
+  await assert.rejects(buildPack({ src: b.src, sources: b.sourcesPath, out: join(b.root, 'out'), tag: 'pack-1', format: 1 }), /stray\.glb/);
 });
 
 test('buildPack refuses a non-empty output folder', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-1' });
-  await assert.rejects(buildPack({ src, sources: sourcesPath, out, tag: 'pack-1' }), /not empty/);
+  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-1', format: 1 });
+  await assert.rejects(buildPack({ src, sources: sourcesPath, out, tag: 'pack-1', format: 1 }), /not empty/);
 });
 
 test('buildPack refuses sources.json that disagrees with the manifest credits', async () => {
@@ -91,7 +91,7 @@ test('buildPack refuses sources.json that disagrees with the manifest credits', 
   const rows = JSON.parse(readFileSync(sourcesPath, 'utf8'));
   rows[1].source.author = 'Someone Else';
   writeFileSync(sourcesPath, JSON.stringify(rows));
-  await assert.rejects(buildPack({ src, sources: sourcesPath, out: join(root, 'out'), tag: 'pack-1' }), /sources\.json/);
+  await assert.rejects(buildPack({ src, sources: sourcesPath, out: join(root, 'out'), tag: 'pack-1', format: 1 }), /sources\.json/);
 });
 
 test('buildPack refuses an unsafe tag', async () => {

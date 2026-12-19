@@ -11,7 +11,7 @@ import { makeFixture } from './fixture.mjs';
 async function builtFixture() {
   const f = makeFixture();
   const out = join(f.root, 'out');
-  await buildPack({ src: f.src, sources: f.sourcesPath, out, tag: 'pack-1' });
+  await buildPack({ src: f.src, sources: f.sourcesPath, out, tag: 'pack-1', format: 1 });
   return { ...f, out };
 }
 

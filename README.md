@@ -4,22 +4,49 @@ This repository publishes the 3D miniature files that [MekStation](https://githu
 
 The models are fan art. They are adapted for MekStation from community 3D-print models, and each one keeps the licence its creator chose. This project is not affiliated with the holders of the BattleTech trademarks. See [LICENSE.md](LICENSE.md) for the licences and the trademark notice, and [CREDITS.md](CREDITS.md) for the creators.
 
-The files are too large for MekStation's git history, CI and desktop installer. The models are binary glTF (`.glb`) with `.webp` previews. Pack 1 holds 1,304 GLB files (1,637.5 MB) and 652 WebP files (10.2 MB).
+The files are too large for MekStation's git history, CI and desktop installer. The models are binary glTF (`.glb`) with `.webp` previews: 1,304 GLB files (1,637.5 MB) and 652 WebP files (10.2 MB).
 
 The files are not committed to git. They are published as release assets.
 
 ## What is in a release
 
-The release `pack-1` contains these assets:
+| Release | Format | Download | Use |
+| --- | --- | --- | --- |
+| `pack-2` | 2, Brotli | 804 MB | Current |
+| `pack-1` | 1, plain | 1,728 MB | Kept for MekStation versions that pin it |
 
-- `gallery-<referenceId>.bin`: one per gallery body (173). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`.
-- `mounts-<baseId>.bin`: one per prepared weapon-mount base (3 today), with the same member order.
-- `thumbnails.bin`: every gallery `<id>.webp` in manifest order, then every mount `<id>.webp`.
-- `index.json`, `gallery-manifest.json`, `mounts-manifest.json` and `CREDITS.md`.
+Both hold the same 1,956 files. GitHub release assets cannot be put in folders, so each asset name starts with its kind and the release page lists them as one flat list:
 
-A bundle is its member files joined end to end in index order. It has no header, no padding and no compression. `index.json` gives each bundle's name, bytes and SHA-256, and its members (`path` relative to MekStation's `public/`, `bytes`, `sha256`). A reader cuts the bundle by the byte counts and checks each member's hash.
+- `thumbnails.bin.br`: every gallery `<id>.webp` in manifest order, then every mount `<id>.webp`. Fetch it first; the previews let the app show every model before the meshes arrive.
+- `gallery.<referenceId>.bin.br`: one per gallery body (173). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. One bundle per body lets a reader fetch only the bodies it needs.
+- `mounts.<baseId>.bin.br`: one per prepared weapon-mount base (3 today), with the same member order.
+- `index.json`, `gallery-manifest.json`, `mounts-manifest.json` and `CREDITS.md`, uncompressed. The two manifests are byte-for-byte copies of MekStation's.
 
-The two manifests are byte-for-byte copies of MekStation's manifests.
+A raw bundle is its member files joined end to end in index order, with no header and no padding. In format 2 each asset is the Brotli stream of the raw bundle. `index.json` is grouped the same way as the assets:
+
+```json
+{
+  "version": 2,
+  "tag": "pack-2",
+  "encoding": "br",
+  "thumbnails": { "name": "thumbnails.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] },
+  "gallery": [{ "referenceId": "antlion-lk-3d", "name": "gallery.antlion-lk-3d.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] }],
+  "mounts": [{ "baseId": "panther-alley-cat-1", "name": "mounts.panther-alley-cat-1.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] }]
+}
+```
+
+`bytes` and `sha256` describe the downloaded asset. `rawBytes` is its decompressed length, the sum of its members. Each entry in `files` is `{ "path", "bytes", "sha256" }`, with `path` relative to MekStation's `public/`. The objects carry exactly these keys; adding a key means a new format version.
+
+A reader:
+
+1. Downloads `thumbnails.bin.br` first, then the other bundles a few at a time. Four parallel downloads ran about four times faster than one at a time.
+2. Checks each asset's `bytes` and `sha256`.
+3. Decompresses it with the output capped at `rawBytes`, for example `zlib.brotliDecompressSync(buf, { maxOutputLength: rawBytes })` in Node, and checks the length.
+4. Cuts the result by member `bytes` and checks each member's `sha256`.
+
+Decompress in Node or Electron's main process. A browser's `DecompressionStream` does not reliably accept Brotli, so do not build a browser-only reader for format 2.
+
+Format 1 (`pack-1`) is the same without compression: assets are `gallery-<referenceId>.bin`, `mounts-<baseId>.bin` and `thumbnails.bin`, and `index.json` has one `bundles` list in that order, without `encoding` or `rawBytes`.
 
 ## How MekStation uses it
 
@@ -28,37 +55,37 @@ MekStation keeps a small pin: a release tag and the SHA-256 of `index.json`. A f
 Download URLs have this form:
 
 ```
-https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-1/<asset name>
+https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/<tag>/<asset name>
 ```
 
 Old releases stay, so older MekStation versions keep working.
 
 ## Check a download
 
-By hand, hash each `.bin` file and compare the result with `index.json`:
+By hand, hash each downloaded bundle and compare the result with its `sha256` in `index.json`:
 
 ```sh
-sha256sum gallery-*.bin mounts-*.bin thumbnails.bin
+sha256sum *.bin.br
 certutil -hashfile <file> SHA256   # Windows
 ```
 
 With the verify tool, pass a local folder or a base URL:
 
 ```sh
-node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-1
+node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-2
 ```
 
-The tool first checks that `index.json` is exactly what the two manifest copies describe. It then reads every bundle, checks its size and SHA-256, cuts it into members and checks every member. A failed download is retried three times. Options:
+The tool reads both formats. It first checks that `index.json` is exactly what the two manifest copies describe. It then reads every bundle, checks its size and SHA-256, decompresses it within `rawBytes`, cuts it into members and checks every member. A failed download is retried three times. Options:
 
 - `--index-sha256 <hex>` refuses an `index.json` with a different hash, for example the one in MekStation's pin.
-
 - `--extract <dir>` writes every member file out.
 - `--compare <dir>` compares every member with the file at the same path under that folder, for example MekStation's `public/`.
 
 ## Repository layout
 
 - `CREDITS.md`: generated by the build tool. One entry per source with title, author, listing link, licence, model ids and a note.
-- `packs/pack-1/`: the committed `index.json` and the two manifest copies, so git records what each release contains. The `.bin` files are never committed.
+- `packs/<tag>/`: the committed `index.json` and the two manifest copies of each release, so git records what it contains. `packs/pack-2/BUILD.md` records how it was built. Bundles are never committed.
+- `tools/check-packs.mjs`: checks every committed `packs/<tag>/index.json` against its manifest copies.
 - `tools/build-pack.mjs`: builds a pack.
 - `tools/verify-pack.mjs`: checks a pack.
 - `tools/lib/`: the bundle plan, the `index.json` format and the credits generator shared by both tools.
@@ -72,19 +99,21 @@ The source data comes from a MekStation checkout: `public/miniatures/`, `public/
 1. Build with a new tag into an empty folder:
 
    ```sh
-   node tools/build-pack.mjs --src <dir holding miniatures/ and miniature-mounts/> --sources <path to sources.json> --tag pack-2 --out <empty output dir>
+   node tools/build-pack.mjs --src <dir holding miniatures/ and miniature-mounts/> --sources <path to sources.json> --tag pack-3 --out <empty output dir>
    ```
 
-   The build refuses to run if any file on disk disagrees with its manifest size or SHA-256. It writes the bundles, `index.json`, the two manifest copies and `CREDITS.md` into `--out`.
+   The build refuses to run if any file on disk disagrees with its manifest size or SHA-256. It writes the bundles, `index.json`, the two manifest copies and `CREDITS.md` into `--out`. Format 2 is the default; `--format 1` writes the older plain layout.
+
+   Brotli output can change between Node versions, so the same files may compress to different bytes on another machine. Compare a rebuild by its decompressed members (`verify-pack.mjs --compare`), never by `.br` hashes, and record the Node version and settings the build prints in `packs/<tag>/BUILD.md`.
 2. Verify the output against MekStation's `public/` folder. Every member must be identical, and the check fails if `public/` holds a file the pack lacks:
 
    ```sh
    node tools/verify-pack.mjs <out> --compare <MekStation>/public
    ```
 
-3. Copy `index.json` and the two manifests into `packs/pack-2/`, and copy `CREDITS.md` to the repository root.
+3. Copy `index.json` and the two manifests into `packs/<tag>/`, write its `BUILD.md`, and copy `CREDITS.md` to the repository root. Run `node tools/check-packs.mjs`.
 4. Commit.
-5. Run `gh release create pack-2` and upload every file in the output folder.
+5. Run `gh release create <tag>` and upload every file in the output folder.
 6. Verify again against the release URL, with `--index-sha256` set to the hash of the committed `index.json`.
 7. Update MekStation's pin to the new tag and hash.
 

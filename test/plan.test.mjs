@@ -8,7 +8,7 @@ import { makeFixture, SOURCES, BY } from './fixture.mjs';
 
 test('planBundles orders gallery bodies, then mount bases by first appearance, then thumbnails', () => {
   const { gallery, mounts } = makeFixture();
-  const plan = planBundles(gallery, mounts);
+  const plan = planBundles(gallery, mounts, 1);
   assert.deepEqual(
     plan.map((b) => b.name),
     ['gallery-beta-b2.bin', 'gallery-alpha-a1.bin', 'mounts-alpha-a1.bin', 'mounts-beta-b2.bin', 'thumbnails.bin'],
@@ -123,7 +123,7 @@ test('validateIndex rejects traversal paths, size disagreement and a wrong versi
   assert.throws(() => validateIndex(sizes), /bytes/);
 
   const version = structuredClone(good);
-  version.version = 2;
+  version.version = 3;
   assert.throws(() => validateIndex(version), /version/);
 
   const dupPath = structuredClone(good);

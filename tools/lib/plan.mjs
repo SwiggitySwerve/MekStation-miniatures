@@ -57,13 +57,33 @@ export function listModels(gallery, mounts) {
   return out;
 }
 
-/** Returns [{ name, files: [{ path, bytes, sha256 }] }] in contract order. */
-export function planBundles(gallery, mounts) {
+export const FORMATS = [1, 2];
+
+/**
+ * Asset name of a bundle. Release assets cannot live in folders, so the kind is a name prefix.
+ * Format 1 (pack-1): gallery-<key>.bin, mounts-<key>.bin, thumbnails.bin (plain joined members).
+ * Format 2: gallery.<key>.bin.br, mounts.<key>.bin.br, thumbnails.bin.br (Brotli of the joined members).
+ */
+export function bundleName(kind, key, format) {
+  if (!FORMATS.includes(format)) throw new Error(`unknown pack format ${format}`);
+  if (kind === 'thumbnails') return format === 1 ? 'thumbnails.bin' : 'thumbnails.bin.br';
+  if (kind !== 'gallery' && kind !== 'mounts') throw new Error(`unknown bundle kind ${kind}`);
+  safe(key, `${kind} key`);
+  return format === 1 ? `${kind}-${key}.bin` : `${kind}.${key}.bin.br`;
+}
+
+/**
+ * Returns [{ kind, key, name, files: [{ path, bytes, sha256 }] }]: gallery bodies in manifest
+ * order, mount bases by first appearance, then thumbnails. Member order is the same in every format.
+ */
+export function planBundles(gallery, mounts, format = 2) {
   const all = listModels(gallery, mounts);
   const bundles = [];
   for (const body of gallery.bodies) {
     bundles.push({
-      name: `gallery-${body.referenceId}.bin`,
+      kind: 'gallery',
+      key: body.referenceId,
+      name: bundleName('gallery', body.referenceId, format),
       files: body.models.flatMap((m) => meshes(GALLERY_DIR, m)),
     });
   }
@@ -75,9 +95,11 @@ export function planBundles(gallery, mounts) {
     if (!bases.has(baseId)) bases.set(baseId, []);
     bases.get(baseId).push(...meshes(MOUNTS_DIR, model));
   }
-  for (const [baseId, files] of bases) bundles.push({ name: `mounts-${baseId}.bin`, files });
+  for (const [baseId, files] of bases) bundles.push({ kind: 'mounts', key: baseId, name: bundleName('mounts', baseId, format), files });
   bundles.push({
-    name: 'thumbnails.bin',
+    kind: 'thumbnails',
+    key: null,
+    name: bundleName('thumbnails', null, format),
     files: all.map(({ dir, model }) => member(dir, model, 'thumbnail', '.webp')),
   });
   const names = new Set();

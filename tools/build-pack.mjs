@@ -1,21 +1,42 @@
 #!/usr/bin/env node
 // Builds a release pack from a folder holding MekStation's miniatures/ and miniature-mounts/.
 //
-//   node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir>
+//   node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir> [--format 1|2]
+//
+// Format 2 (the default) compresses each bundle with Brotli using BROTLI_SETTINGS. Brotli output can
+// change between Node versions, so a rebuild is checked on decompressed members, never on .br bytes.
 //
 // Every file is checked against its manifest size and SHA-256 before anything is written.
 // index.json is written last, so a failed build never leaves a usable-looking pack.
 
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { open, readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+import zlib from 'node:zlib';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { renderCredits } from './lib/credits.mjs';
 import { parseArgs, sha256 } from './lib/hash.mjs';
-import { serializeIndex, TAG, validateIndex } from './lib/index-file.mjs';
-import { GALLERY_DIR, MOUNTS_DIR, planBundles } from './lib/plan.mjs';
+import { makeIndex, serializeIndex, TAG, validateIndex } from './lib/index-file.mjs';
+import { FORMATS, GALLERY_DIR, MOUNTS_DIR, planBundles } from './lib/plan.mjs';
+
+const brotli = promisify(zlib.brotliCompress);
+
+/** Recorded with each published pack (packs/<tag>/BUILD.md); readers never need them. */
+export const BROTLI_SETTINGS = Object.freeze({ quality: 9, lgwin: 22, mode: 'generic', sizeHint: 'raw bundle bytes' });
+
+function compress(raw) {
+  const C = zlib.constants;
+  return brotli(raw, {
+    params: {
+      [C.BROTLI_PARAM_MODE]: C.BROTLI_MODE_GENERIC,
+      [C.BROTLI_PARAM_QUALITY]: BROTLI_SETTINGS.quality,
+      [C.BROTLI_PARAM_LGWIN]: BROTLI_SETTINGS.lgwin,
+      [C.BROTLI_PARAM_SIZE_HINT]: raw.length,
+    },
+  });
+}
 
 const MANIFEST = 'manifest.json';
 
@@ -63,8 +84,10 @@ async function readChecked(src, f) {
   return buf;
 }
 
-export async function buildPack({ src, sources, out, tag, log = () => {} }) {
+export async function buildPack({ src, sources, out, tag, format = 2, concurrency = 4, log = () => {} }) {
   if (typeof tag !== 'string' || !TAG.test(tag)) throw new Error(`invalid tag ${JSON.stringify(tag)}`);
+  format = Number(format);
+  if (!FORMATS.includes(format)) throw new Error(`unknown format ${format}`);
   src = resolve(src);
   out = resolve(out);
   if (existsSync(out) && readdirSync(out).length) throw new Error(`output folder ${out} is not empty`);
@@ -75,7 +98,7 @@ export async function buildPack({ src, sources, out, tag, log = () => {} }) {
   const mounts = JSON.parse(mountsRaw.toString('utf8'));
   checkSources(JSON.parse(await readFile(sources, 'utf8')), gallery);
 
-  const plan = planBundles(gallery, mounts);
+  const plan = planBundles(gallery, mounts, format);
   const credits = renderCredits({ gallery, mounts, tag });
   checkFolderContents(src, plan);
 
@@ -87,28 +110,38 @@ export async function buildPack({ src, sources, out, tag, log = () => {} }) {
   }
   log(`checked ${checked} files against the manifests`);
 
-  // Pass 2: write each bundle, re-checking every member as it is copied.
+  // Pass 2: write each bundle, re-checking every member as it is read.
   mkdirSync(out, { recursive: true });
-  const bundles = [];
-  for (const b of plan) {
+  const writeBundle = async (b) => {
+    const raw = Buffer.concat(await Promise.all(b.files.map((f) => readChecked(src, f))));
+    const asset = format === 1 ? raw : await compress(raw);
+    if (format !== 1) {
+      const back = zlib.brotliDecompressSync(asset, { maxOutputLength: raw.length });
+      if (!back.equals(raw)) throw new Error(`${b.name}: Brotli round trip differs`);
+    }
     const fh = await open(join(out, b.name), 'wx');
-    let bytes = 0;
-    const hash = createHash('sha256');
     try {
-      for (const f of b.files) {
-        const buf = await readChecked(src, f);
-        await fh.write(buf);
-        hash.update(buf);
-        bytes += buf.length;
-      }
+      await fh.write(asset);
     } finally {
       await fh.close();
     }
-    bundles.push({ name: b.name, bytes, sha256: hash.digest('hex'), files: b.files });
-  }
+    const done = { ...b, bytes: asset.length, sha256: sha256(asset), rawBytes: raw.length };
+    log(`wrote ${b.name} ${asset.length} bytes (${raw.length} raw)`);
+    return done;
+  };
+  const bundles = new Array(plan.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.max(1, concurrency) }, async () => {
+      while (next < plan.length) {
+        const i = next++;
+        bundles[i] = await writeBundle(plan[i]);
+      }
+    }),
+  );
   log(`wrote ${bundles.length} bundles`);
 
-  const indexText = serializeIndex({ tag, bundles });
+  const indexText = serializeIndex(makeIndex({ version: format, tag, bundles }));
   validateIndex(JSON.parse(indexText));
   await writeFile(join(out, 'gallery-manifest.json'), galleryRaw, { flag: 'wx' });
   await writeFile(join(out, 'mounts-manifest.json'), mountsRaw, { flag: 'wx' });
@@ -119,7 +152,9 @@ export async function buildPack({ src, sources, out, tag, log = () => {} }) {
     out,
     bundles: bundles.length,
     files,
+    format,
     bytes: bundles.reduce((n, b) => n + b.bytes, 0),
+    rawBytes: bundles.reduce((n, b) => n + b.rawBytes, 0),
     indexBytes: Buffer.byteLength(indexText),
     indexSha256: sha256(Buffer.from(indexText)),
   };
@@ -128,10 +163,11 @@ export async function buildPack({ src, sources, out, tag, log = () => {} }) {
 async function main() {
   const { flags } = parseArgs(process.argv.slice(2));
   for (const k of ['src', 'sources', 'tag', 'out']) {
-    if (!flags[k]) throw new Error('usage: node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir>');
+    if (!flags[k]) throw new Error('usage: node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir> [--format 1|2]');
   }
   const r = await buildPack({ ...flags, log: (m) => console.log(m) });
-  console.log(`built ${r.bundles} bundles holding ${r.files} files (${r.bytes} bytes) in ${r.out}`);
+  console.log(`built format ${r.format}: ${r.bundles} bundles holding ${r.files} files (${r.bytes} bytes, ${r.rawBytes} raw) in ${r.out}`);
+  if (r.format !== 1) console.log(`brotli ${JSON.stringify(BROTLI_SETTINGS)} node ${process.version}`);
   console.log(`index.json ${r.indexBytes} bytes sha256 ${r.indexSha256}`);
 }
 

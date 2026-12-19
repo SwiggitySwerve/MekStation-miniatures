@@ -4,19 +4,22 @@
 //   node tools/verify-pack.mjs <folder | base URL> [--index-sha256 <hex>] [--extract <empty dir>] [--compare <dir>]
 //
 // Reads index.json and both manifest copies, checks that the index is exactly what the manifests
-// describe, then fetches every bundle, checks its size and SHA-256, cuts it into members and
-// checks each member. --extract writes the members out; --compare checks them byte for byte
+// describe, then fetches every bundle, checks its size and SHA-256, decompresses a format 2 bundle
+// (never past its rawBytes), cuts it into members and checks each member. --extract writes the members out; --compare checks them byte for byte
 // against a folder laid out like MekStation's public/ (and reports files the pack lacks).
 
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
+import zlib from 'node:zlib';
 
 import { parseArgs, sha256 } from './lib/hash.mjs';
-import { validateIndex } from './lib/index-file.mjs';
-import { GALLERY_DIR, MOUNTS_DIR, planBundles } from './lib/plan.mjs';
+import { bundlesOf, checkIndexMatchesManifests, validateIndex } from './lib/index-file.mjs';
+import { GALLERY_DIR, MOUNTS_DIR } from './lib/plan.mjs';
 
+const brotliDecompress = promisify(zlib.brotliDecompress);
 const isUrl = (location) => /^https?:\/\//i.test(location);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -47,16 +50,6 @@ function makeReader(location, { retries = 3, retryDelayMs = 2000, log }) {
     }
     throw lastError;
   };
-}
-
-function compareIndexWithManifests(index, plan) {
-  const want = plan.map((b) => ({ name: b.name, files: b.files }));
-  const have = index.bundles.map((b) => ({ name: b.name, files: b.files.map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 })) }));
-  if (JSON.stringify(want) !== JSON.stringify(have)) {
-    const firstBad = want.findIndex((w, i) => JSON.stringify(w) !== JSON.stringify(have[i]));
-    const where = firstBad === -1 ? `bundle count ${have.length} vs ${want.length}` : `bundle ${firstBad} (${have[firstBad]?.name ?? 'none'} vs ${want[firstBad]?.name ?? 'none'})`;
-    throw new Error(`index.json does not match the manifest copies: first difference at ${where}`);
-  }
 }
 
 /** Members present in the compare folder that the pack does not contain. */
@@ -92,9 +85,9 @@ export async function verifyPack({
   const index = validateIndex(JSON.parse(indexRaw.toString('utf8')));
   const galleryRaw = await read('gallery-manifest.json');
   const mountsRaw = await read('mounts-manifest.json');
-  const plan = planBundles(JSON.parse(galleryRaw.toString('utf8')), JSON.parse(mountsRaw.toString('utf8')));
-  compareIndexWithManifests(index, plan);
-  log(`index.json ${indexRaw.length} bytes sha256 ${indexSha}: ${index.bundles.length} bundles match the manifests`);
+  checkIndexMatchesManifests(index, JSON.parse(galleryRaw.toString('utf8')), JSON.parse(mountsRaw.toString('utf8')));
+  const bundles = bundlesOf(index);
+  log(`index.json ${indexRaw.length} bytes sha256 ${indexSha}: format ${index.version}, ${bundles.length} bundles match the manifests`);
 
   if (extract) {
     extract = resolve(extract);
@@ -106,6 +99,7 @@ export async function verifyPack({
   let files = 0;
   let compared = 0;
   let bytes = 0;
+  let rawBytes = 0;
   let done = 0;
 
   const checkBundle = async (b) => {
@@ -121,6 +115,26 @@ export async function verifyPack({
       return;
     }
     const digest = sha256(blob);
+    if (index.version !== 1) {
+      // A compressed asset is only opened once its own hash matches the index.
+      if (digest !== b.sha256) {
+        problems.push(`${b.name}: sha256 ${digest}, index says ${b.sha256}`);
+        return;
+      }
+      const asset = blob;
+      try {
+        blob = await brotliDecompress(asset, { maxOutputLength: b.rawBytes });
+      } catch (err) {
+        problems.push(`${b.name}: does not decompress within rawBytes ${b.rawBytes} (${err.code ?? err.message})`);
+        return;
+      }
+      if (blob.length !== b.rawBytes) {
+        problems.push(`${b.name}: decompresses to ${blob.length} bytes, index says rawBytes ${b.rawBytes}`);
+        return;
+      }
+      rawBytes += blob.length;
+      bytes += asset.length;
+    }
     const bad = [];
     let offset = 0;
     for (const f of b.files) {
@@ -143,17 +157,20 @@ export async function verifyPack({
         else compared++;
       }
     }
-    if (digest !== b.sha256) {
+    if (index.version === 1 && digest !== b.sha256) {
       problems.push(`${b.name}: sha256 ${digest}, index says ${b.sha256}${bad.length ? `; bad members: ${bad.join(', ')}` : ''}`);
     } else if (bad.length) {
       problems.push(`${b.name}: bad members: ${bad.join(', ')}`);
     }
-    bytes += blob.length;
+    if (index.version === 1) {
+      bytes += blob.length;
+      rawBytes += blob.length;
+    }
     done++;
-    if (done % 25 === 0) log(`checked ${done}/${index.bundles.length} bundles`);
+    if (done % 25 === 0) log(`checked ${done}/${bundles.length} bundles`);
   };
 
-  const queue = [...index.bundles];
+  const queue = [...bundles];
   await Promise.all(
     Array.from({ length: Math.max(1, concurrency) }, async () => {
       while (queue.length) await checkBundle(queue.shift());
@@ -161,7 +178,7 @@ export async function verifyPack({
   );
 
   if (compare) {
-    const paths = new Set(index.bundles.flatMap((b) => b.files.map((f) => f.path)));
+    const paths = new Set(bundles.flatMap((b) => b.files.map((f) => f.path)));
     for (const extra of extraFiles(compare, paths)) problems.push(`${extra}: present in ${compare} but not in the pack`);
     for (const [dir, raw] of [[GALLERY_DIR, galleryRaw], [MOUNTS_DIR, mountsRaw]]) {
       const theirs = await readFile(join(compare, dir, 'manifest.json')).catch(() => null);
@@ -176,7 +193,7 @@ export async function verifyPack({
   if (problems.length) {
     throw new Error(`verification failed with ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
   }
-  return { bundles: index.bundles.length, files, compared, bytes, indexBytes: indexRaw.length, indexSha256: indexSha };
+  return { format: index.version, bundles: bundles.length, files, compared, bytes, rawBytes, indexBytes: indexRaw.length, indexSha256: indexSha };
 }
 
 async function main() {
@@ -191,7 +208,7 @@ async function main() {
     expectIndexSha256: flags['index-sha256'],
   });
   console.log(
-    `PASS: ${r.bundles} bundles (${r.bytes} bytes), ${r.files} member files checked` +
+    `PASS: format ${r.format}, ${r.bundles} bundles (${r.bytes} bytes downloaded, ${r.rawBytes} raw), ${r.files} member files checked` +
       (flags.compare ? `, ${r.compared} identical to ${flags.compare}` : '') +
       (flags.extract ? `, extracted to ${flags.extract}` : ''),
   );

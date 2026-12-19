@@ -4,7 +4,7 @@
 
 The model files in this project's releases (binary glTF `.glb` files and `.webp` previews) are not covered by the GPL or any other licence that applies to MekStation. The GPL and MekStation's other terms do not apply to them.
 
-Each model keeps the licence of its source. The licence for every source is listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Pack 1 covers 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models.
+Each model keeps the licence of its source. The licence for every source is listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models.
 
 A creator's license does not determine rights to an underlying design.
 
@@ -16,7 +16,7 @@ Every model is an adaptation. The changes are stated in the manifest as follows:
 
 ## Licences in use
 
-Model counts are for pack-1 and include gallery and weapon-mount models.
+Model counts are for pack-1 and pack-2, which hold the same models, and include gallery and weapon-mount models.
 
 | Licence | Sources | Models |
 | --- | --- | --- |
