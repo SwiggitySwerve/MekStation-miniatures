@@ -1,0 +1,89 @@
+// Turns the two MekStation manifests into the ordered bundle plan of the pack contract.
+//
+// Contract (pack format version 1):
+//   gallery-<referenceId>.bin  one per gallery body, manifest order: <id>.board.glb then <id>.studio.glb per model
+//   mounts-<baseId>.bin        one per distinct mountTrial.baseId, in order of first appearance
+//   thumbnails.bin             every gallery <id>.webp (bodies, then models), then every mount <id>.webp
+// A bundle is its member files joined end to end in this order. Nothing else.
+
+export const GALLERY_DIR = 'miniatures';
+export const MOUNTS_DIR = 'miniature-mounts';
+
+const SAFE_NAME = /^[a-z0-9][a-z0-9-]*$/;
+const SHA256 = /^[0-9a-f]{64}$/;
+
+function safe(name, what) {
+  if (typeof name !== 'string' || !SAFE_NAME.test(name)) {
+    throw new Error(`unsafe ${what}: ${JSON.stringify(name)} (expected lowercase letters, digits and hyphens)`);
+  }
+  return name;
+}
+
+function member(dir, model, kind, suffix) {
+  const entry = model[kind];
+  const path = `${dir}/${model.id}${suffix}`;
+  if (!entry || !Number.isSafeInteger(entry.bytes) || entry.bytes < 0) {
+    throw new Error(`${path}: manifest ${kind}.bytes is missing or invalid`);
+  }
+  if (typeof entry.sha256 !== 'string' || !SHA256.test(entry.sha256)) {
+    throw new Error(`${path}: manifest ${kind}.sha256 is missing or invalid`);
+  }
+  return { path, bytes: entry.bytes, sha256: entry.sha256 };
+}
+
+const meshes = (dir, model) => [member(dir, model, 'board', '.board.glb'), member(dir, model, 'studio', '.studio.glb')];
+
+/** Lists every model with its folder, refusing duplicate or unsafe ids. */
+export function listModels(gallery, mounts) {
+  if (!gallery || !Array.isArray(gallery.bodies)) throw new Error('gallery manifest has no bodies array');
+  if (!mounts || !Array.isArray(mounts.models)) throw new Error('mounts manifest has no models array');
+  const seen = new Set();
+  const out = [];
+  const add = (dir, model) => {
+    safe(model?.id, 'model id');
+    if (seen.has(model.id)) throw new Error(`duplicate model id ${model.id}`);
+    seen.add(model.id);
+    out.push({ dir, model });
+  };
+  const refs = new Set();
+  for (const body of gallery.bodies) {
+    safe(body.referenceId, 'referenceId');
+    if (refs.has(body.referenceId)) throw new Error(`duplicate referenceId ${body.referenceId}`);
+    refs.add(body.referenceId);
+    if (!Array.isArray(body.models) || body.models.length === 0) throw new Error(`body ${body.referenceId} has no models`);
+    for (const model of body.models) add(GALLERY_DIR, model);
+  }
+  for (const model of mounts.models) add(MOUNTS_DIR, model);
+  return out;
+}
+
+/** Returns [{ name, files: [{ path, bytes, sha256 }] }] in contract order. */
+export function planBundles(gallery, mounts) {
+  const all = listModels(gallery, mounts);
+  const bundles = [];
+  for (const body of gallery.bodies) {
+    bundles.push({
+      name: `gallery-${body.referenceId}.bin`,
+      files: body.models.flatMap((m) => meshes(GALLERY_DIR, m)),
+    });
+  }
+  const bases = new Map();
+  for (const model of mounts.models) {
+    const baseId = model.mountTrial?.baseId;
+    if (baseId === undefined) throw new Error(`mount model ${model.id} has no mountTrial.baseId`);
+    safe(baseId, 'mountTrial.baseId');
+    if (!bases.has(baseId)) bases.set(baseId, []);
+    bases.get(baseId).push(...meshes(MOUNTS_DIR, model));
+  }
+  for (const [baseId, files] of bases) bundles.push({ name: `mounts-${baseId}.bin`, files });
+  bundles.push({
+    name: 'thumbnails.bin',
+    files: all.map(({ dir, model }) => member(dir, model, 'thumbnail', '.webp')),
+  });
+  const names = new Set();
+  for (const b of bundles) {
+    if (names.has(b.name)) throw new Error(`duplicate bundle name ${b.name}`);
+    names.add(b.name);
+  }
+  return bundles;
+}

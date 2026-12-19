@@ -1,0 +1,69 @@
+# Licensing
+
+## Models
+
+The model files in this project's releases (binary glTF `.glb` files and `.webp` previews) are not covered by the GPL or any other licence that applies to MekStation. The GPL and MekStation's other terms do not apply to them.
+
+Each model keeps the licence of its source. The licence for every source is listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Pack 1 covers 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models.
+
+A creator's license does not determine rights to an underlying design.
+
+## Changes made
+
+Every model is an adaptation. The changes are stated in the manifest as follows:
+
+> MekStation adaptation. Print bases removed where present. Reoriented, scaled, simplified, split for posing, shaded, painted and converted to binary glTF with a rendered preview. Each adaptation retains the source terms.
+
+## Licences in use
+
+Model counts are for pack-1 and include gallery and weapon-mount models.
+
+| Licence | Sources | Models |
+| --- | --- | --- |
+| [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 147 | 599 |
+| [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 22 | 28 |
+| [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 7 | 11 |
+| [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | 7 | 13 |
+| [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1 | 1 |
+
+### CC BY-NC-SA 4.0
+
+- Credit the creator, link the licence and indicate that the model was changed.
+- Use it for non-commercial purposes only.
+- Share adaptations under the same licence or a compatible one.
+
+### CC BY 4.0
+
+- Credit the creator, link the licence and indicate that the model was changed.
+
+### CC BY-SA 3.0
+
+- Credit the creator, link the licence and indicate that the model was changed.
+- Share adaptations under the same licence or a compatible one.
+
+### CC BY-NC 4.0
+
+- Credit the creator, link the licence and indicate that the model was changed.
+- Use it for non-commercial purposes only.
+
+### CC0 1.0
+
+- No conditions. Credit is still listed in CREDITS.md.
+
+Where a pack mixes licences, use only the models whose terms fit your use. Preserve any attribution, noncommercial and share-alike obligations. The full licence texts at the links above are the authority.
+
+## Tooling
+
+The scripts in `tools/`, the tests in `test/` and the GitHub Actions workflow are licensed under GPL-3.0-or-later, like MekStation's code. They are separate from the models and do not change the model licences.
+
+## BattleTech intellectual property
+
+MechWarrior, BattleMech, 'Mech, and AeroTech are registered trademarks of The Topps Company, Inc. All Rights Reserved.
+
+Catalyst Game Labs and the Catalyst Game Labs logo are trademarks of InMediaRes Productions, LLC.
+
+The BattleTech name for electronic games is a trademark of Microsoft Corporation.
+
+This project was created under Microsoft's "Game Content Usage Rules" for electronic BattleTech games, and is not endorsed by or affiliated with Microsoft.
+
+This project is an unofficial, fan-created tool and is not affiliated with, endorsed by, or licensed by Microsoft Corporation, The Topps Company, Inc., or Catalyst Game Labs.
