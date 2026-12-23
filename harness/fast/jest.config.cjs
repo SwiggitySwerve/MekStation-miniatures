@@ -22,6 +22,8 @@ const SETUPS = [
   // Adds faster test databases and React without owner stacks. No test in the
   // fast project uses either, so setup.js leaves both out.
   '924803ca854b6cdbaa939b9ce37aea7a0296413419a4bbff902919e9b7e08462',
+  // Drops the shared matchers and loads the test databases from their new place.
+  '0f3112f1d3d4a3becace572530c41db9d597f7b061b9bf029f57d286458b6c86',
 ];
 
 module.exports = async () => {
