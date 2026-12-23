@@ -68,10 +68,14 @@ jobs:
           ref: ${{ steps.ref.outputs.ref }}
           path: app
           persist-credentials: false
+      # MekStation names its Node in .nvmrc. Commits before that file ran on 22.
+      - name: Read MekStation's Node version
+        id: wanted
+        run: echo "node=$(cat app/.nvmrc 2>/dev/null || echo 22)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         id: node
         with:
-          node-version: '22'
+          node-version: ${{ steps.wanted.outputs.node }}
       # Before the packages, which hold test files of their own.
       - name: Choose the files and split them
         id: plan
@@ -144,9 +148,13 @@ jobs:
           path: app
           persist-credentials: false
           sparse-checkout: scripts/ci
+      # MekStation names its Node in .nvmrc. Commits before that file ran on 22.
+      - name: Read MekStation's Node version
+        id: wanted
+        run: echo "node=$(cat app/.nvmrc 2>/dev/null || echo 22)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ steps.wanted.outputs.node }}
       - uses: actions/download-artifact@v4
         with:
           name: hosted-plan
