@@ -4,6 +4,7 @@ node_modules
 /app/
 /out/
 /hosted-plan.json
+/hosted-durations.json
 /hosted-report-*.json
 /hosted-result.txt
 *.bin

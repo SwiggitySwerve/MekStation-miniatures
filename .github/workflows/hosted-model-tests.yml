@@ -4,6 +4,7 @@ name: Hosted model tests
 # Start it by hand or with:
 #   gh workflow run hosted-model-tests.yml -f ref=<full sha> -f files="gallery"
 # `files` takes names, names with *, or the groups all, gallery and pr.
+# No job waits for a planning job: every test job makes the same plan itself.
 # A pull request that changes this runs three quick files at the commit in
 # app.pin, on two machines.
 run-name: "Model tests ${{ inputs.ref || 'self-test' }} ${{ inputs.label }}"
@@ -19,9 +20,9 @@ on:
         required: true
         default: gallery
       shards:
-        description: Number of machines
+        description: Number of machines, at most 16
         required: false
-        default: '14'
+        default: '16'
       label:
         description: Free text for the run's title
         required: false
@@ -39,14 +40,19 @@ permissions:
   contents: read
 
 jobs:
-  plan:
+  test:
+    name: test (${{ matrix.shard }})
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      shards: ${{ steps.plan.outputs.shards }}
-      ref: ${{ steps.ref.outputs.ref }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # A job past the plan's last shard ends after planning.
+        shard: ${{ fromJSON(github.event_name == 'pull_request' && '[1,2]' || '[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Check the commit SHA
         id: ref
         env:
@@ -63,57 +69,51 @@ jobs:
           path: app
           persist-credentials: false
       - uses: actions/setup-node@v4
+        id: node
         with:
           node-version: '22'
-      - id: plan
+      # Before the packages, which hold test files of their own.
+      - name: Choose the files and split them
+        id: plan
         env:
           FILES: ${{ github.event_name == 'pull_request' && 'pack mountContract galleryClosedDoors' || inputs.files }}
           SHARDS: ${{ github.event_name == 'pull_request' && '2' || inputs.shards }}
+          SHARD: ${{ matrix.shard }}
         run: node harness/hosted.mjs plan "$FILES"
-      - uses: actions/upload-artifact@v4
+      - if: matrix.shard == 1
+        uses: actions/upload-artifact@v4
         with:
           name: hosted-plan
           path: hosted-plan.json
           retention-days: 7
-
-  test:
-    name: test (${{ matrix.shard }})
-    needs: plan
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
-    steps:
-      - uses: actions/checkout@v4
+      # The installed packages, for these two package files and this Node only.
+      - name: Restore MekStation's packages
+        if: steps.plan.outputs.busy == 'true'
+        id: packages
+        uses: actions/cache/restore@v4
         with:
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: SwiggitySwerve/MekStation
-          ref: ${{ needs.plan.outputs.ref }}
-          path: app
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-          cache-dependency-path: app/package-lock.json
+          path: app/node_modules
+          key: app-packages-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('app/package.json', 'app/package-lock.json') }}
       - name: Install MekStation's packages
+        if: steps.plan.outputs.busy == 'true' && steps.packages.outputs.cache-hit != 'true'
         run: npm ci --no-audit --no-fund
         working-directory: app
+      - name: Keep the packages for later runs
+        if: matrix.shard == 1 && steps.packages.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: app/node_modules
+          key: ${{ steps.packages.outputs.cache-primary-key }}
       - name: Fetch the released model pack
+        if: steps.plan.outputs.busy == 'true'
         run: npm run miniatures:fetch
         working-directory: app
-      - uses: actions/download-artifact@v4
-        with:
-          name: hosted-plan
-      - run: node harness/hosted.mjs run ${{ matrix.shard }}
+      - if: steps.plan.outputs.busy == 'true'
+        run: node harness/hosted.mjs run ${{ matrix.shard }}
         env:
           JEST_EXCLUDE_PERF_SENSITIVE: 'true'
           JEST_SPLIT_CORPUS: 'true'
-      - if: always()
+      - if: always() && steps.plan.outputs.busy == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: hosted-report-${{ matrix.shard }}
@@ -121,19 +121,29 @@ jobs:
           retention-days: 7
 
   result:
-    needs: [plan, test]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs: test
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      # Its report check, not its packages.
+      - name: The commit under test
+        id: ref
+        env:
+          REF: ${{ inputs.ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then REF="$(cat app.pin)"; fi
+          [[ "$REF" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+      # Its report check, not its packages or the rest of MekStation.
       - uses: actions/checkout@v4
         with:
           repository: SwiggitySwerve/MekStation
-          ref: ${{ needs.plan.outputs.ref }}
+          ref: ${{ steps.ref.outputs.ref }}
           path: app
           persist-credentials: false
+          sparse-checkout: scripts/ci
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
