@@ -1,0 +1,156 @@
+name: Hosted model tests
+
+# Runs MekStation's model tests for one MekStation commit on GitHub's machines.
+# Start it by hand or with:
+#   gh workflow run hosted-model-tests.yml -f ref=<full sha> -f files="gallery"
+# `files` takes names, names with *, or the groups all, gallery and pr.
+# A pull request that changes this runs three quick files at the commit in
+# app.pin, on two machines.
+run-name: "Model tests ${{ inputs.ref || 'self-test' }} ${{ inputs.label }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Full MekStation commit SHA (it must be pushed)
+        required: true
+      files:
+        description: Test names, names with *, or all, gallery, pr
+        required: true
+        default: gallery
+      shards:
+        description: Number of machines
+        required: false
+        default: '14'
+      label:
+        description: Free text for the run's title
+        required: false
+        default: ''
+
+  pull_request:
+    paths:
+      - .github/workflows/hosted-model-tests.yml
+      - harness/hosted*
+      - harness/checks.mjs
+      - app.pin
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      ref: ${{ steps.ref.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the commit SHA
+        id: ref
+        env:
+          REF: ${{ inputs.ref }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then REF="$(cat app.pin)"; fi
+          [[ "$REF" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: SwiggitySwerve/MekStation
+          ref: ${{ steps.ref.outputs.ref }}
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: plan
+        env:
+          FILES: ${{ github.event_name == 'pull_request' && 'pack mountContract galleryClosedDoors' || inputs.files }}
+          SHARDS: ${{ github.event_name == 'pull_request' && '2' || inputs.shards }}
+        run: node harness/hosted.mjs plan "$FILES"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hosted-plan
+          path: hosted-plan.json
+          retention-days: 7
+
+  test:
+    name: test (${{ matrix.shard }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SwiggitySwerve/MekStation
+          ref: ${{ needs.plan.outputs.ref }}
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install MekStation's packages
+        run: npm ci --no-audit --no-fund
+        working-directory: app
+      - name: Fetch the released model pack
+        run: npm run miniatures:fetch
+        working-directory: app
+      - uses: actions/download-artifact@v4
+        with:
+          name: hosted-plan
+      - run: node harness/hosted.mjs run ${{ matrix.shard }}
+        env:
+          JEST_EXCLUDE_PERF_SENSITIVE: 'true'
+          JEST_SPLIT_CORPUS: 'true'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-report-${{ matrix.shard }}
+          path: hosted-report-${{ matrix.shard }}.json
+          retention-days: 7
+
+  result:
+    needs: [plan, test]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # Its report check, not its packages.
+      - uses: actions/checkout@v4
+        with:
+          repository: SwiggitySwerve/MekStation
+          ref: ${{ needs.plan.outputs.ref }}
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: hosted-plan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hosted-report-*
+          path: reports
+          merge-multiple: true
+      # A machine can fail after its report was written.
+      - run: node harness/hosted.mjs collect reports "$TESTS"
+        env:
+          TESTS: ${{ needs.test.result }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-result
+          path: hosted-result.txt
+          retention-days: 30

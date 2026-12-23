@@ -94,6 +94,7 @@ The tool reads both formats. It first checks that `index.json` is exactly what t
 - `app.pin`: the full SHA of that MekStation commit.
 - `package.json`, `package-lock.json`, `jest.config.js`, `tsconfig.json`: the harness's configuration.
 - `.github/workflows/test.yml`: runs the tests and the harness on every push and pull request.
+- `.github/workflows/hosted-model-tests.yml`: runs MekStation's slow model tests on GitHub's machines. See [Hosted model tests](#hosted-model-tests).
 
 ## Make a new pack
 
@@ -173,3 +174,15 @@ Without that flag, Jest ignores every test under `app/`.
 The models are not under MekStation's GPL. Each keeps its source's licence, as set out in [LICENSE.md](LICENSE.md) and [CREDITS.md](CREDITS.md). The tools, tests, harness and configuration files are GPL-3.0-or-later.
 
 MechWarrior, BattleMech, 'Mech, and AeroTech are registered trademarks of The Topps Company, Inc. The BattleTech name for electronic games is a trademark of Microsoft Corporation. This project is an unofficial, fan-created tool and is not affiliated with, endorsed by, or licensed by Microsoft Corporation, The Topps Company, Inc., or Catalyst Game Labs. The full notice is in [LICENSE.md](LICENSE.md).
+
+## Hosted model tests
+
+The model tests rebuild whole bodies and take hours of processor time. This runs them for any pushed MekStation commit on GitHub's machines, by default on 14 at once:
+
+```sh
+gh workflow run hosted-model-tests.yml -f ref=<full MekStation SHA> -f files="galleryDervish* galleryHipTops"
+```
+
+`files` takes test names, names with `*`, or the groups `all`, `gallery` and `pr`. A name that matches nothing fails the run. The run passes only if every chosen file ran with the model pack present and no test failed or was skipped. Its last job prints one `RESULT hosted head=<sha> rc=0 ...` line and keeps it as the artifact `hosted-result`.
+
+`harness/hosted-seconds.json` holds how long each file took, only to share the work out evenly. An outdated number costs time, never a result.
