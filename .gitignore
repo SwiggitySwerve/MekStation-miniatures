@@ -1,3 +1,16 @@
-node_modules/
-*.bin
+# A junction or link to node_modules has no trailing slash to match.
+node_modules
+# The pinned MekStation checkout.
+/app/
 /out/
+*.bin
+# Print files, archives and model files are never committed.
+*.[sS][tT][lL]
+*.3[mM][fF]
+*.[oO][bB][jJ]
+*.[sS][tT][eE][pP]
+*.[zZ][iI][pP]
+*.7[zZ]
+*.[rR][aA][rR]
+*.[gG][lL][bB]
+*.[wW][eE][bB][pP]
