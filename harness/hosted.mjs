@@ -6,7 +6,8 @@
 //
 //   node harness/hosted.mjs plan <word ...>   choose the files, split them
 //   node harness/hosted.mjs run <shard>       run one shard's files
-//   node harness/hosted.mjs collect <dir>     check that every file passed
+//   node harness/hosted.mjs collect <dir> <result of the test jobs>
+//                                             check that every file passed
 //
 // The MekStation commit under test is checked out in app/. It need not be the
 // one in app.pin. Its own scripts/ci/miniature-model-tests.mjs decides what a
@@ -91,10 +92,14 @@ export function splitFiles(files, seconds, count) {
 
 /**
  * Every shard's report against the plan. `reports` has one entry per shard,
- * null where the shard left none.
+ * null where the shard left none. `jobs` is GitHub's result for all test jobs
+ * together: one can fail after it wrote a clean report.
  */
-export function collectReports(plan, reports, problemOf) {
+export function collectReports(plan, reports, jobs, problemOf) {
   const problems = [];
+  if (jobs !== 'success') {
+    problems.push(`the test jobs ended with "${jobs ?? ''}"`);
+  }
   const totals = { files: 0, passed: 0, failed: 0, skipped: 0 };
   for (const [index, files] of plan.shards.entries()) {
     const report = reports[index];
@@ -171,16 +176,19 @@ async function run(shard) {
   return problem ? 1 : (status ?? 1);
 }
 
-async function collect(dir) {
+async function collect(dir, jobs) {
   const planned = json(PLAN);
   const { reportProblem } = await appRunner();
-  const found = new Set(readdirSync(dir));
+  const found = new Set(existsSync(dir) ? readdirSync(dir) : []);
   const reports = planned.shards.map((_, index) => {
     const name = reportName(index + 1);
     return found.has(name) ? json(join(dir, name)) : null;
   });
-  const { problems, line } = collectReports(planned, reports, (report, files) =>
-    reportProblem(appRoot, report, files),
+  const { problems, line } = collectReports(
+    planned,
+    reports,
+    jobs,
+    (report, files) => reportProblem(appRoot, report, files),
   );
   for (const problem of problems) console.error(`hosted: FAIL: ${problem}`);
   console.log(line);
@@ -198,7 +206,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const steps = {
     plan: () => plan(words),
     run: () => run(words[0]),
-    collect: () => collect(words[0]),
+    collect: () => collect(words[0], words[1]),
   };
   try {
     if (!steps[command]) throw Error('use plan, run or collect');

@@ -67,7 +67,7 @@ const plan = { ref: 'f'.repeat(40), shards: [files.slice(0, 2), files.slice(2)] 
 const fine = () => null;
 
 test('a run passes only when every shard reports every file', () => {
-  const good = collectReports(plan, [report(2), report(2)], fine);
+  const good = collectReports(plan, [report(2), report(2)], 'success', fine);
   assert.deepEqual(good.problems, []);
   assert.equal(
     good.line,
@@ -79,10 +79,16 @@ test('a run passes only when every shard reports every file', () => {
     [[report(2), report(1)], fine, /3 of 4 files passed/],
     [[report(2), report(2)], (_, f) => f === plan.shards[0] && 'bad', /1: bad/],
   ]) {
-    const bad = collectReports(plan, reports, problemOf);
+    const bad = collectReports(plan, reports, 'success', problemOf);
     assert.match(bad.problems.join(), expected);
     assert.match(bad.line, / rc=1 /);
   }
-  const empty = collectReports({ ref: 'x', shards: [] }, [], fine);
+  const empty = collectReports({ ref: 'x', shards: [] }, [], 'success', fine);
   assert.match(empty.line, / rc=1 /);
+  // Clean reports do not outweigh a test job that failed or was cancelled.
+  for (const jobs of ['failure', 'cancelled', '', undefined]) {
+    const late = collectReports(plan, [report(2), report(2)], jobs, fine);
+    assert.match(late.problems.join(), /the test jobs ended with/);
+    assert.match(late.line, / rc=1 /);
+  }
 });

@@ -31,6 +31,8 @@ on:
     paths:
       - .github/workflows/hosted-model-tests.yml
       - harness/hosted*
+      - harness/checks.mjs
+      - app.pin
 
 permissions:
   contents: read
@@ -48,8 +50,9 @@ jobs:
         id: ref
         env:
           REF: ${{ inputs.ref }}
+          EVENT: ${{ github.event_name }}
         run: |
-          REF="${REF:-$(cat app.pin)}"
+          if [ "$EVENT" = pull_request ]; then REF="$(cat app.pin)"; fi
           [[ "$REF" =~ ^[0-9a-f]{40}$ ]]
           echo "ref=$REF" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
@@ -63,8 +66,8 @@ jobs:
           node-version: '22'
       - id: plan
         env:
-          FILES: ${{ inputs.files || 'pack mountContract galleryClosedDoors' }}
-          SHARDS: ${{ inputs.shards || '2' }}
+          FILES: ${{ github.event_name == 'pull_request' && 'pack mountContract galleryClosedDoors' || inputs.files }}
+          SHARDS: ${{ github.event_name == 'pull_request' && '2' || inputs.shards }}
         run: node harness/hosted.mjs plan "$FILES"
       - uses: actions/upload-artifact@v4
         with:
@@ -83,6 +86,8 @@ jobs:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SwiggitySwerve/MekStation
@@ -139,7 +144,10 @@ jobs:
           pattern: hosted-report-*
           path: reports
           merge-multiple: true
-      - run: node harness/hosted.mjs collect reports
+      # A machine can fail after its report was written.
+      - run: node harness/hosted.mjs collect reports "$TESTS"
+        env:
+          TESTS: ${{ needs.test.result }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
