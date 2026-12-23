@@ -86,14 +86,14 @@ jobs:
           name: hosted-plan
           path: hosted-plan.json
           retention-days: 7
-      # The installed packages, for this lock file and this Node only.
+      # The installed packages, for these two package files and this Node only.
       - name: Restore MekStation's packages
         if: steps.plan.outputs.busy == 'true'
         id: packages
         uses: actions/cache/restore@v4
         with:
           path: app/node_modules
-          key: app-packages-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('app/package-lock.json') }}
+          key: app-packages-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('app/package.json', 'app/package-lock.json') }}
       - name: Install MekStation's packages
         if: steps.plan.outputs.busy == 'true' && steps.packages.outputs.cache-hit != 'true'
         run: npm ci --no-audit --no-fund

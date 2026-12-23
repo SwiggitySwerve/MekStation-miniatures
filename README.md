@@ -191,8 +191,8 @@ The files run with the Jest configuration in `harness/fast/`. It is MekStation's
 node node_modules/jest/bin/jest.js --config <this repository>/harness/fast/jest.config.cjs --coverage=false --runTestsByPath scripts/miniatures/__tests__/<name>.test.ts
 ```
 
-`harness/hosted-seconds.json` holds how long each file took, only to share the work out evenly. An outdated number costs time, never a result.
+`harness/hosted-seconds.json` holds how long each file took with this configuration, only to share the work out evenly. An outdated number costs time, never a result.
 
-So that one long file does not hold up the run, `harness/hosted-split.json` names files whose tests several machines share, with the recorded seconds of each test. Every part loads the whole file and skips the tests of the other parts. The run fails unless all parts list the same tests in the same order, no two have the same name, and each test ran in exactly one part. Add a file only if each of its tests also passes without the others running first.
+So that one long file does not hold up the run, `harness/hosted-split.json` names files whose tests several machines share, with the recorded seconds of each test. Every part loads the whole file and skips the tests of the other parts. The run fails unless all parts list the same tests in the same order, no two have the same name, and each test ran in exactly one part. Add a file only if its tests don't depend on each other: each must pass without the others running first, and none may check something that the others collected. The run can't notice the second case.
 
-Installed packages are cached by `package-lock.json` and Node version. The model pack is downloaded each time: restoring its 960 MB from a cache was no faster.
+Installed packages are cached by `package.json`, `package-lock.json` and Node version. The model pack is downloaded each time: restoring its 960 MB from a cache was no faster.
