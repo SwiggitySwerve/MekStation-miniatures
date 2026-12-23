@@ -177,7 +177,7 @@ MechWarrior, BattleMech, 'Mech, and AeroTech are registered trademarks of The To
 
 ## Hosted model tests
 
-The model tests rebuild whole bodies and take hours of processor time. This runs them for any pushed MekStation commit on GitHub's machines, by default on 14 at once:
+The model tests rebuild whole bodies and take hours of processor time. This runs them for any pushed MekStation commit on GitHub's machines, by default on 16 at once, which is also the most. That leaves 4 of the account's 20 jobs free:
 
 ```sh
 gh workflow run hosted-model-tests.yml -f ref=<full MekStation SHA> -f files="galleryDervish* galleryHipTops"
@@ -192,3 +192,7 @@ node node_modules/jest/bin/jest.js --config <this repository>/harness/fast/jest.
 ```
 
 `harness/hosted-seconds.json` holds how long each file took, only to share the work out evenly. An outdated number costs time, never a result.
+
+So that one long file does not hold up the run, `harness/hosted-split.json` names files whose tests several machines share, with the recorded seconds of each test. Every part loads the whole file and skips the tests of the other parts. The run fails unless all parts list the same tests in the same order, no two have the same name, and each test ran in exactly one part. Add a file only if each of its tests also passes without the others running first.
+
+Installed packages are cached by `package-lock.json` and Node version. The model pack is downloaded each time: restoring its 960 MB from a cache was no faster.
