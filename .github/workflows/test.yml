@@ -40,9 +40,13 @@ jobs:
           repository: SwiggitySwerve/MekStation
           ref: ${{ steps.pin.outputs.sha }}
           path: app
+      # MekStation names its Node in .nvmrc. Commits before that file ran on 22.
+      - name: Read MekStation's Node version
+        id: wanted
+        run: echo "node=$(cat app/.nvmrc 2>/dev/null || echo 22)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ steps.wanted.outputs.node }}
           cache: npm
       - run: npm ci
       - run: node --test "harness/*.test.mjs"
