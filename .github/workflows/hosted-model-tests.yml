@@ -4,10 +4,13 @@ name: Hosted model tests
 # Start it by hand or with:
 #   gh workflow run hosted-model-tests.yml -f ref=<full sha> -f files="gallery"
 # `files` takes names, names with *, or the groups all, gallery and pr.
+# With mode=find it runs MekStation's gun point finder instead of tests (see
+# the find jobs below and harness/hosted-find.mjs):
+#   gh workflow run hosted-model-tests.yml -f ref=<full sha> -f mode=find -f prints=all
 # No job waits for a planning job: every test job makes the same plan itself.
 # A pull request that changes this runs three quick files at the commit in
 # app.pin, on two machines.
-run-name: "Model tests ${{ inputs.ref || 'self-test' }} ${{ inputs.label }}"
+run-name: "${{ inputs.mode == 'find' && 'Gun points' || 'Model tests' }} ${{ inputs.ref || 'self-test' }} ${{ inputs.label }}"
 
 on:
   workflow_dispatch:
@@ -27,6 +30,20 @@ on:
         description: Free text for the run's title
         required: false
         default: ''
+      mode:
+        description: Run model tests, or the gun point finder
+        type: choice
+        options: [test, find]
+        required: false
+        default: test
+      prints:
+        description: 'With mode=find: print ids, or all'
+        required: false
+        default: all
+      seconds:
+        description: "With mode=find: the finder's --seconds per print (empty = its own)"
+        required: false
+        default: ''
 
   pull_request:
     paths:
@@ -42,6 +59,7 @@ permissions:
 jobs:
   test:
     name: test (${{ matrix.shard }})
+    if: inputs.mode != 'find'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -122,7 +140,7 @@ jobs:
 
   result:
     needs: test
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.mode != 'find' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -164,4 +182,145 @@ jobs:
         with:
           name: hosted-result
           path: hosted-result.txt
+          retention-days: 30
+
+  # Find mode. One job plans, because the list of prints comes from the finder
+  # itself and only the machines that get a print are started.
+  find-plan:
+    if: inputs.mode == 'find'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      ref: ${{ steps.ref.outputs.ref }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the commit SHA
+        id: ref
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          [[ "$REF" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: SwiggitySwerve/MekStation
+          ref: ${{ steps.ref.outputs.ref }}
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        id: node
+        with:
+          node-version: '22'
+      - name: Restore MekStation's packages
+        id: packages
+        uses: actions/cache/restore@v4
+        with:
+          path: app/node_modules
+          key: app-packages-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('app/package.json', 'app/package-lock.json') }}
+      - name: Install MekStation's packages
+        if: steps.packages.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+        working-directory: app
+      - name: Keep the packages for later runs
+        if: steps.packages.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: app/node_modules
+          key: ${{ steps.packages.outputs.cache-primary-key }}
+      - name: Choose the prints and split them
+        id: plan
+        env:
+          PRINTS: ${{ inputs.prints }}
+          SHARDS: ${{ inputs.shards }}
+          FINDER_SECONDS: ${{ inputs.seconds }}
+        run: node harness/hosted-find.mjs plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: find-plan
+          path: find-plan.json
+          retention-days: 7
+
+  find:
+    name: find (${{ matrix.shard }})
+    needs: find-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.find-plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SwiggitySwerve/MekStation
+          ref: ${{ needs.find-plan.outputs.ref }}
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        id: node
+        with:
+          node-version: '22'
+      - name: Restore MekStation's packages
+        id: packages
+        uses: actions/cache/restore@v4
+        with:
+          path: app/node_modules
+          key: app-packages-${{ runner.os }}-${{ runner.arch }}-${{ steps.node.outputs.node-version }}-${{ hashFiles('app/package.json', 'app/package-lock.json') }}
+      - name: Install MekStation's packages
+        if: steps.packages.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+        working-directory: app
+      - name: Fetch the released model pack
+        run: npm run miniatures:fetch
+        working-directory: app
+      - uses: actions/download-artifact@v4
+        with:
+          name: find-plan
+      - name: Find points
+        run: node harness/hosted-find.mjs run ${{ matrix.shard }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: find-shard-${{ matrix.shard }}
+          path: find-out/
+          retention-days: 7
+
+  find-result:
+    needs: [find-plan, find]
+    if: ${{ !cancelled() && inputs.mode == 'find' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Either can be missing when planning failed; the summary then says so.
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: find-plan
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: find-shard-*
+          path: find-out
+          merge-multiple: true
+      - run: node harness/hosted-find.mjs collect find-out "$FOUND"
+        env:
+          FOUND: ${{ needs.find.result }}
+          REF: ${{ inputs.ref }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: find-result
+          path: find-result/
           retention-days: 30

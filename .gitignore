@@ -7,6 +7,9 @@ node_modules
 /hosted-durations.json
 /hosted-report-*.json
 /hosted-result.txt
+/find-plan.json
+/find-out/
+/find-result/
 *.bin
 # Print files, archives and model files are never committed.
 *.[sS][tT][lL]

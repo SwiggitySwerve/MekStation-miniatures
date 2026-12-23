@@ -40,7 +40,7 @@ const TOOL_TESTS = 'scripts/miniatures/__tests__/';
 
 /** The test jobs that the workflow starts, and the Jest workers of each. */
 const MAX_SHARDS = 16;
-const WORKERS = 4;
+export const WORKERS = 4;
 /** A part of a split file is meant to take about this long. */
 const PART_SECONDS = 120;
 

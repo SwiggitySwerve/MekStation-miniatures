@@ -196,3 +196,13 @@ node node_modules/jest/bin/jest.js --config <this repository>/harness/fast/jest.
 So that one long file does not hold up the run, `harness/hosted-split.json` names files whose tests several machines share, with the recorded seconds of each test. Every part loads the whole file and skips the tests of the other parts. The run fails unless all parts list the same tests in the same order, no two have the same name, and each test ran in exactly one part. Add a file only if its tests don't depend on each other: each must pass without the others running first, and none may check something that the others collected. The run can't notice the second case.
 
 Installed packages are cached by `package.json`, `package-lock.json` and Node version. The model pack is downloaded each time: restoring its 960 MB from a cache was no faster.
+
+### Find gun points
+
+The same workflow can run MekStation's gun point finder (`scripts/miniatures/findGunPoints.ts`) instead of tests:
+
+```sh
+gh workflow run hosted-model-tests.yml -f ref=<full MekStation SHA> -f mode=find -f prints=all -f shards=12
+```
+
+`prints` takes print ids, or `all` for every id that the finder's `--list` gives. Each print runs in its own process, four to a machine, and is stopped after 30 minutes. The artifact `find-result` holds `points/`, `reports/`, `pictures/`, `logs/` and `summary.txt`, whose last line is `RESULT finder head=<sha> rc=<0|1> prints=<ran>/<asked> before=<n> after=<n>`. `rc=1` if any print left no report or ended with an error; the others are still delivered. The prints are shared out by a guess from the list of missing guns. Commit a run's `seconds.json` as `harness/find-seconds.json` to share them by measured times.
