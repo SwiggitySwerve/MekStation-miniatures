@@ -41,6 +41,11 @@ const MISSING = 'scripts/miniatures/mounts/missingStockGuns.json';
 
 /** A print that runs this long is stopped. */
 const PRINT_SECONDS = 30 * 60;
+/**
+ * The most that may be asked for one print. The finder prepares the print and
+ * draws it besides searching, so it needs room before it is stopped.
+ */
+const MOST_SECONDS = PRINT_SECONDS - 5 * 60;
 /** After this long a machine starts no more, so that its files still upload. */
 const SHARD_SECONDS = 75 * 60;
 
@@ -179,6 +184,14 @@ export function summarize(plan, directory, statuses, jobs) {
     const wrong = status
       ? [ended(status), problem].filter(Boolean)
       : ['did not run'];
+    // Solved entries rest on new points, which are the thing to deliver.
+    if (
+      report &&
+      report.entriesAfter < report.entriesBefore &&
+      !existsSync(join(directory, `${print}.points.json`))
+    ) {
+      wrong.push('solved entries but left no points file');
+    }
     if (report) {
       totals.ran += 1;
       totals.before += report.entriesBefore;
@@ -261,13 +274,15 @@ function listed() {
 }
 
 async function plan() {
+  const seconds = process.env.FINDER_SECONDS ?? '';
+  if (!/^([1-9]\d*)?$/.test(seconds) || Number(seconds) > MOST_SECONDS) {
+    throw Error(
+      `seconds per print must be a whole number up to ${MOST_SECONDS}, not ${seconds}`,
+    );
+  }
   const asked = words(process.env.PRINTS);
   const list = asked.includes('all') ? await listed() : [];
   const prints = pickPrints(asked, () => list);
-  const seconds = process.env.FINDER_SECONDS ?? '';
-  if (!/^([1-9]\d*)?$/.test(seconds)) {
-    throw Error(`seconds per print must be a whole number, not ${seconds}`);
-  }
   const guess = estimates(
     prints,
     optional(join(appRoot, MISSING)),

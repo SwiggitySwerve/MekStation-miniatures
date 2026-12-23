@@ -41,7 +41,7 @@ on:
         required: false
         default: all
       seconds:
-        description: "With mode=find: the finder's --seconds per print (empty = its own)"
+        description: "With mode=find: the finder's --seconds per print, at most 1500 (empty = its own)"
         required: false
         default: ''
 

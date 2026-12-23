@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -11,6 +12,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import {
   estimates,
@@ -55,6 +57,7 @@ else {
   writeFileSync(out + '/' + print + '.report.json',
     JSON.stringify({ print, entriesBefore: 4, entriesAfter: 1 }));
   writeFileSync(out + '/' + print + '.png', 'x');
+  writeFileSync(out + '/' + print + '.points.json', '{}');
 }
 `;
 
@@ -130,6 +133,48 @@ test('a report must carry its own name and counts', (t) => {
   assert.match(readReport(dir, 'a').problem, /without/);
   write('{"print":"a","entriesBefore":1,"entriesAfter":0}');
   assert.equal(readReport(dir, 'a').report.entriesBefore, 1);
+});
+
+test('solved entries without a points file are a failure', (t) => {
+  const dir = temp(t);
+  const report = (entriesAfter) =>
+    writeFileSync(
+      join(dir, 'a.report.json'),
+      JSON.stringify({ print: 'a', entriesBefore: 4, entriesAfter }),
+    );
+  const sum = () =>
+    summarize(planOf('a'), dir, { a: { exit: 0, seconds: 1 } }, 'success');
+  report(1);
+  assert.match(sum().line, /rc=1/);
+  assert.deepEqual(sum().failed, ['a']);
+  assert.match(sum().problems[0], /a: .*no points file/);
+  writeFileSync(join(dir, 'a.points.json'), '{}');
+  assert.match(sum().line, /rc=0/);
+  // Nothing solved needs no points.
+  rmSync(join(dir, 'a.points.json'));
+  report(4);
+  assert.match(sum().line, /rc=0/);
+});
+
+test('seconds a print could not finish in are refused', () => {
+  const plan = (seconds) =>
+    spawnSync(
+      process.execPath,
+      [fileURLToPath(new URL('hosted-find.mjs', import.meta.url)), 'plan'],
+      {
+        env: {
+          ...process.env,
+          PRINTS: 'wasp',
+          SHARDS: '1',
+          FINDER_SECONDS: seconds,
+          GITHUB_OUTPUT: '',
+        },
+        encoding: 'utf8',
+      },
+    ).stderr;
+  for (const seconds of ['1800', '999999', '0', '-1', 'x']) {
+    assert.match(plan(seconds), /seconds per print must be/, seconds);
+  }
 });
 
 test('the files are sorted into flat folders by kind', (t) => {
