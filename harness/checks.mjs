@@ -78,10 +78,7 @@ export function versionProblems({ pkg, lock, appPkg, appLock }) {
   for (const [path, entry] of Object.entries(lock.packages)) {
     if (path === '') continue;
     const app = appLock.packages[path];
-    if (
-      app?.version !== entry.version ||
-      app?.integrity !== entry.integrity
-    ) {
+    if (app?.version !== entry.version || app?.integrity !== entry.integrity) {
       problems.push(
         `package-lock.json: ${path} is ${entry.version}, the pinned app has ${app?.version ?? 'no such entry'}`,
       );
@@ -111,7 +108,9 @@ export function publicationProblems(files, read) {
     if (file === 'app' || file.startsWith('app/')) {
       problems.push(`${file}: the MekStation checkout must not be committed`);
     } else if (FORBIDDEN.has(extname(file).toLowerCase())) {
-      problems.push(`${file}: print, archive and model files are not published`);
+      problems.push(
+        `${file}: print, archive and model files are not published`,
+      );
     } else {
       const lines = (read(file) ?? '').split('\n');
       const line = lines.findIndex((text) =>

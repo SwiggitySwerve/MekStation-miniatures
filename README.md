@@ -90,7 +90,10 @@ The tool reads both formats. It first checks that `index.json` is exactly what t
 - `tools/verify-pack.mjs`: checks a pack.
 - `tools/lib/`: the bundle plan, the `index.json` format and the credits generator shared by both tools.
 - `test/`: `node:test` tests for the tools, using small made-up files.
-- `.github/workflows/test.yml`: runs the tests on every push and pull request.
+- `harness/`: runs the model tools and their tests against a MekStation checkout. See [Model tools harness](#model-tools-harness).
+- `app.pin`: the full SHA of that MekStation commit.
+- `package.json`, `package-lock.json`, `jest.config.js`, `tsconfig.json`: the harness's configuration.
+- `.github/workflows/test.yml`: runs the tests and the harness on every push and pull request.
 
 ## Make a new pack
 
@@ -125,10 +128,48 @@ Never replace the assets of a published release. Make a new tag instead, so exis
 node --test "test/*.test.mjs"
 ```
 
-This needs Node 22 or later. There is nothing to install: the tools and tests use only Node built-ins. A GitHub Actions workflow runs the tests.
+This needs Node 22 or later. There is nothing to install: the pack tools and their tests use only Node built-ins. A GitHub Actions workflow runs the tests.
+
+## Model tools harness
+
+MekStation's model tools are due to move here, to the same `scripts/miniatures/` paths. They compile against MekStation's source, which is not copied: the harness reads it from a MekStation checkout in `app/`, at the commit in `app.pin`. `app/` is ignored by git.
+
+Two roots are kept apart. This repository is the tools root: test files, Jest, its configuration and every package come from it. `app/` is the app root: tools and tests run with it as the working directory, because they read `public/...` from there.
+
+Set it up with Node 22.12 or later:
+
+```sh
+git clone https://github.com/SwiggitySwerve/MekStation app
+git -C app checkout --detach "$(cat app.pin)"
+npm ci
+```
+
+A Git worktree of an existing MekStation clone works too. Either way, `app/` must be at exactly the pin, have no uncommitted or untracked files, and have no `node_modules` of its own, so that only one copy of each package is loaded. The harness stops with a message otherwise.
+
+```sh
+node harness/run.mjs check   # app/, package versions, and what may be published
+node harness/run.mjs test    # Jest on the tests of this repository
+node harness/run.mjs tool harness/selftest/packSummary.ts
+node harness/run.mjs fetch   # MekStation's fetcher: the released pack into app/public/
+node --test "harness/*.test.mjs"
+node node_modules/typescript7/bin/tsc -p tsconfig.json
+```
+
+`test` takes test files and, after `--`, Jest options. `--require-models` makes a missing model file or a skipped test fail the run. A run also fails when no test ran.
+
+`check` fails when a tracked or new file is a print file or archive (`stl`, `3mf`, `obj`, `step`, `zip`, `7z`, `rar`), a `glb` or `webp`, holds a path into a user's home folder, or lies under `app/`. It also fails when a package version in `package.json` or `package-lock.json` differs from the pinned MekStation's. When you change the pin, make both files match it again.
+
+Until the tools move here, `--proof-app-tools` runs the copies still inside `app/scripts/miniatures`, to prove the harness. Paths are then relative to `app/`:
+
+```sh
+node harness/run.mjs tool --proof-app-tools scripts/miniatures/mounts/hardpoints.ts --check
+node harness/run.mjs test --proof-app-tools scripts/miniatures/__tests__/mountContract.test.ts
+```
+
+Without that flag, Jest ignores every test under `app/`.
 
 ## Licence
 
-The models are not under MekStation's GPL. Each keeps its source's licence, as set out in [LICENSE.md](LICENSE.md) and [CREDITS.md](CREDITS.md). The tools and tests are GPL-3.0-or-later.
+The models are not under MekStation's GPL. Each keeps its source's licence, as set out in [LICENSE.md](LICENSE.md) and [CREDITS.md](CREDITS.md). The tools, tests, harness and configuration files are GPL-3.0-or-later.
 
 MechWarrior, BattleMech, 'Mech, and AeroTech are registered trademarks of The Topps Company, Inc. The BattleTech name for electronic games is a trademark of Microsoft Corporation. This project is an unofficial, fan-created tool and is not affiliated with, endorsed by, or licensed by Microsoft Corporation, The Topps Company, Inc., or Catalyst Game Labs. The full notice is in [LICENSE.md](LICENSE.md).

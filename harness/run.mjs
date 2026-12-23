@@ -99,7 +99,9 @@ function script(file, args) {
     cwd: appRoot,
     stdio: 'inherit',
   });
-  console.log(`harness: ${relative(toolsRoot, resolve(appRoot, file))} exited ${run.status}`);
+  console.log(
+    `harness: ${relative(toolsRoot, resolve(appRoot, file))} exited ${run.status}`,
+  );
   return run.status ?? 1;
 }
 
