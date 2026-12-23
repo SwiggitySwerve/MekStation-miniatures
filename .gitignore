@@ -3,6 +3,9 @@ node_modules
 # The pinned MekStation checkout.
 /app/
 /out/
+/hosted-plan.json
+/hosted-report-*.json
+/hosted-result.txt
 *.bin
 # Print files, archives and model files are never committed.
 *.[sS][tT][lL]
