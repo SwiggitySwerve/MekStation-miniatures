@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// What MekStation's jest.setup.js does that needs no browser.
+// What MekStation's jest.setup.js does that needs no browser, database or React.
 // jest.config.cjs stops when that file changes, so the two stay in step.
 const { join } = require('node:path');
 

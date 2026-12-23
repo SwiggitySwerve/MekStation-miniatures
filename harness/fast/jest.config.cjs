@@ -15,17 +15,22 @@ const app = process.cwd();
 /** Model tests that draw into a document. */
 const BROWSER = ['galleryAlignment', 'galleryReview'];
 const FAST = `/scripts/miniatures/__tests__/(?!(?:${BROWSER.join('|')})\\.test\\.).*\\.test\\.tsx?$`;
-/** The jest.setup.js that setup.js here was copied from, with LF endings. */
-const SETUP =
-  'c5d29c8ffbd3ac38ae4c5e332b39c169e8ed1829f263a2893df539eb15fe8560';
+/** Each jest.setup.js that setup.js here is in step with, with LF endings.
+ * Branches from before a change still run, so older ones stay listed. */
+const SETUPS = [
+  'c5d29c8ffbd3ac38ae4c5e332b39c169e8ed1829f263a2893df539eb15fe8560',
+  // Adds faster test databases and React without owner stacks. No test in the
+  // fast project uses either, so setup.js leaves both out.
+  '924803ca854b6cdbaa939b9ce37aea7a0296413419a4bbff902919e9b7e08462',
+];
 
 module.exports = async () => {
   const setup = readFileSync(join(app, 'jest.setup.js'), 'utf8');
   const hash = createHash('sha256').update(setup.replaceAll('\r\n', '\n'));
   const found = hash.digest('hex');
-  if (found !== SETUP) {
+  if (!SETUPS.includes(found)) {
     throw new Error(
-      `MekStation's jest.setup.js changed (${found}). Bring harness/fast/setup.js in step with it, then update SETUP in ${__filename}`,
+      `MekStation's jest.setup.js changed (${found}). Bring harness/fast/setup.js in step with it, then add it to SETUPS in ${__filename}`,
     );
   }
   const own = require(join(app, 'jest.config.js'));
