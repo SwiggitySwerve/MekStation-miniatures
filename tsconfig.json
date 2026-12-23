@@ -1,0 +1,22 @@
+{
+  // "@/" and its fallbacks come from the pinned app's "paths".
+  "extends": "./app/tsconfig.json",
+  "compilerOptions": {
+    "target": "es2020",
+    "lib": ["es2023", "dom"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "incremental": false,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "types": ["node", "jest"]
+  },
+  "include": ["harness/**/*.ts", "scripts/**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -26,3 +26,37 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: node --test "test/*.test.mjs"
       - run: node tools/check-packs.mjs
+
+  # The model tools, run against the MekStation commit in app.pin.
+  harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: pin
+        run: echo "sha=$(cat app.pin)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: SwiggitySwerve/MekStation
+          ref: ${{ steps.pin.outputs.sha }}
+          path: app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --test "harness/*.test.mjs"
+      - run: node harness/run.mjs check
+      - run: node node_modules/typescript7/bin/tsc -p tsconfig.json
+      - name: Self-test
+        run: |
+          node harness/run.mjs test
+          node harness/run.mjs tool harness/selftest/packSummary.ts
+      - name: Fetch the released model pack
+        run: node harness/run.mjs fetch
+      # Until the tools move here, prove the harness on the old ones in app/.
+      - name: Proof with the tools still in app/
+        run: |
+          node harness/run.mjs tool --proof-app-tools scripts/miniatures/mounts/hardpoints.ts --check
+          node harness/run.mjs test --proof-app-tools scripts/miniatures/__tests__/mountContract.test.ts
+          node harness/run.mjs test --proof-app-tools --require-models scripts/miniatures/__tests__/pack.test.ts

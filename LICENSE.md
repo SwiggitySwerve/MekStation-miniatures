@@ -54,7 +54,9 @@ Where a pack mixes licences, use only the models whose terms fit your use. Prese
 
 ## Tooling
 
-The scripts in `tools/`, the tests in `test/` and the GitHub Actions workflow are licensed under GPL-3.0-or-later, like MekStation's code. They are separate from the models and do not change the model licences.
+The scripts in `tools/`, the tests in `test/`, the harness in `harness/` and the GitHub Actions workflow are licensed under GPL-3.0-or-later, like MekStation's code. So are the configuration files: `app.pin`, `package.json`, `package-lock.json`, `jest.config.js`, `tsconfig.json`, `.gitignore` and `.gitattributes`. They are separate from the models and do not change the model licences.
+
+The `app/` folder that the harness uses is a separate MekStation checkout. It is not part of this repository and keeps MekStation's own licence terms. The npm packages that `npm ci` installs keep their own licences.
 
 ## BattleTech intellectual property
 
