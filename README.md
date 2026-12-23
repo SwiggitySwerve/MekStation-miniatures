@@ -185,4 +185,10 @@ gh workflow run hosted-model-tests.yml -f ref=<full MekStation SHA> -f files="ga
 
 `files` takes test names, names with `*`, or the groups `all`, `gallery` and `pr`. A name that matches nothing fails the run. The run passes only if every chosen file ran with the model pack present and no test failed or was skipped. Its last job prints one `RESULT hosted head=<sha> rc=0 ...` line and keeps it as the artifact `hosted-result`.
 
+The files run with the Jest configuration in `harness/fast/`. It is MekStation's own, except that model tests without a document get a Node environment whose global object is an ordinary one. Jest's default makes every use of a name such as `Math` slow, and mesh code uses them constantly: a typical gallery file runs about 2.5 times faster this way. It also works on your own computer, from any MekStation checkout:
+
+```sh
+node node_modules/jest/bin/jest.js --config <this repository>/harness/fast/jest.config.cjs --coverage=false --runTestsByPath scripts/miniatures/__tests__/<name>.test.ts
+```
+
 `harness/hosted-seconds.json` holds how long each file took, only to share the work out evenly. An outdated number costs time, never a result.

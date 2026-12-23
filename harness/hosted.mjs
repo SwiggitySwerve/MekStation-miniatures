@@ -163,6 +163,8 @@ async function run(shard) {
     '--ci',
     '--maxWorkers=4',
     '--coverage=false',
+    '--config',
+    join(toolsRoot, 'harness', 'fast', 'jest.config.cjs'),
   ]);
   const { status } = spawnSync(process.execPath, args, {
     cwd: appRoot,
