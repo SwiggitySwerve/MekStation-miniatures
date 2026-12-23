@@ -31,6 +31,7 @@ on:
     paths:
       - .github/workflows/hosted-model-tests.yml
       - harness/hosted*
+      - harness/fast/**
       - harness/checks.mjs
       - app.pin
 
