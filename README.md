@@ -132,7 +132,7 @@ This needs Node 22 or later. There is nothing to install: the pack tools and the
 
 ## Model tools harness
 
-MekStation's model tools are due to move here, to the same `scripts/miniatures/` paths. They compile against MekStation's source, which is not copied: the harness reads it from a MekStation checkout in `app/`, at the commit in `app.pin`. `app/` is ignored by git.
+MekStation's model tools are due to move here, to the same `scripts/miniatures/` paths. They compile against MekStation's source, which is not copied: the harness reads it from a MekStation checkout in `app/`, at the commit in `app.pin`. `app/` is ignored by git. TypeScript, Jest and tool runs all read the `@/` folders, fallbacks included, from `app/tsconfig.json`, so code that moves inside MekStation needs only a new pin.
 
 Two roots are kept apart. This repository is the tools root: test files, Jest, its configuration and every package come from it. `app/` is the app root: tools and tests run with it as the working directory, because they read `public/...` from there.
 
@@ -144,7 +144,7 @@ git -C app checkout --detach "$(cat app.pin)"
 npm ci
 ```
 
-A Git worktree of an existing MekStation clone works too. Either way, `app/` must be at exactly the pin, have no uncommitted or untracked files, and have no `node_modules` of its own, so that only one copy of each package is loaded. The harness stops with a message otherwise.
+A Git worktree of an existing MekStation clone works too. A link to a checkout elsewhere does not: app code would load packages from beside it. Either way, `app/` must be at exactly the pin, have no uncommitted or untracked files, and have no `node_modules` of its own, so that only one copy of each package is loaded. The harness stops with a message otherwise.
 
 ```sh
 node harness/run.mjs check   # app/, package versions, and what may be published
@@ -157,7 +157,7 @@ node node_modules/typescript7/bin/tsc -p tsconfig.json
 
 `test` takes test files and, after `--`, Jest options. `--require-models` makes a missing model file or a skipped test fail the run. A run also fails when no test ran.
 
-`check` fails when a tracked or new file is a print file or archive (`stl`, `3mf`, `obj`, `step`, `zip`, `7z`, `rar`), a `glb` or `webp`, holds a path into a user's home folder, or lies under `app/`. It also fails when a package version in `package.json` or `package-lock.json` differs from the pinned MekStation's. When you change the pin, make both files match it again.
+`check` fails when a tracked or new file is a print file or archive (`stl`, `3mf`, `obj`, `step`, `zip`, `7z`, `rar`), a `glb` or `webp`, holds a path into a user's home folder, or lies under `app/`. It also fails when a package version in `package.json` or `package-lock.json` differs from the pinned MekStation's, or a package in `package.json` has no lockfile entry. When you change the pin, make both files match it again.
 
 Until the tools move here, `--proof-app-tools` runs the copies still inside `app/scripts/miniatures`, to prove the harness. Paths are then relative to `app/`:
 

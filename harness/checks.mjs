@@ -30,6 +30,11 @@ export function appProblem(appRoot, pin) {
   if (!/^[0-9a-f]{40}$/.test(pin)) {
     return `app.pin must hold a full 40-character commit SHA, not "${pin}"`;
   }
+  // A link resolves to a checkout elsewhere, where app code would load its
+  // packages (a second three) from that folder's parents.
+  if (lstatSync(appRoot, { throwIfNoEntry: false })?.isSymbolicLink()) {
+    return `${appRoot} is a link; make it a real clone or worktree at that path`;
+  }
   const notCheckout = `${appRoot} is not a Git checkout of MekStation; see README.md`;
   let top;
   try {
@@ -75,6 +80,11 @@ export function versionProblems({ pkg, lock, appPkg, appLock }) {
   };
   compare('packages', directSpecs(pkg), directSpecs(appPkg));
   compare('overrides', pkg.overrides ?? {}, appPkg.overrides ?? {});
+  for (const name of Object.keys(directSpecs(pkg))) {
+    if (!lock.packages[`node_modules/${name}`]) {
+      problems.push(`package-lock.json: ${name} has no entry`);
+    }
+  }
   for (const [path, entry] of Object.entries(lock.packages)) {
     if (path === '') continue;
     const app = appLock.packages[path];

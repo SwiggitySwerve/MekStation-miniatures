@@ -3,7 +3,13 @@
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -58,6 +64,14 @@ test('a dirty checkout and its own node_modules stop the run', () => {
   rmSync(join(dir, 'planted.txt'));
   mkdirSync(join(dir, 'node_modules'));
   assert.match(appProblem(dir, head), /node_modules/);
+});
+
+// App code would load packages from beside the link's target, three included.
+test('a link to a good checkout elsewhere stops the run', () => {
+  const { dir, head } = checkout('target');
+  const link = join(temp, 'linked');
+  symlinkSync(dir, link, 'junction');
+  assert.match(appProblem(link, head), /is a link/);
 });
 
 test('print files, models, the app folder and user paths are not publishable', () => {
@@ -152,6 +166,12 @@ test('a changed, extra or unlocked package version fails', () => {
   assert.match(
     problem({ lock: lockOf({ 'node_modules/other': { version: '1' } }) }),
     /node_modules\/other/,
+  );
+  assert.match(
+    problem({
+      lock: lockOf({ 'node_modules/jest': appLock.packages['node_modules/jest'] }),
+    }),
+    /package-lock\.json: three has no entry/,
   );
 });
 
