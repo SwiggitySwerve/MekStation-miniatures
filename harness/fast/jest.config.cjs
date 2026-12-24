@@ -27,6 +27,9 @@ const SETUPS = [
   // Puts the browser mocks behind a check for a window, which no test in the fast
   // project has.
   '4842c135decb7c99a38868ebcf12289e56e1e0485bde83713425ba679510b47f',
+  // Waits at the end of a file for a fake browser database, which no test in the
+  // fast project opens.
+  'd810da180bdb0e186b48e0ab534e783100ac6ab8188aa40bf43c18dd382fe264',
 ];
 
 module.exports = async () => {
