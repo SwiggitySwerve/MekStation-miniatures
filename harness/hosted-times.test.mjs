@@ -11,7 +11,7 @@ const passed = (fullName, seconds) => ({
   duration: seconds * 1000,
 });
 const result = (name, seconds, assertionResults = [], status = 'passed') => ({
-  name: `/home/runner/work/app/${path(name)}`,
+  name: `/work/app/${path(name)}`,
   status,
   startTime: 5000,
   endTime: 5000 + seconds * 1000,
