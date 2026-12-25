@@ -1,0 +1,75 @@
+# Chest, belly block and shoulder joints. Units: the body is about 100 high. +X is the unit's right, +Y its front, z 0 the ground.
+# A hull is a set of planes: half() is everything behind one plane, moved out by e.
+def half(e,tilt,turn,x,y,z)=box(120,120,120,at=(0,0,e-60)) | rot(tilt,0,0) | rot(0,0,turn) | move(x,y,z)
+def front(p,y0,y1)=extrude2d(p,-y1,-y0) | rot(90,0,0)
+def side(p,x0,x1)=extrude2d(p,x0,x1) | rot(90,0,0) | rot(0,0,90)
+def chest(e)=half(e,72.3418,163.3008,0,17.3,67.4) | intersect(half(e,72.3418,196.6992,0,17.3,67.4)) | intersect(half(e,117.7805,163.3008,0,17.3,67.4)) | intersect(half(e,117.7805,196.6992,0,17.3,67.4)) | intersect(half(e,73.7242,158.893,3.4,16.28,67.4)) | intersect(half(e,73.7242,201.107,-3.4,16.28,67.4)) | intersect(half(e,67.8909,144.5495,10.6,13,69)) | intersect(half(e,67.8909,215.4505,-10.6,13,69)) | intersect(half(e,94.4799,90.8551,15.8,8.4,70.8)) | intersect(half(e,94.4799,269.1449,-15.8,8.4,70.8)) | intersect(half(e,118.0077,149.3334,3.4,16.28,67.4)) | intersect(half(e,118.0077,210.6666,-3.4,16.28,67.4)) | intersect(half(e,132.5917,124.715,10.6,13,69)) | intersect(half(e,132.5917,235.285,-10.6,13,69)) | intersect(half(e,131.1268,92.0291,15.8,8.4,70.8)) | intersect(half(e,131.1268,267.9709,-15.8,8.4,70.8)) | intersect(half(e,42.5109,99.0661,13,3,82)) | intersect(half(e,42.5109,260.9339,-13,3,82)) | intersect(half(e,90,33.6901,10,-8.6,72)) | intersect(half(e,90,-33.6901,-10,-8.6,72)) | intersect(half(e,112.8741,33.6901,10,-8.6,69.8)) | intersect(half(e,112.8741,-33.6901,-10,-8.6,69.8)) | intersect(half(e,8.6274,180,0,7.5,81.2)) | intersect(half(e,90,0,0,-8.6,75)) | intersect(half(e,104.3227,0,0,-8.6,71)) | intersect(half(e,180,-90,0,0,62.7))
+def prow(e)=half(e,125.6923,163.3008,0,17.35,67.3) | intersect(half(e,125.6923,196.6992,0,17.35,67.3)) | intersect(half(e,108.4241,96.3104,3.4,16.33,67.3)) | intersect(half(e,108.4241,263.6896,-3.4,16.33,67.3)) | intersect(half(e,0,90,0,0,67.3)) | intersect(half(e,174.1737,0,0,13.9,62.7)) | intersect(half(e,90,0,0,6.5,64))
+def block(e)=half(e,98.5308,180,0,16.7,62.6) | intersect(half(e,139.0856,180,0,16.1,58.6)) | intersect(half(e,180,-90,0,0,57.3)) | intersect(half(e,0,90,0,0,62.7)) | intersect(half(e,90,0,0,8,60)) | intersect(half(e,96.6811,125.2176,2.1,16.7,62.6)) | intersect(half(e,96.6811,234.7824,-2.1,16.7,62.6)) | intersect(half(e,92.7424,94.8991,3.3,15,62.6)) | intersect(half(e,92.7424,265.1009,-3.3,15,62.6))
+# dark core under the plates, with a recess for the jaw
+ct_frame_core = chest(-0.55) | cut(extrude2d([(2.4,30),(6.3,8.6),(6.3,1.5),(-6.3,1.5),(-6.3,8.6),(-2.4,30)],76,99))
+# centre of the chest; its top edge is cut in a V
+ct_keel = chest(0) | cut(extrude2d([(2.4,30),(6.3,8.6),(6.3,1.5),(-6.3,1.5),(-6.3,8.6),(-2.4,30)],76.9,99)) | cut(front([(0,74),(5.6,77),(5.6,99),(-5.6,99),(-5.6,77)],4,30)) | intersect(front([(-2.65,61),(2.65,61),(3.25,67.4),(5.55,77.6),(6.05,85),(-6.05,85),(-5.55,77.6),(-3.25,67.4)],-20,30)) | bevel(sharp,0.2)
+# both sides of the chest
+rt_rib = chest(0) | cut(extrude2d([(2.4,30),(6.3,8.6),(6.3,1.5),(-6.3,1.5),(-6.3,8.6),(-2.4,30)],76,99)) | cut(front([(-2.95,61),(2.95,61),(3.55,67.4),(5.85,77.6),(6.35,85),(-6.35,85),(-5.85,77.6),(-3.55,67.4)],-20,30)) | intersect(box(30,60,50,at=(15,0,75))) | bevel(sharp,0.2)
+lt_rib = rt_rib | scale(-1,1,1)
+# prow: the keel runs on into a short wedge under the chest
+ct_prow_core = prow(0) | bevel(sharp,0.2)
+# one centre plate folded over the edge of the chest, with a small slot
+ct_breast = chest(0.55) | intersect(box(18,30,32.1,at=(0,15,82.95))) | add(prow(0.55) | intersect(box(18,30,17.42,at=(0,15,58.71)))) | cut(front([(0,74),(5.6,77),(5.6,99),(-5.6,99),(-5.6,77)],4,30)) | intersect(front([(-2,62.7),(2,62.7),(3.2,67.4),(5.45,77.4),(-5.45,77.4),(-3.2,67.4)],5,30)) | bevel(sharp,0.2) | cut(box(0.6,20,1.7,at=(2.4,15,69.65)) | cut(chest(0.2)))
+# block that hangs in front of the waist
+ct_clasp = block(-0.22) | bevel(sharp,0.2) | add(block(-0.03) | intersect(box(18,30,7.9,at=(0,15,53.95))))
+ct_clasp_block_r = block(0) | cut(front([(-9,50),(0.75,50),(0.75,57.9),(2,62.9),(2,70),(-9,70)],0,30)) | cut(box(3.4,6.4,1,at=(4.3,16.8,60))) | bevel(sharp,0.2)
+ct_clasp_block_l = ct_clasp_block_r | scale(-1,1,1)
+ct_clasp_fold = half(0,105.1822,148.2405,0,17.2,62.6) | intersect(half(0,105.1822,211.7595,0,17.2,62.6)) | intersect(half(0,104.3227,90,1.9,16,62.6)) | intersect(half(0,104.3227,-90,-1.9,16,62.6)) | intersect(half(0,180,-90,0,0,57.8)) | intersect(half(0,0,90,0,0,62.65)) | intersect(half(0,90,0,0,9,60)) | bevel(sharp,0.12)
+# plates on the chest: framed triangle, breast, narrow edge plate, two plates below the edge
+rt_triangle = extrude2d([(-3.1899,7.981),(-7.3158,1.9016),(-0.5376,0.4712)],-0.6,0.6) | bevel(top_rim,0.2) | cut(extrude2d([(-3.3659,6.6176),(-6.2842,2.3176),(-1.4899,1.3058)],0.22,2.6)) | rot(73.7242,0,0) | rot(0,0,158.893) | move(3.4,16.28,67.4)
+lt_triangle = rt_triangle | scale(-1,1,1)
+rt_breast = extrude2d([(3.1156,9.1857),(1.2749,10.8754),(-6.5758,10.8754),(-3.4443,1.336),(-0.2283,0.4737)],-0.6,0.55) | bevel(top_rim,0.3) | rot(67.8909,0,0) | rot(0,0,144.5495) | move(10.6,13,69) | cut(extrude2d([(2.4,30),(6.3,8.6),(6.3,1.5),(-6.3,1.5),(-6.3,8.6),(-2.4,30)],75.4,99)) | cut(box(2.2,6,4.1,at=(11,11,77.95)))
+lt_breast = rt_breast | scale(-1,1,1)
+rt_breast_edge = extrude2d([(-7.2402,10.9754),(-8.1097,10.9754),(-8.8597,8.8471),(-6.7071,2.1472),(-4.1016,1.4146)],-0.6,0.5) | bevel(top_rim,0.2) | rot(67.8909,0,0) | rot(0,0,144.5495) | move(10.6,13,69)
+lt_breast_edge = rt_breast_edge | scale(-1,1,1)
+rt_low_triangle = extrude2d([(0.0736,-0.3456),(-7.264,1.3859),(-1.7617,-4.7484)],-0.6,0.55) | bevel(top_rim,0.2) | cut(extrude2d([(-0.7521,-0.7672),(-5.5402,0.3626),(-1.9497,-3.6402)],0.17,2.55)) | rot(118.0077,0,0) | rot(0,0,149.3334) | move(3.4,16.28,67.4)
+lt_low_triangle = rt_low_triangle | scale(-1,1,1)
+rt_low_slab = extrude2d([(-1.109,-0.4571),(-6.3078,1.5446),(-6.945,-5.355),(-3.6774,-5.355)],-0.6,0.5) | bevel(top_rim,0.25) | rot(132.5917,0,0) | rot(0,0,124.715) | move(10.6,13,69)
+lt_low_slab = rt_low_slab | scale(-1,1,1)
+# flank plate that wraps round the rear corner
+rt_flank = chest(0.5) | intersect(side([(-30,63.7),(2.2,63.7),(5.4,69.9),(-30,69.5)],0,30)) | intersect(front([(7.6,60),(11.95,72),(30,72),(30,60)],-30,30)) | bevel(sharp,0.12)
+lt_flank = rt_flank | scale(-1,1,1)
+# shoulder joint: a drum with three grooves
+rt_frame_socket = cyl(4,4.5,segs=32,axis=x,at=(15.65,1.6,76.9)) | bevel(sharp,0.2) | cut(cyl(5,0.24,segs=32,axis=x,at=(15.5,1.6,76.9)) | cut(cyl(3.72,1,segs=32,axis=x,at=(15.5,1.6,76.9)))) | cut(cyl(5,0.24,segs=32,axis=x,at=(16.3,1.6,76.9)) | cut(cyl(3.72,1,segs=32,axis=x,at=(16.3,1.6,76.9)))) | cut(cyl(5,0.24,segs=32,axis=x,at=(17.1,1.6,76.9)) | cut(cyl(3.72,1,segs=32,axis=x,at=(17.1,1.6,76.9))))
+lt_frame_socket = rt_frame_socket | scale(-1,1,1)
+# strap over the shoulder with two vents
+rt_rail = side([(7,75.1),(10.2,75.1),(10.8,75.8),(9.3,80.4),(8.3,81.6),(-1.5,85.3),(-6,85.3),(-6,75.1)],9.05,13.7) | intersect(extrude2d([(9.05,-7),(13.7,-7),(13.7,0),(12.8,12),(9.5,12),(9.05,1)],60,99)) | intersect(half(0,60.6112,99.7276,13.7,0,82.9)) | bevel(sharp,0.45) | cut(box(2,5.4,1.5,at=(11,11.3,79.05))) | cut(box(2,4.8,1.2,at=(11,11.6,76.7)))
+lt_rail = rt_rail | scale(-1,1,1)
+rt_frame_rail_vent = box(2,0.9,1.5,at=(11,8.45,79.05))
+lt_frame_rail_vent = rt_frame_rail_vent | scale(-1,1,1)
+rt_frame_rail_vent_low = box(2,1.3,1.2,at=(11,9.25,76.7))
+lt_frame_rail_vent_low = rt_frame_rail_vent_low | scale(-1,1,1)
+# segmented hose in the gap under the jaw
+ct_frame_hose_0_r = box(1.3213,1.1,1.3) | bevel(sharp,0.13) | rot(0,0,-50.7106) | move(1.35,13.35,76.3)
+ct_frame_hose_0_l = ct_frame_hose_0_r | scale(-1,1,1)
+ct_frame_hose_1_r = box(1.5348,1.1,1.3) | bevel(sharp,0.13) | rot(0,0,-66.5713) | move(2.125,12.05,76.36)
+ct_frame_hose_1_l = ct_frame_hose_1_r | scale(-1,1,1)
+ct_frame_hose_2_r = box(1.5763,1.1,1.3) | bevel(sharp,0.13) | rot(0,0,-72.646) | move(2.7,10.5,76.42)
+ct_frame_hose_2_l = ct_frame_hose_2_r | scale(-1,1,1)
+ct_frame_hose_3_r = box(1.6586,1.1,1.3) | bevel(sharp,0.13) | rot(0,0,-75.1735) | move(3.175,8.85,76.48)
+ct_frame_hose_3_l = ct_frame_hose_3_r | scale(-1,1,1)
+ct_frame_hose_4_r = box(1.7337,1.1,1.3) | bevel(sharp,0.13) | rot(0,0,-78.9965) | move(3.575,7.1,76.54)
+ct_frame_hose_4_l = ct_frame_hose_4_r | scale(-1,1,1)
+ct_frame_hose_5_r = box(1.91,1.1,1.3) | bevel(sharp,0.13) | rot(0,0,-84.2894) | move(3.85,5.2,76.6)
+ct_frame_hose_5_l = ct_frame_hose_5_r | scale(-1,1,1)
+# sides and back
+rt_back_side = chest(0.7) | intersect(box(19.5,24,11,at=(20.25,-18,75.5))) | bevel(sharp,0.3)
+lt_back_side = rt_back_side | scale(-1,1,1)
+rt_frame_armpit = chest(0.3) | intersect(box(19.5,8.9,9.5,at=(20.25,-1.45,74.75)))
+lt_frame_armpit = rt_frame_armpit | scale(-1,1,1)
+rt_back_low = extrude2d([(4.82,-7.827),(8.3222,-7.827),(10.0149,-4.0419),(4.82,-4.0419)],-0.6,0.5) | bevel(top_rim,0.25) | rot(104.3227,0,0) | move(0,-8.6,71)
+lt_back_low = rt_back_low | scale(-1,1,1)
+rt_back_mid = extrude2d([(4.82,-3.5955),(10.08,-3.5955),(10.08,-0.4296),(4.82,-0.4296)],-0.6,0.5) | bevel(top_rim,0.25) | rot(104.3227,0,0) | move(0,-8.6,71)
+lt_back_mid = rt_back_mid | scale(-1,1,1)
+# centre of the back: deck, valve, framed panel
+ct_deck = extrude2d([(-4.7,2.1),(4.7,2.1),(4.7,7.2),(-4.7,7.2)],-0.6,2.5) | bevel(top_rim,0.5) | rot(90,0,0) | move(0,-8.6,75)
+ct_backplate = extrude2d([(-4.5,-3.6),(4.5,-3.6),(4.5,1.5),(-4.5,1.5)],-0.6,2) | bevel(top_rim,0.4) | rot(90,0,0) | move(0,-8.6,75)
+ct_valve = cyl(2.2,2.4,segs=32) | bevel(sharp,0.3) | add(cyl(1.35,1.6,segs=24,at=(0,0,1.8)) | bevel(top_rim,0.3)) | rot(108,0,0) | move(0,-11,73.9)
+ct_backpanel = extrude2d([(-2.9184,-8.4695),(2.9184,-8.4695),(3.6797,-0.6128),(-3.6797,-0.6128)],-0.6,1.3) | bevel(top_rim,0.3) | cut(extrude2d([(-2.1014,-7.5695),(2.1014,-7.5695),(2.6883,-1.5128),(-2.6883,-1.5128)],0.7,3.3)) | rot(104.3227,0,0) | move(0,-8.6,71)
