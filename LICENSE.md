@@ -6,7 +6,7 @@ The model files in this project's releases (binary glTF `.glb` files and `.webp`
 
 Each model keeps the licence of its source. The licence for every source is listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models.
 
-The files in `bodies/` are MekStation's own designs. The scripts, the built STL files and the part lists there are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The files in `bodies/` are MekStation's own designs. No licence has been chosen for them yet, so none is granted: neither the terms above nor the GPL apply to them.
 
 A creator's license does not determine rights to an underlying design.
 

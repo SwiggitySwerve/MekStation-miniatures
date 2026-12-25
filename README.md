@@ -192,7 +192,7 @@ Without that flag, Jest ignores every test under `app/`.
 
 ## Licence
 
-The models are not under MekStation's GPL. Each keeps its source's licence, as set out in [LICENSE.md](LICENSE.md) and [CREDITS.md](CREDITS.md). MekStation's own bodies in `bodies/` are under CC BY-NC-SA 4.0. The tools, tests, harness and configuration files are GPL-3.0-or-later.
+The models are not under MekStation's GPL. Each keeps its source's licence, as set out in [LICENSE.md](LICENSE.md) and [CREDITS.md](CREDITS.md). MekStation's own bodies in `bodies/` have no licence yet, as [LICENSE.md](LICENSE.md) says. The tools, tests, harness and configuration files are GPL-3.0-or-later.
 
 MechWarrior, BattleMech, 'Mech, and AeroTech are registered trademarks of The Topps Company, Inc. The BattleTech name for electronic games is a trademark of Microsoft Corporation. This project is an unofficial, fan-created tool and is not affiliated with, endorsed by, or licensed by Microsoft Corporation, The Topps Company, Inc., or Catalyst Game Labs. The full notice is in [LICENSE.md](LICENSE.md).
 
