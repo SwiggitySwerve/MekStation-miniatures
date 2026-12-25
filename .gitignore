@@ -8,8 +8,10 @@ node_modules
 /hosted-report-*.json
 /hosted-result.txt
 *.bin
-# Print files, archives and model files are never committed.
+# Print files, archives and model files are never committed, except the built
+# bodies/<mech>/<mech>.stl. harness/run.mjs check holds the exact rule.
 *.[sS][tT][lL]
+!/bodies/*/*.stl
 *.3[mM][fF]
 *.[oO][bB][jJ]
 *.[sS][tT][eE][pP]

@@ -1,0 +1,69 @@
+# Helmet in its own frame, turned towards the unit's right at the end
+def put(m)=m | rot(0,0,-11.5) | move(0,3.8,-0.5)
+def rim(w,f,b,c)=[(w-c,f),(w-0.3*c,f-0.4*c),(w,f-1.1*c),(w,b+1.1*c),(w-0.3*c,b+0.4*c),(w-c,b),(c-w,b),(0.3*c-w,b+0.4*c),(-w,b+1.1*c),(-w,f-1.1*c),(0.3*c-w,f-0.4*c),(c-w,f)]
+hd_shell = put(loft([(86.2,rim(4.2,3.5,-3.4,1.8)),(89.4,rim(6,5,-6,2.8)),(93.4,rim(6.4,5.3,-6.6,3.2)),(96.3,rim(5.5,4.7,-5.8,3)),(97.7,rim(3.6,2.9,-3.9,2))],t=0) | bevel(sharp,0.2) | cut(box(10,30,10,at=(6.6,0,99))) | cut(extrude2d([(-1.3,97.66),(-5.3,95.11),(-9,92.76),(-9,102),(-1.3,102)],-30,30) | rot(90,0,0)))
+# the face is a wedge: front-to-back lines drop 15 degrees towards the front, upright lines slant 12 degrees forward on the way down
+# (written as turn, stretch, turn back); the front brow edge stays where it is
+def wedge(m)=m | move(0,-8.05,-94.7) | rot(-135.7926,0,0) | scale(1,1.24066,0.76011) | rot(134.2074,0,0) | move(0,8.05,94.7)
+def cap(w,f,c,d)=[(w-c,f),(w,f-d),(w,-3.4),(-w,-3.4),(-w,f-d),(c-w,f)]
+# the forehead rises in several slope steps to the crown
+# the lower edge is narrow in front, with slanted side facets, and rises to the back with the brow seam
+_crown = loft([(94.7,cap(4.5,7.75,2.1,2.6)),(95.65,cap(4.12,7.25,1.8,2.2)),(96.5,cap(3.78,6.35,1.5,1.8)),(97.25,cap(3.48,5.05,1.2,1.5)),(97.8,cap(3.26,3.5,1.1,1.4)),(98.15,cap(3.12,1.7,1.1,1.4))],t=0) | cut([extrude2d([(12,93.6),(7.75,94.72),(-6,98.4),(-6,90),(12,90)],-20,1.6) | rot(90,0,0) | rot(0,0,90),extrude2d([(12,93.6),(7.75,94.72),(4.4,95.6),(-6,95.6),(-6,90),(12,90)],1.5,20) | rot(90,0,0) | rot(0,0,90),extrude2d([(-1.3,98.3),(-5.3,95.75),(-9,95.75),(-9,102),(-1.3,102)],-30,30) | rot(90,0,0),extrude2d([(-1,98.3),(-3.9,97.5),(-9,97.5),(-9,102),(-1,102)],-20,20) | rot(90,0,0) | rot(0,0,90)]) | bevel(sharp,0.05)
+def face(pts,z0,z1,tilt,yaw,cx,cy,cz)=extrude2d(pts,z0,z1) | rot(90,0,0) | scale(1,-1,1) | rot(tilt,0,0) | rot(0,0,-yaw) | move(cx,cy,cz)
+def dot(r,z0,z1)=cyl(r,z1-z0,segs=20) | move(0,0,(z0+z1)/2) | rot(90,0,0) | scale(1,-1,1) | rot(44,0,0) | move(0.2,6.85,96)
+hd_crown = put(_crown | cut(dot(0.62,-0.45,2)))
+hd_frame_sensor = put(dot(0.64,-0.7,-0.2))
+# muzzle: sections along Y, drawn as (x,z)
+# e widens only the unit's right, so that window faces forward more
+def sec(t,zt,m,zm,n,zn,b,zb,k)=[(t+0.5*k,zt),(m+k,zm),(n+1.5*k,zn),(b+2.6*k,zb),(-b,zb),(-n,zn),(-m,zm),(-t,zt)]
+_mask = loft([(1,sec(5.3,94.7,6.4,92,5.9,90,3.8,87,0.7)),(4.3,sec(5.7,94.9,6.4,92,5.9,90,3.8,87,0.7)),(8.05,sec(3.3,94.5,4,91.6,3.5,89.6,2.7,86.8,0)),(9,sec(2.5,91.2,2.95,90.7,3.05,88.9,2.75,86.7,0)),(10.6,sec(1.75,89.3,2.1,88.9,2.6,87.75,2.6,87.1,0))],t=0) | rot(90,0,0) | scale(1,-1,1)
+# the edge on the unit's right stands nearly upright
+_front = [(-2.95,1.45),(2.95,1.45),(2.25,-1.35),(-1.6,-1.35)]
+_side = [(-2,0),(-1.5,-1.35),(1.55,-1),(1.95,0.5),(0.8,1.35),(0.2,0.95),(-1.6,0.75)]
+# corner pane: a large kite between the visor's slanted edge and the side window
+_tear = [(0.05,1.5),(0.75,0.3),(0.5,-1.15),(-0.05,-1.55),(-1.25,-0.6),(-1,0.45)]
+_tearr = [(0.05,1.5),(0.5,0.3),(0.33,-1.15),(-0.05,-1.55),(-0.9,-0.6),(-0.72,0.45)]
+def fr(z0,z1)=face(_front,z0,z1,15.6,0,0,8.5,92.8)
+def sd(z0,z1)=face(_side,z0,z1,12,55,4.9,6.17,93.05)
+_sider = [(-1.95,0),(-1.5,-1.35),(1.9,-1.05),(2.4,0.5),(1.2,1.45),(0.3,1),(-1.6,0.75)]
+def sdr(z0,z1)=face(_sider,z0,z1,12,49.6,5.23,6.17,92.95)
+def tr(z0,z1)=face(_tear,z0,z1,10,42,3.35,8.2,91.7)
+def trr(z0,z1)=face(_tearr,z0,z1,10,42,3.35,8.2,91.7)
+_cheek = [(-1.9,0.35),(2.6,0.6),(2.6,-2.2),(-1.2,-2.2)]
+def ck(z0,z1)=face(_cheek,z0,z1,-14,55,5,6,90.75)
+def ckr(z0,z1)=face([(-2.2,0.7),(2.5,1),(2.7,0.4),(2.7,-3.4),(-1.2,-3.4)],z0,z1,-14,49.6,5.44,6,90.75)
+# the underside is hollowed behind the lip, so the snout hangs clear of the collar
+_under = extrude2d([(13.5,80),(13.5,86.6),(11.2,86.75),(9.6,88.05),(8,88.45),(-4,88.7),(-4,80)],-12,12) | rot(90,0,0) | rot(0,0,90)
+hd_mask = put(wedge(_mask | cut(fr(-0.55,2)) | cut(sdr(-0.55,2)) | cut(sd(-0.55,2) | scale(-1,1,1)) | cut(ckr(0,2)) | cut(ck(-0.4,2) | scale(-1,1,1)) | cut(trr(-0.55,2)) | cut(tr(-0.55,2) | scale(-1,1,1))) | cut(_under) | cut(box(20,10,20,at=(0,16.1,88))))
+# the snout ends in an upright chin: an arched rim of even thickness around the sunk mouth
+def arch(t,b,z0,z1,z2)=[(-b,z0),(b,z0),(b,z1),(t,z2),(-t,z2),(-b,z1)]
+hd_chin = put(extrude2d(arch(1.5,2.55,86.6,87.35,88.95),10.3,11.5) | bevel(top_rim,0.1) | rot(90,0,0) | scale(1,-1,1) | cut(extrude2d(arch(1.15,1.95,86,87.15,88.4),11.05,13) | rot(90,0,0) | scale(1,-1,1)) | cut(_under))
+# cheek on the unit's right: one flat plate from the side window down to the collar, set flush into the face
+hd_cheek = put(wedge(ckr(-1.4,0.06) | bevel(sharp,0.05)) | cut(_under))
+hd_glass = put(wedge(fr(-1,-0.4)))
+hd_glass_1 = put(wedge(sdr(-1,-0.2)))
+hd_glass_2 = put(wedge(sd(-1,-0.4) | scale(-1,1,1)))
+hd_glass_3 = put(wedge(trr(-1,-0.4)))
+hd_glass_4 = put(wedge(tr(-1,-0.4) | scale(-1,1,1)))
+# ear covers: nearly flat plates with a broad rim; the one on the unit's left has a hooked step low on the disc
+_ear = revolve([(0,-1),(3.95,-1),(3.95,0.5),(3.75,0.72),(3.12,0.72),(3.02,0.6),(2.6,0.78),(2,0.95),(1.4,1.07),(0.7,1.14),(0,1.16)],segs=72) | rot(0,90,0) | move(6,-0.4,92.2)
+_hook = extrude2d([(-4,-1.35),(0,-2.05),(0.25,-1.6),(0.85,-1.45),(1.3,-1.75),(1.3,-2.4),(0.2,-3.5),(-4,-3.5)],0.5,3) | rot(90,0,0) | rot(0,0,90) | intersect(cyl(3.02,8,segs=72,axis=x)) | move(6,-0.4,92.2)
+# temple and cheek on the unit's right: one curve from the dome to the collar
+# above the brow it closes with flat faces only: the upper sections are the same outline, scaled
+def tm(m,f,b)=[(1,b),(m-1.1,b+1.5),(m-0.1,-2.4),(m,1.4),(m-0.55,f-1.4),(m-2,f),(1,f)]
+def tk(k)=[(k,-5.8*k),(5.95*k,-4.3*k),(6.95*k,-2.4*k),(7.05*k,1*k),(6.95*k,4*k),(5.6*k,5.9*k),(k,5.9*k)]
+hd_temple = put(loft([(86.7,tm(5.1,3.6,-3.2)),(88.2,tm(6.4,4.4,-4.7)),(90,tm(7.1,4.8,-5.6)),(92.2,tk(1.05)),(95.1,tk(0.91)),(96.1,tk(0.8))],t=0) | cut(wedge(extrude2d([(-9,2.6),(5.9,2.6),(7.9,-1.6),(12,-1.6),(12,22),(-9,22)],74.88,110))) | bevel(sharp,0.12) | cut(cyl(4.15,4,segs=32,axis=x) | move(8.1,-1,92.2)))
+# side of the helmet: one full curve from the crown down to an upright cheek
+# s moves the upper sections back along the crown; both sides slope down to the ear and the face
+def hs(z,x,s=0)=(z,[(2.5,0.9-s),(x-1.5,0.9-s),(x-0.3,2-s),(x,2.7-s),(x-0.1,3.4-s),(x-1.5,4.9-s),(2.5,4.9-s)])
+hd_temple_band = put(loft([hs(87.5,7.35),hs(88.4,7.6),hs(89.5,7.8),hs(90.7,7.9),hs(92,7.87),hs(93.2,7.78,0.1),hs(94.3,7.55,0.4),hs(95.2,7.25,0.9),hs(95.9,6.88,1.5),hs(96.4,6.45,2.1),hs(96.75,6.2,2.5),hs(97,5.75,2.8),hs(97.25,5,3.1)],t=0))
+# one plate above the ear, from the back of the helmet to the brow
+def tp(x,z)=[(x-5,z+1),(x-5,z-1.6),(x+0.35,z-1.6),(x,z)]
+hd_temple_plate = put(loft([(-5.2,tp(5.7,96.3)),(0,tp(6.15,96.9)),(6.4,tp(4.4,94.8))],t=0) | rot(90,0,0) | scale(1,-1,1) | bevel(sharp,0.08))
+hd_ear_1 = put(_ear | move(-0.15,-0.6,0))
+hd_ear_2 = put(_ear | cut(_hook) | scale(-1,1,1))
+# antennas: thick square bars rooted along the back of the ear covers, with a narrower ledge behind
+def blade(outer,w)=extrude2d(outer,-w,w) | rot(90,0,0) | rot(0,0,90)
+_fin = (blade([(-1.07,94.91),(-2.98,92.32),(-11.16,98.12),(-9.25,100.71)],0.52) | bevel(sharp,0.16) | add(blade([(-3.05,92.73),(-3.93,92.02),(-10.9,96.96),(-10.51,98.03)],0.34) | bevel(all,0.1))) | move(0,-0.2,-92.6) | rot(0,6,0) | move(6.1,0,92)
+hd_fin_1 = put(_fin | move(-6.1,3,-92) | rot(0,-9.5,0) | rot(0,0,5) | move(6.1,-3,92))
+hd_fin_2 = put(_fin | scale(-1,1,1))

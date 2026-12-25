@@ -101,6 +101,11 @@ export function versionProblems({ pkg, lock, appPkg, appLock }) {
 const FORBIDDEN = new Set(
   '.stl .3mf .obj .step .zip .7z .rar .glb .webp'.split(' '),
 );
+/** The one STL that may be published: MekStation's own built body, beside its list of parts. */
+const isBody = (file, files) => {
+  const [, dir] = /^(bodies\/([a-z0-9-]+))\/\2\.stl$/.exec(file) ?? [];
+  return dir !== undefined && files.includes(`${dir}/parts.json`);
+};
 // A path into somebody's home folder. Placeholders such as <name> do not match.
 const USER_PATHS = [
   /[a-z]:[\\/]+Users[\\/]+[\w.-]+/i, // Windows, also JSON-escaped
@@ -118,9 +123,11 @@ export function publicationProblems(files, read) {
     if (file === 'app' || file.startsWith('app/')) {
       problems.push(`${file}: the MekStation checkout must not be committed`);
     } else if (FORBIDDEN.has(extname(file).toLowerCase())) {
-      problems.push(
-        `${file}: print, archive and model files are not published`,
-      );
+      if (!isBody(file, files)) {
+        problems.push(
+          `${file}: print, archive and model files are not published`,
+        );
+      }
     } else {
       const lines = (read(file) ?? '').split('\n');
       const line = lines.findIndex((text) =>
