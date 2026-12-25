@@ -103,6 +103,22 @@ test('print files, models, the app folder and user paths are not publishable', (
   }
 });
 
+test('only a built body beside its list of parts may be an STL', () => {
+  const list = 'bodies/demo/parts.json';
+  const problems = (...files) => publicationProblems(files, () => '');
+  assert.deepEqual(problems(list, 'bodies/demo/demo.stl'), []);
+  assert.equal(problems('bodies/demo/demo.stl').length, 1);
+  for (const file of [
+    'bodies/demo/other.stl',
+    'bodies/demo/demo.obj',
+    'bodies/demo/old/demo.stl',
+    'bodies/demo.stl',
+    'x/bodies/demo/demo.stl',
+  ]) {
+    assert.equal(problems(list, file).length, 1, file);
+  }
+});
+
 test('ordinary source and web addresses are publishable', () => {
   const files = {
     'tools/build-pack.mjs': "const url = 'https://example.com/home/page';",

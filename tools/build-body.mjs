@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// Builds bodies/<mech>/<mech>.stl and parts.json from the .sculta scripts beside them.
+//
+//   node tools/build-body.mjs <mech> --sculta <path to the program> [--check]
+//
+// --check builds in memory, compares the result with the committed files and writes nothing.
+// Sculta is a separate program that you install yourself. It is not part of this repository.
+//
+// The scripts run in name order. Sculta puts the parts of a script in alphabetical order. Together
+// that fixes the order of the parts in the STL.
+
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+import { bodyProblem, joinParts, objParts, serializeParts } from './lib/body.mjs';
+import { parseArgs, sha256 } from './lib/hash.mjs';
+
+export const BODIES = join(import.meta.dirname, '..', 'bodies');
+
+/** The program at `path`: its version, its SHA-256 and a way to turn a script into an OBJ. */
+function scultaAt(path) {
+  const run = (...args) => execFileSync(path, args, { encoding: 'utf8' });
+  return {
+    version: run('--version').trim().replace(/^sculta\s+/, ''),
+    sha256: sha256(readFileSync(path)),
+    evaluate(script) {
+      const dir = mkdtempSync(join(tmpdir(), 'build-body-'));
+      try {
+        const obj = join(dir, 'body.obj');
+        run('eval', '--no-fs', '--scene', '--out', obj, script);
+        return readFileSync(obj, 'utf8');
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  };
+}
+
+/** The STL and parts.json of the scripts in `dir`, as `{ stl, list }`. */
+export function buildBody(dir, mech, { version, sha256: program, evaluate }) {
+  const scripts = readdirSync(dir).filter((name) => name.endsWith('.sculta')).sort();
+  if (!scripts.length) throw new Error(`no .sculta scripts in ${dir}`);
+  const { stl, parts } = joinParts(scripts.flatMap((name) => objParts(evaluate(join(dir, name)))));
+  return {
+    stl,
+    list: { original: `${mech}.stl`, sha256: sha256(stl), sculta: { version, sha256: program }, parts },
+  };
+}
+
+/** Read a committed body and refuse one whose STL and parts.json disagree. */
+export function readBody(dir, mech) {
+  const list = JSON.parse(readFileSync(join(dir, 'parts.json'), 'utf8'));
+  if (list.original !== `${mech}.stl`) throw new Error(`parts.json describes ${list.original}, not ${mech}.stl`);
+  const problem = bodyProblem(readFileSync(join(dir, list.original)), list);
+  if (problem) throw new Error(problem);
+  return list;
+}
+
+/** Refuse a committed body that the scripts no longer give. The program itself may be another
+ * build of Sculta: only its result counts. */
+export function checkBody(dir, mech, { list }) {
+  const committed = readBody(dir, mech);
+  if (committed.sha256 !== list.sha256) throw new Error(`the scripts give ${list.sha256}, ${mech}.stl is ${committed.sha256}`);
+  if (JSON.stringify(committed.parts) !== JSON.stringify(list.parts)) throw new Error('the scripts give other parts than parts.json lists');
+}
+
+function main() {
+  const { flags, positional } = parseArgs(process.argv.slice(2), ['check']);
+  const [mech, ...rest] = positional;
+  if (!/^[a-z0-9-]+$/.test(mech ?? '') || rest.length || !flags.sculta) {
+    throw new Error('usage: build-body.mjs <mech> --sculta <path to the program> [--check]');
+  }
+  const dir = join(BODIES, mech);
+  const built = buildBody(dir, mech, scultaAt(flags.sculta));
+  if (flags.check) {
+    checkBody(dir, mech, built);
+  } else {
+    writeFileSync(join(dir, `${mech}.stl`), built.stl);
+    writeFileSync(join(dir, 'parts.json'), serializeParts(built.list));
+  }
+  const triangles = built.list.parts.reduce((sum, [, count]) => sum + count, 0);
+  console.log(`${flags.check ? 'Checked' : 'Built'} ${mech}: ${built.list.parts.length} parts, ${triangles} triangles, sha256 ${built.list.sha256}`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    main();
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 1;
+  }
+}

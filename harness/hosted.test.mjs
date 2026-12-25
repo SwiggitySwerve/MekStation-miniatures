@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
 
 import parts from './fast/parts.cjs';
@@ -9,6 +11,7 @@ import {
   markParts,
   ownTests,
   pickFiles,
+  shardEnv,
   splitFiles,
 } from './hosted.mjs';
 
@@ -48,6 +51,13 @@ test('a word that names nothing, or no word, is an error', () => {
   );
   assert.throws(() => pickFiles(files, [], isGallery), /at least one/);
   assert.throws(() => pickFiles(files, ['a;b'], isGallery), /not a test name/);
+});
+
+test('the tests of a shard find the body files of this repository', () => {
+  const env = shardEnv({}, 'times.json');
+  const list = join(env.MEKSTATION_MINIATURE_BODIES, 'valkyrie', 'parts.json');
+  assert.ok(existsSync(list), list);
+  assert.equal(env.JEST_TEST_DURATIONS_FILE, 'times.json');
 });
 
 const flat = (shards) => shards.map((units) => units.map((u) => u.file));

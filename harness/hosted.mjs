@@ -309,6 +309,14 @@ async function plan(words) {
   return 0;
 }
 
+/** What the tests of a shard get on top of the environment of a model test. */
+export const shardEnv = (shares, durations) => ({
+  HOSTED_PARTS: JSON.stringify(shares),
+  JEST_TEST_DURATIONS_FILE: durations,
+  // MekStation holds only the hashes of its own bodies. The files are here.
+  MEKSTATION_MINIATURE_BODIES: join(toolsRoot, 'bodies'),
+});
+
 async function run(shard) {
   const { ref, shards } = json(PLAN);
   const units = shards[Number(shard) - 1];
@@ -345,11 +353,7 @@ async function run(shard) {
   );
   const { status } = spawnSync(process.execPath, args, {
     cwd: appRoot,
-    env: {
-      ...env,
-      HOSTED_PARTS: JSON.stringify(shares),
-      JEST_TEST_DURATIONS_FILE: durations,
-    },
+    env: { ...env, ...shardEnv(shares, durations) },
     stdio: 'inherit',
   });
   let problem = 'Jest wrote no report';
