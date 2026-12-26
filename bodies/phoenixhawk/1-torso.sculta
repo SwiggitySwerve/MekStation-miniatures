@@ -7,11 +7,13 @@ def chest(e)=half(e,72.3418,163.3008,0,17.3,67.4) | intersect(half(e,72.3418,196
 def prow(e)=half(e,125.6923,163.3008,0,17.35,67.3) | intersect(half(e,125.6923,196.6992,0,17.35,67.3)) | intersect(half(e,108.4241,96.3104,3.4,16.33,67.3)) | intersect(half(e,108.4241,263.6896,-3.4,16.33,67.3)) | intersect(half(e,0,90,0,0,67.3)) | intersect(half(e,174.1737,0,0,13.9,62.7)) | intersect(half(e,90,0,0,6.5,64))
 def block(e)=half(e,98.5308,180,0,16.7,62.6) | intersect(half(e,139.0856,180,0,16.1,58.6)) | intersect(half(e,180,-90,0,0,57.3)) | intersect(half(e,0,90,0,0,62.7)) | intersect(half(e,90,0,0,8,60)) | intersect(half(e,96.6811,125.2176,2.1,16.7,62.6)) | intersect(half(e,96.6811,234.7824,-2.1,16.7,62.6)) | intersect(half(e,92.7424,94.8991,3.3,15,62.6)) | intersect(half(e,92.7424,265.1009,-3.3,15,62.6))
 # dark core under the plates, with a recess for the jaw
-ct_frame_core = chest(-0.55) | cut(extrude2d([(2.4,30),(6.3,8.6),(6.3,1.5),(-6.3,1.5),(-6.3,8.6),(-2.4,30)],76,99))
+def cockpit(floor,gap)=extrude2d([(2.4+gap,30),(6.3+gap,8.6),(6.3+gap,1.5-gap),(-6.3-gap,1.5-gap),(-6.3-gap,8.6),(-2.4-gap,30)],floor-gap,99)
+# Recess the dark lining behind the armor at the edge of the cockpit.
+ct_frame_core = chest(-0.55) | cut(cockpit(76,0.05))
 # centre of the chest; its top edge is cut in a V
-ct_keel = chest(0) | cut(extrude2d([(2.4,30),(6.3,8.6),(6.3,1.5),(-6.3,1.5),(-6.3,8.6),(-2.4,30)],76.9,99)) | cut(front([(0,74),(5.6,77),(5.6,99),(-5.6,99),(-5.6,77)],4,30)) | intersect(front([(-2.65,61),(2.65,61),(3.25,67.4),(5.55,77.6),(6.05,85),(-6.05,85),(-5.55,77.6),(-3.25,67.4)],-20,30)) | bevel(sharp,0.2)
+ct_keel = chest(0) | cut(cockpit(76.9,0)) | cut(front([(0,74),(5.6,77),(5.6,99),(-5.6,99),(-5.6,77)],4,30)) | intersect(front([(-2.65,61),(2.65,61),(3.25,67.4),(5.55,77.6),(6.05,85),(-6.05,85),(-5.55,77.6),(-3.25,67.4)],-20,30)) | bevel(sharp,0.2)
 # both sides of the chest
-rt_rib = chest(0) | cut(extrude2d([(2.4,30),(6.3,8.6),(6.3,1.5),(-6.3,1.5),(-6.3,8.6),(-2.4,30)],76,99)) | cut(front([(-2.95,61),(2.95,61),(3.55,67.4),(5.85,77.6),(6.35,85),(-6.35,85),(-5.85,77.6),(-3.55,67.4)],-20,30)) | intersect(box(30,60,50,at=(15,0,75))) | bevel(sharp,0.2)
+rt_rib = chest(0) | cut(cockpit(76,0)) | cut(front([(-2.95,61),(2.95,61),(3.55,67.4),(5.85,77.6),(6.35,85),(-6.35,85),(-5.85,77.6),(-3.55,67.4)],-20,30)) | intersect(box(30,60,50,at=(15,0,75))) | bevel(sharp,0.2)
 lt_rib = rt_rib | scale(-1,1,1)
 # prow: the keel runs on into a short wedge under the chest
 ct_prow_core = prow(0) | bevel(sharp,0.2)
