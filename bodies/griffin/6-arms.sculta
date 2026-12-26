@@ -1,0 +1,75 @@
+# Upper arms, elbows and the left forearm with its hand, drawn as right arms.
+# Units are hundredths of the height. +X is the right side of the unit, +Y its front, z = 0 the ground.
+def flip(m)=m | scale(-1,1,1)
+def octagon(x0,x1,y0,y1,c)=[(x1-c,y1),(x1,y1-c),(x1,y0+c),(x1-c,y0),(x0+c,y0),(x0,y0+c),(x0,y1-c),(x0+c,y1)]
+def octagon_at(x,y,a,b,c)=[(x+a-c,y+b),(x+a,y+b-c),(x+a,y-b+c),(x+a-c,y-b),(x-a+c,y-b),(x-a,y-b+c),(x-a,y+b-c),(x-a+c,y+b)]
+# Right upper arm: a broad block with a cap, and a round-topped collar on the side of the body.
+_right_upper = loft([(75.1,octagon(19.4,23.8,-2.2,5,1)),(74.5,octagon(18.6,24.9,-4.3,6.6,1.3)),(73.4,octagon(18.1,25.8,-6.8,8,1.3)),(63.8,octagon(18.1,26.1,-6.8,8,1.3)),(62.3,octagon(18.9,25.2,-5.8,7,1.1))],t=0)
+  | cut(box(30,60,20,at=(0,0,10)) | rot(0,36.8,0) | move(23.6,0,76))
+ra_upper = _right_upper | intersect(box(60,60,30,at=(20,0,57.6))) | bevel(sharp,0.35)
+ra_upper_cap = _right_upper | intersect(box(60,60,30,at=(20,0,87.95))) | bevel(sharp,0.3)
+  | add(box(5.4,9,1.1,at=(21.7,0.8,72.85)))
+ra_upper_collar = extrude2d([(-6.4,63.6),(-6.4,71),(-5,73.8),(-2.4,75.4),(3.6,75.4),(6.2,73.8),(7.6,71),(7.6,63.6),(6.4,62.4),(-5.2,62.4)],17,18.95)
+  | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.35)
+# The left upper arm slants out and back from the shoulder to the elbow.
+def left_upper(m)=flip(m | intersect(box(90,90,40,at=(0,0,83.7))) | move(0,1.6,-62.4) | rot(-19,0,0) | rot(0,-18,0) | move(24.2,-7,62.9))
+# A plain box under the shield, down to the elbow, and a narrower cap.
+_left_box = loft([(75.2,octagon_at(-0.35,-0.3,4.65,5.9,1)),(65.7,octagon_at(-0.35,-0.5,4.65,5.9,1)),(64.8,octagon_at(-0.3,-0.7,4.1,5.2,1))],t=0)
+  | cut(box(40,40,20,at=(0,0,-10)) | rot(-46,0,0) | move(0,-6.4,66.2))
+la_upper_cap = left_upper(loft([(78.6,octagon_at(-0.1,-0.2,3.3,4.6,0.9)),(77.4,octagon_at(-0.1,-0.2,4.2,5.5,1)),(75.7,octagon_at(-0.1,-0.4,4.2,5.5,1))],t=0) | bevel(sharp,0.3))
+# Place of the left shield, the same as in 5-shields. The upper arm ends behind its plate.
+def left_shield(m)=flip(m | move(-28.6,0,-78.4) | rot(-26.1,0,0) | rot(0,-10.3,0) | rot(0,0,-10.2) | move(24.3,4.3,81.5) | move(-25.8,-1.5,0) | rot(0,0,-3) | move(25.8,-1,-1.4) | move(-25.85,0.95,-75.33) | rot(0,4,0) | move(25.522,-1.03,75.11) | move(-25.54,1.03,-75.12) | rot(-1.5,0,0) | rot(0,-4,0) | rot(0,0,8) | move(25.94,0.17,75.72))
+_beyond_shield = extrude2d([(28.4,40),(28.9,61.4),(29.5,72),(27.5,79.9),(20.4,87.9),(60,88),(60,40)],-30,30)
+  | rot(90,0,0) | scale(1,-1,1)
+la_upper = left_upper(_left_box | bevel(sharp,0.35)) | cut(left_shield(_beyond_shield))
+# The left forearm hangs forward and outward.
+def left_forearm(m)=flip(m | rot(0,0,-12) | rot(19.4,0,0) | rot(0,-19.5,0) | move(24.2,-4.9,62.3))
+def left_forearm_wide(m)=left_forearm(m | scale(1.09,1,0.933) | move(0.25,0,0))
+def left_hand(m)=left_forearm(m | move(0,0,1.1))
+# Left forearm: one long block with two raised plates and a strip outside and three tiles in front.
+_forearm = loft([(-0.2,octagon(-3.6,2.9,-4,3.8,1)),(-1.2,octagon(-4.3,3.6,-4.7,4.5,1.2)),(-15.4,octagon(-4.3,3.6,-4.7,4.5,1.2)),(-16.4,octagon(-3.9,3.3,-4.2,4.1,1.1))],t=0)
+la_forearm = left_forearm_wide(_forearm | cut(box(40,40,20,at=(0,0,10)) | rot(-14,0,0) | move(0,0,-0.9)) | bevel(sharp,0.3) | cut(box(5,1,0.4,at=(-0.1,-4.9,-9.6))))
+def side(p,x0,x1)=extrude2d(p,x0,x1) | rot(90,0,0) | rot(0,0,90)
+_plate_outline_1 = [(0.45,-2.9),(1.1,-2.3),(3.9,-2.3),(4.75,-3.3),(4.75,-13.2),(3.5,-15.1),(1.3,-15.1),(0.45,-14.3)]
+_plate_outline_2 = [(-1.5,-0.9),(-0.9,-0.3),(0.7,-0.3),(1.6,-1.4),(1.6,-11.6),(0.5,-13.1),(-0.8,-13.1),(-1.5,-12.4)]
+la_forearm_plate_1 = left_forearm_wide(side(_plate_outline_1,2,4.4) | bevel(sharp,0.35))
+la_forearm_plate_2 = left_forearm_wide(side(_plate_outline_2,2,4.4) | scale(1,-1,1) | move(0,-3.35,-2.6) | bevel(sharp,0.35))
+la_forearm_strip = left_forearm_wide(side([(-1.6,-1.6),(0.1,-1.6),(0.1,-15.4),(-1.6,-15.4)],2,4.15) | bevel(sharp,0.2) | cut(box(9,9,0.35,at=(4,0,-8.9))))
+def front_tile(z0,z1)=box(5.6,2.2,z1-z0,at=(-0.6,4.15,(z0+z1)/2)) | bevel(sharp,0.3)
+la_forearm_tile_1 = left_forearm_wide(front_tile(-8.1,-4.6))
+la_forearm_tile_2 = left_forearm_wide(front_tile(-12,-8.6))
+la_forearm_tile_3 = left_forearm_wide(front_tile(-15.8,-12.5))
+la_cuff = left_hand(loft([(-16.1,octagon(-3.9,3.8,-4.3,4.5,0.9)),(-19.5,octagon(-3.9,3.8,-4.2,4.4,0.9))],t=0) | bevel(sharp,0.35))
+# Left hand: a loose fist with a back, one block of bent fingers and a thumb of two joints.
+la_frame_hand_fist = left_hand(loft([(-19.2,octagon(-1.4,4.1,-3.7,4.1,0.7)),(-20.3,octagon(-1.3,4.3,-3.8,4.2,0.7)),(-22.9,octagon(-0.5,4.8,-4.1,4.5,0.8)),(-24.2,octagon(-0.3,4.7,-4.1,4.4,0.8))],t=0) | bevel(sharp,0.35))
+def fingers(e)=loft([(-23.6,octagon(-0.1+e,4.5-e,-3.6+e,4-e,0.6)),(-25.3,octagon(-0.1+e,4.4-e,-3.9+e,3.6-e,0.6)),(-25.7,octagon(0+e,4.3-e,-3.9+e,2.7-e,0.5)),(-26.9+e,octagon(0.2+e,4-e,-3.7+e,1.3-e,0.5))],t=0)
+la_frame_hand_fingers = left_hand(fingers(0) | bevel(sharp,0.3) | cut(union([box(0.32,20,9,at=(x,0,-25.5)) for x in [1.05,2.2,3.35]]) | cut(fingers(0.4))))
+la_frame_hand_thumb = left_hand(loft([(-19.2,octagon(-3.6,-1.2,-3,3.9,0.6)),(-20.4,octagon(-3.75,-1.2,-3.1,4,0.6)),(-23.2,octagon(-4,-1.65,-3.2,4.2,0.6))],t=0) | bevel(sharp,0.35))
+la_frame_hand_thumb_tip = left_hand(loft([(-23,octagon(-3.75,-1.8,-2.6,3.8,0.5)),(-25.2,octagon(-3.4,-1.6,-2.4,3.5,0.5)),(-26.4,octagon(-2.9,-1.5,-1.8,2.4,0.4))],t=0) | bevel(sharp,0.3))
+# Left elbow: a ribbed sleeve and a rounded knob behind it.
+def left_elbow(m)=flip(m | rot(-4,0,0) | rot(0,-18,0) | move(23.6,-5.2,62.4))
+la_frame_elbow = left_elbow(loft([(4,octagon(-3.2,3.2,-3.9,3.9,0.9)),(-3,octagon(-3.2,3.2,-3.9,3.9,0.9))],t=0))
+la_frame_elbow_ribs = left_elbow([loft([(z,octagon(-3.55,3.5,-4.2,4.2,1)),(z-0.95,octagon(-3.55,3.5,-4.2,4.2,1))],t=0) | bevel(sharp,0.15) for z in [1.4,0,-1.4]])
+_elbow_knob = box(5.6,5.4,7,at=(0.1,0.2,0.7)) | bevel(all,1.15) | bevel(sharp,0.45)
+la_elbow = flip(_elbow_knob | rot(18,0,0) | rot(0,-18,0) | move(21.4,-9.6,58.4))
+la_elbow_neck = flip(box(4.4,6.2,6,at=(0.3,3.1,0.6)) | bevel(sharp,0.5) | rot(18,0,0) | rot(0,-18,0) | move(21.4,-9.6,58.4))
+# Right elbow: a ribbed block and an angular cap below it.
+ra_frame_elbow = box(4.3,5.4,8,at=(22,-3.9,59.5)) | bevel(sharp,0.5)
+ra_frame_elbow_ribs = union([box(4.9,6,1.05,at=(22,-3.9,z)) | bevel(sharp,0.18) for z in [61.4,60,58.6]])
+ra_elbow = loft([(2,octagon(-2.5,2.5,-2.4,2.6,0.7)),(1.2,octagon(-3.1,3.1,-3.1,3.2,0.9)),(-1.2,octagon(-3,3,-3.1,3.2,0.9)),(-2.2,octagon(-2.2,2.2,-2.2,2.4,0.7))],t=0)
+  | bevel(sharp,0.35) | rot(-10,0,0) | move(22.4,-3.6,55.7)
+# Cores behind the seams of the upper arms.
+_upper_core = loft([(76.2,octagon_at(20.8,-0.2,3.6,4.8,1)),(72,octagon_at(21,-0.2,3.7,4.9,1)),(65,octagon_at(21,-0.9,3.7,4.9,1))],t=0)
+ra_frame_upper_core = loft([(72,octagon_at(21.6,-0.4,4.3,5.1,1)),(65,octagon_at(21.6,-0.9,4.3,5.1,1))],t=0)
+la_frame_upper_core = left_upper(_upper_core | move(-21,0,0) | cut(box(40,40,20,at=(0,0,-10)) | rot(-46,0,0) | move(0,-6.4,67.6)))
+  | cut(left_shield(_beyond_shield))
+# Shoulder joints: a drum in two plain blocks.
+def shoulder_block(x0,x1,h,b)=extrude2d(octagon_at(-0.2,69.4,b,h,1.2),x0,x1) | rot(90,0,0) | rot(0,0,90)
+  | bevel(sharp,0.25)
+_shoulder_drum = cyl(3.2,7,segs=24) | rot(0,90,0) | move(15.4,-0.2,69.4)
+ra_frame_shoulder = _shoulder_drum
+ra_frame_shoulder_block_1 = shoulder_block(12.3,16.4,5,5.7)
+ra_frame_shoulder_block_2 = shoulder_block(14,18.2,4.5,4.9)
+la_frame_shoulder = flip(_shoulder_drum)
+la_frame_shoulder_block_1 = flip(shoulder_block(15,17.7,4.6,4.5))
+la_frame_shoulder_block_2 = flip(shoulder_block(12.3,15.1,3.8,3.7))
