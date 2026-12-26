@@ -187,6 +187,24 @@ function adapted() {
   return { ...demo, folder, metadata, path, options: { source: folder, assemble } };
 }
 
+test('passes the original polygon loops to the assembler alongside the triangle fans', () => {
+  const { build, options } = adapted();
+  build({
+    ...options,
+    assemble(job) {
+      const { polygons, parts } = job.scripts['1-legs'];
+      // A fan alone loses the boundary between an n-gon and adjacent faces.
+      assert.deepEqual(polygons?.[1], [
+        'rl-foot',
+        [[5, 8, 7, 6], [5, 6, 9], [6, 7, 9], [7, 8, 9], [8, 5, 9]],
+      ]);
+      assert.deepEqual(parts[1][1].slice(0, 2), [[5, 8, 7], [5, 7, 6]]);
+      assert.equal(job.scripts['2-body'].polygons[0][0], 'ct-hull');
+      return options.assemble(job);
+    },
+  });
+});
+
 test('an adaptation needs the matching local prints before it can be built', () => {
   const { build, folder, options } = adapted();
   assert.throws(() => build(), /--source/);
