@@ -187,6 +187,24 @@ function adapted() {
   return { ...demo, folder, metadata, path, options: { source: folder, assemble } };
 }
 
+test('passes the original polygon loops to the assembler alongside the triangle fans', () => {
+  const { build, options } = adapted();
+  build({
+    ...options,
+    assemble(job) {
+      const { polygons, parts } = job.scripts['1-legs'];
+      // A fan alone loses the boundary between an n-gon and adjacent faces.
+      assert.deepEqual(polygons?.[1], [
+        'rl-foot',
+        [[5, 8, 7, 6], [5, 6, 9], [6, 7, 9], [7, 8, 9], [8, 5, 9]],
+      ]);
+      assert.deepEqual(parts[1][1].slice(0, 2), [[5, 8, 7], [5, 7, 6]]);
+      assert.equal(job.scripts['2-body'].polygons[0][0], 'ct-hull');
+      return options.assemble(job);
+    },
+  });
+});
+
 test('an adaptation needs the matching local prints before it can be built', () => {
   const { build, folder, options } = adapted();
   assert.throws(() => build(), /--source/);
@@ -236,6 +254,24 @@ test('missing metadata cannot silently turn the detail scripts into a whole body
   const { dir, build } = fixture();
   writeFileSync(join(dir, 'assemble.py'), '# assembly recipe');
   assert.throws(() => build(), /adaptation.json/);
+});
+
+test('keeps the Awesome casting credit separate from its new arms', () => {
+  const dir = join(BODIES, 'awesome');
+  const { adaptation, inputs, parts } = readBody(dir, 'awesome');
+  assert.equal(adaptation.listing, 'https://makerworld.com/en/models/1917958');
+  assert.equal(adaptation.author, 'BroncoEndoSteed');
+  assert.match(adaptation.note, /CC BY-NC with no version specified/);
+  assert.match(adaptation.note, /Thunderhead_Studio, are excluded/);
+  assert.equal(adaptation.license, 'https://creativecommons.org/licenses/by-nc-sa/4.0/');
+  assert.deepEqual(Object.keys(inputs), ['casting']);
+  assert.deepEqual(parts.filter(([name]) => name.includes('-source-')).map(([name]) => name), [
+    'ct-source-radiator', 'ct-source-turntable', 'll-source-calf', 'll-source-sole',
+    'rl-source-calf', 'rl-source-sole',
+  ]);
+  const arms = parts.filter(([name]) => /^[lr]a-/.test(name));
+  assert.equal(arms.length, 131);
+  assert.equal(arms.reduce((total, [, count]) => total + count, 0), 12076);
 });
 
 test('every committed body has the STL that its parts.json describes', () => {
