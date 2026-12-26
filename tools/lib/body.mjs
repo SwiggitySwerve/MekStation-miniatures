@@ -9,10 +9,12 @@ const stored = (v) => Math.fround(Math.round(v * 1e5) / 1e5);
 /** The same with one zero only: -0 and 0 are the same place. */
 const place = (v) => stored(v) + 0;
 
-/* Read a Sculta scene once, keeping the vertex order for print assembly. */
+/** Keep the complete face loops for assemblers that triangulate concave plates.
+ * Existing scripts and unadapted bodies use the same triangle fans as before. */
 export function objScene(text) {
   const vertices = [];
   const parts = [];
+  const polygons = [];
   const corner = (word) => {
     const index = parseInt(word, 10) - 1;
     if (!vertices[index]) throw new Error(`the OBJ has no vertex ${word}`);
@@ -25,14 +27,17 @@ export function objScene(text) {
       if (vertex.length !== 3 || !vertex.every(Number.isFinite)) throw new Error(`bad OBJ vertex: ${line}`);
       vertices.push(vertex);
     } else if (kind === 'o') {
-      parts.push([words[0].replaceAll('_', '-'), []]);
+      const name = words[0].replaceAll('_', '-');
+      parts.push([name, []]);
+      polygons.push([name, []]);
     } else if (kind === 'f') {
       if (!parts.length) throw new Error('the OBJ has a face before its first part');
       const face = words.map(corner);
+      polygons.at(-1)[1].push(face);
       for (let i = 2; i < face.length; i++) parts.at(-1)[1].push([face[0], face[i - 1], face[i]]);
     }
   }
-  return { vertices, parts };
+  return { vertices, parts, polygons };
 }
 
 /** Named triangle sets in the order in which the objects appear in the file. */
