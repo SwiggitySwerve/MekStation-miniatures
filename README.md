@@ -106,6 +106,8 @@ The tool reads both formats. It first checks that `index.json` is exactly what t
 - `<mech>.stl`: the built body, one binary STL with every part one after the other. It faces +Y, stands on z 0 and is 100 high.
 - `parts.json`: the SHA-256 of the STL, the version and SHA-256 of the Sculta program that built it, and the name and triangle count of every part in order.
 
+Some bodies include `build.json` with a positive `weldDistance` in source units. Before scaling, the builder replaces a corner with the first earlier corner in the same part closer than that distance. It drops triangles that collapse as a result. This removes slivers along narrow bevels without joining parts that must move separately. Bodies without this setting retain the original corners.
+
 Install Sculta yourself, change a script, then build:
 
 ```sh

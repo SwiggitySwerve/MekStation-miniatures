@@ -96,6 +96,33 @@ test('buildBody refuses a repeated name, a body off the ground, a part without a
   assert.throws(() => fixture({}).build(), /no \.sculta scripts/);
 });
 
+test('welds nearby corners only inside the same part and only when the body asks for it', () => {
+  const point = (name, x, i) => [
+    `o ${name}`, `v ${x} 0 0`, `v ${x + 1} 0 0`, `v ${x} 0 100`,
+    `f ${i} ${i + 1} ${i + 2}`,
+  ].join('\n');
+  const a = point('ll_foot', 0, 1);
+  const b = point('rl_foot', 0.01, 5);
+  const obj = { 'legs.sculta': [a, 'v 0.02 0 0', 'f 1 4 3', 'f 2 4 3', b].join('\n') };
+  const { build, dir } = fixture(obj);
+  assert.deepEqual(build().list.parts, [['ll-foot', 3], ['rl-foot', 1]]);
+  writeFileSync(join(dir, 'build.json'), '{"weldDistance":0.03}');
+  const { stl, list } = build();
+  assert.deepEqual(list.parts, [['ll-foot', 2], ['rl-foot', 1]]);
+  assert.equal(stl.readFloatLE(96 + 50 + 12), 0);
+  assert.equal(stl.readFloatLE(96 + 100), Math.fround(0.01));
+  writeFileSync(join(dir, 'build.json'), '{"weldDistance":0.02}');
+  assert.deepEqual(build().list.parts, [['ll-foot', 3], ['rl-foot', 1]]);
+});
+
+test('refuses a misspelled or invalid weld distance', () => {
+  const { dir, build } = fixture();
+  for (const value of [{ weld: 0.03 }, { weldDistance: '0.03' }, { weldDistance: -1 }, null]) {
+    writeFileSync(join(dir, 'build.json'), JSON.stringify(value));
+    assert.throws(build, /build.json.*weldDistance/);
+  }
+});
+
 test('every committed body has the STL that its parts.json describes', () => {
   const mechs = readdirSync(BODIES, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => name);
   assert.ok(mechs.length > 0);

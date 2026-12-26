@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { bodyProblem, joinParts, objParts, serializeParts } from './lib/body.mjs';
+import { bodyProblem, joinParts, objParts, serializeParts, weldPart } from './lib/body.mjs';
 import { parseArgs, sha256 } from './lib/hash.mjs';
 
 export const BODIES = join(import.meta.dirname, '..', 'bodies');
@@ -41,9 +41,18 @@ function scultaAt(path) {
 
 /** The STL and parts.json of the scripts in `dir`, as `{ stl, list }`. */
 export function buildBody(dir, mech, { version, sha256: program, evaluate }) {
-  const scripts = readdirSync(dir).filter((name) => name.endsWith('.sculta')).sort();
+  const files = readdirSync(dir);
+  const scripts = files.filter((name) => name.endsWith('.sculta')).sort();
   if (!scripts.length) throw new Error(`no .sculta scripts in ${dir}`);
-  const { stl, parts } = joinParts(scripts.flatMap((name) => objParts(evaluate(join(dir, name)))));
+  const shapes = scripts.flatMap((name) => objParts(evaluate(join(dir, name))));
+  if (files.includes('build.json')) {
+    const config = JSON.parse(readFileSync(join(dir, 'build.json'), 'utf8'));
+    const distance = config?.weldDistance;
+    if (!Number.isFinite(distance) || distance <= 0 || Object.keys(config).length !== 1)
+      throw new Error('build.json must specify only a positive weldDistance');
+    for (const shape of shapes) shape[1] = weldPart(shape[1], distance);
+  }
+  const { stl, parts } = joinParts(shapes);
   return {
     stl,
     list: { original: `${mech}.stl`, sha256: sha256(stl), sculta: { version, sha256: program }, parts },

@@ -35,6 +35,21 @@ export function objParts(text) {
   return parts;
 }
 
+/** Coalesce tiny bevel slivers before scaling. The first matching corner wins.
+ * Parts move independently, so even coincident points in different parts stay separate. */
+export function weldPart(mesh, distance) {
+  const kept = [];
+  const corners = new Map();
+  function weld(p) {
+    if (corners.has(p)) return corners.get(p);
+    const found = kept.find((q) => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < distance);
+    if (!found) kept.push(p);
+    corners.set(p, found ?? p);
+    return found ?? p;
+  }
+  return mesh.map((face) => face.map(weld)).filter(([a, b, c]) => a !== b && b !== c && a !== c);
+}
+
 function normal([a, b, c]) {
   const [ux, uy, uz] = b.map((v, i) => v - a[i]);
   const [vx, vy, vz] = c.map((v, i) => v - a[i]);
