@@ -1,6 +1,6 @@
 {
   "original": "vindicator.stl",
-  "sha256": "5f90f579510aed11c476cbcb6c1ff0d87e7fa7ec0b56e81342e44cfc705000fd",
+  "sha256": "eae81d418158f9e3354f06b4337c84f2d5e95dc547702bbf68eb090201a97ada",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -54,6 +54,7 @@
     ["rt-waist-plate", 44],
     ["ct-belt-back", 68],
     ["ct-belt-back-plate", 164],
+    ["ct-frame-jet", 12],
     ["ct-jet", 88],
     ["ct-jet-block", 72],
     ["ct-jet-lip", 56],
