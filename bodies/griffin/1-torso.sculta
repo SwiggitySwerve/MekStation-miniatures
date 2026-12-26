@@ -1,0 +1,97 @@
+# Chest, shoulder decks and belly of the Griffin.
+# Units are hundredths of the height. +X is the right side of the unit, +Y its front, z = 0 the ground.
+# Everything above a slanted plane through (x,y,z), e higher.
+def above(e,tilt,turn,x,y,z)=box(120,120,50,at=(0,0,25+e)) | rot(0,tilt,0) | rot(0,0,turn) | move(x,y,z)
+# front(..) and side(..) turn an outline into a prism towards the front and towards the right.
+def front(pts)=extrude2d(pts,-40,0) | rot(90,0,0)
+def side(pts)=extrude2d(pts,0,40) | rot(90,0,0) | rot(0,0,90)
+def flip(m)=m | scale(-1,1,1)
+def back_section(a,y,w)=[(a,y),(-a,y),(-w,y+0.9*(w-a)),(-w,1),(w,1),(w,y+0.9*(w-a))]
+# The back hull from the waist to the shoulder deck, e larger all round.
+def back_hull(e)=loft([(54,back_section(7.4+e*0.4,-7.4-e,9.4+e)),(62.4,back_section(9.8+e*0.4,-11.6-e,12.9+e)),(75.6,back_section(10.2+e*0.4,-11.6-e,13.3+e)),(81.2,back_section(9.2+e*0.4,-8.2-e,11.4+e))],t=0)
+def chest_section(a,y,b,w)=[(a,y),(b,y-0.2*(b-a)),(w,y-0.2*(b-a)-1.4*(w-b)),(w,-3),(-w,-3),(-w,y-0.2*(b-a)-1.4*(w-b)),(-b,y-0.2*(b-a)),(-a,y)]
+# The chest leans back above a sharp shelf. Every edge of the outline keeps its direction, so the faces stay flat.
+def chest(e)=loft([(60.5,chest_section(4,9.4+e,12+e*0.4,13.2+e)),(61.6,chest_section(4,12.6+e,12.5+e*0.4,13.9+e)),(63.4,chest_section(4,15.4+e,12.7+e*0.4,14+e)),(66.4,chest_section(4,16+e,12.9+e*0.4,14+e)),(77,chest_section(4,10.8+e,12+e*0.4,13.1+e)),(83,chest_section(4,9.2+e,11.4+e*0.4,12.5+e))],t=0)
+# The shoulder deck: one plane that falls forward to a firm edge, and a second one that falls towards the neck.
+def above_deck(e)=above(e,23.8853,64.5923,7.3,10,76.15) | add(above(e,43.5016,155.0714,7.3,10,76.15))
+# The seam under the deck plate climbs towards the outside.
+def above_seam(e)=(above(e,22.2936,102.6804,7.3,10,74.55) | add(above(e,29.4962,135,7.3,10,74.55)))
+  | intersect(box(120,120,60,at=(0,0,102.7+e)))
+_outer_step = above(0,57.2121,14.9314,11.1,0,79.5)
+_right_side = box(30,60,60,at=(19.3,0,75))
+_middle = box(8.4,60,60,at=(0,0,75))
+# The hull stays just under the top and the outer edge of the packs on the back.
+_pack_top = above(-0.4,17.4309,-52.7652,7.3,-3,81.8)
+_pack_step = above(-0.4,56.6712,-9.4623,11,-3,80.8)
+_hull = chest(0) | add(back_hull(0)) | cut([above_deck(0),_outer_step,_pack_top,_pack_step])
+# Hull of the chest in three parts: both sides and the middle.
+rt_core = _hull | intersect(_right_side) | bevel(sharp,0.3)
+lt_core = flip(rt_core)
+ct_core = chest(0) | add(back_hull(0)) | cut(box(40,8,20,at=(0,1,89.5))) | intersect(_middle)
+  | cut(box(40,40,20,at=(0,14,84.9))) | bevel(sharp,0.25) | cut([box(1,10,2.4,at=(s*4.12,-9,81.2)) for s in [-1,1]])
+# Armor plates on the chest, on each side a narrow strip and a broad plate.
+def plate(pts,e)=chest(e) | cut(above_seam(-0.3)) | intersect(front(pts)) | bevel(sharp,0.3)
+rt_breast_strip = plate([(4.1,66.7),(7.02,66.7),(7.02,90),(4.4,90)],0.75)
+rt_breast = plate([(7.32,66.7),(16,66.7),(16,90),(7.32,90)],0.75)
+# A lower band closes the shelf. It slopes inward and has shallow upright grooves.
+def band_hull(e)=loft([(61.7,chest_section(4,13.6+e,12.4+e*0.4,13.6+e)),(62.6,chest_section(4,15+e,12.6+e*0.4,13.8+e)),(66.4,chest_section(4,16+e,12.9+e*0.4,14+e))],t=0)
+def band(x0,x1,e)=band_hull(e) | intersect(box(x1-x0,40,12,at=((x0+x1)/2,20,62.4)))
+# The side pieces start 0.02 beside the corner of the middle piece, so that they stay separate parts.
+rt_band_1 = band(4.2,7.6,0.75) | bevel(sharp,0.25) | add(band(4.02,8.1,0.4))
+rt_band_2 = band(7.9,16,0.75) | bevel(sharp,0.25)
+# The deck plate stands a little over the front edge of the chest.
+_deck_plate = above_seam(0) | cut(above_deck(0.6)) | intersect(chest(0.75) | add(box(1,1,1,at=(0,-60,0))))
+  | intersect(box(20,17,40,at=(14.1,5.6,75)))
+_deck_step = above(0.35,57.2121,14.9314,11.1,0,79.5)
+rt_deck = _deck_plate | cut(_deck_step) | bevel(sharp,0.3)
+# Tab over the outer front corner of the deck.
+rt_tab = chest(1.25) | intersect(box(90,90,30,at=(0,0,81.3))) | add(band_hull(1.25))
+  | intersect(front([(12.6,60),(18,60),(18,66.8),(13.6,68.1),(12.6,67.1)])) | intersect(box(60,30,60,at=(0,21,70)))
+  | bevel(sharp,0.3)
+lt_tab = flip(rt_tab)
+lt_breast_strip = flip(rt_breast_strip)
+lt_breast = flip(rt_breast)
+lt_band_1 = flip(rt_band_1)
+lt_band_2 = flip(rt_band_2)
+# The left deck has a shallow recess for its three slats.
+lt_deck = flip(rt_deck | cut(above_deck(0.32) | intersect(box(7.8,10.2,60,at=(9.9,4.2,80)))))
+# Middle of the chest: a raised plate, two tiles below the chin and the band.
+ct_plate = chest(0.95) | intersect(front([(-2.7,66.7),(2.7,66.7),(3.15,67.05),(3.4,71.1),(-3.4,71.1),(-3.15,67.05)]))
+  | bevel(sharp,0.3)
+ct_tile_r = chest(0.8) | intersect(front([(0.2,71.4),(3.5,71.4),(3.7,74.3),(0.2,74.3)])) | bevel(sharp,0.25)
+ct_tile_l = flip(ct_tile_r)
+ct_band = band(-3.9,3.9,0.75) | bevel(sharp,0.25) | add(band(-4.1,4.1,0.4))
+# Belly: a broad block with a framed vent on each slanted outer face.
+def belly_section(a,y,c,w,k)=[(a,y),(c,y-0.35*(c-a)),(w,y-0.35*(c-a)-0.72*(w-c)),(w,-k),(-w,-k),(-w,y-0.35*(c-a)-0.72*(w-c)),(-c,y-0.35*(c-a)),(-a,y)]
+def belly(e)=loft([(53.2,belly_section(3.4,8.9+e,6.4+e*0.4,9.9+e,3)),(54.7,belly_section(3.6,10.3+e,6.8+e*0.4,11.1+e,3)),(62.6,belly_section(4.2,11.8+e,7.6+e*0.4,13.1+e,3))],t=0)
+_vent_outline = [(6.6,55.4),(10.6,55.4),(11.5,56.4),(11.7,59.5),(6.8,59.5)]
+_vent_opening = [(7.4,56.2),(10.2,56.2),(10.7,56.8),(10.85,58.7),(7.5,58.7)]
+_vent_recess = [(7.1,55.9),(10.4,55.9),(11,56.6),(11.2,59),(7.2,59)]
+def recess(p,e)=front(p) | intersect(belly(4) | cut(belly(e)))
+rt_belly = belly(0) | intersect(box(30,60,60,at=(19.1,0,75)))
+  | cut([box(60,12,8,at=(0,-3,51.4)),box(60,10,30,at=(0,-6.9,58))]) | bevel(sharp,0.3)
+  | cut(recess(_vent_recess,-0.55))
+rt_vent_box = belly(1.1) | intersect(front(_vent_outline)) | bevel(sharp,0.3) | cut(recess(_vent_opening,-0.8))
+lt_vent_box = flip(rt_vent_box)
+# Middle of the belly with a raised plate and a sill.
+ct_belly = belly(0) | intersect(box(8,60,60,at=(0,0,75))) | bevel(sharp,0.25)
+ct_belly_plate = belly(0.7) | intersect(front([(-3.5,54.4),(3.5,54.4),(4,62.2),(-4,62.2)])) | bevel(sharp,0.3)
+ct_belly_sill = belly(0.55) | intersect(front([(-3.9,52.8),(3.9,52.8),(3.9,54),(-3.9,54)])) | bevel(sharp,0.2)
+# Dark floor of the vent and the four bars in it.
+rt_frame_vent = belly(-0.4) | cut(belly(-0.9)) | intersect(front(_vent_recess))
+_bars = [front([(x,56),(x+0.38,56),(x+0.44,59),(x+0.06,59)]) for x in [7.85,8.6,9.35,10.1]]
+rt_vent_bars = belly(0.35) | cut(belly(-0.7)) | intersect(_bars) | intersect(front(_vent_recess))
+lt_belly = flip(rt_belly)
+lt_frame_vent = flip(rt_frame_vent)
+lt_vent_bars = flip(rt_vent_bars)
+# Side plate behind the arm with two slanted slots.
+rt_side = extrude2d([(9,63.7),(13.9,63.7),(14.45,64.4),(14.45,69.9),(13.3,71.4),(12.4,76.4),(9,76.4)],-5.4,5.6)
+  | rot(90,0,0) | scale(1,-1,1) | intersect(side([(-2.4,63),(5.2,63),(6,64),(6,73),(3,77.4),(-2.4,77.4)]))
+  | cut(above_deck(-0.7)) | bevel(sharp,0.35)
+  | cut([side([(-3.6,z),(1.6,z+2.2),(1.6,z+3.2),(-3.6,z+1)]) | intersect(box(1.5,40,60,at=(14.5,0,70))) for z in [64.8,67.2]])
+lt_side = flip(rt_side)
+# Three low slats in the recess of the left deck.
+def slat(x0,x1,y0,y1,h)=flip(chest(1.5) | add(box(40,30,60,at=(0,-14,80))) | intersect(box(x1-x0,y1-y0,40,at=((x0+x1)/2,(y0+y1)/2,96.4-0.2*(y0+y1)))) | intersect(above_seam(0.3)) | cut(above_deck(h)) | cut(above(h-0.45,57.2121,14.9314,11.1,0,79.5)) | bevel(sharp,0.2))
+lt_slat_1 = slat(6.3,9.35,1.2,7.6,0.95)
+lt_slat_2 = slat(9.75,13.4,-0.6,3.8,0.95)
+lt_slat_3 = slat(9.75,13.4,4.2,9,0.95)

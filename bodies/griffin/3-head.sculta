@@ -1,0 +1,91 @@
+# Head of the Griffin: a round helmet, a face mask with four panes, a crest and two aerials.
+# Units are hundredths of the height. +X is the right side of the unit, +Y its front, z = 0 the ground.
+# The helmet is one round dome. A row holds the height, the half width, the middle, the front and the back of a ring.
+_crown = [(73,6.2,1.5,11,-5.6),(77,7.5,1.3,11.9,-6.8),(78.5875,7.85,1.1875,12.075,-7.125),(80,8.05,1.1,12.1,-7.3),(81.4,8.159375,1.075,12.00625,-7.36875),(82.6,8.15,1.1,11.8,-7.3),(83.375,8.00625,1.16875,11.5,-7.075),(84,7.75,1.3,11.1,-6.7),(84.71875,7.384375,1.525,10.56249,-6.15),(85.4,6.95,1.8,10,-5.5),(85.98125,6.49375,2.09375,9.53125,-4.83749),(86.5,6,2.4,9.1,-4.1),(86.975,5.465625,2.7,8.6875,-3.2375),(87.4,4.9,3,8.3,-2.3),(87.778125,4.31251,3.30625,7.95625,-1.30625),(88.1,3.7,3.6,7.6,-0.3),(88.35625,3.06251,3.86875,7.18749,0.66875),(88.55,2.4,4.1,6.7,1.6),(88.678125,1.61875,4.28125,5.993749,2.56875),(88.75,1,4.4,5.4,3.3)]
+# The rear half goes straight down below its widest ring.
+_crown_rear = [(q[0],8.15,1.1,11.8,-7.3) if q[0]<82.6 else q for q in _crown]
+# A ring of 96 corners, rounded to three decimals.
+def ring(r,c,f,b)=[((r*cos(pi*j/48)*1000+0.5)//1/1000,((c+((f-c) if j<48 else (c-b))*sin(pi*j/48))*1000+0.5)//1/1000) for j in range(96)]
+def dome(rows,e)=loft([(((80+(q[0]-80)*(1+e/8.75))*1000+0.5)//1/1000,ring(q[1]+e,q[2],q[3]+e,q[4]-e)) for q in rows],t=0)
+# Everything above a slanted plane through (x,y,z), e higher.
+def above(e,tilt,turn,x,y,z)=box(60,60,30,at=(0,0,15+e)) | rot(0,tilt,0) | rot(0,0,turn) | move(x,y,z)
+_helmet = dome(_crown,0.12)
+def side(pts)=extrude2d(pts,0,40) | rot(90,0,0) | rot(0,0,90)
+def flip(m)=m | scale(-1,1,1)
+# The whole head sits a little further forward than it is drawn.
+def put(m)=m | move(0,0.4,0)
+# A flat shape on the face mask: tilted back, turned to the side and centred at (cx,cy,cz).
+def on_face(pts,z0,z1,tilt,yaw,cx,cy,cz)=extrude2d(pts,z0,z1) | rot(90,0,0) | scale(1,-1,1) | rot(tilt,0,0)
+  | rot(0,0,-yaw) | move(cx,cy,cz)
+def mask_section(a,y,w)=[(a,y),(w,y-3.49*(w-a)),(w,1),(-w,1),(-w,y-3.49*(w-a)),(-a,y)]
+# The rear half of the helmet stands a small step above the front half. It has two flat panels with a groove round them.
+_hood_dome = dome(_crown_rear,0.38)
+_panel = above(0,59,-59,3.5646,-4.9579,83.5042)
+_panel_on_shell = above(-0.8,59,-59,3.5646,-4.9579,83.5042) | intersect(box(60,40,60,at=(0,-21,80)))
+_panel_floor = above(-0.3,59,-59,3.5646,-4.9579,83.5042)
+_groove_floor = dome(_crown_rear,0.08) | cut([_panel_floor,flip(_panel_floor)])
+_panel_groove = extrude2d([(-4,-1.9),(-4,2.8),(-3.1,3.8),(3,4.5),(4.6,3.8),(4.6,-3.95)],-5,4) | rot(0,59,0)
+  | rot(0,0,-59) | move(3.5646,-4.9579,83.5042)
+  | cut(extrude2d([(-3.7,-1.67),(-3.7,2.67),(-2.95,3.52),(2.95,4.2),(4.3,3.62),(4.3,-3.56)],-6,5) | rot(0,59,0) | rot(0,0,-59) | move(3.5646,-4.9579,83.5042))
+  | cut(_groove_floor)
+# The cheeks end above the jaw.
+_chin = side([(-1,60),(20,60),(20,76.6),(8.7,76.2),(-1,74.4)])
+# The brow runs down to the upper edge of the mask.
+_brow = loft([(86,mask_section(3.3,12,4.4)),(86.6,mask_section(3.3,11.5,4.4)),(88.1,mask_section(2.6,7.6,3.6))],t=0)
+  | cut(box(20,12,20,at=(0,-3,88))) | bevel(sharp,0.15)
+# Cheek: one flat plane on each side, from the edge of the helmet down to the jaw.
+_cheek = above(0,85.6615,19.7949,6.95,3,86)
+_cheek_front = _cheek | intersect(box(60,40,60,at=(0,19.2,80)))
+_cheeks = _cheek_front | add(flip(_cheek_front))
+# Room for the mask.
+_mask_room = side([(7.1,60),(7.1,80.4),(8.4,87.2),(28,87.2),(28,60)])
+_mask_rooms = _mask_room | add(flip(_mask_room))
+_shell_dome = _helmet | scale(1.04,1,1)
+# Lamps on the brow: a small drop, pointed at the top, sunk into a shallow ring.
+_lamp_outline = [(-0.433,-0.596),(-0.242,-0.723),(-0.023,-0.79),(0.206,-0.793),(0.427,-0.73),(0.62,-0.608),(0.771,-0.435),(0.867,-0.227),(0.9,0),(0.867,0.227),(0.771,0.435),(0.62,0.608),(0.427,0.73),(0.206,0.793),(-0.023,0.79),(-0.242,0.723),(-0.433,0.596),(-1.1,0)]
+_lamp_ring_outline = [(-0.633,-0.82),(-0.371,-0.994),(-0.069,-1.087),(0.246,-1.09),(0.549,-1.004),(0.815,-0.836),(1.023,-0.598),(1.155,-0.312),(1.2,0),(1.155,0.312),(1.023,0.598),(0.815,0.836),(0.549,1.004),(0.246,1.09),(-0.069,1.087),(-0.371,0.994),(-0.633,0.82),(-1.55,0)]
+def lamp(p,z0,z1)=extrude2d(p,z0,z1) | rot(0,0,30) | rot(0,90,0) | rot(0,-42,0) | rot(0,0,37) | move(4.95,6.5,86.68)
+_lamp_ring = lamp(_lamp_ring_outline,-1.2,0.2)
+_lamp_hole = lamp(_lamp_outline,-0.4,3)
+# Front half of the helmet.
+hd_shell = put(_shell_dome | cut(_cheeks) | cut([_panel_on_shell,flip(_panel_on_shell)]) | cut(_mask_rooms) | cut([_chin,flip(_chin)]) | add(_brow | cut(on_face([(-3.1,1.15),(3.1,1.15),(3.3,0.85),(3.1,-1.1),(-3.1,-1.1),(-3.3,0.85)],-1.7,3,36.9,0,0,12.57,85.38))) | add([_lamp_ring,flip(_lamp_ring)]) | cut([_lamp_hole,flip(_lamp_hole)]))
+hd_hood = put(_hood_dome | intersect(side([(-0.6,72),(-0.6,84.4),(1,90),(-20,90),(-20,72)]) | move(-20,0,0)) | cut([_panel,flip(_panel)]) | bevel(sharp,0.12) | cut([_panel_groove,flip(_panel_groove)]))
+# Ear plates over the flat sides.
+_ear_plate = _helmet | scale(1.055,1.045,1) | move(0,-0.1,0.35)
+hd_ear_r = put(_ear_plate | intersect(side([(3.8,86.7),(3.2,87.3),(1.3,90),(-1.5,90),(-1.5,80.2),(-0.45,80.2),(-0.45,82.55)])))
+hd_ear_l = flip(hd_ear_r)
+_lamp_glass = lamp(_lamp_outline,-1,-0.1)
+hd_glass_lamp_r = put(_lamp_glass)
+hd_glass_lamp_l = put(flip(_lamp_glass))
+# Face mask: one thick frame for the main window, the slot above it and both side windows.
+_mask = loft([(74.7,mask_section(1.8,12.4,3.45)),(75.2,mask_section(2.4,13.2,4.3)),(76.2,mask_section(3.05,13.85,5.1)),(79.5,mask_section(3.5,14.12,5.65)),(83.2,mask_section(3.55,14.2,5.7)),(86.6,mask_section(3.4,11.65,4.85))],t=0)
+  | intersect(side([(6.9,70),(30,70),(30,95),(6.5,95)]) | add(flip(side([(6.9,70),(30,70),(30,95),(6.5,95)]))))
+  | bevel(sharp,0.28)
+_window_outline = [(-2.95,2.8),(-2.65,3.1),(2.65,3.1),(2.95,2.8),(2.87,0),(2.56,-2.2),(2.22,-2.9),(1.6,-3.3),(-1.6,-3.3),(-2.22,-2.9),(-2.56,-2.2),(-2.87,0)]
+def window(z0,z1)=on_face(_window_outline,z0,z1,-2.4,0,0,14.05,79.65)
+_slot_outline = [(-3.05,1.1),(3.05,1.1),(3.2,0.85),(3.05,-0.85),(2.8,-1.05),(-2.8,-1.05),(-3.05,-0.85),(-3.2,0.85)]
+def slot(z0,z1)=on_face(_slot_outline,z0,z1,36.9,0,0,12.57,85.38)
+_side_outline = [(-1.9,3),(-1.5,3.4),(1.5,4.9),(3.4,1.5),(3.35,0.2),(2.2,-3.1),(1.5,-3.9),(-1.5,-3.9),(-1.9,-3.5)]
+# A raised edge behind each side window.
+_side_edge_outline = [(-1.7,3.85),(-0.9,5.4),(1.6,5.5),(3.85,1.65),(3.8,0.1),(2.62,-3.3),(1.75,-4.3),(-1.7,-4.3)]
+def side_window(z0,z1)=on_face(_side_outline,z0,z1,-2.3,74,4.22,11.15,80)
+_side_edge = on_face(_side_edge_outline,-1.2,0.1,-2.3,71.5,4.22,11.15,80) | bevel(sharp,0.12)
+hd_mask = put(_mask | add([_side_edge,flip(_side_edge)]) | cut(window(-0.7,3)) | cut(slot(-0.7,3)) | cut(side_window(-0.4,3)) | cut(flip(side_window(-0.4,3))) | cut([_lamp_hole,flip(_lamp_hole)]))
+# The panes lie sunk in the mask.
+hd_glass_window = put(window(-1.6,-0.5))
+hd_glass_slot = put(slot(-1.6,-0.5))
+hd_glass_side_r = put(side_window(-1.6,-0.22))
+hd_glass_side_l = put(flip(side_window(-1.6,-0.22)))
+# Crest: a long box that juts forward over the brow. Its front end is an open intake.
+_crest_outline = [(1.4,84),(1.4,90.3),(2.4,91.2),(8.6,91.2),(9.2,90.9),(9.6,88.5),(9.35,88.2),(7.4,88.1),(6.3,84)]
+hd_crest = put(side(_crest_outline) | intersect(box(1.15,40,40,at=(0.575,0,88))) | add(flip(side(_crest_outline) | intersect(box(1.15,40,40,at=(0.575,0,88))))) | bevel(sharp,0.25) | cut(box(1.6,3.4,1.95,at=(0,9.1,89.7))))
+hd_frame_intake = put(box(1.8,0.5,2.5,at=(0,7.25,89.5)))
+# Aerials on both sides of the crest: foot, socket and rod.
+_aerial_foot = box(1.5,3.6,3.4,at=(1.42,1.8,87.9)) | bevel(sharp,0.4)
+hd_aerial_foot_r = put(_aerial_foot)
+hd_aerial_foot_l = put(flip(_aerial_foot))
+def aerial(r,z0,z1)=cyl(r,z1-z0,segs=16) | move(0,0,(z0+z1)/2) | rot(0,11,0) | rot(8,0,0) | move(1.45,2.2,89.5)
+hd_aerial_socket_r = put(aerial(0.6,-1,1.3))
+hd_aerial_socket_l = put(flip(aerial(0.6,-1,1.3)))
+hd_frame_aerial_r = put(aerial(0.34,1,11.4))
+hd_frame_aerial_l = put(flip(aerial(0.34,1,11.4)))
