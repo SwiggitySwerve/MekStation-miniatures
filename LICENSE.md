@@ -14,6 +14,8 @@ Adapted bodies retain their source terms and credits. The linked source records 
 
 - **Cicada CDA-2A** uses [Cicada 3M for Battletech by JediMaveriC](https://makerworld.com/en/models/2116719). The listing credits olve3dtlac with the original design and reports written permission for JediMaveriC’s adaptation. It lists BY-NC-SA without a version. MekStation joined the hull, removed print connectors and weapons, reposed the legs and rebuilt details including the shields, windows and laser seats. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) applies to MekStation’s changes. See the [source record](bodies/cicada/adaptation.json).
 
+- **Banshee BNC-3E** uses [Banshee (BNC-3E) for Battletech by BroncoEndoSteed](https://makerworld.com/en/models/2449074). The listing specifies BY-NC-SA without a version. MekStation omitted the base and original hands, removed the weapons, separated the armor, reposed the limbs and built new forearms, fists, face, vents and weapon seats. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) applies to MekStation’s changes. See the [source record](bodies/banshee/adaptation.json).
+
 A creator's license does not determine rights to an underlying design.
 
 ## Changes made

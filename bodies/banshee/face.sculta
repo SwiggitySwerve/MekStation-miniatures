@@ -1,0 +1,5 @@
+# Forehead laser seat and paired ear discs. The visor and mask follow the helmet cut.
+hd_sensor_seat = extrude2d([(-3.9,96.32),(-1.25,96.32),(-1.25,98.43),(-1.84,99.02),(-3.31,99.02),(-3.9,98.43)],-6.64,-0.8) | bevel(sharp,0.18) | rot(90,0,0)
+hd_sensor_rim = box(1.75,1.1,1.46,at=(-2.575,6.64,97.61)) | bevel(sharp,0.16)
+hd_ear_rim = cyl(1.36,0.68,segs=8) | bevel(sharp,0.12) | rot(0,90,0) | move(7.14,-3.99,91.86)
+hd_ear_bearing = cyl(0.77,0.47,segs=8) | rot(0,90,0) | move(7.45,-3.99,91.86)

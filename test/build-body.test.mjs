@@ -256,6 +256,22 @@ test('missing metadata cannot silently turn the detail scripts into a whole body
   assert.throws(() => build(), /adaptation.json/);
 });
 
+test('pins the Banshee casting without its base and keeps both replacement hands', () => {
+  const { adaptation, inputs, parts } = readBody(join(BODIES, 'banshee'), 'banshee');
+  assert.equal(adaptation.listing, 'https://makerworld.com/en/models/2449074');
+  assert.equal(adaptation.author, 'BroncoEndoSteed');
+  assert.match(adaptation.note, /CC BY-NC-SA with no version specified/);
+  assert.equal(adaptation.license, 'https://creativecommons.org/licenses/by-nc-sa/4.0/');
+  assert.deepEqual(inputs, { casting: 'edf7ef24a5578c438d3a5e0cdfd4471033063add7e58885ef5c711f82c44b19f' });
+  const names = parts.map(([name]) => name);
+  for (const side of ['la', 'ra']) {
+    for (const part of ['hand-index', 'hand-middle', 'hand-ring', 'hand-little', 'hand-thumb', 'hand-thumb-tip']) {
+      assert.ok(names.includes(side + '-' + part), side + '-' + part);
+    }
+  }
+  assert.ok(!names.some((name) => /hex-base|barrel|muzzle/.test(name)));
+});
+
 test('every committed body has the STL that its parts.json describes', () => {
   const mechs = readdirSync(BODIES, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => name);
   assert.ok(mechs.length > 0);
