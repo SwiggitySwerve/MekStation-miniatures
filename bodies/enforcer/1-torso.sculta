@@ -1,0 +1,101 @@
+# Chest, belly, laser housing, cooler and the blocks on both sides of the helmet.
+# Units: the body is about 100 high. +X is the unit's right, +Y its front, z 0 the ground.
+# A hull is a set of planes: half() is everything behind one plane, moved out by e.
+def half(e,tilt,turn,x,y,z)=box(120,120,120,at=(0,0,e-60)) | rot(tilt,0,0) | rot(0,0,turn) | move(x,y,z)
+# front(..) and side(..) turn an outline into a prism toward the front and toward the right.
+def front(p,y0,y1)=extrude2d(p,-y1,-y0) | rot(90,0,0)
+def side(p,x0,x1)=extrude2d(p,x0,x1) | rot(90,0,0) | rot(0,0,90)
+# The six-sided chest, wide at the middle.
+def chest(e)=half(e,90,180,0,20.4,76.4) | intersect(half(e,21.1247,180,0,20.4,76.4))
+  | intersect(half(e,90,128.991,7.4,20.4,76.4)) | intersect(half(e,90,231.009,-7.4,20.4,76.4))
+  | intersect(half(e,59.8627,115.3193,7.4,20.4,76.4)) | intersect(half(e,59.8627,244.6807,-7.4,20.4,76.4))
+  | intersect(half(e,90,90,10.8,0,70)) | intersect(half(e,90,-90,-10.8,0,70))
+  | intersect(half(e,147.0948,90,7.4,20.4,67.2)) | intersect(half(e,147.0948,-90,-7.4,20.4,67.2))
+  | intersect(half(e,180,-90,0,0,67.2)) | intersect(half(e,0,90,0,0,82)) | intersect(half(e,90,0,0,-10,70))
+def belly(e)=half(e,113.5523,180,0,19,67.3) | intersect(half(e,111.4666,154.44,3.4,19,67.3))
+  | intersect(half(e,111.4666,205.56,-3.4,19,67.3)) | intersect(half(e,100.4193,112.3406,8,16.8,67.3))
+  | intersect(half(e,100.4193,247.6594,-8,16.8,67.3)) | intersect(half(e,104.0362,90,11,0,67))
+  | intersect(half(e,104.0362,270,-11,0,67)) | intersect(half(e,180,-90,0,0,60.6))
+  | intersect(half(e,0,90,0,0,68.4)) | intersect(half(e,94.4672,0,0,-6.5,67))
+def lip(e)=half(e,80.2176,180,0,16.9,64.3) | intersect(half(e,81.1915,153.9967,3.4,16.9,64.3))
+  | intersect(half(e,81.1915,206.0033,-3.4,16.9,64.3)) | intersect(half(e,85.5354,116.9277,7.5,14.9,64.3))
+  | intersect(half(e,85.5354,243.0723,-7.5,14.9,64.3)) | intersect(half(e,101.3099,90,10.7,0,64))
+  | intersect(half(e,101.3099,270,-10.7,0,64)) | intersect(half(e,180,-90,0,0,60.5))
+  | intersect(half(e,132.2737,180,0,17.4,61.6)) | intersect(half(e,0,90,0,0,64.3)) | intersect(half(e,90,0,0,3,60))
+# The block beside the helmet: from the back over the shoulder and down the front.
+def pad(e)=half(e,23.5311,101.5652,12.9,-5.6,86) | intersect(half(e,50.9513,94.061,14.8,-5.6652,85.2528))
+  | intersect(half(e,43.1122,264.6492,11.3,-5.6,86)) | intersect(half(e,39.6963,142.2379,12.9,7,84.9))
+  | intersect(half(e,58.0825,114.1268,14.8,6.5885,84.273)) | intersect(half(e,52.2186,239.4228,11.3,7,84.9))
+  | intersect(half(e,90,158.1986,13.3,16.6,78.6)) | intersect(half(e,90,126.0274,15.2,15.9,78.6))
+  | intersect(half(e,90,221.9872,10.9,16.6,78.6)) | intersect(half(e,99.0085,90,16.7,0,74.3))
+  | intersect(half(e,112.6199,90,16.05,0,70.2)) | intersect(half(e,144.4623,90,15.55,0,69))
+# Chest with a seam down the slope under the chin.
+ct_chest = chest(0) | bevel(sharp,0.35) | cut(box(0.6,20,16,at=(0,20,82)) | cut(chest(-0.6)))
+  | cut(box(3.9,13.4,17,at=(11.65,-13.3,68.5))) | cut(box(3.9,13.4,17,at=(-11.65,-13.3,68.5)))
+# Raised block in the middle: five plates round a boss.
+ct_block = front([(-7.3,68.8),(-6.2,67.7),(6.2,67.7),(7.3,68.8),(7.3,75.1),(6.2,76.2),(-6.2,76.2),
+  (-7.3,75.1)],15,20.95) | bevel(sharp,0.25)
+ct_block_high_r = front([(0.24,72.34),(7.13,72.34),(7.13,75),(6.03,76.1),(0.24,76.1)],20.4,21.65)
+  | bevel(sharp,0.25) | cut(cyl(2.2,6,segs=36,axis=y,at=(0,21.4,71.9)))
+ct_block_low_r = front([(2.24,67.8),(6.03,67.8),(7.13,68.9),(7.13,71.86),(2.24,71.86)],20.4,21.65)
+  | bevel(sharp,0.25) | cut(cyl(2.2,6,segs=36,axis=y,at=(0,21.4,71.9)))
+ct_block_high_l = front([(-0.24,72.34),(-7.13,72.34),(-7.13,75),(-6.03,76.1),(-0.24,76.1)],20.4,21.65)
+  | bevel(sharp,0.25) | cut(cyl(2.2,6,segs=36,axis=y,at=(0,21.4,71.9)))
+ct_block_low_l = front([(-2.24,67.8),(-6.03,67.8),(-7.13,68.9),(-7.13,71.86),(-2.24,71.86)],20.4,21.65)
+  | bevel(sharp,0.25) | cut(cyl(2.2,6,segs=36,axis=y,at=(0,21.4,71.9)))
+ct_block_mid = front([(-1.76,67.8),(1.76,67.8),(1.76,70.6),(-1.76,70.6)],20.4,21.35) | bevel(sharp,0.2)
+  | cut(cyl(2.2,6,segs=36,axis=y,at=(0,21.4,71.9)))
+ct_boss = cyl(1.75,2.6,segs=36,axis=y,at=(0,21.1,71.9)) | bevel(sharp,0.4)
+# Belly and the lip along its lower edge.
+ct_belly = belly(0) | bevel(sharp,0.25) | cut(box(0.45,25,9,at=(3.525,17.5,64.5)) | cut(belly(-0.45)))
+ct_belly_lip = lip(0) | bevel(sharp,0.3) | cut(box(0.4,25,9,at=(3.5,17.5,64.5)) | cut(lip(-0.4)))
+ct_belly_plate = extrude2d([(0.9,-1.3699),(-2.7,-1.3699),(-2.7,-2.5876),(0.9,-2.5876)],-0.6,0.35)
+  | bevel(top_rim,0.12) | rot(80.2176,0,0) | rot(0,0,180) | move(0,16.9,64.3)
+# Cooler on the right flank: a six-sided frame, turned outward, with five dark slats.
+rt_cooler = front([(0,61.1),(3.1,61.1),(4.5,63.4),(4.5,65.4),(2.8,67.7),(0,67.7)],-7,0) | bevel(sharp,0.25)
+  | cut(front([(0.6,61.7),(2.7628,61.7),(3.9,63.5682),(3.9,65.2023),(2.4974,67.1),(0.6,67.1)],-1.5,3))
+  | rot(0,0,-28) | move(7.1,16.2,0)
+rt_frame_cooler = extrude2d([(0.4,61.5),(2.8752,61.5),(4.1,63.5122),(4.1,65.2682),(2.5982,67.3),(0.4,67.3)],1.4,3)
+  | rot(90,0,0) | rot(0,0,-28) | move(7.1,16.2,0)
+rt_frame_slat_1 = front([(0.6,61.7),(2.7628,61.7),(3.9,63.5682),(3.9,65.2023),(2.4974,67.1),(0.6,67.1)],-1.6,-0.2)
+  | intersect(box(10,18,0.6,at=(4,0,62.25))) | rot(0,0,-28) | move(7.1,16.2,0)
+rt_frame_slat_2 = front([(0.6,61.7),(2.7628,61.7),(3.9,63.5682),(3.9,65.2023),(2.4974,67.1),(0.6,67.1)],-1.6,-0.2)
+  | intersect(box(10,18,0.6,at=(4,0,63.33))) | rot(0,0,-28) | move(7.1,16.2,0)
+rt_frame_slat_3 = front([(0.6,61.7),(2.7628,61.7),(3.9,63.5682),(3.9,65.2023),(2.4974,67.1),(0.6,67.1)],-1.6,-0.2)
+  | intersect(box(10,18,0.6,at=(4,0,64.41))) | rot(0,0,-28) | move(7.1,16.2,0)
+rt_frame_slat_4 = front([(0.6,61.7),(2.7628,61.7),(3.9,63.5682),(3.9,65.2023),(2.4974,67.1),(0.6,67.1)],-1.6,-0.2)
+  | intersect(box(10,18,0.6,at=(4,0,65.49))) | rot(0,0,-28) | move(7.1,16.2,0)
+rt_frame_slat_5 = front([(0.6,61.7),(2.7628,61.7),(3.9,63.5682),(3.9,65.2023),(2.4974,67.1),(0.6,67.1)],-1.6,-0.2)
+  | intersect(box(10,18,0.6,at=(4,0,66.57))) | rot(0,0,-28) | move(7.1,16.2,0)
+# Laser housing on the left, with an empty round seat.
+lt_housing = front([(-2.7,64.3),(-4,67.5),(-10.2,67.5),(-11.7,65),(-10.4,60.9),(-4,60.9)],-2,30)
+  | intersect(extrude2d([(-2.7,3),(-2.7,17.1),(-3.3,17.7),(-7.9,17.7),(-11.7,11.3),(-11.7,3)],50,80))
+  | bevel(sharp,0.2)
+lt_housing_face = front([(-3.4524,64.2922),(-4.4712,66.8),(-9.8037,66.8),(-10.9373,64.9106),(-9.8876,61.6),
+  (-4.4818,61.6)],-2,30) | intersect(extrude2d([(-2.1,2.4),(-2.1,17.3485),(-3.0515,18.3),(-8.2415,18.3),
+  (-12.3,11.4647),(-12.3,2.4)],50,80)) | intersect(box(20,20.6,30,at=(-10,19.7,65))) | bevel(sharp,0.25)
+lt_housing_collar = cyl(2.35,1.4,segs=36,axis=y,at=(-5.4,18.1,64.5)) | bevel(sharp,0.25)
+# Dark floor of the seat.
+lt_frame_housing = cyl(1.45,0.3,segs=32,axis=y,at=(-5.4,18.75,64.5))
+lt_housing_ring = cyl(1.95,2.6,segs=32,axis=y,at=(-5.4,18.3,64.5)) | bevel(sharp,0.3)
+  | cut(cyl(1.3,1.6,segs=32,axis=y,at=(-5.4,19.4,64.5)))
+# Box behind the housing.
+lt_side_box = half(0,95.1022,270,-11.8,0,61.8) | intersect(half(0,90,90,-8.8,0,61.8))
+  | intersect(half(0,96.1155,0,0,-1,61.8)) | intersect(half(0,96.1155,180,0,7,61.8))
+  | intersect(half(0,180,-90,-10.425,3,61.8)) | intersect(half(0,0,90,-10.425,3,67.4))
+  | intersect(half(0,97.9076,225,-10.4,7,61.8)) | intersect(half(0,97.9076,-45,-10.8,-1,61.8)) | bevel(sharp,0.35)
+# The groove across the block follows its surface. A long strip runs down its outer side.
+rt_pad = side([(-12.6,82.5),(-12.6,77),(-10.3,69),(-9.6,68.2),(-3,68.2),(13.8,68.3),(15.5,69.1),(15.5,74.7),
+  (16.6,75.3),(16.6,78.6),(7,84.9),(-5.6,86)],9.9,16.7) | intersect(pad(0)) | bevel(sharp,0.45)
+  | cut(half(0,95.9374,270,10.372,0,60) | intersect(half(0,84.2894,90,15.3,0,60))
+  | intersect(half(0,90,0,0,-30,60)) | intersect(half(0,90,180,0,-5,60))
+  | intersect(half(0,180,-90,11.714,-17.5,60)) | intersect(half(0,0,90,11.714,-17.5,82))
+  | intersect(half(0,15.6422,90,9,0,78.7))) | cut(front([(16.05,74.95),(20,74.95),(20,60),(15.3,60)],-8.9,40))
+  | cut(box(0.4,15.05,9.2,at=(10.95,22.475,70.6))) | cut(box(20,0.55,8) | rot(-33,0,0) | move(13,6.05,81.85)
+  | cut(side([(-12.1,82.191),(-12.1,77.0704),(-9.8503,69.2453),(-9.3731,68.7),(-3.0015,68.7),(13.6868,68.7993),
+  (15,69.4173),(15,74.9968),(16.1,75.5968),(16.1,78.3301),(6.831,84.4129),(-5.5027,85.4896)],10.4,16.2)
+  | intersect(pad(-0.5))))
+lt_pad = rt_pad | scale(-1,1,1)
+# Shoulder joints.
+rt_frame_socket = cyl(4.4,4,segs=32,axis=x,at=(17.4,0,79.6))
+lt_frame_socket = rt_frame_socket | scale(-1,1,1)
