@@ -256,6 +256,24 @@ test('missing metadata cannot silently turn the detail scripts into a whole body
   assert.throws(() => build(), /adaptation.json/);
 });
 
+test('keeps the Awesome casting credit separate from its new arms', () => {
+  const dir = join(BODIES, 'awesome');
+  const { adaptation, inputs, parts } = readBody(dir, 'awesome');
+  assert.equal(adaptation.listing, 'https://makerworld.com/en/models/1917958');
+  assert.equal(adaptation.author, 'BroncoEndoSteed');
+  assert.match(adaptation.note, /CC BY-NC with no version specified/);
+  assert.match(adaptation.note, /Thunderhead_Studio, are excluded/);
+  assert.equal(adaptation.license, 'https://creativecommons.org/licenses/by-nc-sa/4.0/');
+  assert.deepEqual(Object.keys(inputs), ['casting']);
+  assert.deepEqual(parts.filter(([name]) => name.includes('-source-')).map(([name]) => name), [
+    'ct-source-radiator', 'ct-source-turntable', 'll-source-calf', 'll-source-sole',
+    'rl-source-calf', 'rl-source-sole',
+  ]);
+  const arms = parts.filter(([name]) => /^[lr]a-/.test(name));
+  assert.equal(arms.length, 131);
+  assert.equal(arms.reduce((total, [, count]) => total + count, 0), 12076);
+});
+
 test('every committed body has the STL that its parts.json describes', () => {
   const mechs = readdirSync(BODIES, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => name);
   assert.ok(mechs.length > 0);

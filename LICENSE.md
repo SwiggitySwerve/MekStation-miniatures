@@ -14,6 +14,8 @@ Adapted bodies retain their source terms and credits. The linked source records 
 
 - **Cicada CDA-2A** uses [Cicada 3M for Battletech by JediMaveriC](https://makerworld.com/en/models/2116719). The listing credits olve3dtlac with the original design and reports written permission for JediMaveriC’s adaptation. It lists BY-NC-SA without a version. MekStation joined the hull, removed print connectors and weapons, reposed the legs and rebuilt details including the shields, windows and laser seats. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) applies to MekStation’s changes. See the [source record](bodies/cicada/adaptation.json).
 
+- **Awesome AWS-8Q** uses portions of the [Awesome AWS-9Q by BroncoEndoSteed](https://makerworld.com/en/models/1917958). The source is credited under CC BY-NC with no version specified. MekStation retained and reshaped the calf, sole, waist ring and rear hatch. Both original arms, credited to Thunderhead_Studio, are excluded. MekStation built new arms, head, hull, hips and guards, changed the stance, removed the weapons and simplified the body for tabletop use. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) applies to MekStation’s changes. See the [source record](bodies/awesome/adaptation.json).
+
 A creator's license does not determine rights to an underlying design.
 
 ## Changes made

@@ -123,12 +123,15 @@ MekStation keeps an exact copy of `parts.json` and paints the body by part name.
 
 An adapted body also has `adaptation.json` and `assemble.py`. The JSON records the author, source link, licence, changes and SHA-256 of each required input. `parts.json` carries the same information to MekStation. The assembly script combines the verified print geometry with the new Sculta parts. The original print files stay on your machine.
 
+For the [Awesome](bodies/awesome/), use the single body STL from [BroncoEndoSteed’s Awesome AWS-9Q](https://makerworld.com/en/models/1917958). The builder checks the casting against the [source record](bodies/awesome/adaptation.json). It discards the original arms before cutting the retained pieces. Both replacement arms come from [the arm scene](bodies/awesome/5-arms.sculta). The base is unused.
+
 For the [Cicada](bodies/cicada/), use the five model STLs in the walking version of [JediMaveriC’s Cicada 3M for Battletech](https://makerworld.com/en/models/2116719). The base and connectors are unused. Put the extracted files together in a local folder. Their names can differ. The builder selects them by content and stops if any required hash is missing.
 
 The verified build used Python 3.11.15 with NumPy 1.26.4, SciPy 1.17.1, trimesh 5.2.6 and fast-simplification 0.2.0. Use the Sculta version and binary hash in [parts.json](bodies/cicada/parts.json).
 
 ```sh
 node tools/build-body.mjs cicada --sculta <program> --source <local-print-folder> --python <python-executable> --check
+node tools/build-body.mjs awesome --sculta <program> --source <local-print-folder> --python <python-executable> --check
 ```
 
 Leave out `--check` to write a new STL and part list after editing the recipe. Keep the [credits and licence](LICENSE.md#body-sources) with the result.
