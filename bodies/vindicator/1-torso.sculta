@@ -1,0 +1,188 @@
+# Chest, launcher bay with its open door, belly, flanks and collar.
+# Units: the body is about 100 high. +X is the unit's right, +Y its front, z 0 the ground.
+# A hull is a set of planes: half() is everything behind one plane, moved out by e.
+def half(e,tilt,turn,x,y,z)=box(120,120,120,at=(0,0,e-60)) | rot(tilt,0,0) | rot(0,0,turn) | move(x,y,z)
+# front(..) and side(..) turn an outline into a prism toward the front and toward the right.
+def front(p,y0,y1)=extrude2d(p,-y1,-y0) | rot(90,0,0)
+def side(p,x0,x1)=extrude2d(p,x0,x1) | rot(90,0,0) | rot(0,0,90)
+# The middle of the chest folds back at its lower edge.
+def breast(e)=half(e,87.0793,180,0,9.2,79.2) | intersect(half(e,84.0733,158.3868,5.1,9.2,79.2))
+  | intersect(half(e,42.6758,165.2343,5.1,9.1665,79.5)) | intersect(half(e,83.8116,203.791,-6.1,9.2,79.2))
+  | intersect(half(e,42.5515,196.2986,-6.1,9.1645,79.5)) | intersect(half(e,112.511,217.3698,-15,5.3,71.8))
+  | intersect(half(e,90,87.2592,15,5.3,79)) | intersect(half(e,90,-87.2592,-15,5.3,79))
+  | intersect(half(e,5.3061,116.3299,15,3.9,82)) | intersect(half(e,5.3061,243.6701,-15,3.9,82))
+  | intersect(half(e,116.2227,-88.172,-15,5.3,71.8)) | intersect(half(e,41.4237,180,0,9.2,79.2))
+  | intersect(half(e,7.8981,180,0,5.8,82.2)) | intersect(half(e,90,0,0,-12,72))
+  | intersect(half(e,106.2602,0,0,-12,72)) | intersect(half(e,180,-90,0,-2.5,66.4))
+  | intersect(half(e,124.8245,180,0,9.7,69.9))
+# The whole chest.
+def chest(e)=half(e,87.0793,180,0,9.2,79.2) | intersect(half(e,84.0733,158.3868,5.1,9.2,79.2))
+  | intersect(half(e,42.6758,165.2343,5.1,9.1665,79.5)) | intersect(half(e,113.6959,145.9765,15,5.3,71.8))
+  | intersect(half(e,83.8116,203.791,-6.1,9.2,79.2)) | intersect(half(e,42.5515,196.2986,-6.1,9.1645,79.5))
+  | intersect(half(e,112.511,217.3698,-15,5.3,71.8)) | intersect(half(e,90,87.2592,15,5.3,79))
+  | intersect(half(e,90,-87.2592,-15,5.3,79)) | intersect(half(e,5.3061,116.3299,15,3.9,82))
+  | intersect(half(e,5.3061,243.6701,-15,3.9,82)) | intersect(half(e,116.2227,88.172,15,5.3,71.8))
+  | intersect(half(e,116.2227,-88.172,-15,5.3,71.8)) | intersect(half(e,41.4237,180,0,9.2,79.2))
+  | intersect(half(e,7.8981,180,0,5.8,82.2)) | intersect(half(e,90,0,0,-12,72))
+  | intersect(half(e,106.2602,0,0,-12,72)) | intersect(half(e,180,-90,0,-2.5,66.4))
+def hinge(e)=half(e,90,-90,-1.7,0,-0.85) | intersect(half(e,90,90,1.7,0,-0.85))
+  | intersect(half(e,90,0,0,-1.1,-0.85)) | intersect(half(e,90,180,0,1.1,-0.85))
+  | intersect(half(e,180,-90,0,0,-0.85)) | intersect(half(e,0,90,0,0,0.85))
+  | intersect(half(e,90,135,1.3,1.1,-0.85)) | intersect(half(e,90,225,-1.3,1.1,-0.85))
+  | intersect(half(e,90,45,1.3,-1.1,-0.85)) | intersect(half(e,90,-45,-1.3,-1.1,-0.85))
+# Slanted vent under each side of the chest.
+def vent(e)=half(e,107.5198,143.9335,15,5.6,71.6) | intersect(half(e,18.189,-90,15,-2.5,71.6))
+  | intersect(half(e,109.5731,90,14.7,-2.5,71.8)) | intersect(half(e,152.8189,90,13.1,-2.5,67.3))
+  | intersect(half(e,96.1466,270,8.3,-2.5,69.5)) | intersect(half(e,90,0,0,0.5,60))
+def belly(e)=half(e,96.0542,180,0,8.1,67.6) | intersect(half(e,132.1376,180,0,7.4,61))
+  | intersect(half(e,180,-90,0,-2.5,58.9)) | intersect(half(e,0,90,0,-2.5,69)) | intersect(half(e,90,0,0,-8.5,62))
+  | intersect(half(e,98.2537,113.6294,5.8,7.9,66.4)) | intersect(half(e,98.2537,246.3706,-5.8,7.9,66.4))
+  | intersect(half(e,97.3136,98.9686,7.2,4.7,66.4)) | intersect(half(e,97.3136,261.0314,-7.2,4.7,66.4))
+  | intersect(half(e,130.1009,90,6,-2.5,60.8)) | intersect(half(e,130.1009,-90,-6,-2.5,60.8))
+# Lies on the left front face of the chest.
+def on_left_slope(m)=m | rot(83.8116,0,0) | rot(0,0,203.791) | move(-6.1,9.2,79.2)
+def door(m)=m | rot(0,0,100) | move(-16.8,6.9,75.5)
+# Hull of the chest in three parts: the middle and both sides.
+ct_core = half(0,87.0793,180,0,9.2,79.2) | intersect(half(0,84.0733,158.3868,5.1,9.2,79.2))
+  | intersect(half(0,42.6758,165.2343,5.1,9.1665,79.5)) | intersect(half(0,113.6959,145.9765,15,5.3,71.8))
+  | intersect(half(0,83.8116,203.791,-6.1,9.2,79.2)) | intersect(half(0,42.5515,196.2986,-6.1,9.1645,79.5))
+  | intersect(half(0,112.511,217.3698,-15,5.3,71.8)) | intersect(half(0,90,87.2592,15,5.3,79))
+  | intersect(half(0,90,-87.2592,-15,5.3,79)) | intersect(half(0,5.3061,116.3299,15,3.9,82))
+  | intersect(half(0,5.3061,243.6701,-15,3.9,82)) | intersect(half(0,116.2227,88.172,15,5.3,71.8))
+  | intersect(half(0,116.2227,-88.172,-15,5.3,71.8)) | intersect(half(0,41.4237,180,0,9.2,79.2))
+  | intersect(half(0,7.8981,180,0,5.8,82.2)) | intersect(half(0,90,0,0,-12,72))
+  | intersect(half(0,106.2602,0,0,-12,72)) | intersect(half(0,180,-90,0,-2.5,67.4))
+  | intersect(front([(-5.65,81.2),(-7.6,68.4),(-7.6,50),(6.6,50),(6.6,68.4),(4.65,81.2),(4.65,99),
+  (-5.65,99)],-32.5,27.5)) | bevel(sharp,0.2)
+rt_chest = half(0,87.0793,180,0,9.2,79.2) | intersect(half(0,84.0733,158.3868,5.1,9.2,79.2))
+  | intersect(half(0,42.6758,165.2343,5.1,9.1665,79.5)) | intersect(half(0,113.6959,145.9765,15,5.3,71.8))
+  | intersect(half(0,83.8116,203.791,-6.1,9.2,79.2)) | intersect(half(0,42.5515,196.2986,-6.1,9.1645,79.5))
+  | intersect(half(0,112.511,217.3698,-15,5.3,71.8)) | intersect(half(0,90,87.2592,15,5.3,79))
+  | intersect(half(0,90,-87.2592,-15,5.3,79)) | intersect(half(0,5.3061,116.3299,15,3.9,82))
+  | intersect(half(0,5.3061,243.6701,-15,3.9,82)) | intersect(half(0,116.2227,88.172,15,5.3,71.8))
+  | intersect(half(0,116.2227,-88.172,-15,5.3,71.8)) | intersect(half(0,90,0,0,-12,72))
+  | intersect(half(0,106.2602,0,0,-12,72)) | intersect(half(0,180,-90,0,-2.5,66.4))
+  | cut(front([(-5.95,81.2),(-7.9,68.4),(-7.9,50),(6.9,50),(6.9,68.4),(4.95,81.2),(4.95,99),
+  (-5.95,99)],-32.5,27.5)) | intersect(box(40,60,49,at=(20,-2.5,74.5))) | bevel(sharp,0.25)
+lt_chest = half(0,87.0793,180,0,9.2,79.2) | intersect(half(0,83.8116,156.209,6.1,9.2,79.2))
+  | intersect(half(0,83.8116,203.791,-6.1,9.2,79.2)) | intersect(half(0,42.5515,163.7014,6.1,9.1645,79.5))
+  | intersect(half(0,42.5515,196.2986,-6.1,9.1645,79.5)) | intersect(half(0,112.511,142.6302,15,5.3,71.8))
+  | intersect(half(0,112.511,217.3698,-15,5.3,71.8)) | intersect(half(0,90,87.2592,15,5.3,79))
+  | intersect(half(0,90,-87.2592,-15,5.3,79)) | intersect(half(0,5.3061,116.3299,15,3.9,82))
+  | intersect(half(0,5.3061,243.6701,-15,3.9,82)) | intersect(half(0,116.2227,88.172,15,5.3,71.8))
+  | intersect(half(0,116.2227,-88.172,-15,5.3,71.8)) | intersect(half(0,90,0,0,-12,72))
+  | intersect(half(0,106.2602,0,0,-12,72)) | intersect(half(0,180,-90,0,-2.5,66.4))
+  | cut(front([(-5.95,81.2),(-7.9,68.4),(-7.9,50),(7.9,50),(7.9,68.4),(5.95,81.2),(5.95,99),
+  (-5.95,99)],-32.5,27.5)) | intersect(box(40,60,49,at=(20,-2.5,74.5))) | bevel(sharp,0.25) | scale(-1,1,1)
+# Middle of the chest: two plates with one seam, their upper edges, and a tall hatch beside the seam.
+ct_plate_r = breast(0.8) | intersect(front([(0.55,79.2),(4.6,79.2),(6.25,70.9),(4.5,67.5),(0.55,67.5)],1.5,27.5))
+  | bevel(sharp,0.3)
+ct_top_r = chest(0.65) | intersect(front([(0.55,82.1),(4.3,82.1),(4.75,79.3),(0.55,79.3)],1.5,27.5))
+  | bevel(sharp,0.22)
+ct_plate_l = breast(0.8) | intersect(front([(0.15,79.2),(-5.6,79.2),(-7.25,70.9),(-5.5,67.5),
+  (0.15,67.5)],1.5,27.5)) | bevel(sharp,0.3)
+ct_top_l = chest(0.65) | intersect(front([(0.15,82.1),(-5.3,82.1),(-5.75,79.3),(0.15,79.3)],1.5,27.5))
+  | bevel(sharp,0.22)
+ct_hatch = breast(1.3) | intersect(front([(1.1,75.9),(3.4,75.9),(4.3,74.8),(4.6,70.2),(4.1,68.9),
+  (1.1,68.9)],1.5,27.5)) | bevel(sharp,0.25)
+# Right side: one large plain plate and a small clip on its upper edge.
+rt_panel = chest(0.7) | intersect(front([(5.75,78.8),(7.1,69.71),(14.25,72.5),(14.4,79.7),(13.7,80.2)],2.5,27.5))
+  | bevel(sharp,0.35)
+rt_panel_clip = chest(1) | intersect(front([(9.9,80),(11.5,80),(11.5,78.8),(9.9,78.8)],2.5,27.5)) | bevel(sharp,0.18)
+# Left side: the frame of the launcher bay, eight-sided and deep, with hinges on both sides.
+lt_hatch = on_left_slope(extrude2d([(2.7585,0.5532),(1.0451,-1.0059),(1.8129,-7.8457),(3.5089,-8.9522),
+  (7.2533,-8.3486),(8.6365,-6.8399),(8.9472,-0.3018),(7.9165,1.0059)],-1,1.15) | bevel(top_rim,0.3)
+  | cut(extrude2d([(3.0761,-0.1718),(1.8331,-1.3028),(2.5188,-7.4107),(3.6758,-8.1656),(6.8766,-7.6497),
+  (7.9002,-6.5331),(8.1847,-0.546),(7.5783,0.2233)],0.05,3.15)))
+lt_hinge_0 = on_left_slope(extrude2d([(0.6858,-2.8164),(2.3251,-2.8164),(2.2185,-1.6094),
+  (0.5792,-1.6094)],-0.6,1.5) | bevel(top_rim,0.2))
+lt_hinge_out_0 = hinge(0) | bevel(sharp,0.2) | rot(0,0,35) | move(-14.7,7.4,77.1)
+lt_hinge_1 = on_left_slope(extrude2d([(0.4898,-6.9404),(2.1291,-6.9404),(2.0225,-5.7334),
+  (0.3832,-5.7334)],-0.6,1.5) | bevel(top_rim,0.2))
+lt_hinge_out_1 = hinge(0) | bevel(sharp,0.2) | rot(0,0,35) | move(-14.7,7.4,73)
+# The open door of the bay stands almost straight ahead beside it.
+lt_door = door(front([(-4.5,-3.5),(-2.8,-5.2),(2.8,-5.2),(4.5,-3.5),(4.5,3.5),(2.8,5.2),(-2.8,5.2),
+  (-4.5,3.5)],-1.6,0.55) | bevel(sharp,0.28))
+lt_door_step = door(front([(-3.55,-3.13),(-2.43,-4.25),(2.43,-4.25),(3.55,-3.13),(3.55,3.13),(2.43,4.25),
+  (-2.43,4.25),(-3.55,3.13)],0.3,1.6) | bevel(sharp,0.28))
+lt_door_pad = door(front([(-2.4,-2.24),(-1.54,-3.1),(1.54,-3.1),(2.4,-2.24),(2.4,2.24),(1.54,3.1),(-1.54,3.1),
+  (-2.4,2.24)],1,1.9) | bevel(sharp,0.12))
+# Four slots in each vent.
+rt_vent = vent(0) | bevel(sharp,0.3) | cut(front([(9.35,68.75),(13.2,70.0205),(13.2,69.4705),
+  (9.35,68.2)],-2.5,27.5) | cut(vent(-1.1)))
+  | cut(front([(9.45,67.633),(12.78,68.7319),(12.78,68.1819),(9.45,67.083)],-2.5,27.5) | cut(vent(-1.1)))
+  | cut(front([(9.55,66.516),(12.36,67.4433),(12.36,66.8933),(9.55,65.966)],-2.5,27.5) | cut(vent(-1.1)))
+lt_vent = rt_vent | scale(-1,1,1)
+# Belly: a tapered block with two plates and a raised hatch.
+ct_belly = belly(0) | bevel(sharp,0.35)
+ct_belly_r = belly(0.55) | intersect(front([(0.55,66.6),(2.4,66.6),(2.9,66.1),(5.3,66.1),(4.9,61.1),(3.6,59.5),
+  (0.55,59.5)],1.5,27.5)) | bevel(sharp,0.25)
+ct_belly_l = belly(0.55) | intersect(front([(0.15,66.6),(-2.4,66.6),(-2.9,66.1),(-5.3,66.1),(-4.9,61.1),(-3.6,59.5),
+  (0.15,59.5)],1.5,27.5)) | bevel(sharp,0.25)
+ct_belly_hatch = belly(1.05) | intersect(front([(-1.9,64.4),(-4.1,64.4),(-4.1,61.7),(-1.9,61.7)],1.5,27.5))
+  | bevel(sharp,0.22)
+# Flanks with a square plate and small boxes at the lower corner.
+rt_flank = half(0,90,-90,4,-2.5,60.4) | intersect(half(0,112.3801,90,9.4,-2.5,60.4))
+  | intersect(half(0,98.3659,0,0,-7.5,60.4)) | intersect(half(0,104.3003,180,0,3.3,60.4))
+  | intersect(half(0,180,-90,7.75,-1.825,60.4)) | intersect(half(0,0,90,7.75,-1.825,70.6))
+  | intersect(half(0,115.2394,135,4.4,3.3,60.4)) | intersect(half(0,111.5614,45,7,-7.5,60.4)) | bevel(sharp,0.35)
+lt_flank = rt_flank | scale(-1,1,1)
+rt_flank_square = extrude2d([(-4.4312,5.196),(-7.6839,2.8744),(-5.2326,0.3317),(-1.9799,2.6533)],-0.6,0.6)
+  | bevel(top_rim,0.22) | rot(115.2394,0,0) | rot(0,0,135) | move(4.4,3.3,60.4)
+lt_flank_square = rt_flank_square | scale(-1,1,1)
+rt_waist_box = half(0,83.4181,-90,10.2,-2.5,61.4) | intersect(half(0,105.0685,90,12.6,-2.5,61.4))
+  | intersect(half(0,94.3987,0,0,-4.3,61.4)) | intersect(half(0,100.8855,180,0,0.1,61.4))
+  | intersect(half(0,180,-90,11.9,-1.95,61.4)) | intersect(half(0,0,90,11.9,-1.95,66.6))
+  | intersect(half(0,108.0745,135,11.7,0.1,61.4)) | intersect(half(0,103.7537,45,11.7,-4.3,61.4)) | bevel(sharp,0.35)
+lt_waist_box = rt_waist_box | scale(-1,1,1)
+rt_waist_plate = half(0,81.3844,-90,11.2,-2.5,62.4) | intersect(half(0,101.9761,90,12.3,-2.5,62.4))
+  | intersect(half(0,90,0,0,-1.5,62.4)) | intersect(half(0,103.627,180,0,0.8,62.4))
+  | intersect(half(0,180,-90,12.05,-0.15,62.4)) | intersect(half(0,0,90,12.05,-0.15,65.7)) | bevel(sharp,0.2)
+lt_waist_plate = rt_waist_plate | scale(-1,1,1)
+# Plates on the sides of the chest.
+rt_chest_side = chest(0.5) | intersect(side([(-7.1,80.9),(1.7,80.3),(3.4,79.1),(3.4,73.4),(-7.1,73.4)],8,30))
+  | bevel(sharp,0.3) | cut(box(21,0.4,30,at=(19.5,-4.2,75)) | cut(chest(0.1)))
+lt_chest_side = rt_chest_side | scale(-1,1,1)
+# Waist: a round dark joint with two lugs in front.
+ct_frame_waist_side = box(5.4,4.6,4.4,at=(-5.7,-5.4,57.6))
+ct_frame_waist = cyl(5.4,4,segs=32,at=(0,-2,57.6))
+ct_waist_lug_r = half(0,94.3987,270,3.4,-2.5,56.7) | intersect(half(0,94.3987,90,5.8,-2.5,56.7))
+  | intersect(half(0,90,0,0,-0.5,56.7)) | intersect(half(0,100.8855,180,0,3.9,56.7))
+  | intersect(half(0,180,-90,4.6,1.825,56.7)) | intersect(half(0,0,90,4.6,1.825,59.3))
+  | intersect(half(0,100.7787,135,5.4,3.9,56.7)) | intersect(half(0,100.7787,225,3.8,3.9,56.7))
+  | intersect(half(0,93.1134,45,5.4,-0.5,56.7)) | intersect(half(0,93.1134,-45,3.8,-0.5,56.7)) | bevel(sharp,0.25)
+ct_waist_lug_l = half(0,94.3987,270,-5.8,-2.5,56.7) | intersect(half(0,94.3987,90,-3.4,-2.5,56.7))
+  | intersect(half(0,90,0,0,-0.5,56.7)) | intersect(half(0,100.8855,180,0,3.9,56.7))
+  | intersect(half(0,180,-90,-4.6,1.825,56.7)) | intersect(half(0,0,90,-4.6,1.825,59.3))
+  | intersect(half(0,100.7787,135,-3.8,3.9,56.7)) | intersect(half(0,100.7787,225,-5.4,3.9,56.7))
+  | intersect(half(0,93.1134,45,-3.8,-0.5,56.7)) | intersect(half(0,93.1134,-45,-5.4,-0.5,56.7)) | bevel(sharp,0.25)
+# Blocks between neck and shoulders.
+rt_rail = half(0,86.1215,-90,9.6,-2.5,79) | intersect(half(0,86.1215,90,14,-2.5,79))
+  | intersect(half(0,85.156,0,0,-11,79)) | intersect(half(0,80.3803,180,0,-1,79))
+  | intersect(half(0,180,-90,11.8,-6.125,79)) | intersect(half(0,0,90,11.8,-6.125,84.9))
+  | intersect(half(0,80.4752,135,13.2,-1,79)) | intersect(half(0,80.4752,225,10.4,-1,79))
+  | intersect(half(0,83.8437,45,13.2,-11,79)) | intersect(half(0,83.8437,-45,10.4,-11,79)) | bevel(sharp,0.35)
+  | cut(box(1.8,3.2,5.6,at=(11.8,-7.3,87.2)))
+lt_rail = rt_rail | scale(-1,1,1)
+# Collar: a dark ground, a lip under the chin, a sloped plate on each side.
+ct_frame_collar = half(0,85.486,-90,-8.6,-2.5,79) | intersect(half(0,85.486,90,8.6,-2.5,79))
+  | intersect(half(0,90,0,0,-9.5,79)) | intersect(half(0,82.5041,180,0,2.5,79))
+  | intersect(half(0,180,-90,0,-3.75,79)) | intersect(half(0,0,90,0,-3.75,86.6))
+  | intersect(half(0,81.5329,135,6.2,2.5,79)) | intersect(half(0,81.5329,225,-6.2,2.5,79))
+  | intersect(half(0,86.8048,45,6.2,-9.5,79)) | intersect(half(0,86.8048,-45,-6.2,-9.5,79))
+  | add(half(0,90,-90,-6,-2.5,79) | intersect(half(0,90,90,6,-2.5,79)) | intersect(half(0,88.6196,0,0,-14.1,79))
+  | intersect(half(0,90,180,0,-2.5,79)) | intersect(half(0,180,-90,0,-8.25,79))
+  | intersect(half(0,0,90,0,-8.25,87.3)) | intersect(half(0,90,135,4.4,-2.5,79))
+  | intersect(half(0,90,225,-4.4,-2.5,79)) | intersect(half(0,89.0238,45,4.4,-14.1,79))
+  | intersect(half(0,89.0238,-45,-4.4,-14.1,79)))
+ct_collar_lip = half(0,86.2483,-90,-6.7,-2.5,79.8) | intersect(half(0,86.2483,90,6.7,-2.5,79.8))
+  | intersect(half(0,90,0,0,-1.5,79.8)) | intersect(half(0,82.5284,180,0,7.5,79.8))
+  | intersect(half(0,180,-90,0,2.9,79.8)) | intersect(half(0,0,90,0,2.9,82.85))
+  | intersect(half(0,82.0808,135,5.1,7.5,79.8)) | intersect(half(0,82.0808,225,-5.1,7.5,79.8)) | bevel(sharp,0.25)
+rt_collar_side = half(0,9.4342,201.5519,6.2,6.5,82.9) | intersect(half(0,63.255,123.9935,6.4,6.7,82.7))
+  | intersect(half(0,90,-90,6,-2.5,82)) | intersect(half(0,90,90,10.5,-2.5,82)) | intersect(half(0,90,0,0,-4.5,82))
+  | intersect(half(0,73.3008,180,0,5.8,82)) | intersect(half(0,180,-90,0,-2.5,80.4)) | bevel(sharp,0.3)
+lt_collar_side = rt_collar_side | scale(-1,1,1)
+# Shoulder joints.
+rt_frame_socket = cyl(4.2,5,segs=32,axis=x,at=(14.4,-5.5,78.6))
+lt_frame_socket = rt_frame_socket | scale(-1,1,1)
