@@ -1,0 +1,16 @@
+{
+  "source": {
+    "listing": "https://makerworld.com/en/models/2116719",
+    "title": "Cicada 3M for Battletech",
+    "author": "JediMaveriC",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "note": "Original design by olve3dtlac, adapted with permission according to JediMaveriC. The listing says BY-NC-SA without specifying a version. The 4.0 link covers MekStation's changes. MekStation adapted the walking print for the CDA-2A. Joined the hull halves, removed the print connectors and original weapons, reworked the walking stance and shield arms, and added armor, window panes, vents, toes and three laser seats. Simplified and scaled for tabletop display."
+  },
+  "inputs": {
+    "legs": "848e825993fdfbd41c4a3563827c4a5d727e57d3e6fe19b814ca777cad19896b",
+    "right-shield": "de00bb0a96e22894afb4edccaf4ac6b2e81e36fa9373e19ed922cacb40f4aeb8",
+    "left-shield": "c7a46102730771bace433b2fe4043845ffc88794a278914775b5fc70d6d55601",
+    "front": "04bf4a72c706ef355a3fe9f83bb201728e011443f984e371e06cff2adbb46e56",
+    "back": "fdfd2a026fe4192a084d8d6513068543452c1b0571d9f2847e763c15a21caa1b"
+  }
+}

@@ -1,0 +1,10 @@
+def front(p,a,b)=extrude2d(p,-b,-a) | rot(90,0,0)
+# The turntable overlaps the lower and upper waist halves.
+ct_hip_frame_socket = cyl(2.58,1.2,segs=28) | bevel(sharp,0.1) | move(0,0,23.83)
+ct_hip_bridge = front([(-3.3,21.51),(-2.88,19.45),(-1.83,19.45),(-1.4,19.98),(1.4,19.98),(1.83,19.45),(2.88,19.45),(3.3,21.51)],2.77,4.02) | bevel(sharp,0.13)
+ct_hip_frame_grille = box(4.34,0.67,1.41,at=(0,3.42,22.04)) | bevel(sharp,0.1)
+ct_hip_rim_teeth = union([box(0.21,0.58,1.53) | bevel(sharp,0.055) | rot(-18,0,0) | move(x,3.72,22.04) for x in [-1.88,-1.41,-0.94,-0.47,0,0.47,0.94,1.41,1.88]])
+ct_groin_frame_intake = front([(-1.36,19.85),(-0.91,17.65),(0.91,17.65),(1.36,19.85)],2.52,3.54) | bevel(sharp,0.09)
+ct_groin_vanes = union([box(0.22,0.52,1.86,at=(x,3.48,18.76)) | bevel(sharp,0.05) for x in [-0.58,0,0.58]])
+ct_hip_rear = front([(-2.25,21.31),(-1.81,18.66),(1.81,18.66),(2.25,21.31)],-3.95,-2.73) | bevel(sharp,0.13)
+ct_hip_rear_field = front([(-1.79,20.94),(-1.49,19.02),(1.49,19.02),(1.79,20.94)],-4.12,-3.33) | bevel(sharp,0.09)

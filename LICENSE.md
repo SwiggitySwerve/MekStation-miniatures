@@ -4,15 +4,21 @@
 
 The model files in this project's releases (binary glTF `.glb` files and `.webp` previews) are not covered by the GPL or any other licence that applies to MekStation. The GPL and MekStation's other terms do not apply to them.
 
-Each model keeps the licence of its source. The licence for every source is listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models.
+Each model keeps the licence of its source. The source licences for the released packs are listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models.
 
-The files in `bodies/` are MekStation's own designs. They are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), not under the GPL. Credit them as "MekStation", with a link to this repository.
+### Body sources
+
+MekStation’s original bodies in `bodies/` are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit them as “MekStation” with a link to this repository.
+
+Adapted bodies retain their source terms and credits. The linked source records describe the changes and identify the required inputs. The original downloads are not distributed here.
+
+- **Cicada CDA-2A** uses [Cicada 3M for Battletech by JediMaveriC](https://makerworld.com/en/models/2116719). The listing credits olve3dtlac with the original design and reports written permission for JediMaveriC’s adaptation. It lists BY-NC-SA without a version. MekStation joined the hull, removed print connectors and weapons, reposed the legs and rebuilt details including the shields, windows and laser seats. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) applies to MekStation’s changes. See the [source record](bodies/cicada/adaptation.json).
 
 A creator's license does not determine rights to an underlying design.
 
 ## Changes made
 
-Every model is an adaptation. The changes are stated in the manifest as follows:
+The manifests for pack-1 and pack-2 describe the changes to their models.
 
 > MekStation adaptation. Print bases removed where present. Reoriented, scaled, simplified, split for posing, shaded, painted and converted to binary glTF with a rendered preview. Each adaptation retains the source terms.
 

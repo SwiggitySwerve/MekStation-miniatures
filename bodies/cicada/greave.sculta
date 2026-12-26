@@ -1,0 +1,10 @@
+# One shin in the ankle frame. +Z points up the shin to the second pivot.
+def side(p,a,b)=extrude2d(p,a,b) | rot(90,0,0) | rot(0,0,90)
+_casing = side([(0.86,0.24),(2.72,0.55),(3.01,2.32),(2.95,3.48),(2.62,4.98),(2.07,6.43),(1.53,6.99),(0.91,6.51)],-1.045,1.045) | bevel(sharp,0.115)
+_slots = [box(1.22,1.05,0.205,at=(0,2.99,h)) for h in [1.1,1.52,1.94]]
+_fold = box(2.65,1.04,0.145,at=(0,3.19,2.43))
+_open = box(1.28,1.86,1.44,at=(0,2.12,0.37)) | bevel(sharp,0.12)
+rl_shin = _casing | cut(_slots) | cut(_fold) | cut(_open)
+rl_frame_gills = box(1.44,0.58,1.28,at=(0,2.34,1.53))
+rl_frame_throat = box(1.42,0.94,0.98,at=(0,1.77,0.52)) | bevel(sharp,0.1)
+rl_kneecap = box(1.15,0.53,0.87) | bevel(sharp,0.105) | rot(20.78,0,0) | move(0,2.16,5.96)

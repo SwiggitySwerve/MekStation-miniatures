@@ -1,0 +1,8 @@
+# One articulated toe. Origin under hinge, Y points out along the toe.
+# The ankle shoe and metal connector reach behind the bearing.
+def side(p,a,b)=extrude2d(p,a,b) | rot(90,0,0) | rot(0,0,90)
+rl_frame_link = side([(-1.92,1.05),(-0.75,0.93),(0.27,1.09),(0.27,2.31),(-1.92,2.44)],-0.75,0.75) | bevel(sharp,0.08)
+rl_bearing = cyl(0.705,2.83,segs=24) | rot(0,90,0) | bevel(sharp,0.085) | move(0,0,1.71)
+# The cuff sweeps around the hinge pin and breaks before the metal toe.
+rl_sleeve = side([(-0.32,1.11),(1.72,0.39),(2.51,1.79),(0.58,2.91),(-0.32,2.57)],-1.166,1.166) | bevel(sharp,0.14)
+rl_rim = side([(1.46,1.06),(2.74,0),(3.59,0),(3.69,0.25),(2.28,1.72)],-0.889,0.889) | bevel(sharp,0.086)
