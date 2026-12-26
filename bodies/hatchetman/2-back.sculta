@@ -1,0 +1,87 @@
+# Backpack halves, vents and the exhaust between them.
+# +X is the unit's right, +Y forward and +Z up. The feet stand on z = 0.
+
+# Keep the side below a tilted plane through (x,y,z).
+def below(tilt,turn,x,y,z)=box(120,120,120,at=(0,0,-60)) | rot(tilt,0,0) | rot(0,0,turn) | move(x,y,z)
+
+ct_frame_back = below(96.3402,270,-6.6,0,64.4) | intersect(below(96.3402,90,6.6,0,64.4))
+  | intersect(below(90,0,0,-15,64.4)) | intersect(below(90,180,0,-9,64.4))
+  | intersect(below(180,-90,0,-12,64.4)) | intersect(below(0,90,0,-12,86)) | bevel(sharp,0.4)
+
+rt_pack = below(88.6678,-90,4.4,0,79.4) | intersect(below(86.0091,90,11,0,79.4))
+  | intersect(below(71.9657,0,0,-20.2,79.4)) | intersect(below(90,180,0,-8,79.4))
+  | intersect(below(180,-90,7.6,-13.4,79.4)) | intersect(below(0,90,7.6,-13.4,88)) | bevel(sharp,0.4)
+  | intersect(below(87.1757,135,10.2,-8,79.4)) | intersect(below(89.0579,225,5.2,-8,79.4))
+  | intersect(below(74.3815,45,9.4,-20.2,79.4)) | intersect(below(76.1437,-45,6,-20.2,79.4))
+  | intersect(below(59.0362,0,0,-18.6,88))
+
+lt_pack = rt_pack | scale(-1,1,1)
+
+rt_pack_plate = below(88.4089,-90,6,0,80.7) | intersect(below(86.8202,90,9.4,0,80.7))
+  | intersect(below(71.5651,0,0,-20.45,80.7)) | intersect(below(90,180,0,-15,80.7))
+  | intersect(below(180,-90,7.675,-17.425,80.7)) | intersect(below(0,90,7.675,-17.425,84.3)) | bevel(sharp,0.3)
+
+lt_pack_plate = rt_pack_plate | scale(-1,1,1)
+
+ct_rib_plate = below(90,-90,-4,0,81.2) | intersect(below(90,90,4,0,81.2))
+  | intersect(below(79.8753,0,0,-18,81.2)) | intersect(below(90,180,0,-9,81.2))
+  | intersect(below(180,-90,0,-13.25,81.2)) | intersect(below(0,90,0,-13.25,86.8)) | bevel(sharp,0.4)
+  | cut(extrude2d([(-2.95,1.1174),(-2.25,1.1174),(-2.25,4.2664),(-2.95,4.2664)],-0.8,3) | rot(79.8753,0,0)
+  | move(0,-18,81.2)) | cut(extrude2d([(-1.65,1.1174),(-0.95,1.1174),(-0.95,4.2664),(-1.65,4.2664)],-0.8,3)
+  | rot(79.8753,0,0) | move(0,-18,81.2))
+  | cut(extrude2d([(-0.35,1.1174),(0.35,1.1174),(0.35,4.2664),(-0.35,4.2664)],-0.8,3) | rot(79.8753,0,0)
+  | move(0,-18,81.2)) | cut(extrude2d([(0.95,1.1174),(1.65,1.1174),(1.65,4.2664),(0.95,4.2664)],-0.8,3)
+  | rot(79.8753,0,0) | move(0,-18,81.2))
+  | cut(extrude2d([(2.25,1.1174),(2.95,1.1174),(2.95,4.2664),(2.25,4.2664)],-0.8,3) | rot(79.8753,0,0)
+  | move(0,-18,81.2))
+
+ct_frame_rib_plate = extrude2d([(-2.93,1.1374),(-2.27,1.1374),(-2.27,4.2464),(-2.93,4.2464)],-1.3,-0.68)
+  | rot(79.8753,0,0) | move(0,-18,81.2)
+  | add(extrude2d([(-1.63,1.1374),(-0.97,1.1374),(-0.97,4.2464),(-1.63,4.2464)],-1.3,-0.68) | rot(79.8753,0,0)
+  | move(0,-18,81.2)) | add(extrude2d([(-0.33,1.1374),(0.33,1.1374),(0.33,4.2464),(-0.33,4.2464)],-1.3,-0.68)
+  | rot(79.8753,0,0) | move(0,-18,81.2))
+  | add(extrude2d([(0.97,1.1374),(1.63,1.1374),(1.63,4.2464),(0.97,4.2464)],-1.3,-0.68) | rot(79.8753,0,0)
+  | move(0,-18,81.2)) | add(extrude2d([(2.27,1.1374),(2.93,1.1374),(2.93,4.2464),(2.27,4.2464)],-1.3,-0.68)
+  | rot(79.8753,0,0) | move(0,-18,81.2))
+
+ct_bar = below(90,-90,-4.1,0,77.6) | intersect(below(90,90,4.1,0,77.6)) | intersect(below(90,0,0,-19.4,77.6))
+  | intersect(below(90,180,0,-9,77.6)) | intersect(below(180,-90,0,-14.2,77.6))
+  | intersect(below(0,90,0,-14.2,80.4)) | bevel(sharp,0.5) | intersect(below(90,45,3.2,-19.4,77.6))
+  | intersect(below(90,-45,-3.2,-19.4,77.6))
+
+lt_block_high = below(92.663,270,-10.2,0,74.6) | intersect(below(90,90,-5.2,0,74.6))
+  | intersect(below(95.3145,0,0,-19.6,74.6)) | intersect(below(90,180,0,-8,74.6))
+  | intersect(below(180,-90,-7.75,-13.9,74.6)) | intersect(below(0,90,-7.75,-13.9,78.9)) | bevel(sharp,0.5)
+  | intersect(below(93.7633,45,-6.2,-19.6,74.6)) | intersect(below(95.6349,-45,-9.2,-19.6,74.6))
+
+lt_block_low = below(93.0128,270,-9.9,0,68.4) | intersect(below(90,90,-5.2,0,68.4))
+  | intersect(below(107.5256,0,0,-17.6,68.4)) | intersect(below(90,180,0,-8,68.4))
+  | intersect(below(180,-90,-7.625,-13.25,68.4)) | intersect(below(0,90,-7.625,-13.25,74.1)) | bevel(sharp,0.5)
+  | intersect(below(102.5875,45,-6.2,-17.6,68.4)) | intersect(below(104.6017,-45,-8.9,-17.6,68.4))
+
+rt_block_low = below(90,-90,5,0,68.2) | intersect(below(95.5275,90,11.4,0,68.2))
+  | intersect(below(104.4703,0,0,-17.6,68.2)) | intersect(below(90,180,0,-8,68.2))
+  | intersect(below(180,-90,8.35,-13.2,68.2)) | intersect(below(0,90,8.35,-13.2,74.4)) | bevel(sharp,0.5)
+  | intersect(below(104.0852,45,10.4,-17.6,68.2)) | intersect(below(100.3415,-45,6,-17.6,68.2))
+
+rt_frame_tank_seat = below(90,-90,5.6,0,74) | intersect(below(90,90,11.6,0,74))
+  | intersect(below(90,0,0,-15.4,74)) | intersect(below(90,180,0,-8,74))
+  | intersect(below(180,-90,8.6,-11.7,74)) | intersect(below(0,90,8.6,-11.7,79.6)) | bevel(sharp,0.3)
+rt_tank = revolve([(0,13.4),(3.1,13.4),(4.15,14.6),(4.15,17),(3.5,18.3),(0,18.3)],segs=32) | rot(90,0,0)
+  | move(8.5,0,77) | cut(box(3.2,13.4,3.2,at=(5.6,-23.3,73.6)))
+rt_frame_tank_ring = revolve([(0,18),(2.9,18),(2.9,18.75),(0,18.75)],segs=24) | rot(90,0,0) | move(8.5,0,77)
+rt_tank_cap = revolve([(0,18.6),(3.3,18.6),(3.45,19.1),(3.2,20.2),(2.3,20.9),(0,20.9)],segs=32) | rot(90,0,0)
+  | move(8.5,0,77)
+
+ct_back_mid = below(88.977,-90,-2.6,0,71.2) | intersect(below(88.977,90,2.1,0,71.2))
+  | intersect(below(83.8845,0,0,-19.4,71.2)) | intersect(below(90,180,0,-9,71.2))
+  | intersect(below(180,-90,-0.25,-14.05,71.2)) | intersect(below(0,90,-0.25,-14.05,76.8)) | bevel(sharp,0.45)
+  | intersect(below(84.9488,45,1.5,-19.4,71.2)) | intersect(below(84.9488,-45,-2,-19.4,71.2))
+
+ct_nozzle_box = below(87.4739,-90,-3.4,0,64.6) | intersect(below(87.4739,90,3,0,64.6))
+  | intersect(below(75.1735,0,0,-23.4,64.6)) | intersect(below(90,180,0,-9,64.6))
+  | intersect(below(180,-90,-0.2,-15.75,64.6)) | intersect(below(0,90,-0.2,-15.75,71.4)) | bevel(sharp,0.35)
+  | intersect(below(77.6816,45,2.1,-23.4,64.6)) | intersect(below(77.6816,-45,-2.5,-23.4,64.6))
+ct_nozzle = cyl(1.75,3.4,segs=28,axis=y,at=(1,-24,68.8)) | bevel(sharp,.4)
+  | cut(cyl(1.25,2,segs=24,axis=y,at=(1,-26,68.8)))
+ct_frame_nozzle = cyl(1.3,.6,segs=24,axis=y,at=(1,-24.95,68.8))
