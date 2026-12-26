@@ -1,0 +1,64 @@
+# Back of the Griffin: the belt, the two packs and the five jump jets.
+# Units are hundredths of the height. +X is the right side of the unit, +Y its front, z = 0 the ground.
+# Everything above a slanted plane through (x,y,z), e higher.
+def above(e,tilt,turn,x,y,z)=box(120,120,50,at=(0,0,25+e)) | rot(0,tilt,0) | rot(0,0,turn) | move(x,y,z)
+def rear(pts)=extrude2d(pts,0,40) | rot(90,0,0)
+def flip(m)=m | scale(-1,1,1)
+def back_section(a,y,w)=[(a,y),(-a,y),(-w,y+0.9*(w-a)),(-w,1),(w,1),(w,y+0.9*(w-a))]
+# The back hull, the same shape as in 1-torso. Plates stand on it, recesses are sunk into them.
+def back_hull(e)=loft([(54,back_section(7.4+e*0.4,-7.4-e,9.4+e)),(62.4,back_section(9.8+e*0.4,-11.6-e,12.9+e)),(75.6,back_section(10.2+e*0.4,-11.6-e,13.3+e)),(81.2,back_section(9.2+e*0.4,-8.2-e,11.4+e))],t=0)
+def plate(pts,e)=back_hull(e) | intersect(rear(pts))
+def recess(pts,e)=back_hull(6) | cut(back_hull(e)) | intersect(rear(pts))
+def rect(x0,x1,z0,z1)=[(x0,z0),(x1,z0),(x1,z1),(x0,z1)]
+# Spine plate with a sunk panel above and a slot below, and a collar under the helmet.
+ct_spine = plate([(-3.3,69.4),(3.3,69.4),(3.3,81),(-3.3,81)],1.5) | bevel(sharp,0.35)
+  | cut(recess(rect(-2.5,2.5,76.6,80.2),0.7))
+  | cut(recess([(-0.28,68),(0.28,68),(0.28,71.6),(0.6,71.6),(0.6,73),(0.28,73),(0.28,75.6),(-0.28,75.6),(-0.28,73),(-0.6,73),(-0.6,71.6),(-0.28,71.6)],0.9))
+ct_collar = plate([(-3,80.2),(3,80.2),(3,81.2),(-3,81.2)],2.6) | bevel(sharp,0.4)
+# Belt: one broad ring at the foot of the back.
+_belt_ring = loft([(53.7,back_section(7,-7.4,8.6)),(54.6,back_section(7.8,-9.2,10)),(57.6,back_section(9.1,-11.8,11.9)),(62.4,back_section(9.9,-12.7,13.2)),(63.3,back_section(9.6,-12.2,12.8))],t=0)
+  | cut(box(60,60,60,at=(0,28,60)))
+ct_belt = _belt_ring | cut(rear(rect(-3.4,3.4,56.4,70)) | cut(_belt_ring | move(0,0.9,0))) | bevel(sharp,0.25)
+# The wings: one even rounded surface on each side, from the shoulder down into the belt.
+def wing_section(y,w)=[(3.6,y),(w-3.5,y),(w,y+3.5),(w,-2.7),(3.6,-2.7)]
+def above_deck(e)=above(e,17.4309,-52.7652,7.3,-3,81.8)
+_shoulder_step = above(0,56.6712,-9.4623,11,-3,80.8)
+_wing_hull = loft([(62.6,wing_section(-12.1,13.7)),(76.2,wing_section(-12.15,13.75)),(83,wing_section(-8.9,12.6))],t=0)
+_wing = _wing_hull | cut(above_deck(0)) | cut(_shoulder_step)
+rt_wing = _wing
+  | cut([box(5,40,0.35,at=(13.9,-22,69)) | add(box(5,12,0.35,at=(15,-8,69))),box(0.35,40,6,at=(11.75,-22,66))] | cut(_wing_hull | move(-0.3,0.3,0)))
+lt_wing = flip(rt_wing)
+# The packs: a raised column on each side with two panels and the upper jet in its opening.
+def pack_section(x,y)=[(3.6,y),(x-0.7,y),(x,y+1),(x,-2.7),(3.6,-2.7)]
+_pack_hull = loft([(68.6,pack_section(11.4,-15.2)),(70,pack_section(11.4,-15.9)),(74.5,pack_section(11.2,-15.3)),(79.3,pack_section(10.4,-12.7)),(83,pack_section(9.4,-8.6))],t=0)
+  | cut(above_deck(0.05))
+_pack_opening = rear([(4.5,69.3),(10.3,69.3),(10.3,74.4),(9.7,78.8),(4.5,78.8)])
+rt_pack = _pack_hull | bevel(sharp,0.35) | cut(_pack_opening | cut(_pack_hull | move(0,1.1,0)))
+rt_pack_panel = _pack_hull | move(0,0.45,0)
+  | intersect([rear([(4.75,74),(7.1,74),(7.1,78.4),(4.75,78.4)]),rear([(7.45,74),(10,74),(9.6,78.4),(7.45,78.4)])])
+  | bevel(sharp,0.2)
+# Two plates below each pack.
+rt_back_plate_1 = plate([(3.8,63.8),(6,63.8),(6,69.8),(3.8,69.8)],1.3) | bevel(sharp,0.3)
+rt_back_plate_2 = plate([(6.4,63.8),(11.2,63.8),(11.2,69.8),(6.4,69.8)],1.3) | bevel(sharp,0.3)
+# Housing of the lower jet, grown out of the belt.
+_housing = _belt_ring | move(0,-1.1,0) | intersect(rear([(3.9,57.2),(10,57.2),(11,58.6),(11,63.8),(3.9,63.8)]))
+  | cut(box(60,60,60,at=(0,20,60)))
+rt_jet_housing = _housing | bevel(sharp,0.35) | cut(rear(rect(4.7,9.2,58.3,62.6)) | cut(_belt_ring | move(0,0.1,0)))
+# A wedge that tapers down from the middle jet.
+ct_belt_wedge = _belt_ring | move(0,-0.1,0)
+  | intersect(rear([(-2,63.2),(2,63.2),(1.7,61.6),(0.35,57.6),(-0.35,57.6),(-1.7,61.6)]))
+  | cut(box(60,60,60,at=(0,20,60))) | bevel(sharp,0.3)
+lt_pack = flip(rt_pack)
+lt_pack_panel = flip(rt_pack_panel)
+lt_back_plate_1 = flip(rt_back_plate_1)
+lt_back_plate_2 = flip(rt_back_plate_2)
+lt_jet_housing = flip(rt_jet_housing)
+# Jump jets: square nozzles that lean out to a lip, with a slanted open mouth.
+def nozzle_section(a,b,y)=[(a,y),(b,y),(b,-7),(a,-7)]
+def jet(x0,x1,z0,z1,y)=loft([(z0,nozzle_section(x0,x1,y+0.9)),(z0+0.8,nozzle_section(x0,x1,y-0.05)),(z0+1.5,nozzle_section(x0,x1,y-0.6)),(z1-0.35,nozzle_section(x0+0.25,x1-0.25,y+0.75)),(z1,nozzle_section(x0+0.3,x1-0.3,y+1.2))],t=0)
+  | bevel(sharp,0.2) | cut(box(x1-x0-1.1,1.9,1.25,at=(0,0,0)) | rot(-59,0,0) | move((x0+x1)/2,y+0.15,z0+0.42))
+rt_frame_jet = jet(4.7,10.1,69.4,73.8,-16.3)
+lt_frame_jet = flip(rt_frame_jet)
+ct_frame_jet = jet(-3.5,3.5,64.2,68.8,-14.9)
+rt_frame_jet_low = jet(5,8.9,58.5,61.7,-14.2)
+lt_frame_jet_low = flip(rt_frame_jet_low)

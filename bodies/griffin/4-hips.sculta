@@ -1,0 +1,36 @@
+# Pelvis of the Griffin. It is turned a little to the right, like the stance of the legs.
+# Units are hundredths of the height. +X is the right side of the unit, +Y its front, z = 0 the ground.
+def front(pts)=extrude2d(pts,-40,0) | rot(90,0,0)
+def turn_pelvis(m)=m | rot(0,0,-16) | move(0.3,0.6,0)
+# Groin: an angular box with one side outline and one front outline that runs to a low point.
+_box_profile = [(-3,53.4),(4.4,53.4),(10.5,49.2),(11.3,48.5),(11.6,46),(10.9,42.8),(9.2,40.4),(6.4,38.9),(2.6,38.2),(-3,37.6)]
+def profile(pts)=extrude2d(pts,-20,20) | rot(90,0,0) | rot(0,0,90)
+# The box is turned further than the hips.
+def turn_box(m)=m | rot(0,0,-25) | move(-0.7,0.6,0)
+_box_front = [(-3.8,54),(3.9,54),(3.8,48.6),(2.4,43.2),(1.2,40.6),(-0.4,39.1),(-2.2,39.2),(-3.7,41.6),(-4.1,46.5)]
+_box = profile(_box_profile) | intersect(front(_box_front) | move(0,4.6,0)) | bevel(sharp,0.35)
+# Filling between the box and the hips.
+ct_groin_core = turn_pelvis(profile(_box_profile) | intersect(front([(q[0]*0.8,q[1]+1.6) for q in _box_front]) | move(0,-10,0)) | intersect(box(20,8,40,at=(0,1.2,45))))
+# Two level grooves in front and a sunk panel in each side face.
+_box_grooves = [box(8,2.7,0.6,at=(-0.75,p[0],p[1])) for p in [(12.45,47.3),(12.2,44.9)]]
+_box_side_panels = [profile([(8.9,48.7),(6.5,50.35),(6.5,43.3),(8.2,43),(8.9,43.9)]) | intersect(box(10,40,40,at=(-8.1,0,46))) | bevel(sharp,0.12),box(1.1,2.3,5.4,at=(0,0,0)) | rot(-14,14,0) | move(3.25,7.8,45.6)]
+ct_groin = turn_box(_box | cut(_box_grooves) | cut(_box_side_panels) | move(0,-0.4,0.2))
+# Dark recess between the thighs, above and behind the box.
+ct_frame_recess = extrude2d([(-2,55),(7.2,55),(5.2,50.5),(4.6,44.5),(-2,44.5)],-4.7,4.7) | rot(90,0,0) | rot(0,0,90)
+# Rear block with a low round foot. It leaves room for the left thigh.
+_rear_block = profile([(-8.1,50.6),(-7,52.8),(0,52.8),(0,37.2),(-2.6,37.2),(-5.8,38.6),(-8.1,41.4),(-8.5,45)])
+  | intersect(front([(-4.5,54),(4.5,54),(4.8,48.5),(4.8,42.8),(4.35,40.2),(3.2,38.3),(1.5,37.3),(-1.5,37.3),(-3.2,38.3),(-4.35,40.2),(-4.8,42.8),(-4.8,48.5)]) | move(0,-20,0))
+  | cut(box(6,20,40,at=(-6.5,-13.9,47))) | bevel(sharp,0.4)
+ct_rear_lug = turn_pelvis(box(9,5,3.6,at=(1.6,-4.6,50.2)) | bevel(all,0.5))
+_flap_lug = extrude2d([(-9.15,44),(-9.05,41.9),(-8.55,41),(-6.5,41),(-6.5,44)],-0.95,0.95) | rot(90,0,0) | rot(0,0,90)
+  | bevel(sharp,0.22)
+ct_rear_block = turn_pelvis(_rear_block)
+# Rear flap with two raised lugs at its lower corners.
+_rear_flap = profile([(-9,50.4),(-7.9,52.4),(-6,52.4),(-6,41.2),(-9.1,41.2),(-9.45,45)])
+  | intersect(front([(-4.6,54),(4.6,54),(4.85,48.5),(4.85,42),(4.3,41.2),(4.3,40),(-4.3,40),(-4.3,41.2),(-4.85,42),(-4.85,48.5)]) | move(0,-20,0))
+  | bevel(sharp,0.35)
+ct_rear_flap = turn_pelvis(_rear_flap | cut(box(20,1.3,0.4,at=(0,-9.4,48.3))) | add(_flap_lug | move(-3.75,-1,0)) | add(_flap_lug | move(3.75,-1,0)))
+# Hip joint: dark blocks between pelvis, thighs and waist, and the drum on which the thighs turn.
+ct_frame_hip_rear = turn_pelvis(box(12.6,7,8,at=(0,-2.4,46.4)) | bevel(all,0.8))
+ct_frame_hip = cyl(4.4,17,segs=24) | rot(0,90,0) | move(0,1,49.3)
+  | add(extrude2d([(-8.5,53.8),(8.5,53.8),(8.5,45.4),(4,41.8),(-4,41.8),(-8.5,45.4)],-5.9,-0.5) | rot(90,0,0) | bevel(sharp,0.5))

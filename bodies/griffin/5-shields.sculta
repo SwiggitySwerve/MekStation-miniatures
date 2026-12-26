@@ -1,0 +1,93 @@
+# The two bent shoulder shields. Both are drawn as the right one, upright, and then put in place.
+# Units are hundredths of the height. +X is the right side of the unit, +Y its front, z = 0 the ground.
+# Everything above a slanted plane through (x,y,z).
+def above(e,tilt,turn,x,y,z)=box(60,60,30,at=(0,0,15+e)) | rot(0,tilt,0) | rot(0,0,turn) | move(x,y,z)
+# A plate with a fold: the outline as seen from the front, drawn along Y.
+def bent(pts)=extrude2d(pts,-20,20) | rot(90,0,0) | scale(1,-1,1)
+def flip(m)=m | scale(-1,1,1)
+def side(pts)=extrude2d(pts,0,40) | rot(90,0,0) | rot(0,0,90)
+# Right shield: a panel sunk in a thick rim. The same outline from the side, for the plate, the panel and the inner edge of the rim.
+_outline = [(-6,95),(-6,89.6),(-8.8,80.4),(-8.8,64.4),(-5,59.4),(5,59.4),(8.8,64.4),(8.8,80.4),(6,89.6),(6,95)]
+_field = [(-4.3,95),(-4.3,89),(-7,79.8),(-7,65.2),(-4.2,61.3),(4.2,61.3),(7,65.2),(7,79.8),(4.3,89),(4.3,95)]
+_rim_inside = [(-3.9,96),(-3.9,88.9),(-6.6,79.75),(-6.6,65.35),(-4.05,61.7),(4.05,61.7),(6.6,65.35),(6.6,79.75),(3.9,88.9),(3.9,96)]
+def recessed_plate(o,f,i)=bent([(21.278,88.725),(28.568,80.695),(31.65,72.6),(30.85,61.4),(27.8,61.4),(29,72),(27.05,79.76),(19.983,87.549)])
+  | intersect(side(o))
+  | cut(bent([(23.42,90),(30.71,81.97),(34.2,72.6),(33.4,61.4),(28.3,61.4),(28.9,72),(26.1,79.2),(19.2,87.1)]) | cut(bent([(20.942,88.525),(28.232,80.495),(31.25,72.6),(30.45,61.4),(25.3,61.4),(25.9,72),(23.58,77.7),(16.68,85.6)])) | intersect(side(f) | cut(side(i))))
+_plate_right = recessed_plate(_outline,_field,_rim_inside)
+# Left shield: no rim, but a broad chamfer along the rear and the lower edge.
+_chamfer_1 = above(0,54.3329,-62.5759,25.1439,-6.1888,84.4667)
+_chamfer_2 = above(0,76.2299,-49.9328,30.108,-7.5,76.65)
+_chamfer_3 = above(0,92.7319,-48.0853,31.3604,-7.5,68.545)
+_chamfer_4 = above(0,119.6354,-43.0325,31.013,-6.6226,63.6815)
+_plate_left = bent([(21.278,88.725),(28.568,80.695),(31.65,72.6),(30.85,61.4),(28.8,61.4),(29,72),(27.05,79.76),(19.983,87.549)])
+  | intersect(side([(-6,95),(-6,89.6),(-8.8,80.4),(-8.8,64.4),(-5,59.4),(5,59.4),(8.8,64.4),(8.8,80.4),(4.4,89.6),(4.4,95)]))
+  | cut([_chamfer_1,_chamfer_2,_chamfer_3,_chamfer_4])
+# Grooves that part the lower half in three.
+_seam = (box(60,0.4,14,at=(30,0,66)) | add(box(60,13,0.4,at=(30,0,73))))
+  | cut(bent([(20.858,88.475),(28.148,80.445),(31.15,72.6),(30.35,61.4),(25.3,61.4),(25.9,72),(23.58,77.7),(16.68,85.6)]))
+# Both halves meet at the fold.
+def half_at_fold(e,z)=box(80,60,80,at=(0,0,z)) | rot(0,-31.54,0) | move(28.568,0,80.695)
+def cut_tip(m,l)=m | cut(box(30,60,20,at=(0,0,10)) | rot(0,-42.2,0) | move(28.568-0.6717*l,0,80.695+0.7408*l))
+_lower_right = _plate_right | intersect(half_at_fold(0,-40.12)) | bevel(sharp,0.25) | cut(_seam)
+_upper_half_right = _plate_right | intersect(half_at_fold(0,40.12))
+# On the left the front edge is a part of its own.
+_front_strip = side([(2.7,96),(2.7,89),(7,79.8),(7,65.2),(4.2,61.3),(4.2,50),(20,50),(20,96)])
+_upper_left = cut_tip(_plate_left | intersect(half_at_fold(0,40.12)),9.6) | cut(_front_strip) | bevel(sharp,0.25)
+_lower_left = _plate_left | cut(_front_strip) | intersect(half_at_fold(0,-40.12)) | bevel(sharp,0.25) | cut(_seam)
+  | cut(box(60,4,0.4,at=(30,-8.2,73)) | intersect(_chamfer_2 | move(-0.313,0.371,-0.119) | add(_chamfer_3 | move(-0.334,0.372,0.024))))
+  | cut(box(60,14.4,0.4,at=(30,-0.2,73)) | cut(bent([(20.858,88.475),(28.148,80.445),(31.15,72.6),(30.35,61.4),(25.3,61.4),(25.9,72),(23.58,77.7),(16.68,85.6)])))
+_upper_right = cut_tip(_upper_half_right,7.6) | bevel(sharp,0.25)
+# A thin core closes the grooves from behind.
+_core_right = bent([(23.6,85.35),(28.11,80.39),(31.13,72.45),(30.3,62.2),(28.6,62.2),(29.4,72),(27.37,79.98),(22.75,85.07)])
+  | intersect(side([(-6.6,85.5),(-8.45,80.4),(-8.45,65),(-5,62.2),(5,62.2),(8.45,65),(8.45,80.4),(6.6,85.5)]))
+_core_left = bent([(23.6,85.35),(28.11,80.39),(31.13,72.45),(30.3,62.2),(28.6,62.2),(29.4,72),(27.37,79.98),(22.75,85.07)])
+  | intersect(side([(-5.4,85.5),(-7.5,80.4),(-7.5,65),(-4.2,62.2),(5,62.2),(8.45,65),(8.45,80.4),(6.6,85.5)]))
+# Lip at the upper inner end. On the left its front end is a corner block.
+def put_lip(m)=m | rot(0,-10,0) | rot(0,0,3.5) | move(21,0,87.7)
+_lip_left = put_lip(box(3.6,8.3,4,at=(0,-1.75,0)) | bevel(all,0.5))
+_corner_left = put_lip(box(3.75,2.7,4.15,at=(0,3.6,0)) | bevel(all,0.5) | add(box(3,3,3.4,at=(0,1.8,0))))
+# Left front rim: one broad band from the corner block down to the elbow.
+_front_band_left = bent([(20.6,89.47),(28.568,80.695),(31.65,72.6),(30.85,60.6),(28.75,60.6),(29.1,72),(26.5,79.2),(18.8,87.85)])
+  | intersect(side([(4.2,60.8),(6.2,60.8),(9.4,64.6),(9.4,79),(9,80.4),(4.35,90.3),(2.15,90.3),(7,79.8),(7,65.2),(4.2,61.3)]))
+  | bevel(sharp,0.3)
+# Four blunt lugs lie over the edges of the shield.
+def lug_section(a,b,c)=[(a-c,b),(a,b-c),(a,c-b),(a-c,-b),(c-a,-b),(-a,c-b),(-a,b-c),(c-a,b)]
+_lug_shape = loft([(-2.05,lug_section(1.15,1.75,0.5)),(-1.15,lug_section(1.9,2.15,0.85)),(1.15,lug_section(1.9,2.15,0.85)),(1.85,lug_section(1.25,1.45,0.55))],t=0)
+  | rot(-90,0,0) | bevel(sharp,0.22)
+def lug(x,y,z,t)=_lug_shape | rot(0,t,0) | move(x,y,z)
+def lug_mirrored(x,y,z,t)=_lug_shape | scale(1,-1,1) | rot(0,t,0) | move(x,y,z)
+_lip_right = box(2.7,12.8,2.7,at=(0,0,0)) | bevel(all,0.45) | rot(0,-10,0) | move(23.25,0,86.25)
+# The upper lugs end flush with the inner face of the plate.
+_inside = bent([(20.133,87.7),(27.2,79.91),(29.15,72),(27.95,61.4),(10,61.4),(10,87.7)])
+_lug_1 = lug(28.6,8.2,78.4,-21) | cut(_inside)
+_lug_2 = lug_mirrored(28.6,-8.2,78.4,-21) | cut(_inside)
+_lug_3 = lug(30.6,8,67.2,3)
+_lug_4 = lug_mirrored(30.6,-8,67.2,3)
+# Sill at the lower end, and the mount that holds the shield on the upper arm.
+_sill = box(3.2,11,1.9,at=(29.45,0,61.3)) | bevel(all,0.5)
+_mount = box(6.4,5,4.4,at=(26.6,0,72.4)) | bevel(all,0.6)
+# Places of both shields on the arms.
+def left(m)=flip(m | move(-28.6,0,-78.4) | rot(-26.1,0,0) | rot(0,-10.3,0) | rot(0,0,-10.2) | move(24.3,4.3,81.5) | move(-25.8,-1.5,0) | rot(0,0,-3) | move(25.8,-1,-1.4) | move(-25.85,0.95,-75.33) | rot(0,4,0) | move(25.522,-1.03,75.11) | move(-25.54,1.03,-75.12) | rot(-1.5,0,0) | rot(0,-4,0) | rot(0,0,8) | move(25.94,0.17,75.72))
+def right(m)=m | move(-28.6,0,-78.4) | rot(-1.7,0,0) | rot(0,3.2,0) | rot(0,0,0.8) | move(25.9,3.9,77.8)
+la_shield_upper = left(_upper_left)
+la_shield_lower = left(_lower_left)
+la_shield_core = left(_core_left)
+la_shield_lip = left(_lip_left)
+la_shield_corner = left(_corner_left)
+la_shield_front_band = left(_front_band_left)
+la_shield_lug_1 = left(_lug_1)
+la_shield_lug_2 = left(_lug_2)
+la_shield_lug_3 = left(_lug_3)
+la_shield_lug_4 = left(_lug_4)
+la_shield_sill = left(_sill)
+la_shield_mount = left(_mount | move(0,-1.5,-3.6))
+ra_shield_upper = right(_upper_right)
+ra_shield_lower = right(_lower_right)
+ra_shield_core = right(_core_right)
+ra_shield_lip = right(_lip_right)
+ra_shield_lug_1 = right(_lug_1)
+ra_shield_lug_2 = right(_lug_2)
+ra_shield_lug_3 = right(_lug_3)
+ra_shield_lug_4 = right(_lug_4)
+ra_shield_sill = right(_sill)
+ra_shield_mount = right(_mount)

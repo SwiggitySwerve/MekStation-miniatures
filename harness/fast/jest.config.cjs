@@ -30,6 +30,9 @@ const SETUPS = [
   // Waits at the end of a file for a fake browser database, which no test in the
   // fast project opens.
   'd810da180bdb0e186b48e0ab534e783100ac6ab8188aa40bf43c18dd382fe264',
+  // Empties the selector cache of the browser stand-in before each test, which no
+  // test in the fast project has.
+  'd8366eda05a0b99da92aa0b776439dbb053a82c4a2552a1ea5598714c3f52f5a',
 ];
 
 module.exports = async () => {
