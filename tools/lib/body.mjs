@@ -47,7 +47,33 @@ export function weldPart(mesh, distance) {
     corners.set(p, found ?? p);
     return found ?? p;
   }
-  return mesh.map((face) => face.map(weld)).filter(([a, b, c]) => a !== b && b !== c && a !== c);
+  const faces = mesh.map((face) => face.map(weld)).filter(([a, b, c]) => a !== b && b !== c && a !== c);
+  // A bevel can fold flat against an edge. Two opposite faces then hang
+  // on that edge, with no neighbors on either of the other two edges.
+  const incident = new Map();
+  for (const face of faces) {
+    for (const point of face) {
+      if (!incident.has(point)) incident.set(point, []);
+      incident.get(point).push(face);
+    }
+  }
+  const around = (a, b) => incident.get(a).filter((face) => face.includes(b));
+  const folded = new Set();
+  for (const face of faces) {
+    for (let i = 0; i < 3; i++) {
+      const a = face[i], b = face[(i + 1) % 3], tip = face[(i + 2) % 3];
+      const edge = around(a, b);
+      if (edge.length !== 4) continue;
+      const pair = around(a, tip);
+      if (pair.length !== 2 || around(b, tip).length !== 2) continue;
+      const other = pair.find((f) => f !== face);
+      const j = other.indexOf(tip);
+      if (other[(j + 1) % 3] !== b || other[(j + 2) % 3] !== a) continue;
+      folded.add(face);
+      folded.add(other);
+    }
+  }
+  return faces.filter((face) => !folded.has(face));
 }
 
 function normal([a, b, c]) {

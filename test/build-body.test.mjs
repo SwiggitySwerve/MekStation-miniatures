@@ -115,6 +115,40 @@ test('welds nearby corners only inside the same part and only when the body asks
   assert.deepEqual(build().list.parts, [['ll-foot', 3], ['rl-foot', 1]]);
 });
 
+test('welding removes a folded flap on an edge but leaves the solid and other parts intact', () => {
+  const solid = pyramid('ll_calf', 0, 5, 1);
+  const flap = ['v 2 -1 1', 'v 2.01 -1 1', 'f 1 2 6', 'f 7 2 1'];
+  const separate = pyramid('rl_calf', 0, 5, 8);
+  const { dir, build } = fixture({ 'legs.sculta': [solid, ...flap, separate].join('\n') });
+  assert.deepEqual(build().list.parts, [['ll-calf', 8], ['rl-calf', 6]]);
+  writeFileSync(join(dir, 'build.json'), '{"weldDistance":0.03}');
+  const expected = fixture({ 'legs.sculta': [solid, pyramid('rl_calf', 0, 5, 6)].join('\n') }).build();
+  const actual = build();
+  assert.deepEqual(actual.list.parts, expected.list.parts);
+  assert.deepEqual(actual.stl, expected.stl);
+});
+
+test('a folded triangle can touch another surface at its tip', () => {
+  const first = pyramid('lt_feed', 0, 5, 1);
+  const second = pyramid('other', 10, 5, 6).split('\n').slice(1);
+  const solid = [first, ...second].join('\n');
+  const flap = ['v 12.01 2 5', 'f 1 2 10', 'f 1 11 2'];
+  const { dir, build } = fixture({ 'feed.sculta': [solid, ...flap].join('\n') });
+  writeFileSync(join(dir, 'build.json'), '{"weldDistance":0.03}');
+  const expected = fixture({ 'feed.sculta': solid }).build();
+  const actual = build();
+  assert.deepEqual(actual.list.parts, expected.list.parts);
+  assert.deepEqual(actual.stl, expected.stl);
+});
+
+test('welding preserves triangles with the same winding for the duplicate-face check', () => {
+  const solid = pyramid('ll_calf', 0, 5, 1);
+  const doubled = ['v 2 -1 1', 'v 2.01 -1 1', 'f 1 2 6', 'f 7 1 2'];
+  const { dir, build } = fixture({ 'legs.sculta': [solid, ...doubled].join('\n') });
+  writeFileSync(join(dir, 'build.json'), '{"weldDistance":0.03}');
+  assert.deepEqual(build().list.parts, [['ll-calf', 8]]);
+});
+
 test('refuses a misspelled or invalid weld distance', () => {
   const { dir, build } = fixture();
   for (const value of [{ weld: 0.03 }, { weldDistance: '0.03' }, { weldDistance: -1 }, null]) {
