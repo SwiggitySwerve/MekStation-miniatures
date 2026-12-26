@@ -134,6 +134,12 @@ node tools/build-body.mjs cicada --sculta <program> --source <local-print-folder
 node tools/build-body.mjs awesome --sculta <program> --source <local-print-folder> --python <python-executable> --check
 ```
 
+For the [Banshee](bodies/banshee/), use the body STL from [BroncoEndoSteed’s BNC-3E](https://makerworld.com/en/models/2449074). The builder identifies the casting by its [SHA-256](bodies/banshee/adaptation.json), discards the two loose hand shells and ignores the hex base. The verified build used Python 3.14.5, NumPy 2.5.1, Manifold 4.0.0 and the [recorded Sculta binary](bodies/banshee/parts.json).
+
+```sh
+node tools/build-body.mjs banshee --sculta <program> --source <local-print-folder> --python <python-executable> --check
+```
+
 Leave out `--check` to write a new STL and part list after editing the recipe. Keep the [credits and licence](LICENSE.md#body-sources) with the result.
 
 ## Make a new pack

@@ -16,6 +16,8 @@ Adapted bodies retain their source terms and credits. The linked source records 
 
 - **Awesome AWS-8Q** uses portions of the [Awesome AWS-9Q by BroncoEndoSteed](https://makerworld.com/en/models/1917958). The source is credited under CC BY-NC with no version specified. MekStation retained and reshaped the calf, sole, waist ring and rear hatch. Both original arms, credited to Thunderhead_Studio, are excluded. MekStation built new arms, head, hull, hips and guards, changed the stance, removed the weapons and simplified the body for tabletop use. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) applies to MekStation’s changes. See the [source record](bodies/awesome/adaptation.json).
 
+- **Banshee BNC-3E** uses [Banshee (BNC-3E) for Battletech by BroncoEndoSteed](https://makerworld.com/en/models/2449074). The listing specifies BY-NC-SA without a version. MekStation omitted the base and original hands, removed the weapons, separated the armor, reposed the limbs and built new forearms, fists, face, vents and weapon seats. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) applies to MekStation’s changes. See the [source record](bodies/banshee/adaptation.json).
+
 A creator's license does not determine rights to an underlying design.
 
 ## Changes made
