@@ -9,14 +9,14 @@ const stored = (v) => Math.fround(Math.round(v * 1e5) / 1e5);
 /** The same with one zero only: -0 and 0 are the same place. */
 const place = (v) => stored(v) + 0;
 
-/** Named parts of an OBJ with one `o` line per part: [name, triangles], in the file's order. */
-export function objParts(text) {
+/* Read a Sculta scene once, keeping the vertex order for print assembly. */
+export function objScene(text) {
   const vertices = [];
   const parts = [];
   const corner = (word) => {
-    const vertex = vertices[parseInt(word, 10) - 1];
-    if (!vertex) throw new Error(`the OBJ has no vertex ${word}`);
-    return vertex;
+    const index = parseInt(word, 10) - 1;
+    if (!vertices[index]) throw new Error(`the OBJ has no vertex ${word}`);
+    return index;
   };
   for (const line of text.split('\n')) {
     const [kind, ...words] = line.trim().split(/\s+/);
@@ -32,7 +32,13 @@ export function objParts(text) {
       for (let i = 2; i < face.length; i++) parts.at(-1)[1].push([face[0], face[i - 1], face[i]]);
     }
   }
-  return parts;
+  return { vertices, parts };
+}
+
+/** Named triangle sets in the order in which the objects appear in the file. */
+export function objParts(text) {
+  const { vertices, parts } = objScene(text);
+  return parts.map(([name, faces]) => [name, faces.map((face) => face.map((i) => vertices[i]))]);
 }
 
 /** Coalesce tiny bevel slivers before scaling. The first matching corner wins.

@@ -1,0 +1,55 @@
+# Coordinates in the print assembly's mm, before pitching the upper hull.
+def opp(m)=m | scale(-1,1,1)
+def front(p,a,b)=extrude2d(p,-b,-a) | rot(90,0,0)
+def side(p,a,b)=extrude2d(p,a,b) | rot(90,0,0) | rot(0,0,90)
+# Low elliptical roof with two swept joints and a circular service cover.
+_crown = revolve([(0,0),(4.07,0),(4.07,0.77),(3.97,1.16),(3.72,1.59),(3.3,1.98),(2.71,2.32),(1.95,2.56),(1.08,2.71),(0,2.73)],segs=40) | scale(1,0.93,1)
+def seam(a)=box(0.14,11,4,at=(0,0,2)) | rot(0,0,a)
+hd_crown = _crown | cut([seam(34),seam(-34)] | cut(_crown | scale(0.961,0.961,0.95))) | move(0,-1.54,33.84)
+hd_crown_hatch = cyl(1.18,0.43,segs=24) | bevel(sharp,0.07) | move(0,-1.54,36.43)
+hd_coaming = cyl(4.17,0.44,segs=40) | scale(1,0.93,1) | bevel(sharp,0.08) | move(0,-1.54,34.49)
+# Long center deck tying the windscreen to the coaming.
+hd_spine = side([(1.61,34.2),(1.61,34.92),(3.74,34.92),(5.55,34.04),(5.55,33.3)],-1.96,1.96) | bevel(sharp,0.105)
+hd_frame_scoop = box(3.18,0.47,0.67) | rot(24,0,0) | move(0,7.13,33.03)
+hd_scoop_vanes = union([box(0.13,0.49,0.78) | rot(24,0,0) | move(x,7.19,33.03) for x in [-1.22,-0.8,-0.4,0.4,0.8,1.22]])
+# Main deck has notches on either side, aligned with the sloping brow.
+def brow(m)=m | rot(-14.48,0,0) | move(0,8.94,32.61)
+hd_foredeck = brow(extrude2d([(-1.63,-1.54),(1.63,-1.54),(1.63,0.89),(1.27,0.89),(0.99,1.18),(-0.99,1.18),(-1.27,0.89),(-1.63,0.89)],-0.29,0.18) | bevel(sharp,0.065) | cut([box(1.15,0.26,0.44,at=(x,y,0.16)) for x in [-1.51,1.51] for y in [-0.72,-0.09,0.54]]))
+# Armor surrounding the stock torso seats. No barrels or weapon inserts.
+# The outer corners fold into the sills beneath the shoulder, leaving the
+# front normal parallel to the laser axis. Shallow circular seats are capped.
+_cheek = front([(4.26,27.39),(5.15,26.39),(7.59,26.39),(8.67,27.48),(8.67,29.18),(8.01,29.84),(4.26,29.84)],-2.51,5.63) | bevel(sharp,0.165) | cut(cyl(1.24,0.75,segs=28) | rot(90,0,0) | move(6.63,5.78,28.08))
+_slab = side([(-2.74,29.69),(5.39,29.69),(5.85,30.21),(5.85,31.39),(3.32,33.64),(-2.74,33.64)],4.07,8.69) | bevel(sharp,0.16)
+_shoulder = _slab | cut(box(6.6,0.17,5.9,at=(6.55,2.06,32.96)))
+_backing = side([(1.48,29.25),(2.54,29.25),(2.54,33.38),(1.48,33.38)],4.16,8.48)
+def seat(r,h,x,y,z)=cyl(r,h,segs=28) | bevel(sharp,0.055) | rot(90,0,0) | move(x,y,z)
+rt_cheek = _cheek
+lt_cheek = opp(_cheek)
+rt_mantle = _shoulder
+lt_mantle = opp(_shoulder)
+rt_bridge = _backing
+lt_bridge = opp(_backing)
+_pad = seat(1.15,0.41,6.63,5.36,28.08)
+rt_frame_plate = _pad
+lt_frame_plate = opp(_pad)
+# Chamfered support under the visor follows the sloped chin.
+ct_chin = front([(-1.06,26.08),(-0.69,25.52),(0.69,25.52),(1.06,26.08),(1.06,27.62),(-1.06,27.62)],5.68,8.37) | bevel(sharp,0.13) | cut(cyl(0.78,0.55,segs=24) | rot(90,0,0) | move(0,8.4,26.73))
+ct_frame_plate = seat(0.7,0.34,0,8.13,26.73)
+# Square heat outlets on the backs of the shoulders.
+def duct(a,b)=box(2.43,b-a,2.55,at=(7.16,(a+b)/2,30.92)) | bevel(sharp,0.26)
+_exit = duct(-7.3,-5.8) | cut(box(1.76,1.48,1.88,at=(7.16,-7.33,30.92)) | bevel(sharp,0.18))
+rt_outlet = _exit
+lt_outlet = opp(_exit)
+_floor = box(1.96,0.48,2.03,at=(7.16,-6.58,30.92)) | bevel(sharp,0.13)
+rt_frame_exhaust = _floor
+lt_frame_exhaust = opp(_floor)
+# Short articulated shoulder spindles sit behind the side shields.
+_axle = cyl(1.99,2.82,segs=24) | bevel(sharp,0.14) | rot(0,90,0) | move(9.27,-1.99,30.64)
+ra_frame_pivot = _axle
+la_frame_pivot = opp(_axle)
+_collar = cyl(2.14,0.55,segs=24) | bevel(sharp,0.09) | rot(0,90,0) | move(9.48,-1.99,30.64)
+ra_bearing = _collar
+la_bearing = opp(_collar)
+# The five panes bed into this tapered seat underneath the brow.
+def seatplan(e)=[(-4.67-e,5.53),(-4.04-e,7.44),(-2.32-e,9.36+e),(2.32+e,9.36+e),(4.04+e,7.44),(4.67+e,5.53)]
+hd_frame_canopy = loft([(30.25,seatplan(0)),(31.82,seatplan(0.32))],t=0)

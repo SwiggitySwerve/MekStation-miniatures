@@ -27,7 +27,7 @@ function fixture(objs = OBJ) {
   const dir = mkdtempSync(join(tmpdir(), 'body-test-'));
   for (const name of Object.keys(objs)) writeFileSync(join(dir, name), '# a made-up script\n');
   const program = { version: '1.2.3', sha256: 'f'.repeat(64), evaluate: (path) => objs[path.slice(dir.length + 1)] };
-  const build = () => buildBody(dir, 'demo', program);
+  const build = (options) => buildBody(dir, 'demo', program, options);
   const save = ({ stl, list }) => {
     writeFileSync(join(dir, 'demo.stl'), stl);
     writeFileSync(join(dir, 'parts.json'), serializeParts(list));
@@ -155,6 +155,87 @@ test('refuses a misspelled or invalid weld distance', () => {
     writeFileSync(join(dir, 'build.json'), JSON.stringify(value));
     assert.throws(build, /build.json.*weldDistance/);
   }
+});
+
+const source = {
+  listing: 'https://example.com/print',
+  title: 'Walking print',
+  author: 'A miniature maker',
+  license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  note: 'Changed the pose and replaced the feet.',
+};
+
+function adapted() {
+  const demo = fixture();
+  const folder = mkdtempSync(join(tmpdir(), 'body-input-'));
+  const path = join(demo.dir, 'adaptation.json');
+  const inputs = { legs: sha(Buffer.from('legs')), torso: sha(Buffer.from('hull')) };
+  const metadata = { source, inputs };
+  writeFileSync(path, JSON.stringify(metadata));
+  writeFileSync(join(folder, 'a.stl'), 'hull');
+  writeFileSync(join(folder, 'b.stl'), 'legs');
+  writeFileSync(join(folder, 'unrelated.stl'), 'unused');
+  const assemble = ({ prints, scripts }) => {
+    assert.deepEqual(Object.keys(prints).sort(), ['legs', 'torso']);
+    assert.equal(Buffer.from(prints.torso, 'base64').toString(), 'hull');
+    assert.equal(Buffer.from(prints.legs, 'base64').toString(), 'legs');
+    assert.deepEqual(scripts['1-legs'].vertices[0], [-5, 0, 0]);
+    assert.equal(scripts['1-legs'].parts[1][0], 'rl-foot');
+    assert.deepEqual(scripts['1-legs'].parts[1][1][0], [5, 8, 7]);
+    return pyramid('ct_assembled', 0, 10, 1);
+  };
+  return { ...demo, folder, metadata, path, options: { source: folder, assemble } };
+}
+
+test('an adaptation needs the matching local prints before it can be built', () => {
+  const { build, folder, options } = adapted();
+  assert.throws(() => build(), /--source/);
+  assert.throws(() => build({ source: folder }), /--python/);
+  writeFileSync(join(folder, 'b.stl'), 'different legs');
+  assert.throws(() => build(options), /legs.*SHA-256/);
+});
+
+test('selects prints by hash and stores the credit and input hashes with the assembled body', () => {
+  const { build, options, metadata, dir, save } = adapted();
+  const result = build(options);
+  assert.deepEqual(result.list.parts, [['ct-assembled', 6]]);
+  assert.deepEqual(result.list.adaptation, metadata.source);
+  assert.deepEqual(result.list.inputs, metadata.inputs);
+  save(result);
+  checkBody(dir, 'demo', build(options));
+});
+
+test('refuses to verify a body after its attribution or source pins change', () => {
+  const { build, options, metadata, dir, save, path } = adapted();
+  save(build(options));
+  for (const changed of [
+    { ...metadata, source: { ...source, author: 'A different artist' } },
+    { ...metadata, inputs: { ...metadata.inputs, torso: '0'.repeat(64) } },
+  ]) {
+    writeFileSync(path, JSON.stringify(changed));
+    assert.throws(() => readBody(dir, 'demo'), /adaptation.json/);
+  }
+});
+
+test('requires attribution, a known licence, a change note and valid print hashes', () => {
+  const { build, options, metadata, path } = adapted();
+  for (const bad of [
+    { source, inputs: {} },
+    { source, inputs: { hull: 'bad' } },
+    { ...metadata, source: { ...source, author: '  ' } },
+    { ...metadata, source: { ...source, note: '' } },
+    { ...metadata, source: { ...source, license: 'unknown' } },
+    { ...metadata, source: { ...source, listing: 'http://example.com/print' } },
+  ]) {
+    writeFileSync(path, JSON.stringify(bad));
+    assert.throws(() => build(options), /adaptation.json|unknown licence/);
+  }
+});
+
+test('missing metadata cannot silently turn the detail scripts into a whole body', () => {
+  const { dir, build } = fixture();
+  writeFileSync(join(dir, 'assemble.py'), '# assembly recipe');
+  assert.throws(() => build(), /adaptation.json/);
 });
 
 test('every committed body has the STL that its parts.json describes', () => {

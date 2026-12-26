@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Builds bodies/<mech>/<mech>.stl and parts.json from the .sculta scripts beside them.
 //
-//   node tools/build-body.mjs <mech> --sculta <path to the program> [--check]
+//   node tools/build-body.mjs <mech> --sculta <path> [--source <folder> --python <path>] [--check]
 //
 // --check builds in memory, compares the result with the committed files and writes nothing.
 // Sculta is a separate program that you install yourself. It is not part of this repository.
 //
 // The scripts run in name order. Sculta puts the parts of a script in alphabetical order. Together
-// that fixes the order of the parts in the STL.
+// that fixes the order of the parts in the STL. For a print adaptation, assemble.py orders the final parts.
 
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { adaptationOf, assemblePrint, checkAdaptation } from './lib/adapted-body.mjs';
 import { bodyProblem, joinParts, objParts, serializeParts, weldPart } from './lib/body.mjs';
 import { parseArgs, sha256 } from './lib/hash.mjs';
 
@@ -40,11 +41,15 @@ function scultaAt(path) {
 }
 
 /** The STL and parts.json of the scripts in `dir`, as `{ stl, list }`. */
-export function buildBody(dir, mech, { version, sha256: program, evaluate }) {
+export function buildBody(dir, mech, { version, sha256: program, evaluate }, options = {}) {
   const files = readdirSync(dir);
   const scripts = files.filter((name) => name.endsWith('.sculta')).sort();
   if (!scripts.length) throw new Error(`no .sculta scripts in ${dir}`);
-  const shapes = scripts.flatMap((name) => objParts(evaluate(join(dir, name))));
+  const metadata = adaptationOf(dir);
+  const shapes = metadata
+    ? objParts(assemblePrint(dir, metadata.inputs, scripts, evaluate, options))
+    : scripts.flatMap((name) => objParts(evaluate(join(dir, name))));
+  if (!shapes.length) throw new Error('body has no named parts');
   if (files.includes('build.json')) {
     const config = JSON.parse(readFileSync(join(dir, 'build.json'), 'utf8'));
     const distance = config?.weldDistance;
@@ -55,7 +60,7 @@ export function buildBody(dir, mech, { version, sha256: program, evaluate }) {
   const { stl, parts } = joinParts(shapes);
   return {
     stl,
-    list: { original: `${mech}.stl`, sha256: sha256(stl), sculta: { version, sha256: program }, parts },
+    list: { original: `${mech}.stl`, sha256: sha256(stl), sculta: { version, sha256: program }, ...metadata, parts },
   };
 }
 
@@ -65,6 +70,7 @@ export function readBody(dir, mech) {
   if (list.original !== `${mech}.stl`) throw new Error(`parts.json describes ${list.original}, not ${mech}.stl`);
   const problem = bodyProblem(readFileSync(join(dir, list.original)), list);
   if (problem) throw new Error(problem);
+  checkAdaptation(dir, list);
   return list;
 }
 
@@ -80,10 +86,10 @@ function main() {
   const { flags, positional } = parseArgs(process.argv.slice(2), ['check']);
   const [mech, ...rest] = positional;
   if (!/^[a-z0-9-]+$/.test(mech ?? '') || rest.length || !flags.sculta) {
-    throw new Error('usage: build-body.mjs <mech> --sculta <path to the program> [--check]');
+    throw new Error('usage: build-body.mjs <mech> --sculta <path> [--source <folder> --python <path>] [--check]');
   }
   const dir = join(BODIES, mech);
-  const built = buildBody(dir, mech, scultaAt(flags.sculta));
+  const built = buildBody(dir, mech, scultaAt(flags.sculta), { source: flags.source, python: flags.python });
   if (flags.check) {
     checkBody(dir, mech, built);
   } else {
