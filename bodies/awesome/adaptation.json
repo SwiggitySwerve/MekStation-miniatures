@@ -1,0 +1,12 @@
+{
+  "source": {
+    "listing": "https://makerworld.com/en/models/1917958",
+    "title": "Awesome AWS-9Q",
+    "author": "BroncoEndoSteed",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "note": "The AWS-9Q source is credited under CC BY-NC with no version specified. The linked CC BY-NC-SA 4.0 licence covers MekStation’s changes. The AWS-8Q retains reshaped portions of the calf, sole, waist ring and rear hatch. Both original arms, credited to Thunderhead_Studio, are excluded. MekStation built both arms anew, replaced the torso, head, hips and guards, reposed the legs, removed weapons and simplified the model for tabletop display."
+  },
+  "inputs": {
+    "casting": "92d1d2b8258d527047cb697976638db2bb7fafa58b26ef241176d3ec93ccf081"
+  }
+}
