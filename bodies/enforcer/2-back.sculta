@@ -2,7 +2,7 @@
 # A hull is a set of planes: half() is everything behind one plane, moved out by e.
 # A big face has a narrow border of planes that fall away by 1.5 degrees, so the soft edges do not shade its middle.
 def half(e,tilt,turn,x,y,z)=box(120,120,120,at=(0,0,e-60)) | rot(tilt,0,0) | rot(0,0,turn) | move(x,y,z)
-# front(..) and side(..) turn an outline into a prism toward the front and toward the right.
+# side(..) turns an outline into a prism toward the right.
 def side(p,x0,x1)=extrude2d(p,x0,x1) | rot(90,0,0) | rot(0,0,90)
 # The narrow channel between the pack and the block of the shoulder.
 def channel(e)=half(e,95.9374,270,10.372,0,60) | intersect(half(e,84.2894,90,16.8,0,60))

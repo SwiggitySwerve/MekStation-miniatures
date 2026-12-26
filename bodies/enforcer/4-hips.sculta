@@ -2,7 +2,7 @@
 # A hull is a set of planes: half() is everything behind one plane, moved out by e.
 # A big face has a narrow border of planes that fall away by 1.5 degrees, so the soft edges do not shade its middle.
 def half(e,tilt,turn,x,y,z)=box(120,120,120,at=(0,0,e-60)) | rot(tilt,0,0) | rot(0,0,turn) | move(x,y,z)
-# front(..) and side(..) turn an outline into a prism toward the front and toward the right.
+# front(..) turns an outline into a prism toward the front.
 def front(p,y0,y1)=extrude2d(p,-y1,-y0) | rot(90,0,0)
 # The pelvis is drawn straight ahead and then turned.
 def turned(m)=m | rot(0,0,8)

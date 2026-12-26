@@ -1,6 +1,6 @@
 {
   "original": "enforcer.stl",
-  "sha256": "5d6e36ff1bdce580c2d687d54d3dda3cf3895a5a4e04f360e693e5c837bdb8df",
+  "sha256": "2f10965de2be09f3818c6e48f8e342f45c7664bed13c67c3ef53314f7b6bce18",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -75,7 +75,7 @@
     ["hd-chin", 68],
     ["hd-dome-l", 44],
     ["hd-frame-aerial", 92],
-    ["hd-frame-core", 232],
+    ["hd-frame-core", 256],
     ["hd-frame-neck", 12],
     ["hd-glass-lamp", 124],
     ["hd-glass-visor", 44],
@@ -133,7 +133,7 @@
     ["ll-frame-hip-strip", 356],
     ["ll-frame-hub-in", 396],
     ["ll-frame-hub-out", 396],
-    ["ll-frame-instep", 32],
+    ["ll-frame-instep", 24],
     ["ll-frame-instep-neck", 36],
     ["ll-frame-knee", 476],
     ["ll-frame-shank", 76],
@@ -181,7 +181,7 @@
     ["rl-frame-hip-strip", 296],
     ["rl-frame-hub-in", 396],
     ["rl-frame-hub-out", 396],
-    ["rl-frame-instep", 32],
+    ["rl-frame-instep", 24],
     ["rl-frame-instep-neck", 36],
     ["rl-frame-knee", 476],
     ["rl-frame-shank", 76],
