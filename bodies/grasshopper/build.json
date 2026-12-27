@@ -1,0 +1,5 @@
+{
+  "weldDistance": 0.0201,
+  "triangulation": "quality",
+  "assembly": "stl-parts"
+}
