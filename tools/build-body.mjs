@@ -7,7 +7,7 @@
 // Sculta is a separate program that you install yourself. It is not part of this repository.
 //
 // The scripts run in name order. Sculta puts the parts of a script in alphabetical order. Together
-// that fixes the order of the parts in the STL. For a print adaptation, assemble.py orders the final parts.
+// that fixes the default part order. The stl-parts option and print assemblies specify their own order.
 
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -47,16 +47,19 @@ export function buildBody(dir, mech, { version, sha256: program, evaluate }, opt
   const scripts = files.filter((name) => name.endsWith('.sculta')).sort();
   if (!scripts.length) throw new Error(`no .sculta scripts in ${dir}`);
   const metadata = adaptationOf(dir);
-  let distance, triangulation;
+  let distance, triangulation, assembly;
   if (files.includes('build.json')) {
     const config = JSON.parse(readFileSync(join(dir, 'build.json'), 'utf8'));
     distance = config?.weldDistance;
     if (!Number.isFinite(distance) || distance <= 0)
       throw new Error('build.json must specify a positive weldDistance');
     triangulation = config.triangulation;
-    if (Object.keys(config).some((key) => key !== 'weldDistance' && key !== 'triangulation') ||
-        (triangulation !== undefined && triangulation !== 'quality'))
-      throw new Error('build.json accepts only weldDistance and optional triangulation "quality"');
+    assembly = config.assembly;
+    if (Object.keys(config).some((key) => !['weldDistance', 'triangulation', 'assembly'].includes(key)) ||
+        (triangulation !== undefined && triangulation !== 'quality') ||
+        (assembly !== undefined && assembly !== 'stl-parts'))
+      throw new Error('build.json accepts weldDistance, optional triangulation "quality" and optional assembly "stl-parts"');
+    if (metadata && assembly) throw new Error('assembly cannot override a print adaptation');
     if (metadata && triangulation) throw new Error('triangulation cannot override a print adaptation');
   }
   const shapes = metadata
@@ -68,6 +71,14 @@ export function buildBody(dir, mech, { version, sha256: program, evaluate }, opt
       shape[1] = weldPart(shape[1], distance);
       if (triangulation === 'quality') improveDiagonals(shape[1]);
     }
+  }
+  // Reproduce a collection of individual binary STLs without writing temporary files.
+  // Their coordinates are float32 before scaling, and their filenames determine order.
+  if (assembly === 'stl-parts') {
+    for (const shape of shapes) {
+      shape[1] = shape[1].map((face) => face.map((point) => point.map(Math.fround)));
+    }
+    shapes.sort(([a], [b]) => a === b ? 0 : a + '.stl' < b + '.stl' ? -1 : 1);
   }
   const { stl, parts } = joinParts(shapes);
   return {

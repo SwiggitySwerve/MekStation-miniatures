@@ -187,6 +187,37 @@ function adapted() {
   return { ...demo, folder, metadata, path, options: { source: folder, assemble } };
 }
 
+const stlParts = JSON.stringify({ weldDistance: 0.02, assembly: 'stl-parts' });
+
+test('STL assembly uses filename order across scenes and binary corners before scaling', () => {
+  const main = (x) => pyramid('ct_base', x, 100, 1);
+  const latch = pyramid('ct_base_latch', 10, 5, 1);
+  const offset = 54.0000051;
+  const { dir, build } = fixture({ '1-base.sculta': main(offset), '2-latch.sculta': latch });
+  const original = build();
+  // In file order "ct-base-latch.stl" precedes "ct-base.stl".
+  const expected = fixture({ '1-latch.sculta': latch, '2-base.sculta': main(Math.fround(offset)) }).build();
+  const sortedOnly = fixture({ '1-latch.sculta': latch, '2-base.sculta': main(offset) }).build();
+  assert.notDeepEqual(sortedOnly.stl, expected.stl);
+  writeFileSync(join(dir, 'build.json'), stlParts);
+  const built = build();
+  assert.deepEqual(built.list.parts, [['ct-base-latch', 6], ['ct-base', 6]]);
+  assert.deepEqual(built.stl, expected.stl);
+  writeFileSync(join(dir, 'build.json'), '{"weldDistance":0.02}');
+  assert.deepEqual(build(), original);
+});
+
+test('STL assembly refuses other modes and leaves print assembly to its own script', () => {
+  const { dir, build } = fixture();
+  for (const assembly of [null, false, 'parts', 'stl']) {
+    writeFileSync(join(dir, 'build.json'), JSON.stringify({ weldDistance: 0.02, assembly }));
+    assert.throws(build, /build.json.*assembly/);
+  }
+  const print = adapted();
+  writeFileSync(join(print.dir, 'build.json'), stlParts);
+  assert.throws(() => print.build(print.options), /assembly.*adaptation/);
+});
+
 const quality = JSON.stringify({ weldDistance: 0.022, triangulation: 'quality' });
 
 test('quality clips a concave notch without reversing faces and leaves default fans unchanged', () => {

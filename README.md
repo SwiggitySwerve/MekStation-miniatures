@@ -110,6 +110,8 @@ Some bodies include `build.json` with a positive `weldDistance` in source units.
 
 An original body with concave faces can also set `"triangulation": "quality"` alongside `weldDistance`. This clips convex ears from each polygon before welding. After welding, it can swap the shared diagonal of two nearly coplanar triangles to widen a thin bevel face. It keeps the boundary vertices fixed. Omitting the option preserves the original triangle fans. Print adaptations control their own triangulation in the assembly script.
 
+For an original body assembled from separate binary STL parts, set `"assembly": "stl-parts"` alongside `weldDistance`. The builder rounds each coordinate to a 32-bit float before scaling and sorts the parts by filename, including the `.stl` suffix. This reproduces the intermediate files in memory. With no assembly option, the builder keeps the scene order and scales the original coordinates. Print adaptations use their assembly script.
+
 Install Sculta yourself, change a script, then build:
 
 ```sh
