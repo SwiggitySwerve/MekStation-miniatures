@@ -190,7 +190,7 @@ function adapted() {
 const stlParts = JSON.stringify({ weldDistance: 0.02, assembly: 'stl-parts' });
 
 test('STL assembly uses filename order across scenes and binary corners before scaling', () => {
-  const main = (x) => pyramid('ct_base', x, 100, 1);
+  const main = (x) => pyramid('ct_base', x, 80, 1);
   const latch = pyramid('ct_base_latch', 10, 5, 1);
   const offset = 54.0000051;
   const { dir, build } = fixture({ '1-base.sculta': main(offset), '2-latch.sculta': latch });
