@@ -18,6 +18,7 @@ import { pathToFileURL } from 'node:url';
 import { adaptationOf, assemblePrint, checkAdaptation } from './lib/adapted-body.mjs';
 import { bodyProblem, joinParts, objParts, serializeParts, weldPart } from './lib/body.mjs';
 import { parseArgs, sha256 } from './lib/hash.mjs';
+import { improveDiagonals } from './lib/triangulation.mjs';
 
 export const BODIES = join(import.meta.dirname, '..', 'bodies');
 
@@ -46,16 +47,27 @@ export function buildBody(dir, mech, { version, sha256: program, evaluate }, opt
   const scripts = files.filter((name) => name.endsWith('.sculta')).sort();
   if (!scripts.length) throw new Error(`no .sculta scripts in ${dir}`);
   const metadata = adaptationOf(dir);
-  const shapes = metadata
-    ? objParts(assemblePrint(dir, metadata.inputs, scripts, evaluate, options))
-    : scripts.flatMap((name) => objParts(evaluate(join(dir, name))));
-  if (!shapes.length) throw new Error('body has no named parts');
+  let distance, triangulation;
   if (files.includes('build.json')) {
     const config = JSON.parse(readFileSync(join(dir, 'build.json'), 'utf8'));
-    const distance = config?.weldDistance;
-    if (!Number.isFinite(distance) || distance <= 0 || Object.keys(config).length !== 1)
-      throw new Error('build.json must specify only a positive weldDistance');
-    for (const shape of shapes) shape[1] = weldPart(shape[1], distance);
+    distance = config?.weldDistance;
+    if (!Number.isFinite(distance) || distance <= 0)
+      throw new Error('build.json must specify a positive weldDistance');
+    triangulation = config.triangulation;
+    if (Object.keys(config).some((key) => key !== 'weldDistance' && key !== 'triangulation') ||
+        (triangulation !== undefined && triangulation !== 'quality'))
+      throw new Error('build.json accepts only weldDistance and optional triangulation "quality"');
+    if (metadata && triangulation) throw new Error('triangulation cannot override a print adaptation');
+  }
+  const shapes = metadata
+    ? objParts(assemblePrint(dir, metadata.inputs, scripts, evaluate, options))
+    : scripts.flatMap((name) => objParts(evaluate(join(dir, name)), triangulation));
+  if (!shapes.length) throw new Error('body has no named parts');
+  if (distance) {
+    for (const shape of shapes) {
+      shape[1] = weldPart(shape[1], distance);
+      if (triangulation === 'quality') improveDiagonals(shape[1]);
+    }
   }
   const { stl, parts } = joinParts(shapes);
   return {

@@ -187,6 +187,67 @@ function adapted() {
   return { ...demo, folder, metadata, path, options: { source: folder, assemble } };
 }
 
+const quality = JSON.stringify({ weldDistance: 0.022, triangulation: 'quality' });
+
+test('quality clips a concave notch without reversing faces and leaves default fans unchanged', () => {
+  const plate = ['o ct_plate', 'v 0 0 0', 'v 4 0 0', 'v 4 0 100', 'v 2 0 30', 'v 0 0 100'];
+  const model = (...faces) => fixture({ 'plate.sculta': [...plate, ...faces].join('\n') });
+  const { build, dir } = model('f 1 2 3 4 5');
+  const fan = model('f 1 2 3', 'f 1 3 4', 'f 1 4 5').build();
+  assert.deepEqual(build().stl, fan.stl);
+  writeFileSync(join(dir, 'build.json'), '{"weldDistance":0.022}');
+  assert.deepEqual(build().stl, fan.stl);
+  writeFileSync(join(dir, 'build.json'), quality);
+  const actual = build();
+  assert.deepEqual(actual.list.parts, [['ct-plate', 3]]);
+  // A fan also gives three triangles, but the middle one points backwards.
+  for (let i = 0; i < 3; i++) assert.equal(actual.stl.readFloatLE(88 + 50 * i), -1);
+  assert.deepEqual(actual.stl, model('f 2 3 4', 'f 1 2 4', 'f 1 4 5').build().stl);
+});
+
+test('quality repairs a thin folded face even when its normal opposes its neighbor', () => {
+  // The third corner lies just inside the larger face. The old diagonal
+  // doubles back across the plate. Both replacements must face the same way.
+  const plate = (...faces) => fixture({
+    'fold.sculta': ['o ct_fold', 'v 0 0 2', 'v 4 0 2', 'v 2 0 1.995', 'v 2 0 0',
+      'v 0 0 100', 'f 1 3 5', ...faces].join('\n'),
+  });
+  const { build, dir } = plate('f 1 2 3', 'f 2 1 4');
+  writeFileSync(join(dir, 'build.json'), quality);
+  assert.deepEqual(build().stl, plate('f 1 4 3', 'f 4 2 3').build().stl);
+});
+
+test('quality changes a thin diagonal only across a flat, consistently wound pair', () => {
+  const plate = (depth, ...faces) => fixture({
+    'edge.sculta': ['o ct_edge', 'v 0 0 2', 'v 4 0 2', 'v 2 0 2.005', `v 2 ${depth} 0`,
+      'v 0 0 100', 'f 1 3 5', ...faces].join('\n'),
+  });
+  for (const depth of [0, 1]) {
+    const { build, dir } = plate(depth, 'f 1 2 3', 'f 2 1 4');
+    const unchanged = build().stl;
+    writeFileSync(join(dir, 'build.json'), quality);
+    const expected = depth ? unchanged : plate(0, 'f 1 4 3', 'f 4 2 3').build().stl;
+    assert.deepEqual(build().stl, expected);
+  }
+});
+
+test('quality rejects a collapsed polygon and unknown build options', () => {
+  const { dir, build } = fixture({ 'flat.sculta': 'o ct_flat\nv 0 0 0\nv 0 0 1\nv 0 0 2\nv 0 0 3\nf 1 2 3 4' });
+  const file = join(dir, 'build.json');
+  for (const value of [{ triangulation: 'fan' }, { triangulation: null }, { triangulation: 'quality', typo: 1 }]) {
+    writeFileSync(file, JSON.stringify({ weldDistance: 0.02, ...value }));
+    assert.throws(build, /build.json/);
+  }
+  writeFileSync(file, quality);
+  assert.throws(build, /ct-flat.*degenerate polygon/);
+});
+
+test('print assemblies keep their own triangulation', () => {
+  const { build, dir, options } = adapted();
+  writeFileSync(join(dir, 'build.json'), quality);
+  assert.throws(() => build(options), /triangulation.*adaptation/);
+});
+
 test('passes the original polygon loops to the assembler alongside the triangle fans', () => {
   const { build, options } = adapted();
   build({
