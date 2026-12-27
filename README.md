@@ -108,6 +108,8 @@ Each folder in `bodies/` holds an original MekStation model or an adaptation of 
 
 Some bodies include `build.json` with a positive `weldDistance` in source units. Before scaling, the builder replaces a corner with the first earlier corner in the same part closer than that distance. It drops collapsed triangles and pairs that fold flat against an edge of the solid. This removes slivers along narrow bevels without joining parts that must move separately. Bodies without this setting retain the original corners.
 
+An original body with concave faces can also set `"triangulation": "quality"` alongside `weldDistance`. This clips convex ears from each polygon before welding. After welding, it can swap the shared diagonal of two nearly coplanar triangles to widen a thin bevel face. It keeps the boundary vertices fixed. Omitting the option preserves the original triangle fans. Print adaptations control their own triangulation in the assembly script.
+
 Install Sculta yourself, change a script, then build:
 
 ```sh

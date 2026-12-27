@@ -2,6 +2,7 @@
 // which names the parts in that order with their triangle counts.
 
 import { sha256 } from './hash.mjs';
+import { areaVector, triangulate } from './triangulation.mjs';
 
 /** MekStation keeps coordinates rounded to 1e-5, as 32-bit floats. With the same rounding here,
  * its own STL writer gives back these exact bytes. */
@@ -41,8 +42,13 @@ export function objScene(text) {
 }
 
 /** Named triangle sets in the order in which the objects appear in the file. */
-export function objParts(text) {
-  const { vertices, parts } = objScene(text);
+export function objParts(text, triangulation) {
+  const { vertices, parts, polygons } = objScene(text);
+  if (triangulation === 'quality') {
+    return polygons.map(([name, loops]) => [
+      name, loops.flatMap((loop) => triangulate(loop.map((i) => vertices[i]), name)),
+    ]);
+  }
   return parts.map(([name, faces]) => [name, faces.map((face) => face.map((i) => vertices[i]))]);
 }
 
@@ -87,10 +93,8 @@ export function weldPart(mesh, distance) {
   return faces.filter((face) => !folded.has(face));
 }
 
-function normal([a, b, c]) {
-  const [ux, uy, uz] = b.map((v, i) => v - a[i]);
-  const [vx, vy, vz] = c.map((v, i) => v - a[i]);
-  const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+function normal(face) {
+  const n = areaVector(face);
   const scale = 1 / (Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1);
   return n.map((v) => stored(v * scale));
 }
