@@ -205,6 +205,18 @@ test('quality clips a concave notch without reversing faces and leaves default f
   assert.deepEqual(actual.stl, model('f 2 3 4', 'f 1 2 4', 'f 1 4 5').build().stl);
 });
 
+test('quality repairs a thin folded face even when its normal opposes its neighbor', () => {
+  // The third corner lies just inside the larger face. The old diagonal
+  // doubles back across the plate. Both replacements must face the same way.
+  const plate = (...faces) => fixture({
+    'fold.sculta': ['o ct_fold', 'v 0 0 2', 'v 4 0 2', 'v 2 0 1.995', 'v 2 0 0',
+      'v 0 0 100', 'f 1 3 5', ...faces].join('\n'),
+  });
+  const { build, dir } = plate('f 1 2 3', 'f 2 1 4');
+  writeFileSync(join(dir, 'build.json'), quality);
+  assert.deepEqual(build().stl, plate('f 1 4 3', 'f 4 2 3').build().stl);
+});
+
 test('quality changes a thin diagonal only across a flat, consistently wound pair', () => {
   const plate = (depth, ...faces) => fixture({
     'edge.sculta': ['o ct_edge', 'v 0 0 2', 'v 4 0 2', 'v 2 0 2.005', `v 2 ${depth} 0`,
