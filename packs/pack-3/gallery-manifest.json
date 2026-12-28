@@ -1228,19 +1228,33 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "note": "Daniel Graham (Dridge) describes this Hornet as a scratch build in Microsoft 3D Builder. Converted from the complete 10 mm print."
     },
+    "awesome-original": {
+      "title": "Awesome AWS-8Q (original 3D model)",
+      "author": "MekStation",
+      "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "MekStation made the 3D geometry. The licence applies only to this model. The underlying BattleTech designs and published artwork remain with their respective rights holders."
+    },
+    "banshee-original": {
+      "title": "Banshee BNC-3E (original 3D model)",
+      "author": "MekStation",
+      "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "MekStation made the 3D geometry. The licence applies only to this model. The underlying BattleTech designs and published artwork remain with their respective rights holders."
+    },
     "battlemaster-original": {
       "title": "BattleMaster (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "This is an original MekStation design. No outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "centurion-original": {
       "title": "Centurion (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "cicada-original": {
       "title": "Cicada 3M for Battletech",
@@ -1256,112 +1270,112 @@
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "crusader-original": {
       "title": "Crusader (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "dragon-original": {
       "title": "Dragon (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "enforcer-original": {
       "title": "Enforcer (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "grasshopper-original": {
       "title": "Grasshopper (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "griffin-original": {
       "title": "Griffin (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation. No outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "hatchetman-original": {
       "title": "Hatchetman (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used. It holds a hatchet, which HCT-3FX and HCT-5K do not carry."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only. It holds a hatchet, which HCT-3FX and HCT-5K do not carry."
     },
     "hunchback-original": {
       "title": "Hunchback (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model built in code for MekStation."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "phoenix-hawk-original": {
       "title": "Phoenix Hawk (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "quickdraw-original": {
       "title": "Quickdraw (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "rifleman-original": {
       "title": "Rifleman (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model built in code for MekStation."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "spider-original": {
       "title": "Spider (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model built in code for MekStation."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "stalker-original": {
       "title": "Stalker (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "valkyrie-original": {
       "title": "Valkyrie (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "vindicator-original": {
       "title": "Vindicator (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     },
     "zeus-original": {
       "title": "Zeus (original design)",
       "author": "MekStation",
       "listing": "https://github.com/SwiggitySwerve/MekStation-miniatures",
       "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "note": "Original model made for MekStation; no outside model was used."
+      "note": "Original 3D model by MekStation. No outside model was used. The licence covers this model only."
     }
   },
   "bodies": [
@@ -3033,6 +3047,55 @@
       ]
     },
     {
+      "referenceId": "awesome-aws-8q",
+      "chassis": "Awesome",
+      "tonnage": 80,
+      "variantIds": [
+        "awesome-aws-10km",
+        "awesome-aws-10km-cameron",
+        "awesome-aws-11h",
+        "awesome-aws-11m",
+        "awesome-aws-11r",
+        "awesome-aws-11v",
+        "awesome-aws-8q",
+        "awesome-aws-8q-buck",
+        "awesome-aws-8r",
+        "awesome-aws-8t",
+        "awesome-aws-8v",
+        "awesome-aws-8v-pretty-baby",
+        "awesome-aws-9m",
+        "awesome-aws-9ma",
+        "awesome-aws-9q",
+        "awesome-aws-9q-klatt",
+        "awesome-c"
+      ],
+      "defaultModel": "awesome-original",
+      "models": [
+        {
+          "id": "awesome-original",
+          "name": "Unarmed body",
+          "source": "awesome-original",
+          "original": "awesome.stl",
+          "sourceHash": "f3cf48ef27884162a7a52c24ac24b1cef20d23a54c5a6a5959113276c07577fe",
+          "unarmed": true,
+          "board": {
+            "sha256": "970c484d073c79b4d20c03132c80a5176f786da9b320a17cdad83a3bdeca0643",
+            "bytes": 494408,
+            "triangles": 8800
+          },
+          "studio": {
+            "sha256": "f09dbcc1a65211934620f68c5acf21ab4f0caa7aae8fc6cf5978f980241da07d",
+            "bytes": 2059852,
+            "triangles": 40616
+          },
+          "thumbnail": {
+            "sha256": "d555643ba206dc7bc7c8529a2ba8f9058e07dccec671c1ae24bb427d46b9ca2d",
+            "bytes": 15270
+          }
+        }
+      ]
+    },
+    {
       "referenceId": "bakeneko-bkn-1k",
       "chassis": "Bakeneko",
       "tonnage": 55,
@@ -3317,6 +3380,58 @@
       ]
     },
     {
+      "referenceId": "banshee-bnc-3e",
+      "chassis": "Banshee",
+      "tonnage": 95,
+      "variantIds": [
+        "banshee-bnc-11x",
+        "banshee-bnc-12s",
+        "banshee-bnc-1e",
+        "banshee-bnc-3e",
+        "banshee-bnc-3e-el-gaupo",
+        "banshee-bnc-3m",
+        "banshee-bnc-3mc",
+        "banshee-bnc-3mr",
+        "banshee-bnc-3q",
+        "banshee-bnc-3s",
+        "banshee-bnc-3s-reinesblatt",
+        "banshee-bnc-3s-x",
+        "banshee-bnc-5s",
+        "banshee-bnc-5s-sawyer",
+        "banshee-bnc-5s-vandergriff",
+        "banshee-bnc-6s",
+        "banshee-bnc-7s",
+        "banshee-bnc-8s",
+        "banshee-bnc-9s",
+        "banshee-bnc-9s2"
+      ],
+      "defaultModel": "banshee-original",
+      "models": [
+        {
+          "id": "banshee-original",
+          "name": "Unarmed body",
+          "source": "banshee-original",
+          "original": "banshee.stl",
+          "sourceHash": "3da2c7e6184c903bdad5f5666e928704e1192526a51d2a49797b88ff8e7f4ebf",
+          "unarmed": true,
+          "board": {
+            "sha256": "788a47c73fe122900f5683efda408062b63986fbc9e1b7914fb6b0302d41ab08",
+            "bytes": 468552,
+            "triangles": 8800
+          },
+          "studio": {
+            "sha256": "7ccee30cc6ff3048f5cf6fd56947f5b4542d9e66c091dc1a14bb530e8b348428",
+            "bytes": 1006040,
+            "triangles": 20832
+          },
+          "thumbnail": {
+            "sha256": "c8eb99dd0696ec2cd40f369855d75fffbd0c8b82857a15b177508fbe0cce4690",
+            "bytes": 14936
+          }
+        }
+      ]
+    },
+    {
       "referenceId": "barghest-bgs-1t",
       "chassis": "Barghest",
       "tonnage": 70,
@@ -3554,13 +3669,13 @@
           "sourceHash": "62540a9526aacfcf9be5972e2eac2788167e65e0358cda84a0e9308c2d97cd48",
           "unarmed": true,
           "board": {
-            "sha256": "f44b7f4903cb1fb96598976ff77b01b4cef7faeb14fc22a0403dfe3e866b7379",
-            "bytes": 452996,
+            "sha256": "a3531a1de1e24abc2c551a06e44132cc2f65ca9253042d3fb3146912d4922110",
+            "bytes": 452872,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "24c1518792c1bc8a515274c2a79c324c22415e75ff66bcd0383598439ee9eff4",
-            "bytes": 1461680,
+            "sha256": "1350b7772d93bea0e90f4b5fc15ca1dc66e3a334b6c20ee819f8c76cc7d8a13c",
+            "bytes": 1461556,
             "triangles": 32652
           },
           "thumbnail": {
@@ -5380,13 +5495,13 @@
           "sourceHash": "690722d514c2249fa42092fbb7863baf25c895cc44c6d4d52d99b68487b27246",
           "unarmed": true,
           "board": {
-            "sha256": "c81d9cd5f9d43679e2bf7cc5861af048699f27d6d7794b79df15ba4a5774fc28",
-            "bytes": 503216,
+            "sha256": "37af50af4ccefd11dfc68659351ba8611a540c9190b2577c7e1ef2617b00118b",
+            "bytes": 503092,
             "triangles": 8798
           },
           "studio": {
-            "sha256": "e41d05e39ea3b90ab8e3b5735306a6a0b6a5108666114f74c6e219f93a597f7e",
-            "bytes": 1653332,
+            "sha256": "6f8598ec1155f2daa943193864017b3e37d0cfc889d089a83901f2a57f0190f5",
+            "bytes": 1653208,
             "triangles": 41962
           },
           "thumbnail": {
@@ -5520,13 +5635,13 @@
           "sourceHash": "79067036a70b0fa395947e9d6548844092897f5ca14c38b59b469129a587355b",
           "unarmed": true,
           "board": {
-            "sha256": "73f63595b6aa388d90aa5cd4fd7eac48eddd2f3b569033ea5ac567f207c076d5",
-            "bytes": 507008,
+            "sha256": "ab7518f4ed5941f178eefd39ea7aadf664455c196034fcafda40b6c67b1923ad",
+            "bytes": 506884,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "7e9d19aed2d6c06dfe0cf6e14e87f7ff700d163346550a5bf898ac86cb4b2f6a",
-            "bytes": 1829948,
+            "sha256": "7490a6331ee872abacdef1aebf829c5ba7cb980c5a4a7b33c6fa9c325824e01a",
+            "bytes": 1829824,
             "triangles": 42000
           },
           "thumbnail": {
@@ -5862,13 +5977,13 @@
           "sourceHash": "56776fd0ab5e826f767293d634323643836c21245a8b1b55717b3f47f3dd0f9d",
           "unarmed": true,
           "board": {
-            "sha256": "d133fd7fc1465af2a229a78f77da339fe002297bd260f8ea7d82c38c5e73790d",
-            "bytes": 471468,
+            "sha256": "5c38ed3ecd47c001c788bfa227ce1d86f443e1e6e000ed42ced0e0060b075c76",
+            "bytes": 471344,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "23d0fd108bf5b4bb95026d9cdc26392e083bcabb76ba2843b47578714d8caf2f",
-            "bytes": 1200432,
+            "sha256": "255fc32c7a2c2fb94c16ab57c8131b59038da07b43d1eabb90d6e9b4f1698938",
+            "bytes": 1200308,
             "triangles": 26084
           },
           "thumbnail": {
@@ -6448,13 +6563,13 @@
           "sourceHash": "8f1fe40744fcbdbf3eec4bb7937e5c5d71385dbf94e1cab3444483d556e65f96",
           "unarmed": true,
           "board": {
-            "sha256": "5aca06a4f159bd66f82dd175ca3445ce22dcbf177ee2fc62afe2e6a06c9fbc9b",
-            "bytes": 480972,
+            "sha256": "723e6d91998c1e175f469c308b1a23c20dd3d0892d6d87448f8efe1fd1bd7583",
+            "bytes": 480848,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "1da603255e583078d23f3c128a4d739062fbb21aadf04ba0d66f24dbb64c0536",
-            "bytes": 1569532,
+            "sha256": "92e61fbe3f203dd6803e9f999ede18da1eb6a7bc089e1ef75f92f6d97e7ee177",
+            "bytes": 1569408,
             "triangles": 33456
           },
           "thumbnail": {
@@ -6539,13 +6654,13 @@
           "sourceHash": "2f10965de2be09f3818c6e48f8e342f45c7664bed13c67c3ef53314f7b6bce18",
           "unarmed": true,
           "board": {
-            "sha256": "c260c79d9c9e022f1ccb0a71d0eed92f4458a7e462c9dce499a27f3d941923b7",
-            "bytes": 491680,
+            "sha256": "03a8ae4df7b7d3d7d5e6faf8512cf2fbb517d600fca6f9fff8dcec20dbec4f3a",
+            "bytes": 491556,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "f9ab7013c0a704bf2b4ebd951174b3c38272e1eb1fff12b148eef7d8ee6a1888",
-            "bytes": 1589020,
+            "sha256": "bfeb486c1741c28ff80442fb520ee66e5a7e4ac7a6d905303e5be04496377b00",
+            "bytes": 1588896,
             "triangles": 41930
           },
           "thumbnail": {
@@ -7685,13 +7800,13 @@
           "sourceHash": "5e29fce94552f225513a430792572d28d1681ccc74b0ec64800f698232012b98",
           "unarmed": true,
           "board": {
-            "sha256": "de926161bc9e52bc53b652c5f2be648e62da87a454f4dc498d70dc066f0cafba",
-            "bytes": 489732,
+            "sha256": "cd8430a78324c6d30eec7b6820c1abd373e35fe831420a207903753b506829d9",
+            "bytes": 489608,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "aa3669fcc1bb8318a3c84fcfea212548f09cf9d60785788f3d87a97ccd06eb40",
-            "bytes": 1747828,
+            "sha256": "086ca7db7ce0abcfbd5797745d1521d0e02eea112ba2a0015bb8fac6ec9dbcf0",
+            "bytes": 1747704,
             "triangles": 35010
           },
           "thumbnail": {
@@ -7740,13 +7855,13 @@
           "sourceHash": "8ba479cd6751dc48a29157db40e2f15b6189b7ff36329cce7f020491d95b9d82",
           "unarmed": true,
           "board": {
-            "sha256": "6f874b04a1fd26feaa659e1cbfd791eb6eec6c000eb50bb4ac47fe3d7767b824",
-            "bytes": 490104,
+            "sha256": "d65c4068e16521046bdd470cefa215c359c89b82fb0689c0af3daaeaafabc3c3",
+            "bytes": 489980,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "763433e15a2bfedf9609768e7b38207b345ed4e625287e642cc18c52e53e048b",
-            "bytes": 1429772,
+            "sha256": "ae1ed993fe8429438decd07196938dc362840fc57d91274947b4955370d298f3",
+            "bytes": 1429648,
             "triangles": 32608
           },
           "thumbnail": {
@@ -8376,13 +8491,13 @@
           "sourceHash": "7295941e1d58af0ebef62d5b05639acc1bafce2deb02885f3c9154407c3d629a",
           "unarmed": true,
           "board": {
-            "sha256": "433c6894fd212848e6cd596a94dbacba31bf3789920777a110577b76222fb357",
-            "bytes": 527884,
+            "sha256": "aefcd6c87e64ab266285cb3368fc09cd3b5e43218d091b2bad12d63378a06302",
+            "bytes": 527820,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "7aaf268a024bf45900ed77b439b761fb29fa3500857c4c8e378326024a47560a",
-            "bytes": 1640500,
+            "sha256": "2dafa51c25c8f919fd025d0607d99f3e5cc5634496d14c63c42ca41f79e26201",
+            "bytes": 1640436,
             "triangles": 40898
           },
           "thumbnail": {
@@ -9052,13 +9167,13 @@
           "sourceHash": "c2dfeb8e297ecb29e6b83df501f9710d7361e28cca7e7c3da98b293abf071ed8",
           "unarmed": true,
           "board": {
-            "sha256": "6ecd8e7b5798d4c61d7136dbff090eb4c20c2dae55223ba7ef652dc3a24834bd",
-            "bytes": 513528,
+            "sha256": "d58134790c6c95f8720569db21ac929c59f5c3e59bbf51eaeb7a435de0a81dfc",
+            "bytes": 513404,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "d3a25d95bcb8e5f9006b641c4361500f50534481742c158f587d47222dde7d53",
-            "bytes": 2043652,
+            "sha256": "f74a8f59ea3268c63db0c5d810262af498633cfa8d9a558fc161b6e13f07ee00",
+            "bytes": 2043528,
             "triangles": 42000
           },
           "thumbnail": {
@@ -12514,13 +12629,13 @@
           "sourceHash": "e0af2d99b1e5de892337f024a36ffb030d191322ea3f4b207b94f8673487b816",
           "unarmed": true,
           "board": {
-            "sha256": "3aa59053dcabc86f10a8e4be5dfdd3659a57cebf5bb76bbaa365d4a8dde94871",
-            "bytes": 494580,
+            "sha256": "2dea925070f4bf00f1c319d64dde1b7ca889e548f806727da679873e77fcf208",
+            "bytes": 494456,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "22554e1dd0f95a46f185e09226d553ec7d06a53059879384ae1ac5794ff3ac3b",
-            "bytes": 1834084,
+            "sha256": "f32f346f035f54225410b952e2c2fbfcc78d65be485feae050a4c8ee4b09b2b7",
+            "bytes": 1833960,
             "triangles": 41998
           },
           "thumbnail": {
@@ -12995,13 +13110,13 @@
           "sourceHash": "d5e558c704948b1e00a3620984f9048e962170b3fc4d3cc024f9fadda49a91e6",
           "unarmed": true,
           "board": {
-            "sha256": "4ae5bca2ab4a2fe032635b70f22e1da61481091aede6b073003c920f9736a029",
-            "bytes": 503700,
+            "sha256": "997eefdbed312e3d5b309dc08e1098f6e76489b2008ee2c6b53efa6e77b19763",
+            "bytes": 503576,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "aec49236dbaf15e708dd5403da8f7d973b03d5be405024c626c12f27b031d8f9",
-            "bytes": 1687708,
+            "sha256": "4af49e5578da560bd53a955d7ecc55378ceb88b9d8bdb0e3f55f8d63df051f7a",
+            "bytes": 1687584,
             "triangles": 35058
           },
           "thumbnail": {
@@ -13477,13 +13592,13 @@
           "sourceHash": "e18d0fccefa06b5236deeb07b2d0d234eef0faede26597342a845cd1235bc467",
           "unarmed": true,
           "board": {
-            "sha256": "f27f40f090ccf1cf2ffbd2c9038f6493045bf66b6bfe13c38928716773078f29",
-            "bytes": 497068,
+            "sha256": "a33205ef771962ae2f3db65eaa77148c3d33518b252c1fddcc0bd0ff054008f7",
+            "bytes": 496944,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "ef51264a1205fdd725c0afe6b7f8ea45bfd4c714fe7b25309649a9362533d1ba",
-            "bytes": 2043052,
+            "sha256": "a3e02130db2c28efe6a6625cb28e5969639143622187ef26640f21d84e843fd8",
+            "bytes": 2042928,
             "triangles": 42000
           },
           "thumbnail": {
@@ -14874,13 +14989,13 @@
           "sourceHash": "dfd25237c409ed766ab78dad2afb418bd5b0145b409fc81f688ca4886d9bc4e9",
           "unarmed": true,
           "board": {
-            "sha256": "05bbf06cdc821d6c30a718ee8022d0ccbc1ed7065a9566a133b50e4aa9ad0531",
-            "bytes": 485224,
+            "sha256": "8f664b4cf023696d714c4c1cf97aee3350c57fe7a943593a610808f1b5f5c4d1",
+            "bytes": 485100,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "2301689a6c7e7cd72f8e0494d00708d48942b02f53355e95f0b8e24733be32cc",
-            "bytes": 1936488,
+            "sha256": "4d08fa8890cb233e7c451208970f090f11748b3f3b75854e037e6e3a28ed52df",
+            "bytes": 1936364,
             "triangles": 42000
           },
           "thumbnail": {
@@ -14920,13 +15035,13 @@
           "sourceHash": "e2651b214f0099faa781fe4b5a5e895e722bbf9f86b6df13a155a42723cfd712",
           "unarmed": true,
           "board": {
-            "sha256": "fb8938a23e4f379e3fe5c5011a468e7d9082c7cd2c0e3d1482b6f992a2d266f7",
-            "bytes": 473536,
+            "sha256": "1ccddc856582b9815d8ce01efeb5153ccb8e4254ad1ce443c418b85728eea5e0",
+            "bytes": 473412,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "201e9a123d054e7b783d610be020db78583c1479d3257666bbf9f9a1ea1f294f",
-            "bytes": 1422108,
+            "sha256": "ef62e73df0e8cdb805ab9e9cdb1383e065f12a2d03f979d1901835e6ba13b750",
+            "bytes": 1421984,
             "triangles": 28560
           },
           "thumbnail": {
@@ -16934,13 +17049,13 @@
           "sourceHash": "5022853af9401f40513c88a781f2479797665bbf1cb3b513fc3e98a02b519d97",
           "unarmed": true,
           "board": {
-            "sha256": "738ca8a4ddc71ae921e475cc00e19021536bd85e6d60d890c8ce7c2efa0f41b4",
-            "bytes": 479180,
+            "sha256": "4282c730e26a7cc4174ed506be12700b47b7d93c361b8c4138141085937d88cf",
+            "bytes": 479056,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "6535b82853ed66e8ceefecaa129f17f77c0aad629078ee2a19ae3ee822515353",
-            "bytes": 1524616,
+            "sha256": "cc3a8333b7126222b9734b30c828f5335e2a7a82112892f4976234b26ff7faa9",
+            "bytes": 1524492,
             "triangles": 34596
           },
           "thumbnail": {
@@ -17599,13 +17714,13 @@
           "sourceHash": "cc933749a92412d48d971bb2e5ca51243982856ba85d49b5441f6abeb6f0f3ad",
           "unarmed": true,
           "board": {
-            "sha256": "f7bd9e3d8b2a7a9b5590ee1b818a28c3cbad99554d64a398dcd49bcaa6075eee",
-            "bytes": 506912,
+            "sha256": "0f65f791293d7f7c46e37567a23bb754ae09ffa01b93f0c8f5537c44b424645e",
+            "bytes": 506788,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "0dfea5d7d1013b31470ab23cd7e7a89c3b3fea4064bd05fd3c44127cd33e47b2",
-            "bytes": 1998692,
+            "sha256": "4e864f8e054d5dfe4683c663a3e9b8cd9830463015a001fe420be5ea43c1211e",
+            "bytes": 1998568,
             "triangles": 42000
           },
           "thumbnail": {
@@ -18468,13 +18583,13 @@
           "sourceHash": "cc88e36ad37dc62c1c227f17e6d1e1b8b748085b496c6386babec8efa5873db3",
           "unarmed": true,
           "board": {
-            "sha256": "df5cf37a8cb62361170161dfed515937fd87aceefaef48581368afc8548bae54",
-            "bytes": 476164,
+            "sha256": "ef112024dbe637fbf9a3ccc62ae33a84ed56aa8a17c0eb1cdd42e3f17ba30f95",
+            "bytes": 476040,
             "triangles": 8800
           },
           "studio": {
-            "sha256": "424b714bb51aae76dc15b24c3834e2ade0a893757a5d50b0c426b524a915c298",
-            "bytes": 1294440,
+            "sha256": "18d41c1abbab5486ae7d79cafc21c5c242e7b1566756d74fae42a48e5f1fbf4b",
+            "bytes": 1294316,
             "triangles": 27992
           },
           "thumbnail": {

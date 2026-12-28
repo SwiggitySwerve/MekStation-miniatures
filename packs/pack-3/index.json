@@ -4,9 +4,9 @@
   "encoding": "br",
   "thumbnails": {
     "name": "thumbnails.bin.br",
-    "bytes": 10809662,
-    "sha256": "4b6fcdd835d12e9f6c4320833df29054913a25a924877f0aa4586f941beaab21",
-    "rawBytes": 10988536,
+    "bytes": 10839814,
+    "sha256": "a365aae81d151146d6fbf3bbf603458370fc1a10d2ee97bca4518be69af0d56c",
+    "rawBytes": 11018742,
     "files": [
       {
         "path": "miniatures/antlion-lk-3d.webp",
@@ -329,6 +329,11 @@
         "sha256": "730465f2f86b3f669ca8bbad88ab608f75fc874d6f29a6da7f38cbac8430919b"
       },
       {
+        "path": "miniatures/awesome-original.webp",
+        "bytes": 15270,
+        "sha256": "d555643ba206dc7bc7c8529a2ba8f9058e07dccec671c1ae24bb427d46b9ca2d"
+      },
+      {
         "path": "miniatures/bakeneko-bkn-1k.webp",
         "bytes": 17708,
         "sha256": "b1118ca8e878dca1bf132cda957df4f0db6f652ead858d3cb91fce983648e32c"
@@ -382,6 +387,11 @@
         "path": "miniatures/bandersnatch-bndr-01b.webp",
         "bytes": 17278,
         "sha256": "b906244ae75737e5750bd0b6289d52a56f1d665bfdce971c75fce24b99dd4654"
+      },
+      {
+        "path": "miniatures/banshee-original.webp",
+        "bytes": 14936,
+        "sha256": "c8eb99dd0696ec2cd40f369855d75fffbd0c8b82857a15b177508fbe0cce4690"
       },
       {
         "path": "miniatures/barghest-bgs-1t.webp",
@@ -4133,6 +4143,25 @@
       ]
     },
     {
+      "referenceId": "awesome-aws-8q",
+      "name": "gallery.awesome-aws-8q.bin.br",
+      "bytes": 786504,
+      "sha256": "9ad72d34e60a191e0847cd54cc134d0bd919d26e4f8436c4c10be4840bc58acc",
+      "rawBytes": 2554260,
+      "files": [
+        {
+          "path": "miniatures/awesome-original.board.glb",
+          "bytes": 494408,
+          "sha256": "970c484d073c79b4d20c03132c80a5176f786da9b320a17cdad83a3bdeca0643"
+        },
+        {
+          "path": "miniatures/awesome-original.studio.glb",
+          "bytes": 2059852,
+          "sha256": "f09dbcc1a65211934620f68c5acf21ab4f0caa7aae8fc6cf5978f980241da07d"
+        }
+      ]
+    },
+    {
       "referenceId": "bakeneko-bkn-1k",
       "name": "gallery.bakeneko-bkn-1k.bin.br",
       "bytes": 1553332,
@@ -4270,6 +4299,25 @@
       ]
     },
     {
+      "referenceId": "banshee-bnc-3e",
+      "name": "gallery.banshee-bnc-3e.bin.br",
+      "bytes": 488474,
+      "sha256": "8c298f0d9ebd1b25973677b9fe982cb25c8362a7661c40b0f22e2cf54bf19d00",
+      "rawBytes": 1474592,
+      "files": [
+        {
+          "path": "miniatures/banshee-original.board.glb",
+          "bytes": 468552,
+          "sha256": "788a47c73fe122900f5683efda408062b63986fbc9e1b7914fb6b0302d41ab08"
+        },
+        {
+          "path": "miniatures/banshee-original.studio.glb",
+          "bytes": 1006040,
+          "sha256": "7ccee30cc6ff3048f5cf6fd56947f5b4542d9e66c091dc1a14bb530e8b348428"
+        }
+      ]
+    },
+    {
       "referenceId": "barghest-bgs-1t",
       "name": "gallery.barghest-bgs-1t.bin.br",
       "bytes": 9523030,
@@ -4361,19 +4409,19 @@
     {
       "referenceId": "battlemaster-blr-1g",
       "name": "gallery.battlemaster-blr-1g.bin.br",
-      "bytes": 734247,
-      "sha256": "825f837de5067c1ba42e880112d275485439d7400e6e685a984b5db3351f67dc",
-      "rawBytes": 1914676,
+      "bytes": 734816,
+      "sha256": "fb82f2cd8b0af529cfb82de6f3c258b8f83e2672324ec5b9af870d0f19850028",
+      "rawBytes": 1914428,
       "files": [
         {
           "path": "miniatures/battlemaster-original.board.glb",
-          "bytes": 452996,
-          "sha256": "f44b7f4903cb1fb96598976ff77b01b4cef7faeb14fc22a0403dfe3e866b7379"
+          "bytes": 452872,
+          "sha256": "a3531a1de1e24abc2c551a06e44132cc2f65ca9253042d3fb3146912d4922110"
         },
         {
           "path": "miniatures/battlemaster-original.studio.glb",
-          "bytes": 1461680,
-          "sha256": "24c1518792c1bc8a515274c2a79c324c22415e75ff66bcd0383598439ee9eff4"
+          "bytes": 1461556,
+          "sha256": "1350b7772d93bea0e90f4b5fc15ca1dc66e3a334b6c20ee819f8c76cc7d8a13c"
         }
       ]
     },
@@ -5147,9 +5195,9 @@
     {
       "referenceId": "centurion-cn9-a",
       "name": "gallery.centurion-cn9-a.bin.br",
-      "bytes": 9360265,
-      "sha256": "1664fa97e2272fb4351295f361d43ba76871350e4ea30ec457143bac5b0f768f",
-      "rawBytes": 17979104,
+      "bytes": 9361176,
+      "sha256": "6550899870007a6c7c280c613a01e0dda7b09a66a4efb0e43d331651ad6e0a9d",
+      "rawBytes": 17978856,
       "files": [
         {
           "path": "miniatures/centurion-cn11-o.board.glb",
@@ -5213,13 +5261,13 @@
         },
         {
           "path": "miniatures/centurion-original.board.glb",
-          "bytes": 503216,
-          "sha256": "c81d9cd5f9d43679e2bf7cc5861af048699f27d6d7794b79df15ba4a5774fc28"
+          "bytes": 503092,
+          "sha256": "37af50af4ccefd11dfc68659351ba8611a540c9190b2577c7e1ef2617b00118b"
         },
         {
           "path": "miniatures/centurion-original.studio.glb",
-          "bytes": 1653332,
-          "sha256": "e41d05e39ea3b90ab8e3b5735306a6a0b6a5108666114f74c6e219f93a597f7e"
+          "bytes": 1653208,
+          "sha256": "6f8598ec1155f2daa943193864017b3e37d0cfc889d089a83901f2a57f0190f5"
         }
       ]
     },
@@ -5264,19 +5312,19 @@
     {
       "referenceId": "commando-com-2d",
       "name": "gallery.commando-com-2d.bin.br",
-      "bytes": 1041252,
-      "sha256": "2dcb4a00439fcf506575f11e2580098a67c2142c176693995fa36d797defd3fd",
-      "rawBytes": 2336956,
+      "bytes": 1041778,
+      "sha256": "7fdcabd99ac28e6054dc240fbb4ae365c66a42e5614120beecbdfc33ac2cd577",
+      "rawBytes": 2336708,
       "files": [
         {
           "path": "miniatures/commando-original.board.glb",
-          "bytes": 507008,
-          "sha256": "73f63595b6aa388d90aa5cd4fd7eac48eddd2f3b569033ea5ac567f207c076d5"
+          "bytes": 506884,
+          "sha256": "ab7518f4ed5941f178eefd39ea7aadf664455c196034fcafda40b6c67b1923ad"
         },
         {
           "path": "miniatures/commando-original.studio.glb",
-          "bytes": 1829948,
-          "sha256": "7e9d19aed2d6c06dfe0cf6e14e87f7ff700d163346550a5bf898ac86cb4b2f6a"
+          "bytes": 1829824,
+          "sha256": "7490a6331ee872abacdef1aebf829c5ba7cb980c5a4a7b33c6fa9c325824e01a"
         }
       ]
     },
@@ -5420,19 +5468,19 @@
     {
       "referenceId": "crusader-crd-3r",
       "name": "gallery.crusader-crd-3r.bin.br",
-      "bytes": 699866,
-      "sha256": "79ce78c42630cd261deece54c8dbcbfca5a612555fe8fd46b1458cd319cac02d",
-      "rawBytes": 1671900,
+      "bytes": 699789,
+      "sha256": "42f5d933c8fa3e03ae0b72fec8021b391ea971bf17d67a858397164823346b88",
+      "rawBytes": 1671652,
       "files": [
         {
           "path": "miniatures/crusader-original.board.glb",
-          "bytes": 471468,
-          "sha256": "d133fd7fc1465af2a229a78f77da339fe002297bd260f8ea7d82c38c5e73790d"
+          "bytes": 471344,
+          "sha256": "5c38ed3ecd47c001c788bfa227ce1d86f443e1e6e000ed42ced0e0060b075c76"
         },
         {
           "path": "miniatures/crusader-original.studio.glb",
-          "bytes": 1200432,
-          "sha256": "23d0fd108bf5b4bb95026d9cdc26392e083bcabb76ba2843b47578714d8caf2f"
+          "bytes": 1200308,
+          "sha256": "255fc32c7a2c2fb94c16ab57c8131b59038da07b43d1eabb90d6e9b4f1698938"
         }
       ]
     },
@@ -5702,19 +5750,19 @@
     {
       "referenceId": "dragon-drg-1n",
       "name": "gallery.dragon-drg-1n.bin.br",
-      "bytes": 725272,
-      "sha256": "daf83ce7d2a32edbd7e7ba2ae680e136c83ed4f93bd9285e063e99aa47bdf329",
-      "rawBytes": 2050504,
+      "bytes": 724740,
+      "sha256": "da6b1c40a219ca05e47f8e673b13f9b33c571c9788a4af4791554c9f177a689a",
+      "rawBytes": 2050256,
       "files": [
         {
           "path": "miniatures/dragon-original.board.glb",
-          "bytes": 480972,
-          "sha256": "5aca06a4f159bd66f82dd175ca3445ce22dcbf177ee2fc62afe2e6a06c9fbc9b"
+          "bytes": 480848,
+          "sha256": "723e6d91998c1e175f469c308b1a23c20dd3d0892d6d87448f8efe1fd1bd7583"
         },
         {
           "path": "miniatures/dragon-original.studio.glb",
-          "bytes": 1569532,
-          "sha256": "1da603255e583078d23f3c128a4d739062fbb21aadf04ba0d66f24dbb64c0536"
+          "bytes": 1569408,
+          "sha256": "92e61fbe3f203dd6803e9f999ede18da1eb6a7bc089e1ef75f92f6d97e7ee177"
         }
       ]
     },
@@ -5750,19 +5798,19 @@
     {
       "referenceId": "enforcer-enf-4r",
       "name": "gallery.enforcer-enf-4r.bin.br",
-      "bytes": 935763,
-      "sha256": "9f11616831f397d364d1f4374bd3fc3c6379cfdf6f26d9f6b838af1c35a1fb09",
-      "rawBytes": 2080700,
+      "bytes": 936810,
+      "sha256": "1f03bf4ed641c6c7b363869ad019c155bb167940b9ae7d36d2450c2cd319a244",
+      "rawBytes": 2080452,
       "files": [
         {
           "path": "miniatures/enforcer-original.board.glb",
-          "bytes": 491680,
-          "sha256": "c260c79d9c9e022f1ccb0a71d0eed92f4458a7e462c9dce499a27f3d941923b7"
+          "bytes": 491556,
+          "sha256": "03a8ae4df7b7d3d7d5e6faf8512cf2fbb517d600fca6f9fff8dcec20dbec4f3a"
         },
         {
           "path": "miniatures/enforcer-original.studio.glb",
-          "bytes": 1589020,
-          "sha256": "f9ab7013c0a704bf2b4ebd951174b3c38272e1eb1fff12b148eef7d8ee6a1888"
+          "bytes": 1588896,
+          "sha256": "bfeb486c1741c28ff80442fb520ee66e5a7e4ac7a6d905303e5be04496377b00"
         }
       ]
     },
@@ -6297,38 +6345,38 @@
     {
       "referenceId": "grasshopper-ghr-5h",
       "name": "gallery.grasshopper-ghr-5h.bin.br",
-      "bytes": 774363,
-      "sha256": "3004dc365ff6644a2ef8ddbabb603d824f2725cec669de0c3c3e1a02c18a0eec",
-      "rawBytes": 2237560,
+      "bytes": 774193,
+      "sha256": "c8d93e5b35c39a1874382f6882b9bc8c89c60d2b56e30f9dab0a909fa6c842e0",
+      "rawBytes": 2237312,
       "files": [
         {
           "path": "miniatures/grasshopper-original.board.glb",
-          "bytes": 489732,
-          "sha256": "de926161bc9e52bc53b652c5f2be648e62da87a454f4dc498d70dc066f0cafba"
+          "bytes": 489608,
+          "sha256": "cd8430a78324c6d30eec7b6820c1abd373e35fe831420a207903753b506829d9"
         },
         {
           "path": "miniatures/grasshopper-original.studio.glb",
-          "bytes": 1747828,
-          "sha256": "aa3669fcc1bb8318a3c84fcfea212548f09cf9d60785788f3d87a97ccd06eb40"
+          "bytes": 1747704,
+          "sha256": "086ca7db7ce0abcfbd5797745d1521d0e02eea112ba2a0015bb8fac6ec9dbcf0"
         }
       ]
     },
     {
       "referenceId": "griffin-grf-1n",
       "name": "gallery.griffin-grf-1n.bin.br",
-      "bytes": 826499,
-      "sha256": "54168bf7cbdc5ce6ed7226a8525c56797f1b39fde8109dfb449a03c9978ff883",
-      "rawBytes": 1919876,
+      "bytes": 826422,
+      "sha256": "4483f8724bac978cdb64d631116d8f08eb8b8433f3e4028e64d5c77f9cffa402",
+      "rawBytes": 1919628,
       "files": [
         {
           "path": "miniatures/griffin-original.board.glb",
-          "bytes": 490104,
-          "sha256": "6f874b04a1fd26feaa659e1cbfd791eb6eec6c000eb50bb4ac47fe3d7767b824"
+          "bytes": 489980,
+          "sha256": "d65c4068e16521046bdd470cefa215c359c89b82fb0689c0af3daaeaafabc3c3"
         },
         {
           "path": "miniatures/griffin-original.studio.glb",
-          "bytes": 1429772,
-          "sha256": "763433e15a2bfedf9609768e7b38207b345ed4e625287e642cc18c52e53e048b"
+          "bytes": 1429648,
+          "sha256": "ae1ed993fe8429438decd07196938dc362840fc57d91274947b4955370d298f3"
         }
       ]
     },
@@ -6635,19 +6683,19 @@
     {
       "referenceId": "hatchetman-hct-3f",
       "name": "gallery.hatchetman-hct-3f.bin.br",
-      "bytes": 893594,
-      "sha256": "9c78f6a865a3dc7b07a3944b270abeadc0bf95d9402756fe793914b45c2de1dd",
-      "rawBytes": 2168384,
+      "bytes": 894350,
+      "sha256": "423f21dd1bb4a39f2bf27f37662f31db06a993228618461410e083192b0d3200",
+      "rawBytes": 2168256,
       "files": [
         {
           "path": "miniatures/hatchetman-original.board.glb",
-          "bytes": 527884,
-          "sha256": "433c6894fd212848e6cd596a94dbacba31bf3789920777a110577b76222fb357"
+          "bytes": 527820,
+          "sha256": "aefcd6c87e64ab266285cb3368fc09cd3b5e43218d091b2bad12d63378a06302"
         },
         {
           "path": "miniatures/hatchetman-original.studio.glb",
-          "bytes": 1640500,
-          "sha256": "7aaf268a024bf45900ed77b439b761fb29fa3500857c4c8e378326024a47560a"
+          "bytes": 1640436,
+          "sha256": "2dafa51c25c8f919fd025d0607d99f3e5cc5634496d14c63c42ca41f79e26201"
         }
       ]
     },
@@ -6948,19 +6996,19 @@
     {
       "referenceId": "hunchback-hbk-4g",
       "name": "gallery.hunchback-hbk-4g.bin.br",
-      "bytes": 1078506,
-      "sha256": "e0d5c29a4957d263d6b96ea740c84af46ddb26c99910a000a00def3d2d6fea69",
-      "rawBytes": 2557180,
+      "bytes": 1077519,
+      "sha256": "b0b1ce7d7efdc96ce3adc53f1ee6ea108fac1b07648539650e1238ddbfbac257",
+      "rawBytes": 2556932,
       "files": [
         {
           "path": "miniatures/hunchback-original.board.glb",
-          "bytes": 513528,
-          "sha256": "6ecd8e7b5798d4c61d7136dbff090eb4c20c2dae55223ba7ef652dc3a24834bd"
+          "bytes": 513404,
+          "sha256": "d58134790c6c95f8720569db21ac929c59f5c3e59bbf51eaeb7a435de0a81dfc"
         },
         {
           "path": "miniatures/hunchback-original.studio.glb",
-          "bytes": 2043652,
-          "sha256": "d3a25d95bcb8e5f9006b641c4361500f50534481742c158f587d47222dde7d53"
+          "bytes": 2043528,
+          "sha256": "f74a8f59ea3268c63db0c5d810262af498633cfa8d9a558fc161b6e13f07ee00"
         }
       ]
     },
@@ -8550,19 +8598,19 @@
     {
       "referenceId": "phoenix-hawk-pxh-1",
       "name": "gallery.phoenix-hawk-pxh-1.bin.br",
-      "bytes": 943876,
-      "sha256": "a310959ecc7d872ae76bba5042d317dc081095f779c9ed2847cba1e000df9ba4",
-      "rawBytes": 2328664,
+      "bytes": 943628,
+      "sha256": "cc262d2289ee424d4b5f767dc0b1bd91005154b679c780e06fffadb9961988a9",
+      "rawBytes": 2328416,
       "files": [
         {
           "path": "miniatures/phoenix-hawk-original.board.glb",
-          "bytes": 494580,
-          "sha256": "3aa59053dcabc86f10a8e4be5dfdd3659a57cebf5bb76bbaa365d4a8dde94871"
+          "bytes": 494456,
+          "sha256": "2dea925070f4bf00f1c319d64dde1b7ca889e548f806727da679873e77fcf208"
         },
         {
           "path": "miniatures/phoenix-hawk-original.studio.glb",
-          "bytes": 1834084,
-          "sha256": "22554e1dd0f95a46f185e09226d553ec7d06a53059879384ae1ac5794ff3ac3b"
+          "bytes": 1833960,
+          "sha256": "f32f346f035f54225410b952e2c2fbfcc78d65be485feae050a4c8ee4b09b2b7"
         }
       ]
     },
@@ -8766,19 +8814,19 @@
     {
       "referenceId": "quickdraw-qkd-4g",
       "name": "gallery.quickdraw-qkd-4g.bin.br",
-      "bytes": 836403,
-      "sha256": "26cc458088d6cc6462c8bdb34f752bca9ab33cbfad43ff25b08bca2e42a8535e",
-      "rawBytes": 2191408,
+      "bytes": 836314,
+      "sha256": "4bba7c37504c8688348f02bae4288636f1711c4adacb810cdeac88b0db74b026",
+      "rawBytes": 2191160,
       "files": [
         {
           "path": "miniatures/quickdraw-original.board.glb",
-          "bytes": 503700,
-          "sha256": "4ae5bca2ab4a2fe032635b70f22e1da61481091aede6b073003c920f9736a029"
+          "bytes": 503576,
+          "sha256": "997eefdbed312e3d5b309dc08e1098f6e76489b2008ee2c6b53efa6e77b19763"
         },
         {
           "path": "miniatures/quickdraw-original.studio.glb",
-          "bytes": 1687708,
-          "sha256": "aec49236dbaf15e708dd5403da8f7d973b03d5be405024c626c12f27b031d8f9"
+          "bytes": 1687584,
+          "sha256": "4af49e5578da560bd53a955d7ecc55378ceb88b9d8bdb0e3f55f8d63df051f7a"
         }
       ]
     },
@@ -8998,19 +9046,19 @@
     {
       "referenceId": "rifleman-rfl-3n",
       "name": "gallery.rifleman-rfl-3n.bin.br",
-      "bytes": 994277,
-      "sha256": "665deb63d89774856e048e55e1b3f3656375a3aa1b41db3f9b7c346e11238a7d",
-      "rawBytes": 2540120,
+      "bytes": 994906,
+      "sha256": "88cb12ec41179df46cd41e3e58e1ed2e7f87fa902358c99a96cf7002fb0a86ec",
+      "rawBytes": 2539872,
       "files": [
         {
           "path": "miniatures/rifleman-original.board.glb",
-          "bytes": 497068,
-          "sha256": "f27f40f090ccf1cf2ffbd2c9038f6493045bf66b6bfe13c38928716773078f29"
+          "bytes": 496944,
+          "sha256": "a33205ef771962ae2f3db65eaa77148c3d33518b252c1fddcc0bd0ff054008f7"
         },
         {
           "path": "miniatures/rifleman-original.studio.glb",
-          "bytes": 2043052,
-          "sha256": "ef51264a1205fdd725c0afe6b7f8ea45bfd4c714fe7b25309649a9362533d1ba"
+          "bytes": 2042928,
+          "sha256": "a3e02130db2c28efe6a6625cb28e5969639143622187ef26640f21d84e843fd8"
         }
       ]
     },
@@ -9671,38 +9719,38 @@
     {
       "referenceId": "spider-sdr-5v",
       "name": "gallery.spider-sdr-5v.bin.br",
-      "bytes": 1188713,
-      "sha256": "baa1865f04ab979a04f479fdd57636403d63a23e4baf6b66f3eeb864e6a7147f",
-      "rawBytes": 2421712,
+      "bytes": 1188382,
+      "sha256": "c775478a71c63b27e38ce27fb1a6d97365321419a048b6d818eb80ae8bdf5f64",
+      "rawBytes": 2421464,
       "files": [
         {
           "path": "miniatures/spider-original.board.glb",
-          "bytes": 485224,
-          "sha256": "05bbf06cdc821d6c30a718ee8022d0ccbc1ed7065a9566a133b50e4aa9ad0531"
+          "bytes": 485100,
+          "sha256": "8f664b4cf023696d714c4c1cf97aee3350c57fe7a943593a610808f1b5f5c4d1"
         },
         {
           "path": "miniatures/spider-original.studio.glb",
-          "bytes": 1936488,
-          "sha256": "2301689a6c7e7cd72f8e0494d00708d48942b02f53355e95f0b8e24733be32cc"
+          "bytes": 1936364,
+          "sha256": "4d08fa8890cb233e7c451208970f090f11748b3f3b75854e037e6e3a28ed52df"
         }
       ]
     },
     {
       "referenceId": "stalker-stk-3f",
       "name": "gallery.stalker-stk-3f.bin.br",
-      "bytes": 593770,
-      "sha256": "80151e4c3b9c5d0cd9cca4c65a20662727ffdf7bb8bee7cb4f9ac3927925748f",
-      "rawBytes": 1895644,
+      "bytes": 592763,
+      "sha256": "4251a66f2c2d9198e357c97dc298b651954d044c0e01979732432033ae3e4dd2",
+      "rawBytes": 1895396,
       "files": [
         {
           "path": "miniatures/stalker-original.board.glb",
-          "bytes": 473536,
-          "sha256": "fb8938a23e4f379e3fe5c5011a468e7d9082c7cd2c0e3d1482b6f992a2d266f7"
+          "bytes": 473412,
+          "sha256": "1ccddc856582b9815d8ce01efeb5153ccb8e4254ad1ce443c418b85728eea5e0"
         },
         {
           "path": "miniatures/stalker-original.studio.glb",
-          "bytes": 1422108,
-          "sha256": "201e9a123d054e7b783d610be020db78583c1479d3257666bbf9f9a1ea1f294f"
+          "bytes": 1421984,
+          "sha256": "ef62e73df0e8cdb805ab9e9cdb1383e065f12a2d03f979d1901835e6ba13b750"
         }
       ]
     },
@@ -10655,19 +10703,19 @@
     {
       "referenceId": "valkyrie-vlk-qa",
       "name": "gallery.valkyrie-vlk-qa.bin.br",
-      "bytes": 889478,
-      "sha256": "94a0e7bf559e9e334dea2751d5e32648b0493772698fcaba268359157f904665",
-      "rawBytes": 2003796,
+      "bytes": 889753,
+      "sha256": "6386aeb7ff4cc7b493ffa2a0068cffc2bf32f70f9f68dc1d932c2672d676b5f4",
+      "rawBytes": 2003548,
       "files": [
         {
           "path": "miniatures/valkyrie-original.board.glb",
-          "bytes": 479180,
-          "sha256": "738ca8a4ddc71ae921e475cc00e19021536bd85e6d60d890c8ce7c2efa0f41b4"
+          "bytes": 479056,
+          "sha256": "4282c730e26a7cc4174ed506be12700b47b7d93c361b8c4138141085937d88cf"
         },
         {
           "path": "miniatures/valkyrie-original.studio.glb",
-          "bytes": 1524616,
-          "sha256": "6535b82853ed66e8ceefecaa129f17f77c0aad629078ee2a19ae3ee822515353"
+          "bytes": 1524492,
+          "sha256": "cc3a8333b7126222b9734b30c828f5335e2a7a82112892f4976234b26ff7faa9"
         }
       ]
     },
@@ -10960,19 +11008,19 @@
     {
       "referenceId": "vindicator-vnd-1r",
       "name": "gallery.vindicator-vnd-1r.bin.br",
-      "bytes": 1021593,
-      "sha256": "a69483dee3aa8b632fa2207e37c9a6b8f8697f26277a40b4a65301eb1b261dcd",
-      "rawBytes": 2505604,
+      "bytes": 1021288,
+      "sha256": "76b6a3057e1d56536a27978fd6ecc99e403b6f606b896f14e3bcfbe7d76df324",
+      "rawBytes": 2505356,
       "files": [
         {
           "path": "miniatures/vindicator-original.board.glb",
-          "bytes": 506912,
-          "sha256": "f7bd9e3d8b2a7a9b5590ee1b818a28c3cbad99554d64a398dcd49bcaa6075eee"
+          "bytes": 506788,
+          "sha256": "0f65f791293d7f7c46e37567a23bb754ae09ffa01b93f0c8f5537c44b424645e"
         },
         {
           "path": "miniatures/vindicator-original.studio.glb",
-          "bytes": 1998692,
-          "sha256": "0dfea5d7d1013b31470ab23cd7e7a89c3b3fea4064bd05fd3c44127cd33e47b2"
+          "bytes": 1998568,
+          "sha256": "4e864f8e054d5dfe4683c663a3e9b8cd9830463015a001fe420be5ea43c1211e"
         }
       ]
     },
@@ -11359,19 +11407,19 @@
     {
       "referenceId": "zeus-zeu-6s",
       "name": "gallery.zeus-zeu-6s.bin.br",
-      "bytes": 707344,
-      "sha256": "713fa9d2a306577e8fdcd1831c3e7d207137b5f88d1739a56d0b678c1f43df18",
-      "rawBytes": 1770604,
+      "bytes": 707104,
+      "sha256": "e9ada522dc15a0fb3a026d3cd9333facc5e6f9a499a7f7e6d22044943df66a62",
+      "rawBytes": 1770356,
       "files": [
         {
           "path": "miniatures/zeus-original.board.glb",
-          "bytes": 476164,
-          "sha256": "df5cf37a8cb62361170161dfed515937fd87aceefaef48581368afc8548bae54"
+          "bytes": 476040,
+          "sha256": "ef112024dbe637fbf9a3ccc62ae33a84ed56aa8a17c0eb1cdd42e3f17ba30f95"
         },
         {
           "path": "miniatures/zeus-original.studio.glb",
-          "bytes": 1294440,
-          "sha256": "424b714bb51aae76dc15b24c3834e2ade0a893757a5d50b0c426b524a915c298"
+          "bytes": 1294316,
+          "sha256": "18d41c1abbab5486ae7d79cafc21c5c242e7b1566756d74fae42a48e5f1fbf4b"
         }
       ]
     }

@@ -2,15 +2,13 @@
 
 - Built: 2026-12-28 on Linux, Node v22.23.5.
 - Brotli: quality 9, lgwin 22, mode generic, size hint set to each raw bundle's length, as for `pack-2`.
-- Source: MekStation commit `115742b560`: `public/miniatures/`, `public/miniature-mounts/` and `scripts/miniatures/sources.json`.
-  - `gallery-manifest.json` SHA-256 `3c20e2cc3a77ab667cb0352d7d735c3015ddd299d83fd7e427104038484a083b`.
+- Source: MekStation commit `573f2ee938`: `public/miniatures/`, `public/miniature-mounts/` and `scripts/miniatures/sources.json`.
+  - `gallery-manifest.json` SHA-256 `67355ee4501c0effe423e91943aa69664b99b1c2c567281e99f189a32437871e`.
   - `mounts-manifest.json` SHA-256 `5c8273871d6de74711df6f85273a3fb930c48030a7a0c3c84d8230f0c743cdaf`, the same as `pack-2`.
-- Result: 195 bundles holding 2,013 files. 820,493,984 bytes to download, 1,768,382,980 bytes decompressed (46.4%).
-- `index.json`: 433,381 bytes, SHA-256 `3053b4562360eee122f3380c9a59c05e035bed2bbc6ab1710f2c6253c1a1ba09`.
+- Result: 197 bundles holding 2,019 files. 821,799,764 bytes to download, 1,772,437,694 bytes decompressed (46.4%).
+- `index.json`: 435,031 bytes, SHA-256 `8084ad94d68cf7684381591dfea1e8b0f48592ebe9f283f7e5896a89acc575a6`.
 
-Compared with `pack-2` there are 18 new gallery bundles, and two bundles hold other files: the thumbnails, and `gallery.centurion-cn9-a`, which now also holds `centurion-original`. The other 175 are the `pack-2` assets byte for byte.
-
-The Awesome and Banshee bodies are not in this pack. A MekStation checkout that has their files for local tests needs them left out of the source folder.
+Compared with `pack-2` there are 20 new gallery bundles, and two bundles hold other files: the thumbnails, and `gallery.centurion-cn9-a`, which now also holds `centurion-original`. The other 175 are the `pack-2` assets byte for byte.
 
 ## Steps
 

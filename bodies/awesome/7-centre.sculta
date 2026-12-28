@@ -1,0 +1,24 @@
+# The rotating collar fits around the spine, rising from the frame into the keel.
+# Eighteen flutes give the two exposed sides a segmented belt and a bevel at each end.
+def spline_angle(i)=(i//4*20+[-8.9,-7.1,7.1,8.9][i%4])*pi/180
+def spline_radius(i,r)=r if (i%4==1 or i%4==2) else r-0.73
+def collar(r)=[(spline_radius(i,r)*cos(spline_angle(i)),spline_radius(i,r)*sin(spline_angle(i))) for i in range(72)]
+ct_turntable = loft([
+  (55.26,collar(11.39)),
+  (55.94,collar(12.13)),
+  (58.83,collar(12.13)),
+  (59.47,collar(11.41)),
+  (60.08,collar(10.86))])
+  | cut(cyl(5.74,9,segs=18,at=(0,0,57.81)))
+
+# Service door inside the rear seal. Depth runs toward the viewer after rotation.
+# A stepped lintel, blind pull and single bolt pocket leave the door closed.
+def door(x,z,w,h,c)=[(x-w+c,z-h),(x+w-c,z-h),(x+w,z-h+c),(x+w,z+h-c),(x+w-c,z+h),(x-w+c,z+h),(x-w,z+h-c),(x-w,z-h+c)]
+ct_hatch_panel = loft([
+  (14.71,door(0,83.17,4.84,5.07,0.66)),
+  (16.24,door(0,83.17,4.84,5.07,0.66)),
+  (16.78,door(0,83.17,4.13,4.36,0.48))])
+  | cut(extrude2d(door(0,84.86,2.78,0.79,0.34),16.31,17.52))
+  | cut(extrude2d([(-4.6,80.76),(1.76,80.76),(4.59,83.59),(4.59,84.15),(1.56,81.12),(-4.6,81.12)],16.33,17.62))
+  | cut(cyl(0.54,1.16,segs=8,at=(2.94,80.28,16.87)))
+  | rot(90,0,0)
