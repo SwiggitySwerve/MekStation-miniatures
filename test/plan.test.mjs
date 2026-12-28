@@ -164,3 +164,15 @@ test('renderCredits refuses a model whose source has no credit', () => {
   orphan.models[0].source = 'nobody-src';
   assert.throws(() => renderCredits({ gallery, mounts: orphan, tag: 'pack-1' }), /nobody-src/);
 });
+
+test('renderCredits names the licence of an adaptation for its changes only', () => {
+  const model = { id: 'x', source: 'x' };
+  const credit = { title: 'Casting', author: 'Maker', listing: 'https://example.com/1', license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', note: 'The listing states no version.' };
+  const render = (source) => renderCredits({ gallery: { changes: 'c', sources: { x: source }, bodies: [{ referenceId: 'x', models: [model] }] }, mounts: { models: [] }, tag: 'pack-3' });
+  assert.match(render(credit), /- Licence: \[CC BY-NC-SA 4\.0\]/);
+  const adapted = render({ ...credit, licenseCovers: 'changes' });
+  assert.match(adapted, /- Licence of MekStation's changes only: \[CC BY-NC-SA 4\.0\]/);
+  assert.doesNotMatch(adapted, /- Licence: /);
+  assert.doesNotMatch(adapted, /- Original design by/);
+  assert.match(render({ ...credit, originalAuthor: 'First Maker' }), /- Original design by: First Maker\n/);
+});

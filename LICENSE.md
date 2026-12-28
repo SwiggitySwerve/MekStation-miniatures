@@ -4,7 +4,7 @@
 
 The model files in this project's releases (binary glTF `.glb` files and `.webp` previews) are not covered by the GPL or any other licence that applies to MekStation. The GPL and MekStation's other terms do not apply to them.
 
-Each model keeps the licence of its source. The source licences for the released packs are listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models.
+Each model keeps the licence of its source. The source licences for the released packs are listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models. Pack 3 covers 203 sources by 28 authors and 671 models: 629 gallery models and 42 weapon-mount models.
 
 ### Body sources
 
@@ -22,21 +22,23 @@ A creator's license does not determine rights to an underlying design.
 
 ## Changes made
 
-The manifests for pack-1 and pack-2 describe the changes to their models.
+The manifests of the released packs describe the changes to the adapted models.
 
 > MekStation adaptation. Print bases removed where present. Reoriented, scaled, simplified, split for posing, shaded, painted and converted to binary glTF with a rendered preview. Each adaptation retains the source terms.
 
 ## Licences in use
 
-Model counts are for pack-1 and pack-2, which hold the same models, and include gallery and weapon-mount models.
+Model counts include gallery and weapon-mount models. Pack-1 and pack-2 hold the same models.
 
-| Licence | Sources | Models |
-| --- | --- | --- |
-| [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 147 | 599 |
-| [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 22 | 28 |
-| [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 7 | 11 |
-| [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | 7 | 13 |
-| [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1 | 1 |
+| Licence | Sources, packs 1 and 2 | Models, packs 1 and 2 | Sources, pack 3 | Models, pack 3 |
+| --- | --- | --- | --- | --- |
+| [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | 147 | 599 | 166 | 618 |
+| [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 22 | 28 | 22 | 28 |
+| [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 7 | 11 | 7 | 11 |
+| [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | 7 | 13 | 7 | 13 |
+| [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1 | 1 | 1 | 1 |
+
+The 19 sources that pack 3 adds are 18 bodies modelled by MekStation and the Cicada. For the Cicada, CC BY-NC-SA 4.0 covers MekStation's changes only.
 
 ### CC BY-NC-SA 4.0
 

@@ -4,7 +4,7 @@ This repository publishes the 3D miniature files that [MekStation](https://githu
 
 The miniatures are fan art. They include original MekStation bodies and adaptations of community prints. Each adaptation retains its source terms. This project is not affiliated with the holders of the BattleTech trademarks. See [LICENSE.md](LICENSE.md) for the licences and the trademark notice, and [CREDITS.md](CREDITS.md) for the creators.
 
-The files are too large for MekStation's git history, CI and desktop installer. The models are binary glTF (`.glb`) with `.webp` previews: 1,304 GLB files (1,637.5 MB) and 652 WebP files (10.2 MB).
+The files are too large for MekStation's git history, CI and desktop installer. The models are binary glTF (`.glb`) with `.webp` previews: 1,342 GLB files (1,676.0 MB) and 671 WebP files (10.5 MB).
 
 The GLB and WebP files are release assets. Git contains the model sources and built body STLs described in [Bodies](#bodies).
 
@@ -12,13 +12,14 @@ The GLB and WebP files are release assets. Git contains the model sources and bu
 
 | Release | Format | Download | Use |
 | --- | --- | --- | --- |
-| `pack-2` | 2, Brotli | 804 MB | Current |
+| `pack-3` | 2, Brotli | 820 MB | Current |
+| `pack-2` | 2, Brotli | 804 MB | Kept for MekStation versions that pin it |
 | `pack-1` | 1, plain | 1,728 MB | Kept for MekStation versions that pin it |
 
-Both hold the same 1,956 files. GitHub release assets cannot be put in folders, so each asset name starts with its kind and the release page lists them as one flat list:
+`pack-1` and `pack-2` hold the same 1,956 files. `pack-3` holds 2,013: those, and a board model, a studio model and a preview for each of 19 new gallery models (18 bodies modelled by MekStation, and the Cicada adaptation). GitHub release assets cannot be put in folders, so each asset name starts with its kind and the release page lists them as one flat list:
 
 - `thumbnails.bin.br`: every gallery `<id>.webp` in manifest order, then every mount `<id>.webp`. Fetch it first; the previews let the app show every model before the meshes arrive.
-- `gallery.<referenceId>.bin.br`: one per gallery body (173). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. One bundle per body lets a reader fetch only the bodies it needs.
+- `gallery.<referenceId>.bin.br`: one per gallery body (191). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. One bundle per body lets a reader fetch only the bodies it needs.
 - `mounts.<baseId>.bin.br`: one per prepared weapon-mount base (3 today), with the same member order.
 - `index.json`, `gallery-manifest.json`, `mounts-manifest.json` and `CREDITS.md`, uncompressed. The two manifests are byte-for-byte copies of MekStation's.
 
@@ -72,7 +73,7 @@ certutil -hashfile <file> SHA256   # Windows
 With the verify tool, pass a local folder or a base URL:
 
 ```sh
-node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-2
+node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-3
 ```
 
 The tool reads both formats. It first checks that `index.json` is exactly what the two manifest copies describe. It then reads every bundle, checks its size and SHA-256, decompresses it within `rawBytes`, cuts it into members and checks every member. A failed download is retried three times. Options:
@@ -153,7 +154,7 @@ The source data comes from a MekStation checkout: `public/miniatures/`, `public/
 1. Build with a new tag into an empty folder:
 
    ```sh
-   node tools/build-pack.mjs --src <dir holding miniatures/ and miniature-mounts/> --sources <path to sources.json> --tag pack-3 --out <empty output dir>
+   node tools/build-pack.mjs --src <dir holding miniatures/ and miniature-mounts/> --sources <path to sources.json> --tag pack-4 --out <empty output dir>
    ```
 
    The build refuses to run if any file on disk disagrees with its manifest size or SHA-256. It writes the bundles, `index.json`, the two manifest copies and `CREDITS.md` into `--out`. Format 2 is the default; `--format 1` writes the older plain layout.
