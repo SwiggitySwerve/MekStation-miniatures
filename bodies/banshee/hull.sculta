@@ -1,22 +1,41 @@
-# Chest latches and the shorter central grille on the original wedge.
-ct_lock = extrude2d([(-3.22,70.17),(-0.31,70.17),(0.07,70.55),(0.07,74.37),(-0.31,74.75),(-3.22,74.75)],-11.94,-10.38) | bevel(sharp,0.13) | rot(90,0,0)
-ct_clasp_rim = box(3.63,1.29,1.02,at=(-1.82,11.97,73.78)) | bevel(sharp,0.16)
-ct_latch_rim = box(3.63,1.29,1.02,at=(-1.82,11.97,71.32)) | bevel(sharp,0.16)
-ct_frame_service = box(2.59,0.76,4.94,at=(2.04,11.10,71.13)) | bevel(sharp,0.07)
-ct_access = box(1.8,0.70,4.18,at=(2.04,11.32,71.13)) | bevel(sharp,0.12)
-# The two sockets have solid caps. The tube, bore, coils and muzzle are fitted elsewhere.
-rt_shroud = extrude2d([(6.40,67.08),(8.02,65.46),(12.2,65.46),(13.98,67.24),(13.98,71.0),(12.2,72.78),(8.02,72.78),(6.40,71.16)],-9.91,1.02) | bevel(sharp,0.32) | rot(90,0,0)
-rt_shroud_rim = cyl(3.40,1.9,segs=12) | bevel(sharp,0.17) | rot(-90,0,0) | move(10.22,9.85,69.12)
-rt_cap = cyl(2.98,1.03,segs=12) | bevel(sharp,0.14) | rot(-90,0,0) | move(10.22,10.785,69.12)
-lt_shroud = extrude2d([(-13.82,68.11),(-12.48,66.77),(-8.34,66.77),(-6.52,68.59),(-6.52,72.43),(-7.98,73.89),(-12.93,73.89),(-13.82,73)],-10.39,-2.07) | bevel(sharp,0.31) | rot(90,0,0)
-lt_shroud_rim = extrude2d([(-13.43,68.59),(-12.24,67.4),(-8.60,67.4),(-6.93,69.07),(-6.93,71.95),(-8.12,73.14),(-12.24,73.14),(-13.43,71.95)],-10.95,-9.17) | bevel(sharp,0.18) | rot(90,0,0)
-lt_cap = extrude2d([(-13.04,68.98),(-12.01,67.95),(-8.8,67.95),(-7.36,69.39),(-7.36,71.57),(-8.39,72.6),(-12.01,72.6),(-13.04,71.57)],-11.30,-10.22) | bevel(sharp,0.15) | rot(90,0,0)
-# Back radiator. Coolant ports under the four original deflectors.
-ct_frame_radiator = box(12.04,0.88,0.65,at=(0,-19.99,82.43)) | bevel(sharp,0.07)
-# Two flanking intakes follow the sloping back skin. Built as local plates, rotated in the builder.
-ct_frame_grille = extrude2d([(-2.04,-1.91),(1.73,-1.91),(2.12,-1.44),(2.12,1.27),(1.66,1.96),(-1.58,1.96),(-2.04,1.41)],0,1.6) | bevel(top_rim,0.13) | rot(90,0,0)
-ct_blade = box(3.89,1.04,0.50) | bevel(sharp,0.10)
-# Inset floor behind the three original diagonal vanes. Centered on the right exhaust.
-rt_frame_exchanger = cyl(2.68,0.76,segs=24) | rot(-90,0,0) | move(9.78,-14.61,68.91)
-# Load transfer and waist shaft.
-ct_frame_pivot = cyl(7.11,2.63,segs=16) | bevel(sharp,0.19) | move(0,-2.38,65.22)
+# BNC-3E   /   Waist bearing, sealed covers, clasps and cooling vanes
+# Z up, +Y forward. One named solid per part.
+
+_pattern_ct_lock = extrude2d([(-3.22,70.17),(-0.31,70.17),(0.07,70.55),(0.07,74.37),(-0.31,74.75),(-3.22,74.75)],-11.94,-10.38) | bevel(sharp,0.13) | rot(90,0,0)
+_pattern_ct_clasp_rim = box(3.63,1.29,1.02,at=(-1.82,11.97,73.78)) | bevel(sharp,0.16)
+_pattern_ct_latch_rim = box(3.63,1.29,1.02,at=(-1.82,11.97,71.32)) | bevel(sharp,0.16)
+_pattern_ct_frame_service = box(2.59,0.76,4.94,at=(2.04,11.10,71.13)) | bevel(sharp,0.07)
+_pattern_ct_access = box(1.8,0.70,4.18,at=(2.04,11.32,71.13)) | bevel(sharp,0.12)
+_pattern_rt_shroud = extrude2d([(6.40,67.08),(8.02,65.46),(12.2,65.46),(13.98,67.24),(13.98,71.0),(12.2,72.78),(8.02,72.78),(6.40,71.16)],-9.91,1.02) | bevel(sharp,0.32) | rot(90,0,0)
+_pattern_rt_shroud_rim = cyl(3.40,1.9,segs=12) | bevel(sharp,0.17) | rot(-90,0,0) | move(10.22,9.85,69.12)
+_pattern_rt_cap = cyl(2.98,1.03,segs=12) | bevel(sharp,0.14) | rot(-90,0,0) | move(10.22,10.785,69.12)
+_pattern_lt_shroud = extrude2d([(-13.82,68.11),(-12.48,66.77),(-8.34,66.77),(-6.52,68.59),(-6.52,72.43),(-7.98,73.89),(-12.93,73.89),(-13.82,73)],-10.39,-2.07) | bevel(sharp,0.31) | rot(90,0,0)
+_pattern_lt_shroud_rim = extrude2d([(-13.43,68.59),(-12.24,67.4),(-8.60,67.4),(-6.93,69.07),(-6.93,71.95),(-8.12,73.14),(-12.24,73.14),(-13.43,71.95)],-10.95,-9.17) | bevel(sharp,0.18) | rot(90,0,0)
+_pattern_lt_cap = extrude2d([(-13.04,68.98),(-12.01,67.95),(-8.8,67.95),(-7.36,69.39),(-7.36,71.57),(-8.39,72.6),(-12.01,72.6),(-13.04,71.57)],-11.30,-10.22) | bevel(sharp,0.15) | rot(90,0,0)
+_pattern_ct_frame_radiator = box(12.04,0.88,0.65,at=(0,-19.99,82.43)) | bevel(sharp,0.07)
+_pattern_ct_frame_grille = extrude2d([(-2.04,-1.91),(1.73,-1.91),(2.12,-1.44),(2.12,1.27),(1.66,1.96),(-1.58,1.96),(-2.04,1.41)],0,1.6) | bevel(top_rim,0.13) | rot(90,0,0)
+_pattern_ct_blade = box(3.89,1.04,0.50) | bevel(sharp,0.10)
+_pattern_rt_frame_exchanger = cyl(2.68,0.76,segs=24) | rot(-90,0,0) | move(9.78,-14.61,68.91)
+_pattern_ct_frame_pivot = cyl(7.11,2.63,segs=16) | bevel(sharp,0.19) | move(0,-2.38,65.22)
+
+# Position the prototypes in the standing pose.
+ct_access = _pattern_ct_access
+ct_clasp_rim = _pattern_ct_clasp_rim
+ct_frame_intake_l = _pattern_ct_frame_grille | rot(30.57,0,0) | move(3.55,-17.07,77.7) | scale(-1,1,1)
+ct_frame_intake_r = _pattern_ct_frame_grille | rot(30.57,0,0) | move(3.55,-17.07,77.7)
+ct_frame_pivot = _pattern_ct_frame_pivot | move(0,2.38,0)
+ct_frame_radiator = _pattern_ct_frame_radiator
+ct_frame_service = _pattern_ct_frame_service
+ct_latch_rim = _pattern_ct_latch_rim
+ct_lock = _pattern_ct_lock
+ct_vane_l0 = _pattern_ct_blade | move(0,-1.39,-0.83) | rot(30.57,0,0) | move(3.55,-17.07,77.7) | scale(-1,1,1)
+ct_vane_l1 = _pattern_ct_blade | move(0,-1.39,0.5) | rot(30.57,0,0) | move(3.55,-17.07,77.7) | scale(-1,1,1)
+ct_vane_r0 = _pattern_ct_blade | move(0,-1.39,-0.83) | rot(30.57,0,0) | move(3.55,-17.07,77.7)
+ct_vane_r1 = _pattern_ct_blade | move(0,-1.39,0.5) | rot(30.57,0,0) | move(3.55,-17.07,77.7)
+lt_cap = _pattern_lt_cap
+lt_shroud = _pattern_lt_shroud
+lt_shroud_rim = _pattern_lt_shroud_rim
+rt_cap = _pattern_rt_cap
+rt_frame_exchanger = _pattern_rt_frame_exchanger
+rt_shroud = _pattern_rt_shroud
+rt_shroud_rim = _pattern_rt_shroud_rim

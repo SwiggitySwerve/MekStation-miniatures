@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -348,39 +348,18 @@ test('missing metadata cannot silently turn the detail scripts into a whole body
   assert.throws(() => build(), /adaptation.json/);
 });
 
-test('keeps the Awesome casting credit separate from its new arms', () => {
-  const dir = join(BODIES, 'awesome');
-  const { adaptation, inputs, parts } = readBody(dir, 'awesome');
-  assert.equal(adaptation.listing, 'https://makerworld.com/en/models/1917958');
-  assert.equal(adaptation.author, 'BroncoEndoSteed');
-  assert.match(adaptation.note, /CC BY-NC with no version specified/);
-  assert.match(adaptation.note, /Thunderhead_Studio, are excluded/);
-  assert.equal(adaptation.license, 'https://creativecommons.org/licenses/by-nc-sa/4.0/');
-  assert.deepEqual(Object.keys(inputs), ['casting']);
-  assert.deepEqual(parts.filter(([name]) => name.includes('-source-')).map(([name]) => name), [
-    'ct-source-radiator', 'ct-source-turntable', 'll-source-calf', 'll-source-sole',
-    'rl-source-calf', 'rl-source-sole',
-  ]);
-  const arms = parts.filter(([name]) => /^[lr]a-/.test(name));
-  assert.equal(arms.length, 131);
-  assert.equal(arms.reduce((total, [, count]) => total + count, 0), 12076);
-});
-
-test('pins the Banshee casting without its base and keeps both replacement hands', () => {
-  const { adaptation, inputs, parts } = readBody(join(BODIES, 'banshee'), 'banshee');
-  assert.equal(adaptation.listing, 'https://makerworld.com/en/models/2449074');
-  assert.equal(adaptation.author, 'BroncoEndoSteed');
-  assert.match(adaptation.note, /CC BY-NC-SA with no version specified/);
-  assert.equal(adaptation.license, 'https://creativecommons.org/licenses/by-nc-sa/4.0/');
-  assert.deepEqual(inputs, { casting: 'edf7ef24a5578c438d3a5e0cdfd4471033063add7e58885ef5c711f82c44b19f' });
-  const names = parts.map(([name]) => name);
-  for (const side of ['la', 'ra']) {
-    for (const part of ['hand-index', 'hand-middle', 'hand-ring', 'hand-little', 'hand-thumb', 'hand-thumb-tip']) {
-      assert.ok(names.includes(side + '-' + part), side + '-' + part);
-    }
-  }
-  assert.ok(!names.some((name) => /hex-base|barrel|muzzle/.test(name)));
-});
+for (const [mech, parts] of [['awesome', ['ct-frame-waist', 'll-calf', 'rl-sole']], ['banshee', ['la-hand-thumb', 'ra-hand-index', 'ct-breast']]]) {
+  test(`builds the ${mech} body from MekStation’s own shapes alone, with no print and no gun`, () => {
+    const dir = join(BODIES, mech);
+    const list = readBody(dir, mech);
+    assert.equal(list.adaptation, undefined);
+    assert.equal(list.inputs, undefined);
+    assert.ok(!existsSync(join(dir, 'adaptation.json')) && !existsSync(join(dir, 'assemble.py')));
+    const names = list.parts.map(([name]) => name);
+    for (const name of parts) assert.ok(names.includes(name), name);
+    assert.ok(!names.some((name) => /-source-|barrel|muzzle|hex-base/.test(name)));
+  });
+}
 
 test('every committed body has the STL that its parts.json describes', () => {
   const mechs = readdirSync(BODIES, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => name);
