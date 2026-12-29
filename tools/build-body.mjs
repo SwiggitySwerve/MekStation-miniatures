@@ -41,13 +41,32 @@ function scultaAt(path) {
   };
 }
 
+/** A fixed set of shared definitions, composed in the same order for every scene. */
+function armorParts(dir, scripts, evaluate, triangulation) {
+  const library = join(import.meta.dirname, '..', 'library', 'armor');
+  const read = (file) => readFileSync(file, 'utf8').trimEnd() + '\n';
+  const definitions = readdirSync(library).filter((file) => file.endsWith('.sculta')).sort()
+    .map((file) => read(join(library, file))).join('');
+  if (!definitions) throw new Error('Empty armor library');
+  const stage = mkdtempSync(join(tmpdir(), 'armor-scenes-'));
+  try {
+    return scripts.flatMap((name) => {
+      const scene = join(stage, name);
+      writeFileSync(scene, definitions + read(join(dir, name)));
+      return objParts(evaluate(scene), triangulation);
+    });
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+}
+
 /** The STL and parts.json of the scripts in `dir`, as `{ stl, list }`. */
 export function buildBody(dir, mech, { version, sha256: program, evaluate }, options = {}) {
   const files = readdirSync(dir);
   const scripts = files.filter((name) => name.endsWith('.sculta')).sort();
   if (!scripts.length) throw new Error(`no .sculta scripts in ${dir}`);
   const metadata = adaptationOf(dir);
-  let distance, triangulation, assembly;
+  let distance, triangulation, assembly, library;
   if (files.includes('build.json')) {
     const config = JSON.parse(readFileSync(join(dir, 'build.json'), 'utf8'));
     distance = config?.weldDistance;
@@ -55,16 +74,21 @@ export function buildBody(dir, mech, { version, sha256: program, evaluate }, opt
       throw new Error('build.json must specify a positive weldDistance');
     triangulation = config.triangulation;
     assembly = config.assembly;
-    if (Object.keys(config).some((key) => !['weldDistance', 'triangulation', 'assembly'].includes(key)) ||
+    library = config.library;
+    if (library !== undefined && (library !== 'armor' || metadata))
+      throw new Error('Only original bodies can select the armor library');
+    if (Object.keys(config).some((key) => !['weldDistance', 'triangulation', 'assembly', 'library'].includes(key)) ||
         (triangulation !== undefined && triangulation !== 'quality') ||
         (assembly !== undefined && assembly !== 'stl-parts'))
-      throw new Error('build.json accepts weldDistance, optional triangulation "quality" and optional assembly "stl-parts"');
+      throw new Error('build.json accepts weldDistance, optional triangulation "quality" and optional assembly "stl-parts" or library "armor"');
     if (metadata && assembly) throw new Error('assembly cannot override a print adaptation');
     if (metadata && triangulation) throw new Error('triangulation cannot override a print adaptation');
   }
   const shapes = metadata
     ? objParts(assemblePrint(dir, metadata.inputs, scripts, evaluate, options))
-    : scripts.flatMap((name) => objParts(evaluate(join(dir, name)), triangulation));
+    : library === 'armor'
+      ? armorParts(dir, scripts, evaluate, triangulation)
+      : scripts.flatMap((name) => objParts(evaluate(join(dir, name)), triangulation));
   if (!shapes.length) throw new Error('body has no named parts');
   if (distance) {
     for (const shape of shapes) {

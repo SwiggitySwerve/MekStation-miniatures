@@ -1,0 +1,97 @@
+# GOL-1H | Rotating citadel, cab and cheek panels
+# +X right, +Y forward. Station heights and offsets are in body units.
+
+# Rotating central cell. Its armored keel, cheek roots and upper deck form a single spine.
+ct_frame_slew = cyl(15.35,3.85,segs=24) | bevel(sharp,0.26) | move(0,0,70.12)
+ct_bolster = loft([(69.8,ms_oct(0,-0.9,27.3,34,5.3)),(73.6,ms_oct(0,0.2,36,44,5.3))],t=0) | bevel(sharp,0.34)
+ct_cell = loft([(-26.7,ms_oct(0,80.75,16.5,10.5,3.6)),(-20.5,ms_oct(0,79.55,22.3,17.5,3.6)),(-9.4,ms_oct(0,80.35,26.2,19.5,3.6)),(16.2,ms_oct(0,81.9,26.8,21.4,3.6)),(24.5,ms_oct(0,80.6,19.8,14.3,3.6))],t=0) | bevel(sharp,0.44) | rot(90,0,0)
+ct_ridge = loft([(85.6,ms_oct(0,-10.8,24.4,24.5,3.2)),(91.8,ms_oct(0,-10.8,23,21.2,3.2)),(95.2,ms_oct(0,-9.65,17.9,16.7,3.2))],t=0) | bevel(sharp,0.33)
+ct_frame_spine = ms_rail(0,-11.5,94.62,12.7,10.8,1,1.42,0.17)
+ct_dorsal_1 = ms_rail(0,-15.15,95.27,11.35,1.5,1.09,0.5,0.17)
+ct_dorsal_2 = ms_rail(0,-12.83,95.27,11.35,1.5,1.09,0.5,0.17)
+ct_dorsal_3 = ms_rail(0,-10.51,95.27,11.35,1.5,1.09,0.5,0.17)
+ct_dorsal_4 = ms_rail(0,-8.19,95.27,11.35,1.5,1.09,0.5,0.17)
+ct_frame_transom = ms_panel(0,-24.42,80.3,14.4,1.34,10.63,1.34,0.19)
+ct_transom_1 = ms_panel(0,-25.11,77.05,12.2,1.08,1.17,0.39,0.14)
+ct_transom_2 = ms_panel(0,-25.11,79.21,12.2,1.08,1.17,0.39,0.14)
+ct_transom_3 = ms_panel(0,-25.11,81.37,12.2,1.08,1.17,0.39,0.14)
+ct_transom_4 = ms_panel(0,-25.11,83.53,12.2,1.08,1.17,0.39,0.14)
+
+# Projecting prow. Folded armor follows the windscreen, tapering into a narrow keel below.
+ct_chin = loft([(73.4,ms_oct(0,19.82,13.4,8.81,2.4)),(81.85,ms_oct(0,23.01,21.5,12.64,3.47)),(84.32,ms_oct(0,22.67,22.12,12.32,3.47)),(86.66,ms_oct(0,20.1,21.48,10.92,3.47))],t=0) | bevel(sharp,0.34)
+ct_frame_apron = extrude2d([(-6.6708,9.3017),(-4.3514,1.9727),(4.3514,1.9727),(6.6708,9.3017)],-0.83,0.32) | bevel(top_rim,0.14) | rot(121.1379,0,0) | rot(0,0,180) | move(0,24.225,73.4)
+ct_apron = extrude2d([(-5.7131,8.5323),(-3.7062,2.8005),(3.7062,2.8005),(5.7131,8.5323)],-0.47,0.81) | bevel(top_rim,0.22) | rot(121.1379,0,0) | rot(0,0,180) | move(0,24.225,73.4)
+_ct_frame_chevron_r = extrude2d([(-0.52,5.6321),(-3.55,7.5693),(-3.55,6.4718),(-0.52,4.523)],-0.15,0.98) | bevel(top_rim,0.05) | rot(121.1379,0,0) | rot(0,0,180) | move(0,24.225,73.4)
+ct_frame_chevron_r = _ct_frame_chevron_r
+ct_frame_chevron_l = ms_left(_ct_frame_chevron_r)
+ct_lintel = ms_panel(0,29.05,82.88,13.5,1.22,1.34,0.48,0.15)
+
+# Left and right shells each bed directly into the central cell. Two separate flush covers close the forward faces.
+_rt_cheek = loft([(-18.6,ms_oct(17.95,80.9,15,13.55,2.52)),(-7.8,ms_oct(18.35,81.55,16.55,17.1,2.52)),(17.8,ms_oct(18.35,81.3,16.55,15.8,2.52)),(23.7,ms_oct(17.5,80.3,12.4,11.4,2.52))],t=0) | bevel(sharp,0.38) | rot(90,0,0) | cut(ms_panel(17.95,17.92,80.9,11.75,2.36,9.35,1.65,0.13))
+rt_cheek = _rt_cheek
+lt_cheek = ms_left(_rt_cheek)
+rt_shield = ms_panel(17.95,17.47,80.9,11.25,2.02,8.85,1.4,0.13) | cut(ms_panel(17.95,18.67,77.98,6,1.3,0.8,0.26,0.09))
+lt_shield = ms_left(ms_panel(17.95,17.47,80.9,11.25,2.02,8.85,1.4,0.13) | cut(ms_panel(17.95,18.67,77.98,6,1.3,0.8,0.26,0.09)))
+
+# Long folded mantles over the slotted side cooling jackets. Aft plates fold down into the counterweight.
+_rt_mantle = loft([(-15.8,ms_oct(17.98,86.9,12.1,4.9,1.5)),(-6.4,ms_oct(18.73,88.82,14.65,6.67,1.5)),(13.9,ms_oct(18.73,88.44,14.65,7.1,1.5)),(20.4,ms_oct(18.9,86.7,9.7,4.65,1.5))],t=0) | bevel(sharp,0.31) | rot(90,0,0) | cut(ms_rail(18.87,-5.33,91.44,12.44,1.03,2.29,0.34,0.1))
+rt_mantle = _rt_mantle
+lt_mantle = ms_left(_rt_mantle)
+_rt_spline = ms_rail(19.26,-10.57,91.48,7.26,5.97,1.18,1.04,0.16) | cut(ms_rail(19.26,-10.98,92.17,4.85,1.04,1.11,0.27,0.09))
+rt_spline = _rt_spline
+lt_spline = ms_left(_rt_spline)
+_rt_frame_cooling = ms_side([(-14.75,78.5),(-12.57,76.25),(4.35,76.25),(7.45,81.4),(7.45,85.85),(-14.75,85.85)],25.92,27.09) | bevel(sharp,0.22)
+rt_frame_cooling = _rt_frame_cooling
+lt_frame_cooling = ms_left(_rt_frame_cooling)
+_rt_vane_1 = ms_side([(-12.9,77.3),(-10.81,77.3),(-8.44,84.9),(-10.53,84.9)],26.52,27.93) | bevel(sharp,0.17)
+rt_vane_1 = _rt_vane_1
+lt_vane_1 = ms_left(_rt_vane_1)
+_rt_vane_2 = ms_side([(-9.32,77.3),(-7.23,77.3),(-4.86,84.9),(-6.95,84.9)],26.52,27.93) | bevel(sharp,0.17)
+rt_vane_2 = _rt_vane_2
+lt_vane_2 = ms_left(_rt_vane_2)
+_rt_vane_3 = ms_side([(-5.74,77.3),(-3.65,77.3),(-1.28,84.9),(-3.37,84.9)],26.52,27.93) | bevel(sharp,0.17)
+rt_vane_3 = _rt_vane_3
+lt_vane_3 = ms_left(_rt_vane_3)
+_rt_vane_4 = ms_side([(-2.16,77.3),(-0.07,77.3),(2.3,84.9),(0.21,84.9)],26.52,27.93) | bevel(sharp,0.17)
+rt_vane_4 = _rt_vane_4
+lt_vane_4 = ms_left(_rt_vane_4)
+_rt_vane_5 = ms_side([(1.42,77.3),(3.51,77.3),(5.88,84.9),(3.79,84.9)],26.52,27.93) | bevel(sharp,0.17)
+rt_vane_5 = _rt_vane_5
+lt_vane_5 = ms_left(_rt_vane_5)
+_rt_chime = ms_side([(-16,84.7),(6.2,85.12),(9.26,87.6),(5.8,89.04),(-13.7,88.1)],24.3,27.59) | bevel(sharp,0.23)
+rt_chime = _rt_chime
+lt_chime = ms_left(_rt_chime)
+_rt_breakwater = ms_side([(4.9,75.98),(8.8,76.62),(15.75,82.5),(14.7,86.44),(9.72,87.83)],23.76,26.97) | bevel(sharp,0.25)
+rt_breakwater = _rt_breakwater
+lt_breakwater = ms_left(_rt_breakwater)
+_rt_counterweight = ms_panel(17.55,-23.49,80.24,10.97,2.97,9.8,1.76,0.28)
+rt_counterweight = _rt_counterweight
+lt_counterweight = ms_left(_rt_counterweight)
+_rt_frame_seam = ms_panel(17.55,-24.88,80.46,8.35,1.18,6.43,1.16,0.16)
+rt_frame_seam = _rt_frame_seam
+lt_frame_seam = ms_left(_rt_frame_seam)
+_rt_rear_hatch = ms_panel(17.55,-25.46,80.46,7.29,1.01,5.49,0.98,0.19)
+rt_rear_hatch = _rt_rear_hatch
+lt_rear_hatch = ms_left(_rt_rear_hatch)
+
+# High driver cell. Raked central lights, two trapezoidal corners and quarter windows share the cabin planes.
+hd_cowl = loft([(83.78,ms_oct(0,12.95,23.7,22.8,5.5)),(87.94,ms_oct(0,11.62,29.8,25.6,5.5))],t=0) | bevel(sharp,0.32)
+hd_frame_cabin = loft([(86.3,ms_oct(0,10.8,27.4,23.4,6.5)),(95.2,ms_oct(0,8,27.4,23.4,6.5))],t=0) | bevel(sharp,0.25)
+_hd_glass_wind_r = extrude2d([(-0.47,7.8639),(-6.83,7.8639),(-6.83,3.0936),(-6.0466,2.221),(-0.47,2.221)],-0.62,0.29) | bevel(top_rim,0.11) | rot(72.5361,0,0) | rot(0,0,180) | move(0,22.5,86.3)
+hd_glass_wind_r = _hd_glass_wind_r
+hd_glass_wind_l = ms_left(_hd_glass_wind_r)
+_hd_glass_corner_r = extrude2d([(-2.3015,7.5919),(-10.2729,7.5919),(-9.4939,4.0047),(-7.6628,2.9901),(-1.2029,2.5324)],-0.62,0.29) | bevel(top_rim,0.11) | rot(77.4582,0,0) | rot(0,0,135) | move(7.2,22.5,86.3)
+hd_glass_corner_r = _hd_glass_corner_r
+hd_glass_corner_l = ms_left(_hd_glass_corner_r)
+_hd_glass_quarter_r = extrude2d([(5.8696,3.5),(14.1097,3.5),(12.9576,7.36),(4.1858,7.36)],-0.62,0.29) | bevel(top_rim,0.11) | rot(90,0,0) | rot(0,0,90) | move(13.7,0,86.3)
+hd_glass_quarter_r = _hd_glass_quarter_r
+hd_glass_quarter_l = ms_left(_hd_glass_quarter_r)
+_hd_post_r = ms_side([(-0.94,87.35),(4.9,87.35),(2.78,94.92),(-2.22,94.92)],12.6,14.56) | bevel(sharp,0.2)
+hd_post_r = _hd_post_r
+hd_post_l = ms_left(_hd_post_r)
+hd_visor = loft([(94.2,ms_oct(0,7.97,30.45,28.5,6.75)),(96.52,ms_oct(0,7.08,29.45,27.45,6.75)),(98.92,ms_oct(0,6.2,23,21.5,6.75))],t=0) | bevel(sharp,0.28)
+hd_frame_hatch = ms_rail(0,6.45,98.33,14,13,1,2.41,0.13)
+hd_hatch = ms_rail(0,6.45,98.96,12.76,11.76,1.04,2.09,0.17) | cut(ms_rail(0,4.05,99.54,5.6,1.4,1.08,0.38,0.08))
+_hd_rim_hinge_r = ms_pin(3.29,12.24,99.19,0.7,3.4,10,0.09)
+hd_rim_hinge_r = _hd_rim_hinge_r
+hd_rim_hinge_l = ms_left(_hd_rim_hinge_r)

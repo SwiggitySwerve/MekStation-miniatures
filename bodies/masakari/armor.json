@@ -1,0 +1,368 @@
+{
+  "partsHash": "fdda478f424708989fa4cb7f6ba2550c8300402f32a102b49a51c5f9750619f5",
+  "height": 52.5,
+  "coreTriangles": 8568,
+  "panels": {
+    "ct-prow": 64,
+    "lt-armor": 64
+  },
+  "locked": [
+    "hd-glass-bow",
+    "hd-glass-l",
+    "hd-glass-r",
+    "la-upper-cowl",
+    "la-upper-frame-drum",
+    "la-upper-root",
+    "ll-shin-frame-boot",
+    "ll-shin-greave",
+    "ra-upper-cowl",
+    "ra-upper-frame-drum",
+    "ra-upper-root",
+    "rl-shin-frame-boot",
+    "rl-shin-greave",
+    "rt-glass-lamp0",
+    "rt-glass-lamp1"
+  ],
+  "damage": {
+    "version": 1,
+    "source": "gallery-candidate",
+    "configuration": "Biped",
+    "chassisId": "masakari-original",
+    "sections": [
+      "head",
+      "left-torso",
+      "right-torso",
+      "left-upper-arm",
+      "right-upper-arm",
+      "left-thigh",
+      "left-shin",
+      "left-foot",
+      "right-thigh",
+      "right-shin",
+      "right-foot"
+    ],
+    "joints": [],
+    "hardpoints": [],
+    "sectionCuts": [
+      {
+        "section": "head",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            43.35521935172703
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -3.3458258867263795,
+            7.571936723921034,
+            43.60521935172703
+          ],
+          "hi": [
+            3.3458258867263795,
+            12.249791717529297,
+            46.44161359613592
+          ]
+        }
+      },
+      {
+        "section": "left-torso",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            33.12252082824707
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -19.162629699707033,
+            -9.65219383239746,
+            33.37252082824707
+          ],
+          "hi": [
+            -4.370705305320629,
+            10.590082740783691,
+            52.18716201782227
+          ]
+        }
+      },
+      {
+        "section": "right-torso",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            32.447323284727155
+          ]
+        },
+        "bounds": {
+          "lo": [
+            4.370705305320629,
+            -9.65219383239746,
+            32.697323284727155
+          ],
+          "hi": [
+            19.173416137695312,
+            10.590082740783691,
+            52.18716201782227
+          ]
+        }
+      },
+      {
+        "section": "left-upper-arm",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            33.17584570682197
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -19.10930482113213,
+            -0.47876367930423114,
+            33.42584570682197
+          ],
+          "hi": [
+            -11.754472309075984,
+            6.668591521486814,
+            44.169378967109445
+          ]
+        }
+      },
+      {
+        "section": "right-upper-arm",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            32.50064816330205
+          ]
+        },
+        "bounds": {
+          "lo": [
+            11.754472309075984,
+            -1.11345099307283,
+            32.75064816330205
+          ],
+          "hi": [
+            19.12009125912041,
+            5.958211126233316,
+            44.169378967109445
+          ]
+        }
+      },
+      {
+        "section": "left-thigh",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            -0.20595074295997617
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -14.692159301806718,
+            -6.129656622720801,
+            0.044049257040023826
+          ],
+          "hi": [
+            -5.103132768472036,
+            3.7075301114469768,
+            27.092723804050024
+          ]
+        }
+      },
+      {
+        "section": "left-shin",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            -0.20595074295997617
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -14.692159301806718,
+            -6.129656622720801,
+            0.044049257040023826
+          ],
+          "hi": [
+            -7.738567526444145,
+            3.7075301114469768,
+            14.026723191232392
+          ]
+        }
+      },
+      {
+        "section": "left-foot",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            -0.07537247192524296
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -14.561581030771986,
+            -5.999078351686068,
+            0.17462752807475704
+          ],
+          "hi": [
+            -7.869145797478878,
+            3.5769518404122436,
+            4.400179218722528
+          ]
+        }
+      },
+      {
+        "section": "right-thigh",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            -0.20595074295997617
+          ]
+        },
+        "bounds": {
+          "lo": [
+            5.336048497324405,
+            -3.9678993275671295,
+            0.044049257040023826
+          ],
+          "hi": [
+            14.924633830632919,
+            8.521579256653785,
+            27.092723804050024
+          ]
+        }
+      },
+      {
+        "section": "right-shin",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            -0.20595074295997617
+          ]
+        },
+        "bounds": {
+          "lo": [
+            8.204055906477429,
+            -1.5431790889011343,
+            0.044049257040023826
+          ],
+          "hi": [
+            14.924633830632919,
+            8.521579256653785,
+            14.679589663129864
+          ]
+        }
+      },
+      {
+        "section": "right-foot",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            -0.18233431450100662
+          ]
+        },
+        "bounds": {
+          "lo": [
+            8.227672334936397,
+            -1.5195626604421648,
+            0.06766568549899338
+          ],
+          "hi": [
+            14.90101740217395,
+            8.497962828194817,
+            4.507141061298292
+          ]
+        }
+      }
+    ]
+  }
+}

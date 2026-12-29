@@ -1,0 +1,12 @@
+# Rotary waist with a suspended hip carriage
+ct_waist_frame_rotor = cyl(7.81,4.57,segs=24,axis="z",at=(0,0,52.785)) | bevel(sharp,0.29)
+ct_waist_rim_stop = cyl(8.68,1.34,segs=24,axis="z",at=(0,0,54.01)) | bevel(sharp,0.2)
+ct_pelvis_hull = loft([(43.3,ms_oct(0,1.38,11.6,10.83,2.32)),(47.32,ms_oct(0,0.5,16.98,13.9,2.75)),(52.8,ms_oct(0,0,17.36,14.97,3.13))],t=0) | bevel(sharp,0.51)
+ct_groin_frame_band = ms_panel(0,6.63,47.8,12.1,3.75,9.54,2.36,0.37)
+ct_groin_apron = ms_front([(-6.48,51.95),(6.48,51.95),(5.42,46.37),(3.22,43.54),(-3.22,43.54),(-5.42,46.37)],7.31,9.22) | bevel(sharp,0.37) | cut(ms_panel(0,9.27,49.78,7.92,0.96,0.86,0.28,0.1))
+ct_pelvis_frame_lock = ms_panel(0,-6.4,48.66,9.7,3.28,6.4,1.13,0.33)
+ct_pelvis_cover = ms_panel(0,-7.88,48.95,7.54,1.57,4.3,0.83,0.24)
+ct_hip_frame_axle_left = ms_left(ms_pin(9.43,0,49,5.49,8.57,20,0.16))
+ct_hip_bearing_left = ms_left(ms_pin(9.6,0,49,6.24,2.65,20,0.26))
+ct_hip_frame_axle_right = ms_pin(9.43,0,49,5.49,8.57,20,0.16)
+ct_hip_bearing_right = ms_pin(9.6,0,49,6.24,2.65,20,0.26)

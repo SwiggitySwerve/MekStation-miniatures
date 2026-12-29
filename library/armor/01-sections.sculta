@@ -1,0 +1,14 @@
+# MekStation original chassis tools. Z up, +Y forward, +X unit right.
+# Front outline points use (x,z). Side points use (y,z). Endpoints are absolute.
+def ms_front(pts,y0,y1)=extrude2d(pts,-y1,-y0) | rot(90,0,0)
+def ms_side(pts,x0,x1)=extrude2d(pts,x0,x1) | rot(90,0,0) | rot(0,0,90)
+def ms_left(m)=m | scale(-1,1,1)
+# Eight-corner section. Full width and depth. Corner is an inset on both adjoining edges.
+def ms_oct(x,y,w,d,c)=[(x-w/2+c,y-d/2),(x+w/2-c,y-d/2),(x+w/2,y-d/2+c),(x+w/2,y+d/2-c),(x+w/2-c,y+d/2),(x-w/2+c,y+d/2),(x-w/2,y+d/2-c),(x-w/2,y-d/2+c)]
+# Loft with parallel corner directions. Add bevel after ports or recesses as appropriate.
+def ms_transition(x0,y0,z0,z1,w0,d0,x1,y1,w1,d1,c)=loft([(z0,ms_oct(x0,y0,w0,d0,c)),(z1,ms_oct(x1,y1,w1,d1,c))],t=0)
+# Rail starts at z, panel is centered at x,y,z. Both are finished with narrow bevels.
+def ms_rail(x,y,z,w,d,h,c,b)=extrude2d(ms_oct(x,y,w,d,c),z,z+h) | bevel(sharp,b)
+def ms_panel(x,y,z,w,d,h,c,b)=ms_front(ms_oct(x,z,w,h,c),y-d/2,y+d/2) | bevel(sharp,b)
+# Trapezoid window centered at x,y,z. Bottom width, top width, height, depth, bevel.
+def ms_glazing(x,y,z,w0,w1,h,d,b)=ms_front([(x-w0/2,z-h/2),(x+w0/2,z-h/2),(x+w1/2,z+h/2),(x-w1/2,z+h/2)],y-d/2,y+d/2) | bevel(sharp,b)

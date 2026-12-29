@@ -1,0 +1,9 @@
+# Transverse pin, vertical hollow bearing and inclined support. Pin and bearing centered.
+def ms_pin(x,y,z,r,w,n,b)=cyl(r,w,segs=n,axis="x") | bevel(sharp,b) | move(x,y,z)
+def ms_bushing(x,y,z,r,bore,h,n)=cyl(r,h,segs=n) | cut(cyl(bore,h+1,segs=n)) | move(x,y,z)
+# Clevis cheek on the YZ plane with a squared root and a forward tapered knuckle.
+def ms_cheek(x,y,z,w,d,h,b)=ms_side([(y-d/2,z-h/2),(y+d*0.21,z-h/2),(y+d/2,z-h*0.18),(y+d/2,z+h*0.21),(y+d*0.25,z+h/2),(y-d/2,z+h/2)],x-w/2,x+w/2) | bevel(sharp,b)
+# Sole rises into the instep. Reach extends from ankle center to toe, heel extends behind.
+def ms_sole(x,y,w,heel,reach,h,c,b)=loft([(0,ms_oct(x,y+(reach-heel)/2,w,reach+heel,c)),(h*0.42,ms_oct(x,y+(reach-heel)/2,w,reach+heel,c)),(h,ms_oct(x,y+(reach*0.46-heel)/2,w*0.91,reach*0.46+heel,c))],t=0) | bevel(sharp,b)
+# A circular pivot with two raised shoulders at its ends. Axis along X, centered at x,y,z.
+def ms_axle(x,y,z,r,w,lip,n)=cyl(r,w,segs=n,axis="x") | add([cyl(r+lip,w*0.16,segs=n,axis="x",at=(s*w*0.37,0,0)) for s in [-1,1]]) | move(x,y,z)

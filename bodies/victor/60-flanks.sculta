@@ -1,0 +1,59 @@
+# Victor | Each lateral casting starts deep in the center beam. The outward
+# sweep ends at the shoulder saddle, which remains with the torso.
+_wing = loft([(63.08,ms_oct(8.54,-0.89,7.29,14.29,1.95)),(69.74,ms_oct(11.84,-0.52,14.95,20.71,2.83)),(79.96,ms_oct(13.54,-0.33,17.79,22.18,3.39)),(86.34,ms_oct(13.47,-1.24,12.5,17.63,2.46))],t=0) | bevel(sharp,0.32)
+rt_wing = _wing
+lt_wing = ms_left(_wing)
+_root = ms_pin(19.78,-0.14,80.58,5.44,9.01,20,0.28)
+rt_frame_root = _root
+lt_frame_root = ms_left(_root)
+_saddle = ms_pin(20.69,-0.14,80.58,6.37,2.64,16,0.21)
+rt_saddle_rim = _saddle
+lt_saddle_rim = ms_left(_saddle)
+# Roofs pitch out to the hinges, clear of the narrower neck casting.
+_roof = ms_front([(7.15,81.05),(18.49,79.3),(21.44,83.13),(19.44,88.09),(12.17,87.24),(8.74,85.91)],-7.61,7.58) | bevel(sharp,0.42)
+rt_cowl = _roof
+lt_cowl = ms_left(_roof)
+_lip = ms_front([(9.38,84.86),(17.79,85.23),(18.75,88.29),(12.98,87.66),(10.05,86.94)],-5.91,5.51) | bevel(sharp,0.21)
+rt_ridge = _lip
+lt_ridge = ms_left(_lip)
+
+# Closed cheeks above the diagonal undercuts. The left hatch seats on a full wall.
+_pectoral = ms_front([(7.37,68.81),(14.84,68.81),(21.08,76.83),(20.71,82.46),(17.77,85.21),(9.42,84.32),(7.37,81.96)],6.21,13.58) | bevel(sharp,0.37)
+_relief = ms_panel(13.66,12.98,77.47,9.88,2.96,9.23,1.25,0.12)
+lt_cheek = ms_left(_pectoral | cut(_relief))
+_hatch = ms_panel(13.66,12.27,77.47,9.44,2.38,8.79,1.07,0.18)
+_fold = ms_front([(11.47,72.69),(12.12,72.69),(15.37,75.4),(18.88,75.4),(18.88,75.87),(15.18,75.87)],12.93,14.09)
+lt_valve = ms_left(_hatch | cut(_fold))
+# Opposite cheek has angled armor louvers above a recessed backing.
+rt_cheek = _pectoral | cut(_relief)
+rt_frame_screen = ms_panel(13.66,12.06,77.47,9.53,1.79,8.91,1.13,0.13)
+def v_blade(z)=ms_side([(12.36,z-0.86),(13.88,z-0.46),(13.88,z+0.29),(12.32,z+0.98)],9.45,17.87) | bevel(sharp,0.13)
+rt_gill_low = v_blade(74.64)
+rt_gill_middle = v_blade(77.47)
+rt_gill_high = v_blade(80.3)
+
+# Fine descending bevels on either side of the breastbone.
+_rib = loft([(61.77,ms_oct(9.09,4.05,4.45,9.89,1.06)),(69.08,ms_oct(12.11,6.23,9.41,12.31,1.53)),(76.3,ms_oct(14.4,5.64,11.89,11.09,1.68))],t=0) | bevel(sharp,0.25)
+rt_rib = _rib
+lt_rib = ms_left(_rib)
+_brace = ms_front([(10.97,64.72),(13.39,64.72),(19.73,72.56),(19.73,76.61),(16.79,75.45),(11.04,68.04)],-7.61,4.64) | bevel(sharp,0.34)
+rt_brace = _brace
+lt_brace = ms_left(_brace)
+
+# The rear cooling panels follow the angled sides of the upper trunk.
+_casing = ms_front([(6.09,65.66),(11.68,65.66),(17.85,72.14),(18.72,82.25),(16.32,85.28),(7.89,85.28),(6.09,82.26)],-13.32,-5.05) | bevel(sharp,0.39)
+_vent = ms_panel(12.21,-13.01,77.91,9.26,3.16,10.95,1.15,0.16)
+rt_rear = _casing | cut(_vent)
+lt_rear = ms_left(_casing | cut(_vent))
+_rad = ms_panel(12.21,-11.91,77.91,8.96,1.89,10.69,1.08,0.17)
+rt_frame_radiator = _rad
+lt_frame_radiator = ms_left(_rad)
+def v_fin(z)=ms_side([(-13.92,z-0.67),(-12.07,z-0.77),(-12.03,z+0.83),(-13.92,z+0.04)],8.29,16.13) | bevel(sharp,0.14)
+rt_fin_low = v_fin(74.36)
+lt_fin_low = ms_left(v_fin(74.36))
+rt_fin_mid_low = v_fin(76.72)
+lt_fin_mid_low = ms_left(v_fin(76.72))
+rt_fin_mid_high = v_fin(79.08)
+lt_fin_mid_high = ms_left(v_fin(79.08))
+rt_fin_high = v_fin(81.44)
+lt_fin_high = ms_left(v_fin(81.44))

@@ -1,0 +1,21 @@
+# Victor | Lower center. The transverse forging and the turntable share the pelvis.
+ct_hip_frame_bar = ms_pin(0,0,46.2,4.46,23.96,24,0.26)
+ct_pelvis_frame_keel = loft([(37.79,ms_oct(0,0.67,10.27,12.05,2.4)),(44.84,ms_oct(0,0.22,17.7,15.9,2.48)),(50.98,ms_oct(0,0,18.62,15.54,2.83))],t=0) | bevel(sharp,0.34)
+ct_pelvis_girdle = ms_transition(0,0,48.24,51.69,19.73,16.43,0,0,18.1,15.87,2.82) | bevel(sharp,0.29)
+ct_waist_frame_table = cyl(8.09,4.07,segs=28,at=(0,0,52.48)) | bevel(sharp,0.24)
+ct_waist_bearing = cyl(8.47,1.09,segs=28,at=(0,0,52.58)) | bevel(sharp,0.15)
+# Tall two-piece apron. The outboard flanks slope back clear of the leading thigh.
+_apron = loft([(37.14,[(0.25,2.13),(4.9,2.13),(5.37,6.46),(4.37,8.87),(0.25,8.87)]),(40.59,[(0.25,1.97),(6.32,1.97),(6.85,6.79),(5.31,10.49),(0.25,10.49)]),(48.78,[(0.25,2.12),(7.88,2.12),(8.43,6.57),(6.53,10.49),(0.25,10.49)]),(50.02,[(0.25,2.09),(7.45,2.09),(7.83,6.44),(6.25,9.81),(0.25,9.81)])],t=0) | bevel(sharp,0.26)
+_apron_seam = ms_front([(-1,40.92),(7.5,45.22),(7.5,45.67),(-1,41.37)],9.72,11.7)
+ct_skirt_apron_right = _apron | cut(_apron_seam)
+ct_skirt_apron_left = ms_left(_apron)
+ct_skirt_frame_seal = ms_rail(0,8.91,40.16,2.6,2.03,8.11,0.36,0.19)
+ct_groin_lock_rim = ms_panel(0,10.16,47.05,2.31,1.33,4.78,0.43,0.15)
+ct_groin_lock = ms_panel(0,10.77,47.14,1.49,0.85,3.26,0.33,0.14)
+# The rear fan folds above each hip instead of following the swivel.
+_cantle = ms_front([(0.31,40.13),(5.08,40.13),(8.09,44.37),(8.07,48.17),(6.41,49.94),(0.31,49.94)],-8.98,-4.38) | bevel(sharp,0.31)
+ct_skirt_rear_right = _cantle
+ct_skirt_rear_left = ms_left(_cantle)
+_saddle = ms_panel(3.76,-8.78,45.64,5.42,1.54,5.74,0.77,0.22)
+ct_skirt_saddle_right = _saddle
+ct_skirt_saddle_left = ms_left(_saddle)

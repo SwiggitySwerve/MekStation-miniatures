@@ -1,0 +1,19 @@
+# SCP-1N   /   Offset command canopy
+def scp_cab(m)=m | move(-16.65,0,0)
+
+# Foot and swept coaming seat the cabin on its own center-torso bracket.
+hd_frame_sill = scp_cab(loft([(-34.67,ms_oct(0,83.25,19.8,6.45,2.05)),(-32.85,ms_oct(0,85.05,22.52,7.55,2.32)),(-20,ms_oct(0,87.3,25.2,7.4,2.2)),(7.8,ms_oct(0,89.4,24.4,8.2,2.6)),(16.4,ms_oct(0,88.7,20.3,8.9,2.7))],t=0) | bevel(sharp,0.38) | rot(90,0,0))
+hd_throat = scp_cab(loft([(-35.86,ms_oct(0,81.94,20.34,7.4,1.95)),(-30.76,ms_oct(0,83.23,24.85,10.55,2.54)),(-19.2,ms_oct(0,84.1,22.85,10.47,2.45))],t=0) | bevel(sharp,0.38) | rot(90,0,0))
+hd_coaming = scp_cab(loft([(85.9,ms_oct(0,21.22,24.78,27.76,4.82)),(88.05,ms_oct(0,20.4,25.63,30.86,5.6)),(88.91,ms_oct(0,20.2,24.8,30.24,5.55))],t=0) | bevel(sharp,0.23))
+
+# A single solid glazing band wraps around the two bevelled corners. The canted pillars cross the sill and roof.
+hd_glass_windscreen = scp_cab(loft([(88.41,ms_oct(0,20.04,23.7,29,4.63)),(97.2,ms_oct(0,16.74,20.32,23,4.1))],t=0) | bevel(sharp,0.28))
+hd_frame_mullion_out = scp_cab(loft([(88.46,ms_oct(11.2,28.93,2.3,2.35,0.64)),(97.38,ms_oct(9.73,23.55,1.7,2.35,0.56))],t=0) | bevel(sharp,0.18) | scale(-1,1,1))
+hd_frame_mullion_in = scp_cab(loft([(88.46,ms_oct(11.2,28.93,2.3,2.35,0.64)),(97.38,ms_oct(9.73,23.55,1.7,2.35,0.56))],t=0) | bevel(sharp,0.18))
+hd_frame_post_out = scp_cab(loft([(88.04,ms_oct(11.47,16.45,2.35,2.58,0.57)),(97.33,ms_oct(9.8,14.8,1.83,2.35,0.55))],t=0) | bevel(sharp,0.16) | scale(-1,1,1))
+hd_frame_post_in = scp_cab(loft([(88.04,ms_oct(11.47,16.45,2.35,2.58,0.57)),(97.33,ms_oct(9.8,14.8,1.83,2.35,0.55))],t=0) | bevel(sharp,0.16))
+hd_turtle = scp_cab(loft([(-13.62,ms_oct(0,92,22.73,10.42,2.59)),(-7,ms_oct(0,91.68,24.15,12.53,2.91)),(9.53,ms_oct(0,91.01,24.95,12.43,3.1)),(18.55,ms_oct(0,89,20.3,7.3,2.68))],t=0) | bevel(sharp,0.4) | rot(90,0,0))
+hd_frame_brow = scp_cab(loft([(96.06,ms_oct(0,12.1,21.87,34.35,4.42)),(97.47,ms_oct(0,11.18,22.66,36.42,4.79))],t=0) | bevel(sharp,0.21))
+hd_hood = scp_cab(loft([(96.75,ms_oct(0,8.7,23.6,41.06,4.96)),(98.02,ms_oct(0,8.48,22.85,40.58,4.75)),(99.13,ms_oct(0,7.57,19.23,35.67,4.54))],t=0) | bevel(sharp,0.22))
+hd_hatch = scp_cab(extrude2d([(-7.93,-4.1),(-5.1,-6.93),(5.05,-6.93),(7.93,-4.05),(7.93,7.2),(3.15,11.98),(-3.15,11.98),(-7.93,7.2)],98.47,100) | bevel(sharp,0.24))
+hd_rim_latch = scp_cab(ms_pin(0,-5.72,99.21,0.75,8.25,10,0.15))

@@ -1,0 +1,53 @@
+# SCP-1N   /   Left rear suspension
+def scp_ring(r,n)=[(r*cos((i+0.5)*6.28318530718/n),r*sin((i+0.5)*6.28318530718/n)) for i in range(n)]
+def scp_root(m)=m | rot(0,0,-120) | move(31.7,-29,0) | scale(-1,1,1)
+def scp_hip(m)=scp_root(m | move(0,0,55.8))
+def scp_upper(m)=scp_hip(m | rot(5.2584,0,0))
+def scp_knee(m)=scp_root(m | move(0,56.5,61))
+def scp_lower(m)=scp_root(m | rot(34.5643,0,0) | move(0,89.5,13.1))
+def scp_shoe(m)=scp_root(m | rot(0,0,7) | move(0,89.5,0))
+
+# Transverse root and tapered upper link. The first pin runs through the crossbeam.
+ll_rear_thigh_frame_trunnion = scp_hip(ms_pin(0,0,0,9.15,22.6,20,0.5))
+ll_rear_thigh_bearing_seal = scp_hip(ms_pin(0,0,0,6.55,23.65,16,0.32))
+ll_rear_thigh_keeper = scp_hip(ms_pin(0,0,0,3.83,25.35,8,0.34))
+ll_rear_thigh_frame_socket = scp_upper(cyl(8.4,14.7,segs=16,axis="y",at=(0,8.85,0)) | bevel(sharp,0.42))
+ll_rear_thigh_rim_collar = scp_upper(cyl(9.05,3.5,segs=16,axis="y",at=(0,9.25,0)) | bevel(sharp,0.4))
+ll_rear_thigh_link = scp_upper(loft([(-47.7388,ms_oct(0,-0.5,12.8,11.8,2.6)),(-39.7388,ms_oct(0,-0.05,15.1,13.9,3.25)),(-17.5,ms_oct(0,0.65,19.4,16.5,3.8)),(-11.5,ms_oct(0,0.4,18.4,15.5,3.8))],t=0) | bevel(sharp,0.42) | rot(90,0,0))
+ll_rear_thigh_frame_fork = scp_upper(loft([(-58.6388,ms_oct(0,0,12.85,11.5,2.4)),(-40.7388,ms_oct(0,-0.45,12.3,10.1,2.2))],t=0) | bevel(sharp,0.38) | rot(90,0,0))
+ll_rear_thigh_haunch = scp_upper(loft([(-38.1388,ms_oct(0,3.5,13.3,6.8,1.85)),(-29.8,ms_oct(0,4.4,18.6,9.4,2.65)),(-23.9,ms_oct(0,4.8,20.6,12.5,3.2)),(-13.1,ms_oct(0,3.4,18.8,11.1,2.8))],t=0) | bevel(sharp,0.41) | rot(90,0,0))
+ll_rear_thigh_bearing_tie = scp_upper(cyl(2.1,37.8388,segs=12,axis="y",at=(0,31.8194,-7)) | bevel(sharp,0.23))
+ll_rear_thigh_cuff = scp_upper(loft([(-49.7388,ms_oct(0,-0.1,13.6,13.25,2.9)),(-46.7388,ms_oct(0,-0.1,15.6,15.5,3.7)),(-40.7388,ms_oct(0,-0.1,15.1,14.4,3.5))],t=0) | bevel(sharp,0.33) | rot(90,0,0))
+
+# The outer shell of the knee stays with the upper link. A pair of shallow dished caps protects the spindle.
+ll_rear_thigh_frame_knuckle = scp_knee(ms_pin(0,0,0,9.5,19,20,0.5))
+ll_rear_thigh_shield = scp_knee(loft([(6.15,scp_ring(9.45,16)),(7.4,scp_ring(10.48,16)),(10.25,scp_ring(10.3,16)),(12.85,scp_ring(8.15,16)),(13.65,scp_ring(5.65,16))],t=0) | rot(0,90,0))
+ll_rear_thigh_inside = scp_knee(loft([(6.15,scp_ring(9.45,16)),(7.4,scp_ring(10.48,16)),(10.25,scp_ring(10.3,16)),(12.85,scp_ring(8.15,16)),(13.65,scp_ring(5.65,16))],t=0) | rot(0,90,0) | scale(-1,1,1))
+ll_rear_thigh_bearing_disk = scp_knee(ms_pin(0,0,0,4.25,28.9,12,0.35))
+ll_rear_thigh_lock = scp_knee(ms_pin(0,0,0,2.55,30,6,0.22))
+
+# Inclined telescoping strut. The distal metal ram and the parallel return run into the ankle drum.
+ll_rear_shin_frame_tendon = scp_lower(cyl(4.7,62.1171,segs=14,axis="z",at=(0,0,28.2585)) | bevel(sharp,0.25))
+ll_rear_shin_bearing_ram = scp_lower(cyl(5.5,29.9552,segs=14,axis="z",at=(0,0,18.1776)) | bevel(sharp,0.36))
+ll_rear_shin_frame_return = scp_lower(cyl(2.45,52.0671,segs=12,axis="z",at=(0,-5.38,27.4335)) | bevel(sharp,0.3))
+ll_rear_shin_frame_wiper = scp_lower(cyl(6.5,3.9,segs=16,axis="z",at=(0,0,8.15)) | bevel(sharp,0.36))
+ll_rear_shin_rim_cuff = scp_lower(cyl(6.9,5.15,segs=16,axis="z",at=(0,0,21.1652)) | bevel(sharp,0.34))
+ll_rear_shin_mantle = scp_lower(loft([(20.9402,ms_oct(0,0.35,12.8,13.75,3.65)),(30.8286,ms_oct(0,0.05,15.8,16.25,3.8)),(42.9671,ms_oct(0,-0.6,19.4,18.2,4.4)),(49.3671,ms_oct(0,-0.45,15.85,16,3.75))],t=0) | bevel(sharp,0.45) | cut(loft([(31.6886,ms_oct(9.1275,-1.32,3.88,2.9,0.62)),(34.1786,ms_oct(9.4968,-0.13,3.88,5.25,0.62)),(40.9371,ms_oct(10.499,0.65,3.88,5.2,0.62)),(41.9871,ms_oct(10.6547,1.08,3.88,3.25,0.62))],t=0) | bevel(sharp,0.13)) | cut(loft([(31.6886,ms_oct(9.1275,-1.32,3.88,2.9,0.62)),(34.1786,ms_oct(9.4968,-0.13,3.88,5.25,0.62)),(40.9371,ms_oct(10.499,0.65,3.88,5.2,0.62)),(41.9871,ms_oct(10.6547,1.08,3.88,3.25,0.62))],t=0) | bevel(sharp,0.13) | scale(-1,1,1)))
+ll_rear_shin_frame_recess = scp_lower(loft([(26.7569,ms_oct(0,6.56,6.6,3.3,1.05)),(42.8671,ms_oct(0,7.2,9.7,3.8,1.15)),(48.1671,ms_oct(0,6.35,8.65,3.75,1.15))],t=0) | bevel(sharp,0.22))
+ll_rear_shin_greave = scp_lower(loft([(31.9919,ms_oct(0,7.45,6.6,3.1,1)),(42.1671,ms_oct(0,8.4,8.15,4.05,1.3)),(46.8671,ms_oct(0,7.2,6.5,3.8,1.15))],t=0) | bevel(sharp,0.28))
+ll_rear_shin_frame_knee = scp_lower(loft([(44.4671,ms_oct(0,-0.45,13.6,14.8,3.2)),(54.8671,ms_oct(0,-0.05,12.1,11.7,3.3))],t=0) | bevel(sharp,0.32))
+
+# One flat tread, cast bell and three separate load-spreading toes. Tread pads lie outside the bell footprint.
+ll_rear_foot_frame_tread = scp_shoe(cyl(11.25,3.8,segs=16,axis="z",at=(0,0,1.9)) | bevel(sharp,0.35))
+ll_rear_foot_bell = scp_shoe(loft([(1.6,scp_ring(12.05,16)),(2.3,scp_ring(13.15,16)),(5.3,scp_ring(13.15,16)),(8.95,scp_ring(10.3,16)),(9.55,scp_ring(9.3,16))],t=0))
+ll_rear_foot_frame_race = scp_shoe(cyl(9.1,3.4,segs=16,axis="z",at=(0,0,9.15)) | bevel(sharp,0.35))
+ll_rear_foot_instep = scp_shoe(loft([(9.95,scp_ring(8.35,14)),(10.65,scp_ring(8.8,14)),(13.8,scp_ring(7.3,14)),(15.7,scp_ring(5.4,14))],t=0))
+ll_rear_foot_frame_ankle = scp_shoe(ms_pin(0,0,13.1,5.48,15.6,16,0.32))
+ll_rear_foot_bearing_ankle = scp_shoe(ms_pin(0,0,13.1,3.15,17.4,12,0.3))
+ll_rear_foot_toe_1 = scp_shoe(loft([(-21.9,ms_oct(0,2.15,5.65,3.25,0.85)),(-20.8,ms_oct(0,2.45,6.65,4.05,1)),(-13.2,ms_oct(0,3.92,9.3,6.85,1.43)),(-9,ms_oct(0,4.1,9.1,7.1,1.6))],t=0) | bevel(sharp,0.23) | rot(90,0,0) | cut(ms_rail(0,0,-0.88,3.35,6.75,1.8,1.06,0.16) | rot(-20.6881,0,0) | move(0,17,5.91)))
+ll_rear_foot_frame_pad_1 = scp_shoe(ms_rail(0,16.85,0,6.05,8.9,1.48,1.06,0.21))
+ll_rear_foot_toe_2 = scp_shoe(loft([(-21.55,ms_oct(0,2.15,5.65,3.25,0.85)),(-20.45,ms_oct(0,2.45,6.65,4.05,1)),(-13.2,ms_oct(0,3.92,9.3,6.85,1.43)),(-9,ms_oct(0,4.1,9.1,7.1,1.6))],t=0) | bevel(sharp,0.23) | rot(90,0,0) | cut(ms_rail(0,0,-0.88,3.35,6.4,1.8,1.06,0.16) | rot(-21.5967,0,0) | move(0,16.825,5.91)) | rot(0,0,116))
+ll_rear_foot_frame_pad_2 = scp_shoe(ms_rail(0,16.675,0,6.05,8.55,1.48,1.06,0.21) | rot(0,0,116))
+ll_rear_foot_toe_3 = scp_shoe(loft([(-21.55,ms_oct(0,2.15,5.65,3.25,0.85)),(-20.45,ms_oct(0,2.45,6.65,4.05,1)),(-13.2,ms_oct(0,3.92,9.3,6.85,1.43)),(-9,ms_oct(0,4.1,9.1,7.1,1.6))],t=0) | bevel(sharp,0.23) | rot(90,0,0) | cut(ms_rail(0,0,-0.88,3.35,6.4,1.8,1.06,0.16) | rot(-21.5967,0,0) | move(0,16.825,5.91)) | rot(0,0,-116))
+ll_rear_foot_frame_pad_3 = scp_shoe(ms_rail(0,16.675,0,6.05,8.55,1.48,1.06,0.21) | rot(0,0,-116))
+ll_rear_foot_heel = scp_shoe(loft([(0.54,ms_oct(0,-11.8,7.4,6.4,1.2)),(5.6,ms_oct(0,-11.2,8.8,6.1,1.3)),(8.8,ms_oct(0,-9.88,6.9,4.95,1.25))],t=0) | bevel(sharp,0.27))
