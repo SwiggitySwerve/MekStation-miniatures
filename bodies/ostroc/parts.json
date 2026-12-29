@@ -1,6 +1,6 @@
 {
   "original": "ostroc.stl",
-  "sha256": "73b0a67e8801df8f9069193d99a3d9a14d72229485563fbadd4a523d2f32c84e",
+  "sha256": "7973975f870d05686e0a269dc145146dd90a75541ecba7921390eb749164b6f5",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -138,7 +138,7 @@
     ["ll-foot-instep", 84],
     ["ll-foot-outer", 128],
     ["ll-foot-rim-socket", 124],
-    ["ll-foot-skirt", 156],
+    ["ll-foot-skirt", 180],
     ["ll-foot-toe", 160],
     ["rl-foot-bearing", 124],
     ["rl-foot-frame-pad", 92],
@@ -147,7 +147,7 @@
     ["rl-foot-instep", 84],
     ["rl-foot-outer", 128],
     ["rl-foot-rim-socket", 124],
-    ["rl-foot-skirt", 156],
+    ["rl-foot-skirt", 180],
     ["rl-foot-toe", 160],
     ["la-upper-boss", 124],
     ["la-upper-brace", 64],

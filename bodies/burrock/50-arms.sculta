@@ -1,0 +1,79 @@
+# Burrock. Articulated shoulder wheels and closed forearm shells.
+
+# The journal is inside the torso. The wheel and overhanging hood leave with the arm.
+def _ra_upper(m)=m | move(26.1,-0.9,81.1)
+ra_upper_frame_rotor = _ra_upper(ms_axle(1.05,0,0,6.64,11.68,0.48,16))
+ra_upper_hood = _ra_upper(loft([(-4.28,ms_oct(2.91,-0.04,11.97,17.46,3.67)),(1.1,ms_oct(3.09,-0.1,14.33,22.88,4.59)),(6.24,ms_oct(2.08,-0.26,13.2,20.57,4.03)),(10.72,ms_oct(0.18,-0.55,9.21,12.89,2.92))],t=0) | bevel(sharp,0.3) | cut(ms_pin(9.1,0,-1.17,6.37,6.68,20,0.13)))
+ra_upper_frame_wheel = _ra_upper(ms_pin(7.58,0,-1.17,6.02,5.37,20,0.17))
+ra_upper_bearing_race = _ra_upper(ms_pin(9.93,0,-1.17,5.31,1.47,20,0.13))
+ra_upper_frame_diaphragm = _ra_upper(ms_pin(10.39,0,-1.17,4.02,1.39,16,0.14))
+ra_upper_boss = _ra_upper(ms_pin(10.87,0,-1.17,3.36,1.16,8,0.13) | cut(ms_side([(-2.25,-0.31),(2.22,-1.16),(2.22,-2.03),(-2.25,-1.18)],10.93,11.96)))
+ra_upper_ridge = _ra_upper(ms_side([(-8.83,6.61),(-5.03,10.95),(4.62,11.32),(9.08,6.85),(8.47,4.95),(3.11,7.72),(-3.62,7.65),(-8.3,5.28)],-0.67,2.7) | bevel(sharp,0.19))
+ra_upper_apron = _ra_upper(loft([(-12.06,ms_oct(1.98,0.46,8.72,7.25,1.87)),(-10.52,ms_oct(2.64,0.76,11.9,10.92,3.11)),(-6.57,ms_oct(2.49,0.3,11.5,14.22,3.42))],t=0) | bevel(sharp,0.23) | rot(90,0,0))
+ra_upper_frame_slip = _ra_upper(ms_front([(-1.75,-0.31),(2.23,-0.31),(5.92,2.24),(5.85,3.15),(2.19,1.32),(-1.65,1.32)],11.2,12.21) | bevel(sharp,0.12))
+ra_upper_rear_guard = _ra_upper(loft([(5.17,ms_oct(2.44,-0.7,11.47,13.65,3.15)),(8.25,ms_oct(2.74,-0.21,11.93,13.5,3.09)),(11.66,ms_oct(2.37,0.41,8.63,6.76,1.95))],t=0) | bevel(sharp,0.24) | rot(90,0,0) | cut(ms_front([(-1.15,-0.19),(2.22,-0.19),(6.16,1.16),(6.16,2.06),(2.14,0.81),(-1.15,0.81)],-12.4,-11.03) | bevel(sharp,0.08)))
+
+# The upper link runs from elbow to shoulder.
+def _ra_upper_link(m)=m | rot(0,0,4.0000) | rot(-16.4309,0,0) | rot(0,-15.8077,0) | move(31.5500,-6.8000,61.8500)
+ra_upper_link_frame_core = _ra_upper_link(loft([(-1.6,ms_oct(0,0,8.41,7.6,1.6)),(13.5085,ms_oct(0,0,8.89,10.5,2.13)),(20.0385,ms_oct(0,0,9.4,9.3,2.18))],t=0) | bevel(sharp,0.2))
+ra_upper_link_bearing_stroke = _ra_upper_link(ms_rail(0,0,4.08,9.12,8.58,4.41,2,0.16))
+ra_upper_link_armour = _ra_upper_link(loft([(6.8,ms_oct(0.55,0.07,9.63,10.06,2.37)),(11.7185,ms_oct(0.77,0.19,11.68,13.22,3.11)),(16.5285,ms_oct(0.6,-0.25,10.7,11.55,2.63))],t=0) | bevel(sharp,0.26))
+ra_upper_link_spur = _ra_upper_link(ms_side([(-3.73,11.8085),(-1.42,6.22),(2.94,7.71),(4.23,12.1885),(1.21,14.9885),(-2.47,14.2585)],4.25,6.97) | bevel(sharp,0.19))
+ra_upper_link_frame_rear = _ra_upper_link(ms_rail(0,-5.79,5.1,5.4,3.47,11.4385,1.09,0.16))
+ra_upper_link_rim_tendon = _ra_upper_link(ms_rail(0.16,-7.3,6.16,2.62,1.55,8.6385,0.49,0.12))
+
+# The elbow pin stays at the end of the upper arm.
+def _ra_upper_elbow(m)=m | rot(29,0,0) | rot(0,0,4) | move(31.55,-6.8,61.85)
+ra_upper_elbow_frame_pivot = _ra_upper_elbow(ms_axle(0,0,0,5.26,13.34,0.52,16))
+ra_upper_elbow_bearing_edge = _ra_upper_elbow(ms_pin(6.28,0,0,4.76,2.04,16,0.17))
+ra_upper_elbow_frame_recess = _ra_upper_elbow(ms_pin(7.05,0,0,3.42,1.54,12,0.15))
+ra_upper_elbow_plate = _ra_upper_elbow(ms_pin(7.36,0,0,2.51,1.89,8,0.19))
+
+# The terminal cap closes the forearm. There is no hand.
+def _ra_fore(m)=m | rot(29,0,0) | rot(0,0,4) | move(31.55,-6.8,61.85)
+ra_fore_frame_casing = _ra_fore(loft([(-21.86,ms_oct(-0.47,0.32,8.63,8.83,2.32)),(-15.26,ms_oct(0,0.14,12.5,12.41,2.89)),(-7.34,ms_oct(0.24,0.11,13.22,13.76,3.16)),(-0.18,ms_oct(0,-0.05,10.78,9.16,2.42))],t=0) | bevel(sharp,0.23))
+ra_fore_counterguard = _ra_fore(loft([(-18.16,ms_oct(-0.23,-1.12,11.4,9.45,2.71)),(-12.08,ms_oct(0.38,-1.54,15.3,13.19,3.78)),(-6.87,ms_oct(0.39,-1.18,15.72,13.52,3.43)),(-2.66,ms_oct(0.1,-1.99,12.04,10.74,2.82))],t=0) | bevel(sharp,0.26))
+ra_fore_buckle = _ra_fore(loft([(4.21,ms_oct(0,-9.67,11.53,13.9,2.82)),(6.47,ms_oct(0.35,-9.6,11.73,13.66,2.71)),(8.77,ms_oct(0.15,-9.4,6.64,7.37,1.4))],t=0) | bevel(sharp,0.22) | rot(90,0,0) | cut(ms_panel(0.15,-8.78,-9.42,4.63,1.31,4.74,1.41,0.16)))
+ra_fore_outer = _ra_fore(ms_side([(-4.73,-9.93),(-2.49,-15.72),(1.81,-16.66),(4.03,-11.65),(3.22,-6.72),(0.15,-5.38),(-3.53,-6.47)],5.41,8.68) | bevel(sharp,0.23) | cut(ms_side([(-2.83,-8.8),(2.84,-10.72),(2.84,-9.71),(-2.83,-7.74)],7.84,9.23) | bevel(sharp,0.1)) | cut(ms_side([(-2.83,-11.1),(2.84,-13.02),(2.84,-12.01),(-2.83,-10.04)],7.84,9.23) | bevel(sharp,0.1)))
+ra_fore_endcap = _ra_fore(loft([(-23.85,ms_oct(-0.41,-0.22,7.25,6.88,2.22)),(-21.46,ms_oct(-0.65,0.21,11.32,10.78,2.62)),(-18.71,ms_oct(-0.54,0.35,12.38,12.55,3.41)),(-17.03,ms_oct(-0.49,0.4,11.58,11.94,2.76))],t=0) | bevel(sharp,0.32))
+ra_fore_vambrace = _ra_fore(loft([(-8.62,ms_oct(0,-10.88,11.12,15.3,2.52)),(-5.85,ms_oct(0.23,-11.23,14.97,19.5,3.52)),(-1.67,ms_oct(0,-11.62,13.42,18.4,3.14))],t=0) | bevel(sharp,0.26) | rot(90,0,0) | cut(ms_front([(-4.05,-15.34),(-1.97,-16.73),(1.57,-16.73),(4.42,-13.72),(4.42,-6.52),(2.82,-4.94),(-2.83,-4.94),(-4.05,-6.38)],7.49,9.52) | bevel(sharp,0.1)))
+ra_fore_cover = _ra_fore(ms_front([(-3.84,-15.2278),(-1.9063,-16.52),(1.4796,-16.52),(4.21,-13.6364),(4.21,-6.6078),(2.7338,-5.15),(-2.7327,-5.15),(-3.84,-6.457)],7.14,8.51) | bevel(sharp,0.14) | cut(ms_front([(-5,-10.58),(1.48,-13.37),(5.13,-11.36),(5.13,-10.62),(1.42,-12.53),(-5,-9.81)],7.93,9.34) | bevel(sharp,0.08)))
+
+# The journal is inside the torso. The wheel and overhanging hood leave with the arm.
+def _la_upper(m)=m | scale(-1,1,1) | move(-26.1,0.8,81.45)
+la_upper_frame_rotor = _la_upper(ms_axle(1.05,0,0,6.64,11.68,0.48,16))
+la_upper_hood = _la_upper(loft([(-4.28,ms_oct(2.91,-0.04,11.97,17.46,3.67)),(1.1,ms_oct(3.09,-0.1,14.33,22.88,4.59)),(6.24,ms_oct(2.08,-0.26,13.2,20.57,4.03)),(10.72,ms_oct(0.18,-0.55,9.21,12.89,2.92))],t=0) | bevel(sharp,0.3) | cut(ms_pin(9.1,0,-1.17,6.37,6.68,20,0.13)))
+la_upper_frame_wheel = _la_upper(ms_pin(7.58,0,-1.17,6.02,5.37,20,0.17))
+la_upper_bearing_race = _la_upper(ms_pin(9.93,0,-1.17,5.31,1.47,20,0.13))
+la_upper_frame_diaphragm = _la_upper(ms_pin(10.39,0,-1.17,4.02,1.39,16,0.14))
+la_upper_boss = _la_upper(ms_pin(10.87,0,-1.17,3.36,1.16,8,0.13) | cut(ms_side([(-2.25,-0.31),(2.22,-1.16),(2.22,-2.03),(-2.25,-1.18)],10.93,11.96)))
+la_upper_ridge = _la_upper(ms_side([(-8.83,6.61),(-5.03,10.95),(4.62,11.32),(9.08,6.85),(8.47,4.95),(3.11,7.72),(-3.62,7.65),(-8.3,5.28)],-0.67,2.7) | bevel(sharp,0.19))
+la_upper_apron = _la_upper(loft([(-12.06,ms_oct(1.98,0.46,8.72,7.25,1.87)),(-10.52,ms_oct(2.64,0.76,11.9,10.92,3.11)),(-6.57,ms_oct(2.49,0.3,11.5,14.22,3.42))],t=0) | bevel(sharp,0.23) | rot(90,0,0))
+la_upper_frame_slip = _la_upper(ms_front([(-1.75,-0.31),(2.23,-0.31),(5.92,2.24),(5.85,3.15),(2.19,1.32),(-1.65,1.32)],11.2,12.21) | bevel(sharp,0.12))
+la_upper_rear_guard = _la_upper(loft([(5.17,ms_oct(2.44,-0.7,11.47,13.65,3.15)),(8.25,ms_oct(2.74,-0.21,11.93,13.5,3.09)),(11.66,ms_oct(2.37,0.41,8.63,6.76,1.95))],t=0) | bevel(sharp,0.24) | rot(90,0,0) | cut(ms_front([(-1.15,-0.19),(2.22,-0.19),(6.16,1.16),(6.16,2.06),(2.14,0.81),(-1.15,0.81)],-12.4,-11.03) | bevel(sharp,0.08)))
+
+# The upper link runs from elbow to shoulder.
+def _la_upper_link(m)=m | scale(-1,1,1) | rot(0,0,-4.0000) | rot(2.0392,0,0) | rot(0,14.8845,0) | move(-31.1500,1.5000,62.4500)
+la_upper_link_frame_core = _la_upper_link(loft([(-1.6,ms_oct(0,0,8.41,7.6,1.6)),(12.3221,ms_oct(0,0,8.89,10.5,2.13)),(18.8521,ms_oct(0,0,9.4,9.3,2.18))],t=0) | bevel(sharp,0.2))
+la_upper_link_bearing_stroke = _la_upper_link(ms_rail(0,0,4.08,9.12,8.58,4.41,2,0.16))
+la_upper_link_armour = _la_upper_link(loft([(6.8,ms_oct(0.55,0.07,9.63,10.06,2.37)),(10.5321,ms_oct(0.77,0.19,11.68,13.22,3.11)),(15.3421,ms_oct(0.6,-0.25,10.7,11.55,2.63))],t=0) | bevel(sharp,0.26))
+la_upper_link_spur = _la_upper_link(ms_side([(-3.73,10.6221),(-1.42,6.22),(2.94,7.71),(4.23,11.0021),(1.21,13.8021),(-2.47,13.0721)],4.25,6.97) | bevel(sharp,0.19))
+la_upper_link_frame_rear = _la_upper_link(ms_rail(0,-5.79,5.1,5.4,3.47,10.2521,1.09,0.16))
+la_upper_link_rim_tendon = _la_upper_link(ms_rail(0.16,-7.3,6.16,2.62,1.55,7.4521,0.49,0.12))
+
+# The elbow pin stays at the end of the upper arm.
+def _la_upper_elbow(m)=m | rot(53,0,0) | rot(0,0,13) | scale(-1,1,1) | move(-31.15,1.5,62.45)
+la_upper_elbow_frame_pivot = _la_upper_elbow(ms_axle(0,0,0,5.26,13.34,0.52,16))
+la_upper_elbow_bearing_edge = _la_upper_elbow(ms_pin(6.28,0,0,4.76,2.04,16,0.17))
+la_upper_elbow_frame_recess = _la_upper_elbow(ms_pin(7.05,0,0,3.42,1.54,12,0.15))
+la_upper_elbow_plate = _la_upper_elbow(ms_pin(7.36,0,0,2.51,1.89,8,0.19))
+
+# The terminal cap closes the forearm. There is no hand.
+def _la_fore(m)=m | rot(53,0,0) | rot(0,0,13) | scale(-1,1,1) | move(-31.15,1.5,62.45)
+la_fore_frame_casing = _la_fore(loft([(-21.86,ms_oct(-0.47,0.32,8.63,8.83,2.32)),(-15.26,ms_oct(0,0.14,12.5,12.41,2.89)),(-7.34,ms_oct(0.24,0.11,13.22,13.76,3.16)),(-0.18,ms_oct(0,-0.05,10.78,9.16,2.42))],t=0) | bevel(sharp,0.23))
+la_fore_counterguard = _la_fore(loft([(-18.16,ms_oct(-0.23,-1.12,11.4,9.45,2.71)),(-12.08,ms_oct(0.38,-1.54,15.3,13.19,3.78)),(-6.87,ms_oct(0.39,-1.18,15.72,13.52,3.43)),(-2.66,ms_oct(0.1,-1.99,12.04,10.74,2.82))],t=0) | bevel(sharp,0.26))
+la_fore_buckle = _la_fore(loft([(4.21,ms_oct(0,-9.67,11.53,13.9,2.82)),(6.47,ms_oct(0.35,-9.6,11.73,13.66,2.71)),(8.77,ms_oct(0.15,-9.4,6.64,7.37,1.4))],t=0) | bevel(sharp,0.22) | rot(90,0,0) | cut(ms_panel(0.15,-8.78,-9.42,4.63,1.31,4.74,1.41,0.16)))
+la_fore_outer = _la_fore(ms_side([(-4.73,-9.93),(-2.49,-15.72),(1.81,-16.66),(4.03,-11.65),(3.22,-6.72),(0.15,-5.38),(-3.53,-6.47)],5.41,8.68) | bevel(sharp,0.23) | cut(ms_side([(-2.83,-8.8),(2.84,-10.72),(2.84,-9.71),(-2.83,-7.74)],7.84,9.23) | bevel(sharp,0.1)) | cut(ms_side([(-2.83,-11.1),(2.84,-13.02),(2.84,-12.01),(-2.83,-10.04)],7.84,9.23) | bevel(sharp,0.1)))
+la_fore_endcap = _la_fore(loft([(-23.85,ms_oct(-0.41,-0.22,7.25,6.88,2.22)),(-21.46,ms_oct(-0.65,0.21,11.32,10.78,2.62)),(-18.71,ms_oct(-0.54,0.35,12.38,12.55,3.41)),(-17.03,ms_oct(-0.49,0.4,11.58,11.94,2.76))],t=0) | bevel(sharp,0.32))
+la_fore_vambrace = _la_fore(loft([(-8.62,ms_oct(0,-10.88,11.12,15.3,2.52)),(-5.85,ms_oct(0.23,-11.23,14.97,19.5,3.52)),(-1.67,ms_oct(0,-11.62,13.42,18.4,3.14))],t=0) | bevel(sharp,0.26) | rot(90,0,0) | cut(ms_front([(-4.05,-15.34),(-1.97,-16.73),(1.57,-16.73),(4.42,-13.72),(4.42,-6.52),(2.82,-4.94),(-2.83,-4.94),(-4.05,-6.38)],7.49,9.52) | bevel(sharp,0.1)))
+la_fore_cover = _la_fore(ms_front([(-3.84,-15.2278),(-1.9063,-16.52),(1.4796,-16.52),(4.21,-13.6364),(4.21,-6.6078),(2.7338,-5.15),(-2.7327,-5.15),(-3.84,-6.457)],7.14,8.51) | bevel(sharp,0.14) | cut(ms_front([(-5,-10.58),(1.48,-13.37),(5.13,-11.36),(5.13,-10.62),(1.42,-12.53),(-5,-9.81)],7.93,9.34) | bevel(sharp,0.08)))

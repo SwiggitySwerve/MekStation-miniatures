@@ -1,0 +1,14 @@
+
+# Low polygonal pilot house set into the shoulder line
+hd_frame_neck = cyl(9.74,8.04,segs=20,axis=z,at=(0,2.15,87.03)) | bevel(sharp,0.18)
+hd_chin = loft([(82.5,ms_oct(0,8.65,15.71,13.93,3.6)),(86.51,ms_oct(0,7.17,23.88,24.82,5.95)),(90.38,ms_oct(0,6.05,24.46,26.81,5.13))],t=0) | bevel(sharp,0.19)
+hd_frame_rim = loft([(89.3,ms_oct(0,5.34,23.11,28.32,5.03)),(95.83,ms_oct(0,4.28,22.52,27.91,4.81))],t=0) | bevel(sharp,0.19)
+hd_glass_strip = loft([(90.74,ms_oct(0,10.13,23.68,19.92,5.21)),(95.19,ms_oct(0,9.33,23.76,19.91,5.23))],t=0) | bevel(sharp,0.19)
+hd_roof = loft([(95.11,ms_oct(0,4.79,25.71,31.03,5.91)),(96.94,ms_oct(0,4.33,25.47,30.67,5.88)),(99.87,ms_oct(0,2.74,18.12,24.35,5.06))],t=0) | bevel(sharp,0.19)
+hd_escape = ms_rail(0,1.42,99.07,11.57,14.72,0.93,2.15,0.16)
+hd_r_rim_brace = ms_side([(17.67,89.51),(20.69,90.14),(19.64,95.61),(17.34,96.01)],4.59,5.62) | bevel(sharp,0.15)
+hd_l_rim_brace = hd_r_rim_brace | scale(-1,1,1)
+hd_r_guard = ms_side([(-10.11,93.46),(-3.87,86.31),(6.7,86.83),(9.3,90.28),(8.48,96.33),(-7.21,96.03)],8.76,12.64) | bevel(sharp,0.28)
+hd_l_guard = hd_r_guard | scale(-1,1,1)
+hd_chinbar = ms_panel(0,19.33,87.19,11.34,3.15,4.73,1.11,0.24)
+hd_frame_seal = ms_panel(0,20.89,87.21,8.78,1.21,2.24,0.62,0.13)

@@ -1,0 +1,6 @@
+hd_frame_base = cyl(8.3,4.58,segs=20,axis="z",at=(0,13,94.09)) | bevel(sharp,0.13)
+hd_sensor = loft([(93,ms_oct(0,13.45,18,14,4.5)),(97.3,ms_oct(0,13.75,20,15.8,4.27)),(100,ms_oct(0,12.8,14,11,3.56))],t=0) | bevel(sharp,0.24)
+hd_frame_bezel = ms_panel(0,21.2,96.11,15,5.91,5.38,1.73,0.14)
+hd_glass_sensor = ms_panel(0,24,96.13,11.73,1.83,3.15,1.31,0.15)
+hd_rbearing = ms_pin(9.1,13,96,2.98,3,16,0.16)
+hd_lbearing = ms_pin(9.1,13,96,2.98,3,16,0.16) | scale(-1,1,1)

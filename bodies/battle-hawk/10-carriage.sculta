@@ -1,0 +1,11 @@
+
+# Compact swinging hip carriage and tail plate
+ct_hip_bearing = ms_axle(0,0,54,3.72,23.4,0.62,16)
+ct_pelvis_bowl = loft([(48,ms_oct(0,0,9,9.7,2.7)),(52,ms_oct(0,0.7,17.04,14.12,3.48)),(58,ms_oct(0,-0.18,18.26,14.71,3.63))],t=0) | bevel(sharp,0.19)
+ct_groin_peak = loft([(-11,ms_oct(0,54.15,6,4.2,1)),(-8.7,ms_oct(0,54.14,10.01,7.82,2.38)),(-3,ms_oct(0,53.21,14.8,9.47,2.92))],t=0) | bevel(sharp,0.19) | rot(90,0,0)
+ct_groin_frame_latch = ms_panel(0,10.82,54.2,4.38,1.31,2.82,0.5,0.13)
+ct_skirt_r_fin = ms_side([(-10,56.83),(-5.45,51.76),(2,51.3),(6.34,55.52),(3,58.57),(-6.3,58.4)],5.45,9.62) | bevel(sharp,0.29)
+ct_skirt_l_fin = ct_skirt_r_fin | scale(-1,1,1)
+ct_waist_rim_ring = cyl(8.6,1.88,segs=24,axis=z,at=(0,0,58.4)) | bevel(sharp,0.18)
+ct_waist_frame_race = cyl(7.78,3.67,segs=24,axis=z,at=(0,0,60.565)) | bevel(sharp,0.16)
+ct_bearing = cyl(9.24,1.87,segs=24,axis=z,at=(0,0,61.895)) | bevel(sharp,0.19)

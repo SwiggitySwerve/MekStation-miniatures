@@ -1,0 +1,25 @@
+# HER-4K / Forward-set split brow and swept casque
+def her_helm(m)=m | move(0,-3.98,0) | rot(0,0,8.5) | move(0,3.98,0) | rot(0,0,-5.5)
+
+# Collar, mask, crown and temple guards
+hd_frame_neck = her_helm(cyl(4.85,5.85,segs=20,axis=z,at=(0,3.98,88.525)) | bevel(sharp,0.21))
+hd_bearing_collar = her_helm(cyl(5.55,1.43,segs=20,axis=z,at=(0,3.98,88.145)) | bevel(sharp,0.18))
+hd_frame_mask = her_helm(loft([(87.93,ms_oct(0,5.46,8.3,9.86,2.16)),(91.52,ms_oct(0,5.52,13.4,13.98,3.52)),(95.18,ms_oct(0,4.54,13.9,14.97,3.35)),(97.72,ms_oct(0,3.51,9.8,10.5,2.65))],t=0) | bevel(sharp,0.24))
+hd_jaw = her_helm(loft([(87.72,ms_oct(0,8.38,6.55,6.17,1.27)),(89.67,ms_oct(0,8.29,10.18,10.75,2.13)),(91.28,ms_oct(0,8.58,12.85,10.82,2.86))],t=0) | bevel(sharp,0.19))
+hd_chin_frame_baffle = her_helm(ms_front([(-2.91,90.56),(-1.74,88.74),(1.74,88.74),(2.91,90.56)],12.38,14.06) | bevel(sharp,0.12))
+hd_chin_rim = her_helm(ms_panel(0,14.11,89.87,3.56,0.76,0.63,0.2,0.09))
+hd_casque = her_helm(loft([(94.91,ms_oct(0,4.35,15.12,20.64,3.4)),(96.37,ms_oct(0,3.72,14.95,19.62,3.73)),(98.86,ms_oct(0,2.32,9.66,13.92,3.14))],t=0) | bevel(sharp,0.22))
+hd_crest = her_helm(loft([(96.88,ms_oct(0,1.32,4.69,16.65,0.88)),(98.33,ms_oct(0,0.64,4.48,16.32,1.12)),(100,ms_oct(0,0.36,2.93,11.74,0.84))],t=0) | bevel(sharp,0.19))
+hd_occipital = her_helm(loft([(0.45,ms_oct(0,92.27,12.22,9.57,2.48)),(5.47,ms_oct(0,93.31,8.98,6.77,1.66))],t=0) | bevel(sharp,0.25) | rot(90,0,0))
+hd_r_temple = her_helm(ms_side([(-5.38,95.7),(-0.93,90.22),(3.55,88.13),(7.46,89.97),(8.77,91.48),(5.63,94.92),(-0.78,96.84)],4.42,7.36) | bevel(sharp,0.21))
+hd_r_rim_hinge = her_helm(ms_pin(7.22,3.57,92.7,2.02,1.24,14,0.13))
+hd_r_sweep = her_helm(ms_side([(-8.11,96.68),(1.09,91.37),(4.63,92.58),(3.76,93.93),(-3.31,97.28)],6.49,7.97) | bevel(sharp,0.17))
+hd_l_temple = her_helm(ms_side([(-5.38,95.7),(-0.93,90.22),(3.55,88.13),(7.46,89.97),(8.77,91.48),(5.63,94.92),(-0.78,96.84)],4.42,7.36) | bevel(sharp,0.21) | scale(-1,1,1))
+hd_l_rim_hinge = her_helm(ms_pin(7.22,3.57,92.7,2.02,1.24,14,0.13) | scale(-1,1,1))
+hd_l_sweep = her_helm(ms_side([(-8.11,96.68),(1.09,91.37),(4.63,92.58),(3.76,93.93),(-3.31,97.28)],6.49,7.97) | bevel(sharp,0.17) | scale(-1,1,1))
+
+# Continuous glazing and two raked posts
+hd_glass_wrap = her_helm(loft([(91.47,ms_oct(0,9.83,12.27,8.23,2.52)),(94.73,ms_oct(0,9.74,14.45,9.06,2.89))],t=0) | bevel(sharp,0.125))
+hd_frame_lintel = her_helm(loft([(94.34,ms_oct(0,9.89,14.67,9.38,2.97)),(95.46,ms_oct(0,9.81,15.47,10.37,3.26))],t=0) | bevel(sharp,0.13))
+hd_r_frame_post = her_helm(loft([(90.83,ms_oct(3.58,13.52,0.61,1.44,0.15)),(95.08,ms_oct(4.55,13.9,0.66,1.34,0.17))],t=0) | bevel(sharp,0.075))
+hd_l_frame_post = her_helm(loft([(90.83,ms_oct(3.58,13.52,0.61,1.44,0.15)),(95.08,ms_oct(4.55,13.9,0.66,1.34,0.17))],t=0) | bevel(sharp,0.075) | scale(-1,1,1))

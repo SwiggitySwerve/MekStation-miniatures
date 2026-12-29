@@ -1,6 +1,6 @@
 {
   "original": "phoenixhawk.stl",
-  "sha256": "e0af2d99b1e5de892337f024a36ffb030d191322ea3f4b207b94f8673487b816",
+  "sha256": "06d778418d08bf4e0b330dc36744a22cc7736fb4f4713ee3388a8b9e950e4f99",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -220,7 +220,7 @@
     ["ll-hip-pod", 104],
     ["ll-hip-slab", 52],
     ["ll-instep", 108],
-    ["ll-knee-collar", 212],
+    ["ll-knee-collar", 228],
     ["ll-knee-hub-in", 252],
     ["ll-knee-hub-out", 252],
     ["ll-knee-pad", 248],
@@ -231,7 +231,7 @@
     ["ll-shin-cap-1", 44],
     ["ll-shin-low", 52],
     ["ll-shin-plate", 76],
-    ["ll-shin-shell", 142],
+    ["ll-shin-shell", 144],
     ["ll-shin-side", 84],
     ["ll-side-in-low", 72],
     ["ll-side-in-mid", 52],
@@ -282,7 +282,7 @@
     ["rl-hip-pod", 104],
     ["rl-hip-slab", 84],
     ["rl-instep", 108],
-    ["rl-knee-collar", 212],
+    ["rl-knee-collar", 244],
     ["rl-knee-hub-in", 252],
     ["rl-knee-hub-out", 252],
     ["rl-knee-pad", 248],

@@ -1,0 +1,9 @@
+# Short side skirts flank the pelvis and groin clasp
+ct_waist_ring = cyl(8.64,3.25,segs=18,axis=z,at=(0,0,57.625)) | bevel(sharp,0.21)
+ct_pelvis = loft([(48.71,ms_oct(0,0,15.92,13.16,3.41)),(54.37,ms_oct(0,0,21.43,16.22,3.89)),(56.95,ms_oct(0,0,17.75,15.71,3.63))],t=0) | bevel(sharp,0.28)
+ct_hip_frame_axle = ms_pin(0,0,52.39,4.23,23.17,16,0.25)
+ct_groin = loft([(45.18,ms_oct(0,5.72,5.43,5,1.62)),(53.76,ms_oct(0,6.21,11.9,8.45,2.63)),(56.54,ms_oct(0,5.84,9.73,6.98,2.05))],t=0) | bevel(sharp,0.28)
+ct_groin_rim_clasp = ms_front([(0,48.07),(3.47,52.68),(0,55.16),(-3.47,52.68)],8.48,10.92) | bevel(sharp,0.24)
+ct_pelvis_back = ms_panel(0,-7.43,52.66,15.08,4.76,8.46,2.33,0.24)
+ct_skirt_r = loft([(45.04,ms_oct(11.54,0,5.26,12.41,1.77)),(52.67,ms_oct(9.86,0.32,6.17,15.36,2.04)),(56.48,ms_oct(8.11,0,4.38,11.73,1.61))],t=0) | bevel(sharp,0.28)
+ct_skirt_l = loft([(45.04,ms_oct(11.54,0,5.26,12.41,1.77)),(52.67,ms_oct(9.86,0.32,6.17,15.36,2.04)),(56.48,ms_oct(8.11,0,4.38,11.73,1.61))],t=0) | bevel(sharp,0.28) | scale(-1,1,1)

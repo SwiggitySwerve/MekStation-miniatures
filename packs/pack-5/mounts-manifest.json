@@ -1,0 +1,1265 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "trial-panther-new-kit",
+      "name": "Forearm PPC",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-9r",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "affbc99da98b6561a752e095cab2eb2c771717ae63a9532a9d208fcf9eea4a32",
+        "surfaceHashes": {
+          "board": "04f4123557ba95ff67936e7f008044e33298b5b7c83f3b0c9e0f8d0d449e0171",
+          "studio": "93ed01f130b87e1886dd048846dd54504267611825cc41754073289a0b0c6f6b"
+        }
+      },
+      "board": {
+        "sha256": "c05b369670dfef616b9cd44dd117376b33da5f3272066917867c786157357610",
+        "bytes": 733668,
+        "triangles": 16164
+      },
+      "studio": {
+        "sha256": "4830be19d900b156cbd73eded6dae86e77be5408467b32c30117ed7fc2642874",
+        "bytes": 2270084,
+        "triangles": 62914
+      },
+      "thumbnail": {
+        "sha256": "75b0f99daf0fbf3f7239d86daf969622a0935e5974d9465f32a2d5668fe915a2",
+        "bytes": 16430
+      }
+    },
+    {
+      "id": "trial-panther-8z",
+      "name": "Forearm large laser",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-8z",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "62d34893bde72357f1feb1f2ab1dd6ee2e3165a1d26f55d854ddac70a422b50f",
+        "surfaceHashes": {
+          "board": "fe964989d4e0a95afb64a14ee2e9bcfdf7809f47851a43a6846a8f010a2f14a3",
+          "studio": "7f62e46d65613d16868bd06462731e5f334d571c17eee6681496fe4d1c3f84f5"
+        }
+      },
+      "board": {
+        "sha256": "9da2acfe4035f35b4b75ed57ba98e6a3d3c8d6cbbfcd98dcce4996339980ed5f",
+        "bytes": 727656,
+        "triangles": 16036
+      },
+      "studio": {
+        "sha256": "0df88f905840da094ac9b10f7c8de00117fd43e3762e79233e6a49522f77c59f",
+        "bytes": 2202108,
+        "triangles": 60594
+      },
+      "thumbnail": {
+        "sha256": "e7f1d44d78e061285f0f1197603b1def57b0a88a1e716c45918a682719bac75f",
+        "bytes": 16426
+      }
+    },
+    {
+      "id": "trial-panther-10k",
+      "name": "Forearm ER PPC",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-10k",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "772b635ab611a65f905bbb89b3b19cd46fb6756247de5c2f9b58256c4ca879a9",
+        "surfaceHashes": {
+          "board": "20b680a372100bbbd014b7f070b53e6d1e5b2c1395eaead70d5650f40cab99af",
+          "studio": "332aa0f41a9c79caf7875c93eba5fb63e14576c691f5a56d5c76253b83b70e9e"
+        }
+      },
+      "board": {
+        "sha256": "4d2b628f7b401afaba36aa7cf3202a177b88441a50a74c0858cdf1539be778c0",
+        "bytes": 733660,
+        "triangles": 16164
+      },
+      "studio": {
+        "sha256": "f7c1c1ef937dd363cd5f0ed8e04fba1fea16b1207b61c7de49e27f9a39530d96",
+        "bytes": 2284092,
+        "triangles": 63490
+      },
+      "thumbnail": {
+        "sha256": "338dbe37a90abb0a445dd93dbacab3d1af2b75f5d8c6f5fd9216e1ea4760186b",
+        "bytes": 16476
+      }
+    },
+    {
+      "id": "trial-panther-pnt-9alag",
+      "name": "Forearm PPC",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-9alag",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "63c88fcb9f83b3c3a9b87c87076855f5cd16b49995381f8b7b07dc7f5a8f7cf7",
+        "surfaceHashes": {
+          "board": "04f4123557ba95ff67936e7f008044e33298b5b7c83f3b0c9e0f8d0d449e0171",
+          "studio": "93ed01f130b87e1886dd048846dd54504267611825cc41754073289a0b0c6f6b"
+        }
+      },
+      "board": {
+        "sha256": "57292062c71ce245482f8440f7a08c14091acc6630fbcb2e63ac134a93cd6860",
+        "bytes": 733672,
+        "triangles": 16164
+      },
+      "studio": {
+        "sha256": "84c8209bb6380dc9563fc36a24ad6b76c77ce3f294778ce6a2c2a9d150defd44",
+        "bytes": 2270088,
+        "triangles": 62914
+      },
+      "thumbnail": {
+        "sha256": "75b0f99daf0fbf3f7239d86daf969622a0935e5974d9465f32a2d5668fe915a2",
+        "bytes": 16430
+      }
+    },
+    {
+      "id": "trial-panther-pnt-10ka",
+      "name": "Forearm PPC",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-10ka",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "4f5bf808e2ef7eaf08809ffb355f2992e6ec6cd3f1a4eb58d776fcc7759ff298",
+        "surfaceHashes": {
+          "board": "04f4123557ba95ff67936e7f008044e33298b5b7c83f3b0c9e0f8d0d449e0171",
+          "studio": "93ed01f130b87e1886dd048846dd54504267611825cc41754073289a0b0c6f6b"
+        }
+      },
+      "board": {
+        "sha256": "00e2064ecfea21a6f5edb725448d0fad01d98e580bfad7cd912cf4f0ebdb8430",
+        "bytes": 733668,
+        "triangles": 16164
+      },
+      "studio": {
+        "sha256": "3deace6388560d652dc5ec8fd60fedcad20222afe5cea865174eec496f30c905",
+        "bytes": 2270088,
+        "triangles": 62914
+      },
+      "thumbnail": {
+        "sha256": "75b0f99daf0fbf3f7239d86daf969622a0935e5974d9465f32a2d5668fe915a2",
+        "bytes": 16430
+      }
+    },
+    {
+      "id": "trial-panther-pnt-ca",
+      "name": "Forearm PPC",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-ca",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "868c46d593bd6dd00bb5b9e13378931d8652caf16a104b8988a06b131a77f21a",
+        "surfaceHashes": {
+          "board": "04f4123557ba95ff67936e7f008044e33298b5b7c83f3b0c9e0f8d0d449e0171",
+          "studio": "93ed01f130b87e1886dd048846dd54504267611825cc41754073289a0b0c6f6b"
+        }
+      },
+      "board": {
+        "sha256": "662ef6bf8ec5951915e62ae66c4aa6e55f320ed0e80286cda994d2c2520a3ec4",
+        "bytes": 733664,
+        "triangles": 16164
+      },
+      "studio": {
+        "sha256": "ae143ce1e868c7a2908e70d078857d3f578070422f21287c7337d802b39a81f7",
+        "bytes": 2270084,
+        "triangles": 62914
+      },
+      "thumbnail": {
+        "sha256": "75b0f99daf0fbf3f7239d86daf969622a0935e5974d9465f32a2d5668fe915a2",
+        "bytes": 16430
+      }
+    },
+    {
+      "id": "trial-panther-pnt-10alag",
+      "name": "Forearm ER PPC",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-10alag",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "f35cc9fd261f55592fdce2e6445a87f94ddc17afddd728414ea668b5a577868b",
+        "surfaceHashes": {
+          "board": "20b680a372100bbbd014b7f070b53e6d1e5b2c1395eaead70d5650f40cab99af",
+          "studio": "332aa0f41a9c79caf7875c93eba5fb63e14576c691f5a56d5c76253b83b70e9e"
+        }
+      },
+      "board": {
+        "sha256": "4539c1efa9f71275bd2d11deec7c294a523bbe7edd703942f82f4ada4a9eb8e6",
+        "bytes": 733672,
+        "triangles": 16164
+      },
+      "studio": {
+        "sha256": "bee8819ed2cf1b767c8f34ffcdffd5ef6cde1f618aff2e323b40a270394f314f",
+        "bytes": 2284108,
+        "triangles": 63490
+      },
+      "thumbnail": {
+        "sha256": "338dbe37a90abb0a445dd93dbacab3d1af2b75f5d8c6f5fd9216e1ea4760186b",
+        "bytes": 16476
+      }
+    },
+    {
+      "id": "trial-panther-pnt-c",
+      "name": "Forearm ER PPC",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-c",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "616c6fccd2f8122185a7f67f5f5c1dfef804a93e357a7814d7f876f5fb162914",
+        "surfaceHashes": {
+          "board": "20b680a372100bbbd014b7f070b53e6d1e5b2c1395eaead70d5650f40cab99af",
+          "studio": "332aa0f41a9c79caf7875c93eba5fb63e14576c691f5a56d5c76253b83b70e9e"
+        }
+      },
+      "board": {
+        "sha256": "604c89dc234c440175b9a6251587f8f01bb42904dde1406e4c49dea63f1b3259",
+        "bytes": 733664,
+        "triangles": 16164
+      },
+      "studio": {
+        "sha256": "b05f0eb60d830219798e9522d544c36e7b1a6106d8ac525ee19f65bc38ccc357",
+        "bytes": 2284096,
+        "triangles": 63490
+      },
+      "thumbnail": {
+        "sha256": "338dbe37a90abb0a445dd93dbacab3d1af2b75f5d8c6f5fd9216e1ea4760186b",
+        "bytes": 16476
+      }
+    },
+    {
+      "id": "trial-panther-pnt-9rh",
+      "name": "Forearm PPC, no torso launcher",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-9rh",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "28639c142c2d752120356a13d22b83424d17d5eb46dd9cb0388ca3813fdff6e6",
+        "surfaceHashes": {
+          "board": "a6fc72ce904e6b5d5e8b7a6376907744ee1a22ddc68ecd4e502951bc1565bb72",
+          "studio": "3e82fe21abdb333b8622f17c194ffee04fb70f9b1025911db61f295987011e29"
+        }
+      },
+      "board": {
+        "sha256": "e701839c445b001168985a903d78d22880ed08c6808f1e6c9989efcd7ea57dfc",
+        "bytes": 739572,
+        "triangles": 16356
+      },
+      "studio": {
+        "sha256": "f6532170336627d55ca9c02cb91838b14153185bf9df4287aeeab4e36a1f7874",
+        "bytes": 2291924,
+        "triangles": 63586
+      },
+      "thumbnail": {
+        "sha256": "0d5e12e310c059806946a0d8e80e3c54090af022c6278a2635459420b7120abd",
+        "bytes": 16436
+      }
+    },
+    {
+      "id": "trial-panther-pnt-cm",
+      "name": "Forearm PPC, no torso launcher",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-cm",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "ad01a9b69c8f9c5a1d6da555335ba0c21f318c774898d4994c29239220bea764",
+        "surfaceHashes": {
+          "board": "a6fc72ce904e6b5d5e8b7a6376907744ee1a22ddc68ecd4e502951bc1565bb72",
+          "studio": "3e82fe21abdb333b8622f17c194ffee04fb70f9b1025911db61f295987011e29"
+        }
+      },
+      "board": {
+        "sha256": "0a3a3b6d7ac9cd21b4e76b6291e78e2ebdfa5c9fd9dd1f49b88b6c5c25cd8ec6",
+        "bytes": 739568,
+        "triangles": 16356
+      },
+      "studio": {
+        "sha256": "ed381263db1cbd7232853a6716bf82ca33cdd693a17e311e96bdbb4882abbee1",
+        "bytes": 2291924,
+        "triangles": 63586
+      },
+      "thumbnail": {
+        "sha256": "0d5e12e310c059806946a0d8e80e3c54090af022c6278a2635459420b7120abd",
+        "bytes": 16436
+      }
+    },
+    {
+      "id": "trial-panther-pnt-10k2",
+      "name": "Forearm ER PPC, two center torso SRM 4s",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-10k2",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "c878e33c6230523b11499fcad362a78ec5e405cee7d999645820fc3e1a470760",
+        "surfaceHashes": {
+          "board": "1a9ec4bf96c22073c28b7f9df524d885458aa98b700f0cc22e6900785b1de349",
+          "studio": "ee83ffe074de871685e103cfc817a823b23697a7a744a78048974259efa9f0e3"
+        }
+      },
+      "board": {
+        "sha256": "691876db09dfddb2af2ab5a18825f36389adec8c33a5a24073ab9a120da02d2b",
+        "bytes": 779712,
+        "triangles": 17604
+      },
+      "studio": {
+        "sha256": "62a1ac1a8c3f0e19424f6853b6e75766774d7524064dd3326f83171169442f13",
+        "bytes": 2407136,
+        "triangles": 67394
+      },
+      "thumbnail": {
+        "sha256": "a7f9e53c854c7bf0bf6c1f7ed554fa47703c45adb69c03f9d38622f4958cb39b",
+        "bytes": 16468
+      }
+    },
+    {
+      "id": "trial-panther-pnt-12kc",
+      "name": "Forearm ER PPC, center torso medium laser",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-12kc",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "a41b3072456d7724fb367bc719d53f4def2870d81d7b0f810829e6bc6e283526",
+        "surfaceHashes": {
+          "board": "cd889b15a97563c0957706cf549248657c057e7d6f441ab37606004bee5d2077",
+          "studio": "0d3e8de796f1470a0b633c9303a4ca5e2e12caf6a4416230438f41be2400026e"
+        }
+      },
+      "board": {
+        "sha256": "4934e10db534278137177fb6c6d6f5e5d111af2070287bb9f8ed2717aa96af09",
+        "bytes": 759976,
+        "triangles": 17060
+      },
+      "studio": {
+        "sha256": "f1be7ae66e5a4a3b001247b3b7397e0205f5766f643a3d5a7184f5e3bf40e637",
+        "bytes": 2457152,
+        "triangles": 68850
+      },
+      "thumbnail": {
+        "sha256": "02e5f63214a12e3024adfecb6a2926763a4efcb9cebfd7cc461867d7c303b9b5",
+        "bytes": 16474
+      }
+    },
+    {
+      "id": "trial-panther-pnt-14r",
+      "name": "Forearm ER PPC, center torso Streak SRM 4",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-14r",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "31ccf6aacefbe02a6dc10773d8847fee72fbcdc5d60a6689f6441051c73542ed",
+        "surfaceHashes": {
+          "board": "5611fc0ff1db11a867afe093d2e124d82ae06dc33e05a6837882890749965c9a",
+          "studio": "9fa552791bd192888d3fe756eb07a00a9b36eb816de8310e3b1840e042fc7983"
+        }
+      },
+      "board": {
+        "sha256": "ecd2f99709700a264d2d14903590177d883c8b7b37ee1068786571d3e83baa28",
+        "bytes": 766848,
+        "triangles": 17212
+      },
+      "studio": {
+        "sha256": "38035d48a1f8a05b021304bc7cd760a351543d0b30b43f1bf31073d733120809",
+        "bytes": 2383952,
+        "triangles": 66466
+      },
+      "thumbnail": {
+        "sha256": "5fc9606a82b429eba190c6ad2435b6c08696d1f071c3a8c0c35ca46bc38fc24a",
+        "bytes": 16494
+      }
+    },
+    {
+      "id": "trial-panther-pnt-16k",
+      "name": "Forearm ER PPC, two center torso Streak SRM 4s",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-16k",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "9fc1131955fb413b2b79dbb799e6ef7d62052b25985fefe9d6f77a98b37e33e7",
+        "surfaceHashes": {
+          "board": "b47cc87089a88d83f4fdbbfe18690b6d1ccd3449131fdcad660081bb133173ad",
+          "studio": "86036402f791391745f5259df69aa1a44c48ec6400c596f0e161a3fa9421fa5f"
+        }
+      },
+      "board": {
+        "sha256": "929cf090c5d34ac3bada0da303b1b1146c017c380c15f043628aaa513cad480c",
+        "bytes": 789156,
+        "triangles": 17908
+      },
+      "studio": {
+        "sha256": "59dc64beb0d89e448ed9d2b1d3cf6680ad815df06634e9ddfc21fe008b685f28",
+        "bytes": 2436648,
+        "triangles": 68130
+      },
+      "thumbnail": {
+        "sha256": "e5ef441693e36a89b3cdef94f1f3f3646d7de55eb4e1e53d3505098666b2f4b9",
+        "bytes": 16492
+      }
+    },
+    {
+      "id": "trial-panther-pnt-12a",
+      "name": "Forearm ER large laser, center torso Streak SRM 4 and medium pulse laser",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-12a",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "45f965eb18cd52b566698f75b7f9cf2135fa6a0e7c613473056bae1caeb7bb70",
+        "surfaceHashes": {
+          "board": "bc456c7b6ffd0ed576668fe948e663f1521ce81578aee8dc474393061faddada",
+          "studio": "b2b30ba6ef9e9a2bdc6b737fa3bb6403b1b30f5598dcea4f16cd0c6906738b15"
+        }
+      },
+      "board": {
+        "sha256": "df21ec87841518bc3c511fca2aeb119d2a13d688a8c39e585f08002e75479791",
+        "bytes": 795392,
+        "triangles": 18196
+      },
+      "studio": {
+        "sha256": "11e7d695b23c1a7bfdfc6b0b312c56f11e06fc142d3e84b5493e23ca70435d6f",
+        "bytes": 2494776,
+        "triangles": 69362
+      },
+      "thumbnail": {
+        "sha256": "c25b113d3386ccc5328c22ba17494650bd1dc40a709b516fa2536fcf7d49bc5e",
+        "bytes": 16442
+      }
+    },
+    {
+      "id": "trial-panther-pnt-12k",
+      "name": "Forearm ER PPC, left torso MRM 10",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-12k",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "c18fce331eb0cfb38d220228e786f547aa3e5341380fe9852d65f8011263e2ee",
+        "surfaceHashes": {
+          "board": "bc40f3b8264f2633ff00780813ccfc464ff45c7e8ba70582f3b22b931758af44",
+          "studio": "a4af1ebb0d6c3a7b0cd6d87d6377926e747eaccaad81d6f0c23ea60177960f99"
+        }
+      },
+      "board": {
+        "sha256": "e4925a5d1f41159b0ace77b30adb0ba1ee311d6db4e146e1ee38c2c552350d56",
+        "bytes": 805004,
+        "triangles": 18340
+      },
+      "studio": {
+        "sha256": "e5dc078eb8dbe1efae1be537db0b20794ba40505e7a0030eaf05ab69b793726b",
+        "bytes": 2512592,
+        "triangles": 70402
+      },
+      "thumbnail": {
+        "sha256": "d10910ac1d4ae84fac84eb8ef340f666dd2dadbe7f784f0eae0e1f13c8dcdb6f",
+        "bytes": 16494
+      }
+    },
+    {
+      "id": "trial-panther-pnt-12k2",
+      "name": "Forearm ER PPC, center torso MRM 10",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-12k2",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "686dcc27ed0525173ca736c8d20e2d3714c4ee4615e572ccf74172d5ad52cacd",
+        "surfaceHashes": {
+          "board": "3d626c70470c1775e36752856d3a3219fa40b2d5cdc8112a2f636f650380f8c1",
+          "studio": "be09e6c8ec2464dd28511428b56d036ddb4b43d1538ef8e751089ef1fc6c4022"
+        }
+      },
+      "board": {
+        "sha256": "c805f8018a19b0d0101b18640c8b1136cee7802b540f31748204194a41fcc057",
+        "bytes": 786424,
+        "triangles": 17796
+      },
+      "studio": {
+        "sha256": "52643a0906e4ed69cfca9d01ca13436c4e9896d428df62a62f8717206c7b2542",
+        "bytes": 2421144,
+        "triangles": 67842
+      },
+      "thumbnail": {
+        "sha256": "2657879922673c1ce5d12cd91768dde04dcf9e5a516fa94a402a1597f91a932a",
+        "bytes": 16486
+      }
+    },
+    {
+      "id": "trial-panther-pnt-13k",
+      "name": "Forearm plasma rifle, left torso SRM 4",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-13k",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "dd1f02e799cd6c2a245c0e0d7b2ce287cf388326ad9baff90d8dcddbea046048",
+        "surfaceHashes": {
+          "board": "69160e784c7e47fa8e4dce2ab8a968f8979779caa0d0d7c330473a351ed02f62",
+          "studio": "467cd4a729dd498f5e98ae9ff81fd768893f854917be1c6d0dde326a73589379"
+        }
+      },
+      "board": {
+        "sha256": "ec7c28473775d2dfaccef78b21a1b64adbba0f3423bf340eed46ed8d3a584359",
+        "bytes": 771744,
+        "triangles": 17332
+      },
+      "studio": {
+        "sha256": "2c2506c4c44166afb8089d9f00bf6c17c5265abc528b98881b13da7850f62f45",
+        "bytes": 2379348,
+        "triangles": 65842
+      },
+      "thumbnail": {
+        "sha256": "c0e7b4c1da6aab6b86ffa81ea05dab2ba32dd0eb8a6594c2785d8b08164c422f",
+        "bytes": 16392
+      }
+    },
+    {
+      "id": "trial-panther-pnt-14s",
+      "name": "Forearm snub-nose PPC, two left torso rocket launcher 15s",
+      "source": "panther-alley-cat-1",
+      "sourceHash": "57771c2e21e9303b7df27aada66c9c885a3401cff0b0d0bd076a586d2d201b24",
+      "original": "Alley-Cat-1.stl",
+      "mountTrial": {
+        "stockId": "panther-pnt-14s",
+        "baseId": "panther-alley-cat-1",
+        "rosterHash": "59b46eab35d8f8a7d1beeda38f7a82c394058eca9fcc8ea993f6343de533f321",
+        "surfaceHashes": {
+          "board": "554f6ed84258c2924e34540db67924137d2bab8051d6d31a9d9d386af5ea70ce",
+          "studio": "eb53df8fa7cbc7e20b28ea7d75e5610715bbc7e694979974ed05e27eddc3d39b"
+        }
+      },
+      "board": {
+        "sha256": "d4fc8d890c1cadbb2331783f0d2bd75cfdb27769eb0f117a8323d0abae2e45b1",
+        "bytes": 862848,
+        "triangles": 20132
+      },
+      "studio": {
+        "sha256": "b3a18e38246e9a7f49a8998ef21d28f88bd2713c05c260228f1e84f108f77d81",
+        "bytes": 2597792,
+        "triangles": 73922
+      },
+      "thumbnail": {
+        "sha256": "365c10e8ff6f90694a10b87f58f3cfca3b1419eb8350e72658b7df5d237c37f1",
+        "bytes": 16372
+      }
+    },
+    {
+      "id": "trial-wasp-new-kit",
+      "name": "Medium laser arm",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "514c352834b99466b1b5ef539cc80a24308009421e1d4a9a1a35eb24d7e8d52d",
+        "surfaceHashes": {
+          "board": "59e87c484c820ffa8df292c1cbf888ddd9c54d084cb03fe4df8c3b9659500369",
+          "studio": "bae60fc1a71fcb40d1265bcf9af69ac0e032234c4e5002d4bf1993c9fde04447"
+        }
+      },
+      "board": {
+        "sha256": "ac4b835ca2527fc3013bee197ee8c56b13335be43a580934468680e7c97f5673",
+        "bytes": 761320,
+        "triangles": 18049
+      },
+      "studio": {
+        "sha256": "45fe9c9ce8e4cb933f04a12b84cf84ecda51cad626da88f44fb96d4bf8e2ae96",
+        "bytes": 1499244,
+        "triangles": 42857
+      },
+      "thumbnail": {
+        "sha256": "cbefc836f76c7752b4b08fd7caae24bc2c61599fb7874afb05d7759f5930de2f",
+        "bytes": 13758
+      }
+    },
+    {
+      "id": "trial-wasp-3a",
+      "name": "Medium pulse laser arm",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3a",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "46bb253c70de8f8ad124f0b015eaa0d807e7d1bd14ae2cb6423a49dbc8eff91a",
+        "surfaceHashes": {
+          "board": "fc3e819a37682fbcee969473f82642d24cdc22fb48077e77619fc9be140e93e8",
+          "studio": "a6593ffc332a53f6086853f9ec77b3fc0455674ec86f939ca689490a1add328f"
+        }
+      },
+      "board": {
+        "sha256": "cb2ccb708cfe774296b2e38640c0ad03b9da392e47694549b995988d5298c189",
+        "bytes": 767020,
+        "triangles": 18201
+      },
+      "studio": {
+        "sha256": "72ac02f3fc3726bceeed9b0f1d9c779c1cac45d47fd5d3bfa6ae5db18685f3d4",
+        "bytes": 1516368,
+        "triangles": 43065
+      },
+      "thumbnail": {
+        "sha256": "8ec80b01dfde3c32285a43fb56bd3905aa33a9250be67f177917fc26a0ec0de9",
+        "bytes": 13818
+      }
+    },
+    {
+      "id": "trial-wasp-3s",
+      "name": "Twin ER medium lasers",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3s",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "ad7769ea421c653a63f224207f434aa3f198dc0f6d32755a8f2c765db45fb556",
+        "surfaceHashes": {
+          "board": "96492cc66c35d83185ec56f07ad5053a0b45dd447137c9912ac6251e261dbd5b",
+          "studio": "227cbfd301abb20d0f3c10a91ccd54cee21699035e631de5aa900904d5f269d7"
+        }
+      },
+      "board": {
+        "sha256": "ec47b52b81da3792d0c3359c94846a530c8206ec8115788b990155081ff7d90d",
+        "bytes": 791408,
+        "triangles": 19057
+      },
+      "studio": {
+        "sha256": "503aba796a5719c88acb6a4835b5275a8f6bc31888d17455d686d948ec3b42ba",
+        "bytes": 1695076,
+        "triangles": 49081
+      },
+      "thumbnail": {
+        "sha256": "e560eed1ea9f36346b38ff755c56eba1420ec6040a3414ec5594ebfcd384129a",
+        "bytes": 13880
+      }
+    },
+    {
+      "id": "trial-wasp-srm",
+      "name": "SRM 4 arm",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1l",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "1fd20c09ceb2e9bf4c974b886fa2750917988321e08a3663a082c4e7c48cdc6a",
+        "surfaceHashes": {
+          "board": "ecc0acdd14f860e40c6f740e9b078108f6bde05c9be6f1cc96ed7f1b2ae4bfda",
+          "studio": "d241b88886c618380a181ef796e7c1c10dd61deeed2a4495baa833855c58a6ea"
+        }
+      },
+      "board": {
+        "sha256": "ef26a67d009229bb5072d260eb7b797fda6c1bf0215b90c915c44ae6c5194664",
+        "bytes": 773980,
+        "triangles": 18321
+      },
+      "studio": {
+        "sha256": "4253b3a1598f1e2d7b4c0b410353689426e9a24995f1641c572aa4407ba80d92",
+        "bytes": 1475324,
+        "triangles": 41849
+      },
+      "thumbnail": {
+        "sha256": "4b066f59375cb1358331083d2db02f72b545d7fef999bd70064888d80d5ce750",
+        "bytes": 13742
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-1d",
+      "name": "Medium laser arm, two left torso small lasers, leg flamer",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1d",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "55d51d341c6ef60b191986de3e6efbb5b6c92f468bfa14e8255beb38ac983b45",
+        "surfaceHashes": {
+          "board": "f50531bbd3aa2e40172a91d1c1afcd118963afb0c93783e8b3e743d122cee30d",
+          "studio": "cd05d6d0ef6230f0e81d2a92c4464b14949caaf21ccb2f13c40dfdace9dbadd1"
+        }
+      },
+      "board": {
+        "sha256": "2075eeb91ccd82861382e84e9a17124b2890f06e285784681a0ae87defe8414d",
+        "bytes": 851368,
+        "triangles": 20857
+      },
+      "studio": {
+        "sha256": "5875fcbef6665d73f508ec8d26074070a27bdfa6eb96533fa6f4e5399b09070b",
+        "bytes": 1985400,
+        "triangles": 58009
+      },
+      "thumbnail": {
+        "sha256": "fb4316dd0cf934995b6bae78bc548c718553e3b1fedb171da231f360b3325118",
+        "bytes": 13876
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-1k",
+      "name": "Medium laser arm, left torso machine gun",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1k",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "a1fa456389181216cf4ed82cc7dc2f1eb15d715588524e603e6c481c5967332e",
+        "surfaceHashes": {
+          "board": "fdf6c284d3c8f4dc5f2f3af72bd17ab600a79a84664d412b71906cb98d611922",
+          "studio": "a58a83aa111ba90d43751e0c8db04826a6304fc3f3ecc37ad19ca6b999fb5036"
+        }
+      },
+      "board": {
+        "sha256": "b373c2816c9afaadbb6fc9b713d1250654b9f5d18d9610147256f0ae916e9a7d",
+        "bytes": 791748,
+        "triangles": 19177
+      },
+      "studio": {
+        "sha256": "45a3176325054f8e0652f39c969c25eb681478347a2ea297b6e54c22469f1d94",
+        "bytes": 1622932,
+        "triangles": 46697
+      },
+      "thumbnail": {
+        "sha256": "ad05ee31cf89875a84b44450172bac80980ef9320c46245e625263d9eb1f6326",
+        "bytes": 13822
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-1s",
+      "name": "Medium pulse laser arm, left torso flamer, two right torso small lasers",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1s",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "0d2e8c5d2853b94b34a1d60eccfd7c7cd28428a20378a47d27cb16cc7c2fef20",
+        "surfaceHashes": {
+          "board": "32db9e2fe75d51b445db26bc4749ffed716cc8d8e5791c19b5e93763d944846a",
+          "studio": "6e4b0cf9250f9375474e14af56424e0352f9eda323654c72f56a0ab2103343bb"
+        }
+      },
+      "board": {
+        "sha256": "46cfd5dfa29fa21582541c0a96fe589cb6bb62e94af50bdacac366c6f15e53d2",
+        "bytes": 858956,
+        "triangles": 21201
+      },
+      "studio": {
+        "sha256": "9517baf9f749bc855cd15d0b4be09bb1eb442205ffabf318552cfcb1912680f5",
+        "bytes": 1996916,
+        "triangles": 58121
+      },
+      "thumbnail": {
+        "sha256": "21c315e84e481302895183fc0c1105b5db0d1bfaa8dd21f3c849488184be4a9d",
+        "bytes": 13956
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-1w",
+      "name": "Two small lasers on the arm and in each side torso",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1w",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "c58f7193f10e13075c0d8b493dd746ac6fef57e83e936b425d0ec0fefc456d2a",
+        "surfaceHashes": {
+          "board": "d2eb4553fcd141a697b8170d86381e477d30a7351b0ae4250c0c5c391c68c022",
+          "studio": "fcc5c7d957d795518cd851133f677b0cd78fed49486937d3a986c65007ff0a31"
+        }
+      },
+      "board": {
+        "sha256": "9ca3b1fd5cc7811e1d2c02be2ae7ab42b7cf9e3762a4c022375ebcb02d53aca4",
+        "bytes": 886120,
+        "triangles": 22129
+      },
+      "studio": {
+        "sha256": "c7d24b4757cc3db01b88ad69cbe77075aa469e43d3072a6397fe091823172c9d",
+        "bytes": 2281032,
+        "triangles": 67417
+      },
+      "thumbnail": {
+        "sha256": "485f5309bda3863c1e8fedce9c9e49eb1136928a09545368ffc57178b816903e",
+        "bytes": 13846
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-3w",
+      "name": "Two small pulse lasers on the arm, two small lasers in the left torso and on the leg",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3w",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "2a37898ef9bc646e5b729ea62575d690276008a3b2f78e7efba395803bb94edc",
+        "surfaceHashes": {
+          "board": "373c21ac7b0b8a3d69a26b3d0932d6e5994db40c46bff768fe32a3822dc91fa4",
+          "studio": "41d26549af34a4492a802d36f88da854bf6f3a4ae652ec7be8f02237c224ec4f"
+        }
+      },
+      "board": {
+        "sha256": "39cce06b4da707ce506f39bc900b239028d42a5bde4a605d0da723371019421a",
+        "bytes": 905008,
+        "triangles": 22625
+      },
+      "studio": {
+        "sha256": "9c4c613b332463fc4ff904486eb37dffc14d953e19ad0f933620063aeae8b9a5",
+        "bytes": 2331244,
+        "triangles": 68313
+      },
+      "thumbnail": {
+        "sha256": "eff3eead122af1d030e239e7f19e429f2042017e0fa037d3d4a96f20e9ee80a7",
+        "bytes": 13816
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-3l",
+      "name": "ER medium laser arm, right torso rocket launcher 10",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3l",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "998cf647e6e14c864da0b6de55963a57c51958749933838292ecaa3f132f06c3",
+        "surfaceHashes": {
+          "board": "1eac9e86f89fb4b559ba9b6929791ff4ee83ee75af189e41580c363841e8c602",
+          "studio": "73511b123ae9a2acdca6bed9059eb3c647de1f8ad6ff3c7d4a9ac6e5a57fae79"
+        }
+      },
+      "board": {
+        "sha256": "3cdd5168438e20714af4b9e75695b2a3fbc775062efc25cefd9c0a4aec80dd71",
+        "bytes": 802696,
+        "triangles": 19329
+      },
+      "studio": {
+        "sha256": "f8ad4519633d26e08fefeb7604445d2d41f275ee7b4e7ddd6097b9a01bcbcb69",
+        "bytes": 1615688,
+        "triangles": 46841
+      },
+      "thumbnail": {
+        "sha256": "257e40d3864f2db786e65c6e8934d4ccea11d35bd9966ec4daca1f024e1b2437",
+        "bytes": 13752
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-3p",
+      "name": "ER medium laser arm, right torso rocket launcher 10",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3p",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "f02ad6be9289cd26a6260ba04172b57992fbf69ddfcc26c6a08aeb2ae9cace47",
+        "surfaceHashes": {
+          "board": "1eac9e86f89fb4b559ba9b6929791ff4ee83ee75af189e41580c363841e8c602",
+          "studio": "73511b123ae9a2acdca6bed9059eb3c647de1f8ad6ff3c7d4a9ac6e5a57fae79"
+        }
+      },
+      "board": {
+        "sha256": "24bbce8b3fabe5b008e293ef1e6923839d3ff8705bf6be4fcca3cba125d2e6fe",
+        "bytes": 802696,
+        "triangles": 19329
+      },
+      "studio": {
+        "sha256": "afda4f20714cbe14ef301b0a77639289e5acce954e74c2560ea79d43a1d13885",
+        "bytes": 1615688,
+        "triangles": 46841
+      },
+      "thumbnail": {
+        "sha256": "257e40d3864f2db786e65c6e8934d4ccea11d35bd9966ec4daca1f024e1b2437",
+        "bytes": 13752
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-3k",
+      "name": "Medium laser arm, right torso MRM 10",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3k",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "38fe51a7e63bd67f30032c89f96f665e70fab8f91a1958569aa9f7ba0257329e",
+        "surfaceHashes": {
+          "board": "693da95aba6a3a83c3401fd0c0e85017d691e8a5c36c2cbbac8156caf79dc962",
+          "studio": "5cfac01f96a165525a3be2cee72bf017169e1b12f0837dc51fa625af635743c4"
+        }
+      },
+      "board": {
+        "sha256": "358519541b4ccb41992fc84a90abf6ecb9e181fc974c587f3c9cecc312789bd0",
+        "bytes": 824776,
+        "triangles": 19969
+      },
+      "studio": {
+        "sha256": "4bb10442d42ce14ba7fa9b9c01942b2fdd28863a5cca956436963251488628c6",
+        "bytes": 1693544,
+        "triangles": 48745
+      },
+      "thumbnail": {
+        "sha256": "1374622e68ec218fdd3fe612fa87957764563ea6938140f1e1dfcf914b9eed8c",
+        "bytes": 13788
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-3m",
+      "name": "Medium pulse laser arm, right torso SRM 2",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3m",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "d69e67fd8ff7306b2cd9c6f1f4df7532cba98933bcab39d56023e0d9e8be037c",
+        "surfaceHashes": {
+          "board": "558f326277d65ca4ba8e3575931bf9a7ebe0a58ce257ef8eb80d2e6d28d33e32",
+          "studio": "e8716303e0eae429f1291e2eb21f0d0b72b53c277197955f0945639140afc139"
+        }
+      },
+      "board": {
+        "sha256": "f0d6e211f6a32b666f4634ef70b69a5cac4b96aaf38ccf5a77a372d683aabeec",
+        "bytes": 797268,
+        "triangles": 19097
+      },
+      "studio": {
+        "sha256": "600bf82f6c7230804f9493bfd54009856a363a962a78527e2d71772419961517",
+        "bytes": 1639448,
+        "triangles": 46521
+      },
+      "thumbnail": {
+        "sha256": "8889ee68eb6958c630205b6ca3a2945f74bc7a6e3b7b522dfd4fe537043437b8",
+        "bytes": 13794
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-8t",
+      "name": "Light PPC arm, right torso MML 3",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-8t",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "237156964786dc7ab52c537ed4daf5d845518aa5f4477d8a3fd02f5029b47d0b",
+        "surfaceHashes": {
+          "board": "0fc0688f0e6ee07b9460a3934d286da2eac6240e702caec926852fcddcfb2e81",
+          "studio": "b2104c7a5c55a600fa5a0c4bac208790df0cd1786ed10ce3abd65547137d69f0"
+        }
+      },
+      "board": {
+        "sha256": "b658b6465ed10ffb2180d81531e760ed885668b55c4f040a8f04058a5487aa4a",
+        "bytes": 807400,
+        "triangles": 19393
+      },
+      "studio": {
+        "sha256": "f859f128abb8489c791ac7a718d6ae8b0b2801233bc6a86a082b08c806809473",
+        "bytes": 1715964,
+        "triangles": 49465
+      },
+      "thumbnail": {
+        "sha256": "9deb417877c86aef8196e7b4c366d836e020cc12eb57ea4d175aecb17c1630be",
+        "bytes": 13858
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-7maf",
+      "name": "ER medium laser arm, left torso MML 5",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-7maf",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "0f6dd4bfb0e1f536feae372df294196237fe6c4c45271b8b0d8b85894816a915",
+        "surfaceHashes": {
+          "board": "cf5023ec6dd21b0e4f92f5537b24e2494b3ad67182e5fbc77522c3f8ff8f0af4",
+          "studio": "5e0f1adeb76353e9cf8910474e8ecb15ea195980b7c5c20a720fe0cb8812cd0e"
+        }
+      },
+      "board": {
+        "sha256": "fb3ffdc24db46d9b469e860c359c61ad7940b6e913d71e430ca2fb3bbbd83b74",
+        "bytes": 808700,
+        "triangles": 19457
+      },
+      "studio": {
+        "sha256": "65f750f0397ad41ac6d3e9c1299fa2bbd76135d6569287a90f299cf8219b5b0d",
+        "bytes": 1669884,
+        "triangles": 47849
+      },
+      "thumbnail": {
+        "sha256": "9fffa2d9648e5a0859e0d82937392e4daabbc293d23f99014c75263e3da5f32c",
+        "bytes": 13820
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-4w",
+      "name": "ER medium laser arm, left torso ER medium laser, two leg small pulse lasers",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-4w",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "095f7f2d391a04d0150b35889ff5dc454f4adaa37e59d445062dba107b510364",
+        "surfaceHashes": {
+          "board": "62f125a5f17d6fc7056f105dbe37ef44354eff5630376400ca5745b0be1b7ee1",
+          "studio": "155d89f40b97a3b5d56e71530670902bd2aa1581f4889ceb16249bf561a52d38"
+        }
+      },
+      "board": {
+        "sha256": "abc8a37609cd70f0951d8ebbbefc8ad9e7f8ff2c309a745eae1cc91bdea3c997",
+        "bytes": 853272,
+        "triangles": 21121
+      },
+      "studio": {
+        "sha256": "54846d919930ecb3ba7587546a1be3d4a91fb4b37b413cebf994de41b083c10e",
+        "bytes": 2022892,
+        "triangles": 58745
+      },
+      "thumbnail": {
+        "sha256": "145a864553e8fcaf1422a126880dc2b9c11f0c5b8a6c6dab95ce578efc8a222b",
+        "bytes": 13948
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-1a",
+      "name": "Medium laser arm, leg SRM 2",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1a",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "f215f3e593653b2b3de1899d7e254f1bcfbeaee163df9f87f40b08584fbd8395",
+        "surfaceHashes": {
+          "board": "cf7d35cc7fb252de1f255a6842a23cee6569462939b7364112ba947ea0739c1f",
+          "studio": "051f3c97acec4f204879c863c0d0969eeecbb14d240ee1ea5fe66470748e449e"
+        }
+      },
+      "board": {
+        "sha256": "479abe1b7fbfcbdcb4bcba407a8bb2735c9847b6ed18965ab0120a488f985dfa",
+        "bytes": 799384,
+        "triangles": 19137
+      },
+      "studio": {
+        "sha256": "ae0ba5574dffa29e275188495470096dc9a52462b40c26b0c4700b603dafb8a1",
+        "bytes": 1636672,
+        "triangles": 46793
+      },
+      "thumbnail": {
+        "sha256": "9f40a74d192497a2b74d1c07cff3373a55d20b9b950f756149c5d314fd96f7d7",
+        "bytes": 13874
+      }
+    },
+    {
+      "id": "trial-wasp-wasp-c",
+      "name": "ER large laser arm, leg one-shot Streak SRM 2",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-c",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "d2fa261619c32209b11911a8cc0e6c1e1a9bbc103926550d42c130e2458a62f6",
+        "surfaceHashes": {
+          "board": "0d235c3dc5823def2c64586ccf2e61a09f9c9ed08b7a1344b958ac7265c41e6c",
+          "studio": "f73fd207cd40b743d9c535e3dc6f9afc0c7fb39fd854c41049a51c3f7a025d24"
+        }
+      },
+      "board": {
+        "sha256": "6262b470d9c873d96a60ac6ad4d834d51a94b032ee7cf862736d4d71db5636ce",
+        "bytes": 804064,
+        "triangles": 19249
+      },
+      "studio": {
+        "sha256": "2d6c6f3b20097707cb1cc419a89881dc338416a6bc07773f37112ccae88b6ab2",
+        "bytes": 1652676,
+        "triangles": 47305
+      },
+      "thumbnail": {
+        "sha256": "abc7b368e64ef136aae8f4d4c7c18c994d9d9d2fc23fac76b39a673c900ce644",
+        "bytes": 13920
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-1y",
+      "name": "Medium laser arm, leg medium laser",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-1y",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "8a9ca2ba42baf8f9179e42918cd95bde9820a09189750bb95038060cf5d8d8bf",
+        "surfaceHashes": {
+          "board": "17067ff12b8ebd9bc589c66132d017f6d3c9d3b29377702af5af99e909eb3854",
+          "studio": "6b70e3a0391098bf0066c021ef8c8f1b2fd4743f2921deee9b4a3e5a249dbb51"
+        }
+      },
+      "board": {
+        "sha256": "1356127021240958e3fec2b0d71bb51b95c42db22dc57fa2f7d68df6dcdf8ffe",
+        "bytes": 791200,
+        "triangles": 18993
+      },
+      "studio": {
+        "sha256": "a04ef0615003c68c71c2369add4508c59aa8874eddcd09e3be5bb5982d9b58b0",
+        "bytes": 1668120,
+        "triangles": 48089
+      },
+      "thumbnail": {
+        "sha256": "15fc6f8c32c99b0ebbbb13d1e20585eb0823ab4d1a8ee01011f74ef6c48cb578",
+        "bytes": 14052
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-3x",
+      "name": "Medium laser arm, two leg Thunderbolt 5s",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-3x",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "bf80b3b5e3796a54ebc8d3da1f2ed5e282a9439c535b1156ca65278b1a9fd64d",
+        "surfaceHashes": {
+          "board": "7d8723ef893c7d29eb5e78d9e9608a1739a47ba4d34a9d29ef72a02af4a03133",
+          "studio": "f3eafee4f06f24f5ee6dc1a8ae0c3a13bc63a3949242778052ef3389649d45c3"
+        }
+      },
+      "board": {
+        "sha256": "9918d258a37959793e7173749e9850dddef948543fa2302ca593647d7c823501",
+        "bytes": 831468,
+        "triangles": 20025
+      },
+      "studio": {
+        "sha256": "4501d2e5988047bff920776b4c413e3a0f6e1582b14c280f0bea438ee50ce73b",
+        "bytes": 1758380,
+        "triangles": 50297
+      },
+      "thumbnail": {
+        "sha256": "d4b674580f62ee497cc4ba79ad133b55a2f695bf2db0c8dc0524a7326b8c144a",
+        "bytes": 14172
+      }
+    },
+    {
+      "id": "trial-wasp-wsp-5a",
+      "name": "ER medium laser arm, leg Streak SRM 2",
+      "source": "wasp-wsp-1l",
+      "sourceHash": "da734eb06911433f3b9235376b381ac94a02cfaf2dabc1e7642ebcb1e21ea951",
+      "original": "Wasp_1L_full.stl",
+      "mountTrial": {
+        "stockId": "wasp-wsp-5a",
+        "baseId": "wasp-wsp-1l",
+        "rosterHash": "72bb0fd601ecb1d38ac5fd90929ac03e1e68355e222ea41bd9fe02ecdb9cb30a",
+        "surfaceHashes": {
+          "board": "6eff538bb495deea90c748431ee90c94c7d6441b5ee4112a25b45fd34071a3ff",
+          "studio": "84402695b127c1fb560549eb3e6ed39c3c5f2734359ac7d164fcd3b3bc17e2d6"
+        }
+      },
+      "board": {
+        "sha256": "6341172c08f028e1578d644bda97a79c2bacc2a0118624c4ec5b9e1814c1f765",
+        "bytes": 803488,
+        "triangles": 19249
+      },
+      "studio": {
+        "sha256": "5536bda8f400c779bf62c1b26c380c60b6518bf189838d682435afb42b64fc84",
+        "bytes": 1654408,
+        "triangles": 47305
+      },
+      "thumbnail": {
+        "sha256": "11e4d7534bc59b6bb44333a0f910cdd0aa80574610d86c7237bbad2b1476f812",
+        "bytes": 13872
+      }
+    },
+    {
+      "id": "trial-c1-lrm",
+      "name": "LRM 15 pods",
+      "source": "catapult-cplt-c1",
+      "sourceHash": "5bda7fa521addc780f02f20c4ee2d22d19074b230a42796607303daa580debab",
+      "original": "B-CatapultC1.stl",
+      "mountTrial": {
+        "stockId": "catapult-cplt-c1",
+        "baseId": "catapult-cplt-c1",
+        "rosterHash": "d7c6e3ea99f50761469a7ea870ec8d93aff5d98954d0f425f8b94af1c136ccd2",
+        "surfaceHashes": {
+          "board": "91b39ed9ead4c9152458b5310da125a3c9ccd2025d24f22bf805dae36b5a847a",
+          "studio": "b285c0d9ae365b5047134123d7da54c8ca8ef0e10b5fbe16e1827f2bbf6002ef"
+        }
+      },
+      "board": {
+        "sha256": "7a28821b5faeb8e95468705bc55bfd89d9dafe49a9be93ec5bb9db0e06a6e84b",
+        "bytes": 924940,
+        "triangles": 22150
+      },
+      "studio": {
+        "sha256": "03dd9e3290b3294aa3d4cc632a3fa23eb15fe052d52ce74371497cbb60cd18d9",
+        "bytes": 2768148,
+        "triangles": 72074
+      },
+      "thumbnail": {
+        "sha256": "fbd51c62ebb6d1b61ebf7905eb74385dc1608e3da0c00c95d9e3f33ec9a20628",
+        "bytes": 20120
+      }
+    },
+    {
+      "id": "trial-c1-butterbee",
+      "name": "Paired SRM 6 racks per arm",
+      "source": "catapult-cplt-c1",
+      "sourceHash": "5bda7fa521addc780f02f20c4ee2d22d19074b230a42796607303daa580debab",
+      "original": "B-CatapultC1.stl",
+      "mountTrial": {
+        "stockId": "catapult-cplt-c1-jenny-butterbee",
+        "baseId": "catapult-cplt-c1",
+        "rosterHash": "580d43faf4b17a88f41a235ad2129ae81c2f3296ed505a0104bf3f23ae4e35d5",
+        "surfaceHashes": {
+          "board": "8c4537f06364bbe4a54584fb24c082521dfc9b85b42069f86679d6e8b225cdf7",
+          "studio": "a7016c23ace5461f7e72bcf5fe95e58d3e623aacff830c3fe3d45d1daf4b62a3"
+        }
+      },
+      "board": {
+        "sha256": "a0fa4fcf26e79d6550df58ac761de890d39341f91d346218a864e79d82688473",
+        "bytes": 909880,
+        "triangles": 21702
+      },
+      "studio": {
+        "sha256": "a2c4be4f70d88e301ec359e4c3257a92e9a00b6d4618ec2fe978759a9e1ab4bf",
+        "bytes": 2737344,
+        "triangles": 71050
+      },
+      "thumbnail": {
+        "sha256": "23d886d86d113f692c5983d6093811db66bba48fc2e5bc6ceba9ef74b9befda6",
+        "bytes": 20110
+      }
+    }
+  ]
+}

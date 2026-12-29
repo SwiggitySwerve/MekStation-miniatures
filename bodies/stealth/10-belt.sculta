@@ -1,0 +1,13 @@
+
+# Split hip guards and the annular belt
+ct_hip_frame_axle = ms_axle(0,0,51,3.7,24,1.05,18)
+ct_pelvis_bridge = loft([(46,ms_oct(0,0,12.3,11,2.9)),(51.5,ms_oct(0,0,21,15,3.12)),(55.1,ms_oct(0,-0.64,17.53,12.5,2.75))],t=0) | bevel(sharp,0.19)
+ct_groin_scutum = ms_front([(-6,54),(-3,45),(3,45),(6,54),(0,55.2)],4.6,8.9) | bevel(sharp,0.33)
+ct_groin_rim_kite = ms_front([(-3.5,52.62),(0,47.2),(3.5,52.62),(0,53.6)],8.5,9.46) | bevel(sharp,0.15)
+ct_skirt_r_chevron = ms_front([(4.87,54.27),(11.6,54.82),(13.87,50.28),(8.5,47.53),(6.85,48.4)],-2.5,6.8) | bevel(sharp,0.27)
+ct_skirt_l_chevron = ct_skirt_r_chevron | scale(-1,1,1)
+ct_skirt_r_guard = ms_front([(4,54.72),(13.74,52.7),(13,47.38),(6.2,48.23)],-7.82,-3.7) | bevel(sharp,0.26)
+ct_skirt_l_guard = ct_skirt_r_guard | scale(-1,1,1)
+ct_waist_bearing = cyl(8.8,1.71,segs=20,axis=z,at=(0,0,55.055)) | bevel(sharp,0.15)
+ct_waist_frame_channel = cyl(7.9,3.2,segs=20,axis=z,at=(0,0,56.8)) | bevel(sharp,0.17)
+ct_rim_belt = cyl(8.55,1.91,segs=20,axis=z,at=(0,0,58.245)) | bevel(sharp,0.13)

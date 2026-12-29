@@ -1,0 +1,30 @@
+# Tai-sho / two planted broad soles and overlapping toe armor
+# +X unit right, +Y forward, +Z up.
+
+# Right foot. Only the continuous sole reaches the ground.
+def ts_r_foot(m)=m | rot(0,0,-11.0000) | rot(0.0000,0,0) | rot(0,0.0000,0) | move(15.6000,4.3000,0.0000)
+rl_foot_frame_sole = ts_r_foot(ms_sole(0,0,15.75,8.95,13.97,4.41,2.57,0.22))
+rl_foot_frame_ankle = ts_r_foot(ms_pin(0,0,7.4,4.65,12.95,16,0.16))
+rl_foot_rim_ankle = ts_r_foot(ms_pin(6.32,0,7.4,3.71,2.91,16,0.16))
+rl_foot_boss = ts_r_foot(ms_pin(7.49,0,7.4,2.63,1.66,10,0.16))
+rl_foot_rim_inside = ts_r_foot(ms_pin(-6.31,0,7.4,3.24,1.74,12,0.16))
+rl_foot_heel = ts_r_foot(loft([(1.23,ms_oct(0,-4.68,15.8,9.85,2.45)),(3.7,ms_oct(0,-4.35,15.35,10.2,2.1)),(7.65,ms_oct(0,-4.1,12.25,8.4,1.95)),(9.3,ms_oct(0,-3.15,10.4,6.2,1.4))],t=0) | bevel(sharp,0.25))
+rl_foot_frame_step = ts_r_foot(loft([(1.6,ms_oct(0,6.25,15.6,15.35,2.55)),(4,ms_oct(0,5.25,15.1,14.1,2.55)),(6.55,ms_oct(0,4.15,12.9,10.2,2.05))],t=0) | bevel(sharp,0.24))
+rl_foot_toe = ts_r_foot(loft([(1.6,ms_oct(-3.28,8.59,9.75,12.65,1.9)),(3.8,ms_oct(-3.18,8.85,9.45,12.8,1.78)),(5.28,ms_oct(-3.08,8.45,9.05,11.3,1.63)),(7.76,ms_oct(-2.75,5.42,7.75,7.1,1.55))],t=0) | bevel(sharp,0.24))
+rl_foot_outer = ts_r_foot(loft([(1.31,ms_oct(5.15,7.45,6.9,12.95,1.86)),(3.7,ms_oct(5.22,7.4,6.8,13.1,1.78)),(5.14,ms_oct(5.05,7.28,6.51,11.22,1.64)),(7.27,ms_oct(4.66,4.62,5.82,7.76,1.32))],t=0) | bevel(sharp,0.23))
+rl_foot_arch = ts_r_foot(ms_side([(2.55,5.25),(8.1,5.7),(8.9,7.05),(5.25,9.45),(2.75,9.4)],-5.8,5.9) | bevel(sharp,0.33))
+rl_foot_rim_heel = ts_r_foot(ms_panel(0,-8.8,4.25,9.85,1.95,2.5,0.65,0.17))
+
+# Left foot. Only the continuous sole reaches the ground.
+def ts_l_foot(m)=m | scale(-1,1,1) | rot(0,0,17.0000) | rot(0.0000,0,0) | rot(0,0.0000,0) | move(-16.2000,-5.2000,0.0000)
+ll_foot_frame_sole = ts_l_foot(ms_sole(0,0,15.75,8.95,13.97,4.41,2.57,0.22))
+ll_foot_frame_ankle = ts_l_foot(ms_pin(0,0,7.4,4.65,12.95,16,0.16))
+ll_foot_rim_ankle = ts_l_foot(ms_pin(6.32,0,7.4,3.71,2.91,16,0.16))
+ll_foot_boss = ts_l_foot(ms_pin(7.49,0,7.4,2.63,1.66,10,0.16))
+ll_foot_rim_inside = ts_l_foot(ms_pin(-6.31,0,7.4,3.24,1.74,12,0.16))
+ll_foot_heel = ts_l_foot(loft([(1.23,ms_oct(0,-4.68,15.8,9.85,2.45)),(3.7,ms_oct(0,-4.35,15.35,10.2,2.1)),(7.65,ms_oct(0,-4.1,12.25,8.4,1.95)),(9.3,ms_oct(0,-3.15,10.4,6.2,1.4))],t=0) | bevel(sharp,0.25))
+ll_foot_frame_step = ts_l_foot(loft([(1.6,ms_oct(0,6.25,15.6,15.35,2.55)),(4,ms_oct(0,5.25,15.1,14.1,2.55)),(6.55,ms_oct(0,4.15,12.9,10.2,2.05))],t=0) | bevel(sharp,0.24))
+ll_foot_toe = ts_l_foot(loft([(1.6,ms_oct(-3.28,8.59,9.75,12.65,1.9)),(3.8,ms_oct(-3.18,8.85,9.45,12.8,1.78)),(5.28,ms_oct(-3.08,8.45,9.05,11.3,1.63)),(7.76,ms_oct(-2.75,5.42,7.75,7.1,1.55))],t=0) | bevel(sharp,0.24))
+ll_foot_outer = ts_l_foot(loft([(1.31,ms_oct(5.15,7.45,6.9,12.95,1.86)),(3.7,ms_oct(5.22,7.4,6.8,13.1,1.78)),(5.14,ms_oct(5.05,7.28,6.51,11.22,1.64)),(7.27,ms_oct(4.66,4.62,5.82,7.76,1.32))],t=0) | bevel(sharp,0.23))
+ll_foot_arch = ts_l_foot(ms_side([(2.55,5.25),(8.1,5.7),(8.9,7.05),(5.25,9.45),(2.75,9.4)],-5.8,5.9) | bevel(sharp,0.33))
+ll_foot_rim_heel = ts_l_foot(ms_panel(0,-8.8,4.25,9.85,1.95,2.5,0.65,0.17))
