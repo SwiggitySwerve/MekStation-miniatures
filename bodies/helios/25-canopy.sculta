@@ -1,0 +1,15 @@
+
+# Split panoramic cockpit beneath a short ridged brow
+hd_frame_turn = cyl(6.53,9.47,segs=20,axis=z,at=(0,4.1,86.765)) | bevel(sharp,0.15)
+hd_chin = loft([(-18.4,ms_oct(0,84.22,7.28,5.31,1.68)),(-14.38,ms_oct(0,85.47,14.51,8.24,2.4)),(-6.51,ms_oct(0,88.99,18.21,12.84,3.41)),(5.21,ms_oct(0,90.37,13.6,12.01,3.26))],t=0) | bevel(sharp,0.19) | rot(90,0,0)
+hd_frame_gasket = loft([(85.83,ms_oct(0,8.77,15.49,16.77,3.86)),(95.45,ms_oct(0,4.37,19.94,19.18,4.71))],t=0) | bevel(sharp,0.19)
+hd_glass_face = loft([(86.41,ms_oct(0,12.76,11.31,10.53,3.12)),(91.22,ms_oct(0,10.71,18.64,13.48,4.16)),(95.31,ms_oct(0,9.12,19.52,12.08,3.47))],t=0) | bevel(sharp,0.19)
+hd_rim_bridge = ms_side([(15.94,85.23),(18.64,85.88),(17.88,91.35),(15.21,96.41),(13.46,96.12)],-0.59,0.59) | bevel(sharp,0.11)
+hd_roof = loft([(-15.75,ms_oct(0,95.83,16.33,2.82,1.04)),(-5.76,ms_oct(0,96.01,20.21,6.44,2.54)),(4,ms_oct(0,94.8,16.32,9.33,3.55)),(11.47,ms_oct(0,94.61,9.63,6.37,2.15))],t=0) | bevel(sharp,0.19) | rot(90,0,0)
+hd_crown = ms_side([(-8.13,96.91),(-3.19,100),(4.66,100),(13.71,97.02),(2.51,95.82)],-3.22,3.22) | bevel(sharp,0.24)
+hd_r_aural = ms_side([(-8.34,95.01),(-1.63,87.51),(5.24,86.24),(9.23,90.21),(5.54,95.23),(-1.48,97.23)],6.4,10.54) | bevel(sharp,0.31)
+hd_l_aural = hd_r_aural | scale(-1,1,1)
+hd_r_rim_temples = ms_pin(10.13,1.44,91.65,3.12,1.83,20,0.13)
+hd_l_rim_temples = hd_r_rim_temples | scale(-1,1,1)
+hd_r_frame_temples = ms_pin(11.06,1.44,91.65,2.21,1.43,20,0.13)
+hd_l_frame_temples = hd_r_frame_temples | scale(-1,1,1)

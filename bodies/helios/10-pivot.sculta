@@ -1,0 +1,14 @@
+
+# Broad shallow hip girder with swept skirt and axial ring
+ct_hip_bearing = ms_axle(0,0,48.6,4.63,29.1,0.58,20)
+ct_pelvis_span = loft([(42.9,ms_oct(0,-1,14.14,12.63,3.23)),(47.92,ms_oct(0,0.18,24,18.37,4.6)),(53,ms_oct(0,0.13,19.08,16.63,3.87))],t=0) | bevel(sharp,0.19)
+ct_groin_guard = ms_front([(-7,51.6),(0,53.14),(7,51.6),(4.5,42.26),(0,41.73),(-4.5,42.26)],5.11,11.47) | bevel(sharp,0.39)
+ct_groin_frame_fold = ms_front([(-4.41,50),(0,47.26),(4.41,50),(3.57,47.17),(0,44.95),(-3.57,47.17)],10.91,12.01) | bevel(sharp,0.19)
+ct_skirt_r_flare = ms_front([(5.21,53.79),(15.2,52.51),(18.61,45.67),(13.76,43.92),(8.1,45.37)],1.28,8.93) | bevel(sharp,0.35)
+ct_skirt_l_flare = ct_skirt_r_flare | scale(-1,1,1)
+ct_skirt_r_rim_clip = ms_front([(8.34,52.14),(14.62,51.16),(15.47,49.53),(9.25,50.17)],8.34,9.86) | bevel(sharp,0.19)
+ct_skirt_l_rim_clip = ct_skirt_r_rim_clip | scale(-1,1,1)
+ct_pelvis_spine = ms_panel(0,-8.86,48.84,11.46,4.31,7.64,1.58,0.24)
+ct_waist_frame_joint = cyl(9.14,4.62,segs=24,axis=z,at=(0,0,54.91)) | bevel(sharp,0.16)
+ct_waist_rim_belt = cyl(10.22,1.91,segs=24,axis=z,at=(0,0,53.205)) | bevel(sharp,0.17)
+ct_bearing = cyl(10.82,2.24,segs=24,axis=z,at=(0,0,57.03)) | bevel(sharp,0.14)

@@ -1,0 +1,15 @@
+def jk_section(x,y,a,b)=[(x+a*cos((k+0.5)*6.28318530718/24),y+b*sin((k+0.5)*6.28318530718/24)) for k in range(24)]
+
+# Low cupola, wrap glass and a narrow brow above a dark gasket
+hd_frame_socket = loft([(83.8,jk_section(0,1,9.8,9.2)),(87.8,jk_section(0,2.7,10.9,10.1)),(89.5,jk_section(0,3.3,10.7,10))],t=0)
+hd_chin = loft([(85.6,jk_section(0,3.1,8.9,8.4)),(88.3,jk_section(0,3.9,11,10.7)),(90.5,jk_section(0,4.1,11.1,10.95))],t=0)
+hd_frame_seal = loft([(89.6,jk_section(0,4.1,10.7,10.9)),(94.4,jk_section(0,3.9,10,10.1))],t=0)
+hd_glass_wrap = loft([(90.9,jk_section(0,4.35,10.9,11.1)),(93.9,jk_section(0,4.3,10.55,10.3))],t=0) | cut(box(28,11.5,7,at=(0,-4.25,92.5)))
+hd_nape = loft([(88,ms_oct(0,-3,14.6,7.8,2)),(94,ms_oct(0,-3.4,15,8.2,2.3)),(96,ms_oct(0,-2.7,12,7.1,2.4))],t=0) | bevel(sharp,0.19)
+hd_frame_latch = ms_panel(0,-7.25,92.1,7.6,1.3,2.87,0.7,0.16)
+hd_roof = loft([(94.1,jk_section(0,4.2,10.95,10.85)),(95.3,jk_section(0,4,10.7,10.4)),(98.6,jk_section(0,3.4,7.4,7.4)),(99.6,jk_section(0,3,4.1,4.6))],t=0)
+hd_escape = loft([(99,jk_section(0,3,4.15,4.3)),(100,jk_section(0,3,3.5,3.7))],t=0)
+hd_right_sill = ms_side([(-6,87),(-1.5,87.4),(4.6,91.4),(3,95.3),(-2.6,95.8),(-6,91)],6.5,10.78) | bevel(sharp,0.23)
+hd_left_sill = hd_right_sill | scale(-1,1,1)
+hd_right_rim_post = loft([(90.3,ms_oct(6.1,12.3,0.94,2.4,0.25)),(94.6,ms_oct(6.9,11,0.94,2.2,0.25))],t=0) | bevel(sharp,0.19)
+hd_left_rim_post = hd_right_rim_post | scale(-1,1,1)

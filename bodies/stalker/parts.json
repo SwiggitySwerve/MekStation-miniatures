@@ -1,6 +1,6 @@
 {
   "original": "stalker.stl",
-  "sha256": "e2651b214f0099faa781fe4b5a5e895e722bbf9f86b6df13a155a42723cfd712",
+  "sha256": "0bc590994e91f184e50e94f6c87620625d01d9c1a8eea69ccdf82b15972854c7",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -14,7 +14,7 @@
     ["hd-brow", 44],
     ["hd-glass", 52],
     ["hd-hood", 312],
-    ["hd-mask", 144],
+    ["hd-mask", 196],
     ["lt-deck", 136],
     ["lt-rib", 392],
     ["rt-deck", 136],
@@ -83,8 +83,8 @@
     ["hd-bearing-0", 92],
     ["hd-bearing-1", 92],
     ["hd-bridge", 60],
-    ["hd-cheek-l", 154],
-    ["hd-cheek-r", 154],
+    ["hd-cheek-l", 220],
+    ["hd-cheek-r", 220],
     ["hd-chin", 124],
     ["hd-coaming-l", 52],
     ["hd-coaming-r", 52],
@@ -99,8 +99,8 @@
     ["hd-rail-r", 44],
     ["hd-sill-l", 52],
     ["hd-sill-r", 52],
-    ["hd-temples-l", 166],
-    ["hd-temples-r", 166],
+    ["hd-temples-l", 246],
+    ["hd-temples-r", 246],
     ["lt-arch-0", 44],
     ["lt-arch-1", 44],
     ["lt-arch-2", 44],

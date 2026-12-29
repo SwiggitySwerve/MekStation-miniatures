@@ -1,0 +1,12 @@
+
+# High narrow pivot and shielded hip bolts
+ct_hip_frame_cross = ms_axle(0,0,53,3.23,22.3,0.6,16)
+ct_pelvis_yoke = loft([(48,ms_oct(0,-1,10.4,10,2.5)),(53,ms_oct(0,0,18.3,13.5,3)),(57,ms_oct(0,0.1,15.3,12.4,2.6))],t=0) | bevel(sharp,0.19)
+ct_groin_keel = loft([(-9.8,ms_oct(0,52.3,6.4,6.9,2.17)),(-3.8,ms_oct(0,52.8,12,9.6,2.9))],t=0) | bevel(sharp,0.19) | rot(90,0,0)
+ct_skirt_r_wing = ms_front([(4.1,56.73),(12.6,55.68),(14.2,52.2),(8.39,50.31),(5.73,51.82)],-3,6.41) | bevel(sharp,0.3)
+ct_skirt_l_wing = ct_skirt_r_wing | scale(-1,1,1)
+ct_skirt_r_buckle = ms_panel(9,6.29,53.9,4.34,1.53,2.2,0.75,0.14)
+ct_skirt_l_buckle = ct_skirt_r_buckle | scale(-1,1,1)
+ct_waist_rim_base = cyl(8.57,1.47,segs=20,axis=z,at=(0,0,57.085)) | bevel(sharp,0.16)
+ct_waist_frame_core = cyl(7.16,4.61,segs=20,axis=z,at=(0,0,59.435)) | bevel(sharp,0.17)
+ct_bearing = cyl(8.03,1.7,segs=20,axis=z,at=(0,0,61.32)) | bevel(sharp,0.17)
