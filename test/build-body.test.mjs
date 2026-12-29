@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { test } from 'node:test';
 
 import { BODIES, buildBody, checkBody, readBody } from '../tools/build-body.mjs';
@@ -368,4 +368,26 @@ test('every committed body has the STL that its parts.json describes', () => {
     const list = readBody(join(BODIES, mech), mech);
     assert.equal(readFileSync(join(BODIES, mech, 'parts.json'), 'utf8'), serializeParts(list), mech);
   }
+});
+
+test('stock armor scenes share one library without changing legacy scene inputs', () => {
+  const { dir } = fixture();
+  const seen = [];
+  const program = { version: '1.2.3', sha256: 'f'.repeat(64), evaluate: (p) => {
+    seen.push(readFileSync(p, 'utf8'));
+    return OBJ[basename(p)];
+  }};
+  const normal = buildBody(dir, 'demo', program);
+  assert.ok(seen.every((s) => s === '# a made-up script\n'));
+  seen.length = 0;
+  writeFileSync(join(dir, 'build.json'), JSON.stringify({ weldDistance: 0.0001, library: 'armor' }));
+  const result = buildBody(dir, 'demo', program);
+  assert.deepEqual(result.stl, normal.stl);
+  assert.equal(seen.length, 2);
+  for (const s of seen) {
+    assert.match(s, /def ms_front\(/);
+    assert.ok(s.endsWith('# a made-up script\n'));
+  }
+  writeFileSync(join(dir, 'build.json'), JSON.stringify({ weldDistance: 0.0001, library: '../other' }));
+  assert.throws(() => buildBody(dir, 'demo', program), /library/);
 });

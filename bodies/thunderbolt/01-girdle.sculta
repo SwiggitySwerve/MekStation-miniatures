@@ -1,0 +1,18 @@
+# Swivel, lower keel and two independent hip saddles
+
+ct_waist_frame_spindle = cyl(8.7,8,segs=20,at=(0,0,53)) | bevel(sharp,0.22)
+ct_waist_rim = cyl(9.53,1.35,segs=20,at=(0,0,52.5)) | bevel(sharp,0.22)
+ct_pelvis_beam = ms_transition(0,-0.35,43,51.6,19,11,0,0,24,15,2) | bevel(sharp,0.48)
+ct_groin_frame_chock = ms_front([(-3,40.8),(3,40.8),(6.5,50.8),(-6.5,50.8)],-5.2,7.7) | bevel(sharp,0.4)
+ct_groin_shield = ms_transition(0,5.6,40,51.5,6,4,0,6.6,12.3,5.7,1) | bevel(sharp,0.36)
+ct_groin_frame_inlay = ms_front([(-0.6,43),(0.6,43),(3,49.7),(-3,49.7)],7.9,9.8) | bevel(sharp,0.19) | rot(8,0,0) | move(0,6,-0.9)
+ct_hip_frame_axle_r = ms_pin(10,0,46.5,4.7,11,20,0.2)
+ct_skirt_wing_r = ms_transition(11.3,0,43,51,8,13,9.5,-0.6,8.7,14,1.6) | bevel(sharp,0.4)
+ct_skirt_chevron_r = ms_front([(5.1,44.6),(10.6,42.6),(15.8,44.8),(13.2,50.7),(6.5,50.7)],4.7,7.45) | bevel(sharp,0.3)
+ct_skirt_rim_r = ms_front([(6.6,47.4),(14.5,47.4),(14,48.5),(6.8,48.5)],7,7.8) | bevel(sharp,0.12)
+ct_hip_bearing_r = ms_pin(14.65,0,46.55,3.25,2.05,20,0.2)
+ct_hip_frame_axle_l = ms_pin(10,0,46.5,4.7,11,20,0.2) | scale(-1,1,1)
+ct_skirt_wing_l = ms_transition(11.3,0,43,51,8,13,9.5,-0.6,8.7,14,1.6) | bevel(sharp,0.4) | scale(-1,1,1)
+ct_skirt_chevron_l = ms_front([(5.1,44.6),(10.6,42.6),(15.8,44.8),(13.2,50.7),(6.5,50.7)],4.7,7.45) | bevel(sharp,0.3) | scale(-1,1,1)
+ct_skirt_rim_l = ms_front([(6.6,47.4),(14.5,47.4),(14,48.5),(6.8,48.5)],7,7.8) | bevel(sharp,0.12) | scale(-1,1,1)
+ct_hip_bearing_l = ms_pin(14.65,0,46.55,3.25,2.05,20,0.2) | scale(-1,1,1)

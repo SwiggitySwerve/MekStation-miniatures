@@ -1,0 +1,9 @@
+# Short swivel and splayed hip forks
+ct_pelvis_frame_crosspin = ms_pin(0,0,50.3,4.53,20,20,0.25)
+ct_pelvis_bridge = loft([(44.7,ms_oct(0,-0.45,11.8,12.6,2.9)),(52.6,ms_oct(0,0,18.85,15.8,3.4)),(54.45,ms_oct(0,0,16.93,15.05,3.3))],t=0) | bevel(sharp,0.3)
+ct_groin_keel = loft([(43.5,ms_oct(0,4,7.71,5.6,1.25)),(45.24,ms_oct(0,5.11,9.15,6,1.28)),(52.85,ms_oct(0,6.73,12.91,6.43,1.77))],t=0) | bevel(sharp,0.33)
+ct_skirt_tail = ms_panel(0,-7.41,49.9,11.4,2.78,7.71,1.91,0.33)
+ct_hip_bearing_r = ms_pin(8.15,0,50.3,5.02,3.67,16,0.19)
+ct_hip_bearing_l = ms_pin(8.15,0,50.3,5.02,3.67,16,0.19) | scale(-1,1,1)
+ct_skirt_flank_r = ms_front([(4,44.73),(7.23,45.38),(10.18,51.45),(9.06,53.33),(5.42,53.45)],0.96,7.47) | bevel(sharp,0.26)
+ct_skirt_flank_l = ms_front([(4,44.73),(7.23,45.38),(10.18,51.45),(9.06,53.33),(5.42,53.45)],0.96,7.47) | bevel(sharp,0.26) | scale(-1,1,1)

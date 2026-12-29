@@ -1,0 +1,32 @@
+# SCP-1N   /   Spar, crossheads and upper keel
+
+# The lower spar is continuous between both transverse beams. All four hip axes pierce its ends.
+ct_pelvis_spar = loft([(41.4,ms_oct(0,-1,33,65,8)),(48,ms_oct(0,-0.8,49,84,11)),(57.7,ms_oct(0,-0.7,54,86,11.8))],t=0) | bevel(sharp,0.65)
+ct_pelvis_frame_well = ms_rail(0,-0.5,40.45,26,58,3.4,7.2,0.52)
+ct_pelvis_sump = loft([(39.35,ms_oct(0,-2,18,44,5.5)),(42,ms_oct(0,-2,23.3,53,6.7))],t=0) | bevel(sharp,0.42)
+ct_pelvis_front_beam = loft([(46.1,ms_oct(0,28,66,16,4.7)),(50.4,ms_oct(0,28,77.4,22.4,6.8)),(60.6,ms_oct(0,28,76.5,21.8,6.8))],t=0) | bevel(sharp,0.56)
+ct_pelvis_frame_front_bolster = ms_panel(0,41.37,51.67,43.8,4.9,7.25,2.25,0.4)
+ct_pelvis_front_lip = ms_panel(0,43.65,51.77,33.4,3.45,5.45,1.65,0.36)
+ct_pelvis_rear_beam = loft([(46.1,ms_oct(0,-29,66,16,4.7)),(50.4,ms_oct(0,-29,77.4,22.4,6.8)),(60.6,ms_oct(0,-29,76.5,21.8,6.8))],t=0) | bevel(sharp,0.56)
+ct_pelvis_frame_rear_bolster = ms_panel(0,-42.37,51.67,43.8,4.9,7.25,2.25,0.4)
+ct_pelvis_rear_lip = ms_panel(0,-44.65,51.77,33.4,3.45,5.45,1.65,0.36)
+ct_pelvis_frame_web_r = ms_side([(-19,49),(-11,46),(13,46),(19,50.3),(19,57.2),(-19,57.2)],21.5,27.8) | bevel(sharp,0.49)
+ct_pelvis_frame_web_l = ct_pelvis_frame_web_r | scale(-1,1,1)
+ct_pelvis_fillet_r = ms_side([(-14.2,51.1),(-7.7,47.5),(6.2,47.5),(14.2,51.8),(14.2,54.9),(-14.2,54.9)],25.6,29.05) | bevel(sharp,0.32)
+ct_pelvis_fillet_l = ct_pelvis_fillet_r | scale(-1,1,1)
+ct_pelvis_frame_table = cyl(25.7,6.2,segs=24,axis="z",at=(0,0,59.5)) | bevel(sharp,0.45)
+ct_pelvis_bearing_band = cyl(26.1,2.62,segs=24,axis="z",at=(0,0,59.59)) | bevel(sharp,0.3)
+
+# Upper center. A long, narrow raised spine separates the two drop-away flanks.
+ct_frame_turntable = cyl(24.35,4.55,segs=24,axis="z",at=(0,0,63.025)) | bevel(sharp,0.45)
+ct_keel = loft([(-64.55,ms_oct(0,60.6,14.7,6.2,2.25)),(-44,ms_oct(0,61.9,34,12.6,3.6)),(-18,ms_oct(0,69.2,38.8,22,4.6)),(14,ms_oct(0,70.4,39,21.4,4.4)),(49,ms_oct(0,71.5,36.6,21.2,4.25)),(58.2,ms_oct(0,71.2,28.8,13.1,3.1))],t=0) | bevel(sharp,0.53) | rot(90,0,0)
+ct_frame_stem = loft([(-65.4,ms_oct(0,61.4,11.4,6.3,1.65)),(-61.35,ms_oct(0,63.82,10.1,8.4,1.7)),(-37,ms_oct(0,74.77,10.65,12.25,1.25)),(-13,ms_oct(0,80.8,11.4,14.25,1.03)),(26,ms_oct(0,82.1,11.8,12.9,1.05)),(55,ms_oct(0,76.75,11.8,11.2,1.02))],t=0) | bevel(sharp,0.33) | rot(90,0,0)
+ct_ridge = loft([(-21.5,ms_oct(0,85.1,8.7,6.3,1.55)),(-9,ms_oct(0,87.7,8.75,6.2,1.55)),(27,ms_oct(0,87.8,9,6.65,1.7)),(53,ms_oct(0,81.1,8.9,7.7,1.7))],t=0) | bevel(sharp,0.4) | rot(90,0,0)
+ct_cutwater = loft([(-66.26,ms_oct(0,61.42,10.3,5.9,1.65)),(-63.68,ms_oct(0,65.33,9.45,6.65,1.55)),(-58.4,ms_oct(0,69.3,8.15,6.2,1.5)),(-39,ms_oct(0,78.9,8.4,6.25,1.55)),(-22.2,ms_oct(0,84.8,8.7,6.4,1.5))],t=0) | bevel(sharp,0.39) | rot(90,0,0)
+ct_chin = loft([(-65.3,ms_oct(0,57.75,14.3,5.55,1.65)),(-54,ms_oct(0,57.5,23.2,6.2,1.85)),(-37,ms_oct(0,59,22,7.1,1.9))],t=0) | bevel(sharp,0.36) | rot(90,0,0)
+ct_stern = loft([(45.1,ms_oct(0,73.6,23,20.4,4.4)),(53,ms_oct(0,73.6,23,19.85,4.5)),(60.4,ms_oct(0,72.8,16,13,3.1))],t=0) | bevel(sharp,0.42) | rot(90,0,0)
+ct_frame_stern_lock = ms_panel(0,-60.38,73.15,10.1,1.85,6.85,1.52,0.23)
+ct_rim_stern_key = ms_panel(0,-61.25,73.15,6.35,1.4,3.6,1,0.18)
+
+# The cockpit has its own cantilever back to the central web, independent of the port cheek.
+ct_cab_beam = loft([(76.6,ms_oct(-10.5,12.5,19.2,31,4.2)),(86.5,ms_oct(-14.4,12.7,22.4,34.2,4.5)),(89.1,ms_oct(-15.9,13.5,22.1,30.8,4.4))],t=0) | bevel(sharp,0.38)

@@ -1,0 +1,11 @@
+# Centered turntable and the two hip races.
+ct_waist_belt = cyl(7.81,2.06,segs=20,axis=z,at=(0,0,53.58)) | bevel(sharp,0.15)
+ct_pelvis_cradle = loft([(42.3,ms_oct(0,0,11.7,9.7,2.35)),(49.34,ms_oct(0,0,17.8,13.81,2.78)),(53.76,ms_oct(0,0,16.2,12.84,2.77))],t=0) | bevel(sharp,0.31)
+ct_groin_frame_seal = ms_panel(0,6.18,48.99,12,3.54,9.71,2.13,0.24)
+ct_groin_apron = ms_front([(-2.64,43.48),(2.64,43.48),(5.5,49.61),(5.5,52.81),(-5.5,52.81),(-5.5,49.61)],5.3,8.52) | bevel(sharp,0.34)
+ct_skirt_crest = ms_panel(0,8.18,51.32,9.69,1.45,2.5,0.74,0.14)
+ct_pelvis_back = ms_panel(0,-6.31,49,12.9,2.9,8.13,2.3,0.26)
+ct_hip_frame_root_r = ms_pin(7.4,0,48,4.04,6.84,20,0.13)
+ct_hip_bearing_r = ms_pin(7.63,0,48,5.35,2.15,20,0.13)
+ct_hip_frame_root_l = ms_pin(-7.4,0,48,4.04,6.84,20,0.13)
+ct_hip_bearing_l = ms_pin(-7.63,0,48,5.35,2.15,20,0.13)

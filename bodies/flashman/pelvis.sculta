@@ -1,0 +1,8 @@
+# Load-bearing swivel and groin shield
+ct_waist_frame_drum = cyl(11.41,5.55,segs=24,at=(0,0,52.775)) | bevel(sharp,0.18)
+ct_waist_bearing = cyl(12.14,1.07,segs=24,at=(0,0,54.485)) | bevel(sharp,0.18)
+ct_pelvis_axle = ms_axle(0,0,47.7,4.81,22.37,0.67,20)
+ct_pelvis_shell = loft([(40.92,ms_oct(0,0,9,11,2.8)),(45.49,ms_oct(0,0,16,16.57,3.48)),(51,ms_oct(0,0,19.86,19.35,4)),(53.58,ms_oct(0,0,19.86,19.35,4))],t=0) | bevel(sharp,0.35)
+ct_groin_cuirass = loft([(41.63,ms_oct(0,5.4,5.65,3.14,0.81)),(47.11,ms_oct(0,8.26,9.71,4.48,1.15)),(52.49,ms_oct(0,8.92,10.75,4.16,1.26))],t=0) | bevel(sharp,0.26)
+ct_groin_crest = ms_front([(-3.62,51.12),(-1.1,47.33),(1.1,47.33),(3.62,51.12)],9.6,11.5) | bevel(sharp,0.21)
+ct_pelvis_rear = ms_panel(0,-8.77,49.04,10.07,3.49,7.42,1.02,0.24)

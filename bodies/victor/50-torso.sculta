@@ -1,0 +1,33 @@
+# Victor | The upper structure turns about (0,0,53.4).
+ct_frame_coupling = cyl(7.72,3.58,segs=24,at=(0,0,54.69)) | bevel(sharp,0.19)
+ct_frame_abdomen = ms_transition(0,0,54.76,66.63,16.03,14.56,0,-0.31,19.45,17.68,2.94) | bevel(sharp,0.32)
+# Tucked belt, deep upper girder, broad breastbone.
+ct_belt = loft([(54.43,ms_oct(0,0,16.9,16.1,3.86)),(56.12,ms_oct(0,0,19.38,18.45,4.24)),(59.93,ms_oct(0,0,19.8,18.9,4.37)),(61.34,ms_oct(0,0,17.63,16.79,3.83))],t=0) | bevel(sharp,0.21)
+_buckle = ms_panel(2.27,9.03,57.88,4.17,2.28,4.68,0.68,0.18)
+ct_clasp_right = _buckle
+ct_clasp_left = ms_left(_buckle)
+ct_keel = loft([(60.73,ms_oct(0,-0.49,17.74,15.58,2.89)),(68.21,ms_oct(0,0,21.27,21.73,3.02)),(80.68,ms_oct(0,-0.46,21.64,22.61,3.31)),(85.69,ms_oct(0,-0.89,17.25,20.62,3.64))],t=0) | bevel(sharp,0.33)
+ct_frame_mantle = ms_transition(0,-0.59,79.22,86.48,20.16,21.15,0,0.14,18.12,18.47,3.74) | bevel(sharp,0.29)
+ct_collar_bearing = cyl(8.48,2.89,segs=24,at=(0,0.91,85.72)) | bevel(sharp,0.21)
+
+# A continuous return under the chest turns down in three folded leaves.
+ct_frame_placket = ms_side([(5.29,60.48),(8.74,60.48),(14.63,69.33),(14.63,80.02),(10.1,85.59),(4.56,85.59)],-7.61,7.61) | bevel(sharp,0.3)
+_center = ms_side([(6.79,60.33),(9.83,60.33),(15.89,69.55),(15.89,78.97),(11.35,85.67),(7.16,85.67)],-3.08,3.08) | bevel(sharp,0.28)
+_lap = ms_front([(-3.82,74.76),(-0.57,73.01),(3.75,73.01),(3.75,73.44),(-0.47,73.44),(-3.82,75.23)],15.39,16.53)
+ct_sternum = _center | cut(_lap)
+_breast = ms_side([(6.31,60.83),(9.75,60.83),(15.38,69.49),(15.38,79.57),(11.49,85.35),(6.12,85.35)],3.47,7.07) | bevel(sharp,0.24)
+ct_breast_right = _breast
+ct_breast_left = ms_left(_breast)
+# A narrow throat latch above the turned edge of the breastplate.
+ct_throat_rim = ms_panel(0,14.94,80.33,3.84,1.28,1.47,0.41,0.14)
+ct_clavicle = ms_front([(-4.86,83.22),(4.86,83.22),(6.04,85.32),(5.12,86.24),(-5.12,86.24),(-6.04,85.32)],8.12,12.78) | bevel(sharp,0.24)
+
+# A recessed spine makes a clean landing between the two banks of back louvers.
+ct_frame_spine = ms_transition(0,-8.46,62.08,84.61,10.22,5.46,0,-9.71,13.22,6.77,1.14) | bevel(sharp,0.27)
+_back = ms_front([(0.32,65.54),(3.02,65.54),(5.61,71.1),(5.61,82.64),(3.89,84.26),(0.32,84.26)],-13.68,-8.12) | bevel(sharp,0.29)
+_back_break = ms_front([(-0.78,70.7),(2.41,70.7),(6.47,73.25),(6.47,73.8),(2.28,71.21),(-0.78,71.21)],-14.91,-13.08)
+ct_spine_right = _back | cut(_back_break)
+ct_spine_left = ms_left(_back | cut(_back_break))
+ct_nape = ms_transition(0,-8.24,81.82,86.42,12.64,8,0,-7.6,10.72,7.21,1.61) | bevel(sharp,0.29)
+ct_spine_lock_rim = ms_panel(0,-13.53,77.32,4.04,1.64,6.6,0.57,0.19)
+ct_spine_lock = ms_panel(0,-14.13,77.32,2.57,1.08,4.96,0.44,0.13)

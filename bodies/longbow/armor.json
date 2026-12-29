@@ -1,0 +1,365 @@
+{
+  "partsHash": "9ed422b6f20294e9b6e70d81aa514783ab10a58b46fde616ec0164db95846a67",
+  "height": 52.5,
+  "coreTriangles": 8602,
+  "panels": {
+    "lt-mantle": 64,
+    "ra-upper-drum-door": 112
+  },
+  "locked": [
+    "hd-glass-lamp",
+    "hd-glass-windshield",
+    "la-upper-drum-frame-lining",
+    "la-upper-drum-inner-latch",
+    "la-upper-drum-outer-latch",
+    "ll-foot-frame-bridge",
+    "ll-foot-heel",
+    "ra-upper-drum-frame-lining",
+    "ra-upper-drum-inner-latch",
+    "ra-upper-drum-outer-latch",
+    "rl-foot-frame-bridge",
+    "rl-foot-heel"
+  ],
+  "damage": {
+    "version": 1,
+    "source": "gallery-candidate",
+    "configuration": "Biped",
+    "chassisId": "longbow-original",
+    "sections": [
+      "head",
+      "left-torso",
+      "right-torso",
+      "left-upper-arm",
+      "right-upper-arm",
+      "left-thigh",
+      "left-shin",
+      "left-foot",
+      "right-thigh",
+      "right-shin",
+      "right-foot"
+    ],
+    "joints": [],
+    "hardpoints": [],
+    "sectionCuts": [
+      {
+        "section": "head",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            44.33999944414411
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -4.744249973758574,
+            -0.7595316775787024,
+            44.58999944414411
+          ],
+          "hi": [
+            4.7621537575354935,
+            8.77537914911906,
+            51.5456129241408
+          ]
+        }
+      },
+      {
+        "section": "left-torso",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            31.871250534057616
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -32.02062473297119,
+            -10.844749718818111,
+            32.121250534057616
+          ],
+          "hi": [
+            -7.467250159051684,
+            8.954750156402588,
+            52.010001754760744
+          ]
+        }
+      },
+      {
+        "section": "right-torso",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            31.871250534057616
+          ]
+        },
+        "bounds": {
+          "lo": [
+            7.467250159051684,
+            -10.844749718818111,
+            32.121250534057616
+          ],
+          "hi": [
+            32.01012477874756,
+            8.954750156402588,
+            52.010001754760744
+          ]
+        }
+      },
+      {
+        "section": "left-upper-arm",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            31.871250534057616
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -32.02062473297119,
+            -10.844749718818111,
+            32.121250534057616
+          ],
+          "hi": [
+            -14.717499881095074,
+            8.907500058326168,
+            50.9127498626709
+          ]
+        }
+      },
+      {
+        "section": "right-upper-arm",
+        "group": "upper",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            31.871250534057616
+          ]
+        },
+        "bounds": {
+          "lo": [
+            14.717499881095074,
+            -10.844749718818111,
+            32.121250534057616
+          ],
+          "hi": [
+            32.01012477874756,
+            8.907500058326168,
+            50.9127498626709
+          ]
+        }
+      },
+      {
+        "section": "left-thigh",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            0.013499972259714554
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -16.22124021848043,
+            -6.53814464237379,
+            0.26349997225971455
+          ],
+          "hi": [
+            -7.034511320214523,
+            6.265323362463996,
+            25.309376728723922
+          ]
+        }
+      },
+      {
+        "section": "left-shin",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            0.013499972259714554
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -16.22124021848043,
+            -6.53814464237379,
+            0.26349997225971455
+          ],
+          "hi": [
+            -7.310242279370626,
+            6.265323362463996,
+            16.352308648565543
+          ]
+        }
+      },
+      {
+        "section": "left-foot",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            0.013499972259714554
+          ]
+        },
+        "bounds": {
+          "lo": [
+            -16.22124021848043,
+            -6.53814464237379,
+            0.26349997225971455
+          ],
+          "hi": [
+            -9.659166240692139,
+            2.249938089436748,
+            4.940460682428011
+          ]
+        }
+      },
+      {
+        "section": "right-thigh",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            0.01949996715006619
+          ]
+        },
+        "bounds": {
+          "lo": [
+            7.099530500122625,
+            -2.0707580570663726,
+            0.2694999671500662
+          ],
+          "hi": [
+            16.65459263211205,
+            9.531148012479147,
+            25.59133748856802
+          ]
+        }
+      },
+      {
+        "section": "right-shin",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            0.01949996715006619
+          ]
+        },
+        "bounds": {
+          "lo": [
+            7.260483784829417,
+            -2.014887893973857,
+            0.2694999671500662
+          ],
+          "hi": [
+            16.65459263211205,
+            9.531148012479147,
+            16.070069567362467
+          ]
+        }
+      },
+      {
+        "section": "right-foot",
+        "group": "lower",
+        "mode": "remove-shells",
+        "plane": {
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "point": [
+            0,
+            0,
+            0.01949996715006619
+          ]
+        },
+        "bounds": {
+          "lo": [
+            9.420939859343164,
+            -1.4935559888680774,
+            0.2694999671500662
+          ],
+          "hi": [
+            16.020484594676805,
+            7.2506478445870535,
+            4.940460682428011
+          ]
+        }
+      }
+    ]
+  }
+}

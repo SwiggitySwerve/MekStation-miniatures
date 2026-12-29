@@ -1,0 +1,11 @@
+# CTF-1X | Lowset central apron and twin trunnions
+ct_pelvis_core = loft([(45.55,ms_oct(0,0.14,14.95,13.84,2.22)),(50.7,ms_oct(0,0,19.04,17.28,2.94)),(55.6,ms_oct(0,0,18.86,16.28,2.21))],t=0) | bevel(sharp,0.34)
+ct_hip_frame_shaft = ms_pin(0,0,50,5.52,26.36,20,0.26)
+ct_groin_bib = ms_front([(-5.98,55.82),(-4.45,46.79),(-1.95,44.95),(1.95,44.95),(4.45,46.79),(5.98,55.82)],5.36,9.56) | bevel(sharp,0.46)
+ct_groin_frame_medallion = ms_panel(0,9.62,51.14,7.6,1.13,6.18,1.31,0.19)
+ct_groin_shield = ms_panel(0,10.21,51.14,6.47,1.05,5.1,1.18,0.18)
+ct_skirt_rear = ms_panel(0,-8.28,51.19,12.03,2.17,7.85,1.52,0.31)
+ct_hip_bearing_r = ms_pin(8.69,0,50,6.2,2.61,24,0.22)
+ct_skirt_flange_r = ms_side([(2.09,48.57),(6.95,48.57),(8.11,54.38),(5.49,55.99),(2.09,55.99)],5.79,10.04) | bevel(sharp,0.39)
+ct_hip_bearing_l = ms_pin(-8.69,0,50,6.2,2.61,24,0.22)
+ct_skirt_flange_l = ms_side([(2.09,48.57),(6.95,48.57),(8.11,54.38),(5.49,55.99),(2.09,55.99)],5.79,10.04) | bevel(sharp,0.39) | scale(-1,1,1)

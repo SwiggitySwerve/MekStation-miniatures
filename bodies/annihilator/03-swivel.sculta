@@ -1,0 +1,10 @@
+# The exposed turntable rides a wide, guarded hip axle.
+ct_waist_frame_ring = cyl(8.1,6.3,segs=22,axis=z,at=(0,0,53.55)) | bevel(sharp,0.21)
+ct_waist_bearing = cyl(8.64,1.49,segs=22,axis=z,at=(0,0,53.995)) | bevel(sharp,0.16)
+ct_pelvis_frame_axle = ms_axle(0,0,46.7,4.9,24,0.3,16)
+ct_pelvis_core = loft([(39.75,ms_oct(0,0.35,11.35,11.6,2.44)),(47.6,ms_oct(0,0.1,17.8,15,2.67)),(52.3,ms_oct(0,0,15.8,13,1.9))],t=0) | bevel(sharp,0.39)
+ct_groin_apron = loft([(40.8,ms_oct(0,5.4,9.6,4.43,1.2)),(47.14,ms_oct(0,6.32,13,6.48,1.43)),(51.93,ms_oct(0,5.79,11,5.34,1.29))],t=0) | bevel(sharp,0.31)
+ct_groin_shield = ms_panel(0,9.21,46.2,7.5,1.68,6.65,1.27,0.26)
+ct_pelvis_hatch = ms_panel(0,-7.1,46.2,9.31,2.43,7,1.38,0.27)
+ct_hip_right_saddle = loft([(47,ms_oct(11.93,0,9.26,14.82,2.04)),(50.78,ms_oct(11.4,0,8.52,13.63,1.83)),(52.1,ms_oct(10.23,0,7,11.6,1.68))],t=0) | bevel(sharp,0.3)
+ct_hip_left_saddle = ms_left(ct_hip_right_saddle)

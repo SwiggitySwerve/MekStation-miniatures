@@ -1,0 +1,11 @@
+# Fixed pelvis and hip yoke
+ct_waist_frame_swivel = cyl(8.7,7.8,segs=24,axis="z",at=(0,0,62.9)) | bevel(sharp,0.29)
+ct_waist_bearing_race = cyl(9.55,1.95,segs=24,axis="z",at=(0,0,62.175)) | bevel(sharp,0.24)
+ct_pelvis_bowl = loft([(49.9,ms_oct(0,-0.5,13,12,3)),(54.3,ms_oct(0,0,19,18,4)),(60.8,ms_oct(0,0,16,16,3))],t=0) | bevel(sharp,0.38)
+ct_groin_plate = loft([(-11,ms_oct(0,56.5,8,7.4,1.7)),(-9.1,ms_oct(0,55.5,10.9,11.4,2.2)),(-4.6,ms_oct(0,55,13,12,3))],t=0) | bevel(sharp,0.26) | rot(90,0,0)
+ct_groin_rim_latch = ms_panel(0,11,56.9,5.5,1,2.1,0.6,0.17)
+ct_hip_frame_bar = ms_axle(0,0,55.3,5.3,26,0.85,20)
+ct_hip_bearing_r = ms_pin(9.86,0,55.3,6.7,1.7,20,0.22)
+ct_hip_bearing_l = ms_left(ct_hip_bearing_r)
+ct_pelvis_back = ms_panel(0,-8.4,55.3,12.4,4.3,9.8,2,0.26)
+ct_pelvis_frame_seam = ms_panel(0,-10.48,55.4,8.7,0.89,2.4,0.73,0.12)

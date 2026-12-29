@@ -1,0 +1,8 @@
+ct_waist_rim_clutch = cyl(11.2,4.2,segs=24,axis=z,at=(0,0,62.3)) | bevel(sharp,0.31)
+ct_pelvis_frame_bridge = ms_pin(0,0,60.8,5.7,37,18,0.32)
+ct_pelvis_yoke = loft([(54,ms_oct(0,-0.6,17,12,3)),(59,ms_oct(0,0,27,19,4)),(62.4,ms_oct(0,0,29,18,4))],t=0) | bevel(sharp,0.29)
+ct_groin_facet = loft([(-10.7,ms_oct(0,58.5,11,7.7,2.5)),(-5.5,ms_oct(0,58,14,9,2.8))],t=0) | bevel(sharp,0.29) | rot(90,0,0)
+ct_hip_right_bearing = ms_pin(14.8,0,60.8,6.81,4.35,16,0.27)
+ct_hip_right_rim_race = ms_pin(17.15,0,60.8,6,2,16,0.21)
+ct_hip_left_bearing = ms_pin(14.8,0,60.8,6.81,4.35,16,0.27) | scale(-1,1,1)
+ct_hip_left_rim_race = ms_pin(17.15,0,60.8,6,2,16,0.21) | scale(-1,1,1)
