@@ -226,15 +226,14 @@ describe('merge', () => {
   });
 
   it('adds a body in its place and keeps the others', () => {
+    // No mech has this id, so the game can never have points for it.
+    const id = 'mech-without-points';
     const { seats } = game.bodies[0];
-    const { bodies, shapes } = manifestWith([
-      { id: 'assassin-original', seats },
-    ]);
+    const { bodies, shapes } = manifestWith([{ id, seats }]);
     expect(shapes).toBe(game.shapes);
     const ids = bodies.map((b) => b.id);
     expect(ids).toEqual([...ids].sort());
-    expect(bodies.filter((b) => b.id !== 'assassin-original')).toEqual(
-      game.bodies,
-    );
+    expect(ids).toContain(id);
+    expect(bodies.filter((b) => b.id !== id)).toEqual(game.bodies);
   });
 });
