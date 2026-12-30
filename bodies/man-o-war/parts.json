@@ -1,6 +1,6 @@
 {
   "original": "man-o-war.stl",
-  "sha256": "4adf7648598386197b8d86dbdf33202d1e927d103e126b6226e66df34a692f3a",
+  "sha256": "515097e077ba33abf51956e4e3d729b941e1880ef2c3d5949d18fdf188d29419",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -160,7 +160,7 @@
     ["rl-shin-frame-recess", 92],
     ["rl-shin-frame-stock", 92],
     ["rl-shin-greave", 156],
-    ["rl-shin-kneecap", 84],
+    ["rl-shin-kneecap", 80],
     ["rl-shin-rim-crown", 92],
     ["rl-shin-rim-ram-0", 92],
     ["rl-shin-rim-ram-2", 92],
@@ -203,7 +203,7 @@
     ["ll-shin-frame-recess", 92],
     ["ll-shin-frame-stock", 92],
     ["ll-shin-greave", 156],
-    ["ll-shin-kneecap", 84],
+    ["ll-shin-kneecap", 80],
     ["ll-shin-rim-crown", 92],
     ["ll-shin-rim-ram-0", 92],
     ["ll-shin-rim-ram-2", 92],
