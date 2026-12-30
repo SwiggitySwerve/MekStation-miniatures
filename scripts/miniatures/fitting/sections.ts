@@ -20,6 +20,15 @@ const SECTIONS: Readonly<Record<string, readonly S[]>> = {
   'Right Arm': [S.RIGHT_UPPER_ARM, S.RIGHT_FOREARM, S.RIGHT_HAND],
   'Left Leg': [S.LEFT_THIGH, S.LEFT_SHIN, S.LEFT_FOOT],
   'Right Leg': [S.RIGHT_THIGH, S.RIGHT_SHIN, S.RIGHT_FOOT],
+  'Center Leg': [S.CENTER_THIGH, S.CENTER_SHIN, S.CENTER_FOOT],
+  'Front Left Leg': [S.FRONT_LEFT_THIGH, S.FRONT_LEFT_SHIN, S.FRONT_LEFT_FOOT],
+  'Front Right Leg': [
+    S.FRONT_RIGHT_THIGH,
+    S.FRONT_RIGHT_SHIN,
+    S.FRONT_RIGHT_FOOT,
+  ],
+  'Rear Left Leg': [S.REAR_LEFT_THIGH, S.REAR_LEFT_SHIN, S.REAR_LEFT_FOOT],
+  'Rear Right Leg': [S.REAR_RIGHT_THIGH, S.REAR_RIGHT_SHIN, S.REAR_RIGHT_FOOT],
 };
 
 type Surfaces = readonly IMiniatureSurface[];

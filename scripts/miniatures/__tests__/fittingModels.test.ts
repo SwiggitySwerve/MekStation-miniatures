@@ -47,6 +47,32 @@ itWithModels(
   60_000,
 );
 
+itWithModels(
+  'finds points on the legs of a mech with four of them',
+  async () => {
+    const id = modelId('goliath');
+    // The designs with guns in the front legs, but few others.
+    const designs = (await stockDesigns(id)).filter(
+      ([, loadout]) =>
+        loadout.length < 8 &&
+        loadout.some((m) => m.location?.startsWith('Front')),
+    );
+    expect(designs.length).toBeGreaterThan(0);
+    const { seats } = findPoints('goliath', designs);
+    const legs = seats.filter((s) => s.location.startsWith('Front'));
+    expect(new Set(legs.map((s) => s.location)).size).toBe(2);
+    // Left is left, and each leg takes the outer side of its own.
+    for (const { location, origin, face } of legs) {
+      const left = location.includes('Left');
+      expect(origin[0] < 0).toBe(left);
+      expect(face).not.toBe(left ? 'right' : 'left');
+    }
+    const { complete } = checkPoints({ id, seats }, designs);
+    expect(complete).toBe(designs.length);
+  },
+  60_000,
+);
+
 describe('the order of the shapes', () => {
   const id = modelId('marauder');
   const made = approved.find((b) => b.id === id)!.seats;
