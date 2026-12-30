@@ -1,0 +1,18 @@
+# Original cosmetic miniature. The short vertical land at the high end
+# of the raked back keeps the eye level in the standard +Y front frame.
+dark_keel = ms_side([(0,-0.025),(0.898,-0.595),(1.145,-0.595),(1.243,-0.502),(1.243,0.02),(0.36,0.083),(0,0.025)],-0.484,0.484) | bevel(sharp,0.012)
+def bh_fin()=ms_side([(0.128,-0.049),(0.865,-0.492),(1.164,-0.466),(1.296,-0.283),(1.238,-0.034),(0.413,0.063)],0.449,0.716) | bevel(sharp,0.033)
+armor_starboard = bh_fin()
+armor_port = ms_left(bh_fin())
+def bh_fletch()=ms_side([(0.389,-0.098),(0.877,-0.372),(1.168,-0.305),(1.19,-0.192),(0.883,-0.212)],0.703,0.752) | bevel(sharp,0.012)
+metal_starboard = bh_fletch()
+metal_port = ms_left(bh_fletch())
+armor_visor = ms_rail(0,0.788,0.017,1.179,1.123,0.108,0.202,0.024)
+trim_crest = ms_rail(0,0.868,0.112,0.186,0.76,0.036,0.063,0.009)
+
+# A stepped well and an open metal edge surround the full glass face.
+def bh_round(pts)=revolve(pts,segs=20) | rot(-90,0,0) | move(0,0,-0.251)
+dark_well = bh_round([(0,1.05),(0.335,1.05),(0.393,1.117),(0.393,1.328),(0.352,1.377),(0,1.377)])
+metal_bezel = bh_round([(0.302,1.276),(0.398,1.276),(0.422,1.307),(0.422,1.391),(0.378,1.454),(0.332,1.454),(0.302,1.41),(0.302,1.276)])
+glass_horizon = bh_round([(0,1.351),(0.225,1.351),(0.245,1.383),(0.245,1.41),(0.207,1.447),(0.136,1.465),(0,1.465)])
+glow_pin = revolve([(0,1.431),(0.048,1.431),(0.048,1.462),(0.039,1.478),(0,1.478)],segs=10) | rot(-90,0,0) | move(-0.088,0,-0.171)

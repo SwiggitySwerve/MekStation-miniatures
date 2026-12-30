@@ -1,0 +1,62 @@
+# High arc. Original single ER PPC for an upright right torso.
+# +Y faces forward. The broad low back stays centered on the torso panel.
+def arc(p,n=24) = revolve(p,segs=n) | rot(-90,0,0) | move(1.43,0,4.51)
+def arc_band(y,r,w) = arc([(0,y),(r-0.075,y),(r,y+0.065),(r,y+w-0.065),(r-0.075,y+w),(0,y+w)])
+def arc_side(path,x0,x1,b) = ms_side(path,x0,x1) | bevel(sharp,b)
+def around(m,a) = m | rot(0,a,0) | move(1.43,0,4.51)
+
+# The tall haunch grows outward from the panel. Its forward facets are
+# visible below the bell, with a small metal escutcheon on the heel.
+dark_landing = ms_panel(0,0.28,0,3.18,0.56,2.77,0.62,0.052)
+armor_haunch = loft([(-1.32,ms_oct(-0.055,0.95,2.66,1.43,0.43)),(-0.74,ms_oct(0.01,1.38,3.23,2.32,0.57)),(0.95,ms_oct(0.39,1.97,4.13,3.46,0.75)),(2.46,ms_oct(1.03,2.22,5.41,3.94,0.94)),(3.74,ms_oct(1.28,1.96,4.82,3.18,0.86))],t=0) | bevel(sharp,0.092)
+dark_return = arc_side([(1.65,-1.15),(2.602,-0.70),(3.854,0.99),(4.25,2.10),(3.42,2.07),(2.14,-0.408),(1.577,-0.823)],-0.68,0.91,0.044)
+def mark(p,a,b,r) = ms_front(p,a,b) | bevel(sharp,r) | rot(-36.53,0,0) | move(0.115,3.121,0)
+metal_keystone = mark([(-0.567,0.89),(-0.567,0.228),(0,-0.246),(0.567,0.228),(0.567,0.89),(0,0.474)],-0.072,0.139,0.036)
+trim_notch = mark([(-0.438,-0.094),(-0.438,-0.427),(0,-0.762),(0.438,-0.427),(0.438,-0.094),(0,-0.439)],-0.048,0.102,0.025)
+
+# A bevelled, stepped bell. Three slant cuts in each flank expose the
+# separate shadow layer. Narrow folds of enamel follow the high arc.
+dark_liner = arc([(0,0.147),(2.38,0.147),(2.88,0.465),(3.047,1.04),(3.047,2.66),(2.805,3.56),(2.635,4.03),(2.36,4.36),(2.22,5.52),(2.003,6.015),(1.835,6.94),(1.45,7.29),(1.34,9.45),(1.26,11.68),(0,11.68)])
+metal_heel = arc([(2.31,0.18),(2.574,0.18),(2.994,0.422),(3.052,0.605),(3.052,0.795),(2.335,0.795),(2.31,0.18)],16)
+_mantle = arc([(2.47,0.727),(3.058,0.727),(3.364,1.026),(3.435,1.38),(3.435,2.51),(3.21,3.18),(2.864,3.581),(2.47,3.581),(2.47,0.727)],16)
+def choir(y) = ms_side([(y,3.79),(y+0.278,3.64),(y+0.716,5.32),(y+0.45,5.55)],-2.35,5.18)
+armor_mantle = _mantle | cut([choir(y) for y in [1.014,1.624,2.234]])
+trim_chord = arc_band(3.373,3.034,0.161)
+metal_gallery = arc([(0,3.71),(2.766,3.71),(2.853,3.838),(2.853,4.064),(2.57,4.358),(0,4.358)],20)
+_crest = arc_side([(0.62,2.657),(0.98,3.181),(1.454,3.528),(2.558,3.528),(4.134,2.835),(4.79,2.684),(4.79,2.404),(3.817,2.466),(2.27,3.104),(1.412,3.106)],-0.399,0.399,0.036)
+armor_ridge = around(_crest,0)
+trim_ridge_tip = around(arc_side([(2.693,3.39),(3.642,2.973),(3.642,3.138),(2.693,3.555)],-0.247,0.247,0.024),0)
+
+# The second terrace is broken by a pair of swept, inset shields.
+armor_tier = arc([(1.836,4.303),(2.466,4.303),(2.597,4.468),(2.597,5.321),(2.446,5.659),(2.14,6.02),(2.14,6.414),(1.952,6.67),(1.836,6.67),(1.836,4.303)],20)
+_leaf = arc_side([(3.72,-0.288),(4.275,-0.926),(5.44,-0.926),(6.28,-0.395),(6.94,0.127),(6.94,0.371),(5.18,0.893),(4.305,0.893),(3.72,0.422)],2.007,2.731,0.085)
+_recess = ms_side([(4.352,-0.126),(4.586,-0.609),(5.298,-0.609),(6.41,0.155),(5.099,0.549),(4.524,0.549)],2.243,2.92)
+_inset = arc_side([(4.292,-0.158),(4.545,-0.682),(5.33,-0.682),(6.56,0.169),(5.123,0.622),(4.485,0.622)],2.111,2.605,0.038)
+_stroke = arc_side([(4.48,-0.091),(4.747,-0.298),(5.24,-0.298),(5.822,0.087),(5.111,0.231),(4.767,0.231)],2.546,2.67,0.027)
+armor_right_leaf = around(_leaf | cut(_recess),0)
+armor_left_leaf = around(ms_left(_leaf | cut(_recess)),0)
+dark_right_inset = around(_inset,0)
+dark_left_inset = around(ms_left(_inset),0)
+trim_right_stroke = around(_stroke,0)
+trim_left_stroke = around(ms_left(_stroke),0)
+metal_fall = arc_band(6.49,2.086,0.278)
+trim_throat = arc_band(6.901,1.95,0.177)
+
+# Five projecting folds narrow to the taper and widen again at the eye.
+metal_fold_one = arc_band(7.286,1.835,0.307)
+metal_fold_two = arc_band(7.796,1.734,0.291)
+metal_fold_three = arc_band(8.284,1.674,0.283)
+metal_fold_four = arc_band(8.766,1.68,0.286)
+metal_fold_five = arc_band(9.252,1.746,0.292)
+armor_cuff = arc([(1.136,9.78),(1.547,9.78),(1.792,10.05),(1.792,10.49),(1.61,10.798),(1.61,11.36),(1.136,11.36),(1.136,9.78)],16)
+trim_cuff = arc_band(10.318,1.84,0.184)
+dark_neck = arc_band(11.024,1.691,0.449)
+
+# A fluted circlet stands clear of the full faceted lens and its inner glow.
+_rim = arc([(1.046,11.373),(1.557,11.373),(1.755,11.586),(1.755,12.092),(1.532,12.297),(1.242,12.297),(1.046,12.095),(1.046,11.373)])
+def flute(a) = around(ms_side([(11.503,1.589),(11.738,1.423),(11.994,1.423),(12.092,1.844),(11.503,1.844)],-0.132,0.132),a)
+metal_coronet = _rim | cut([flute(15+i*30) for i in range(12)])
+dark_fluting = arc([(1.12,11.479),(1.49,11.479),(1.49,12.023),(1.12,12.023),(1.12,11.479)])
+dark_well = arc([(0,11.523),(1.149,11.523),(1.149,11.774),(1.035,11.839),(0,11.839)])
+glass_oculus = arc([(0,11.777),(0.872,11.777),(0.968,11.854),(0.968,11.934),(0.782,12.03),(0.527,12.095),(0,12.095)],20)
+glow_heart = arc([(0,12.014),(0.58,12.014),(0.58,12.079),(0.36,12.145),(0.168,12.172),(0,12.172)],12)

@@ -1,0 +1,30 @@
+# Forearm insert with swept side guards and three full columns. Original miniature, +Y front, Z up.
+# Grid: lrm-15-upright
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_down(line,shift) = [(line,(2-i)*_p+shift) for i in range(5)]
+_centers = lr_down(-1*_p,0) + lr_down(0*_p,0) + lr_down(1*_p,0)
+
+_outline = ms_oct(0,0,2.989,4.925,0.312)
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# Shaped side guards wrap toward the viewer. No adjacent equipment is implied.
+_guard = ms_side([(0.057,-1.653),(0.351,-2.209),(0.581,-1.831),(0.581,-0.882),(0.443,-0.584),(0.443,1.192),(0.638,1.486),(0.638,1.882),(0.234,2.214),(0.057,1.825)],1.389,1.603) | bevel(sharp,0.022)
+armor_left_guard = _guard
+armor_right_guard = ms_left(_guard)
+_fillet = ms_side([(0.135,-1.588),(0.354,-1.908),(0.354,1.652),(0.135,1.361)],1.576,1.635) | bevel(sharp,0.012)
+metal_left_side = _fillet
+metal_right_side = ms_left(_fillet)
+_cap = ms_front([(1.328,-1.589),(1.63,-1.397),(1.63,-1.044),(1.328,-1.239)],0.108,0.61) | bevel(sharp,0.016)
+trim_left_bar = _cap
+trim_right_bar = ms_left(_cap)
+armor_toe = ms_front([(-1.363,-2.253),(-0.96,-2.591),(0.96,-2.591),(1.363,-2.253),(0.907,-2.396),(-0.907,-2.396)],0.093,0.552) | bevel(sharp,0.019)
+armor_cuff = ms_front([(-1.334,2.257),(-0.98,2.401),(0.98,2.401),(1.334,2.257),(0.954,2.591),(-0.954,2.591)],0.082,0.506) | bevel(sharp,0.019)
+dark_cuff_notch = ms_panel(0,0.49,2.486,1.088,0.074,0.087,0.019,0.006)

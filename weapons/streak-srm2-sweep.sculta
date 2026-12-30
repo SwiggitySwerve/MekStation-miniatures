@@ -1,0 +1,31 @@
+# Streak | Swept twin
+# Alternate horizontal badge with a narrow optical slit above the bridge.
+# Original cosmetic game mesh. XZ outline, viewer at +Y. One port per center.
+_d = 0.9557181997004544
+def st_scale(m) = m | scale(_d,_d,_d)
+_outline = [(-0.25,0.792),(-0.96,0.698),(-1.256,0.47),(-1.426,0.171),(-1.426,-0.22),(-1.176,-0.568),(-0.85,-0.792),(-0.42,-0.792),(-0.216,-0.61),(-0.09,-0.543),(0.09,-0.543),(0.216,-0.61),(0.42,-0.792),(0.85,-0.792),(1.176,-0.568),(1.426,-0.22),(1.426,0.171),(1.256,0.47),(0.96,0.698),(0.25,0.792)]
+_centers = [(-0.68,0),(0.68,0)]
+_sides = 20
+
+# A dark heel shows through the perforated field and under the colored edge.
+_inside = offset2d(_outline,-0.115)
+_slots = [circle2d(0.545,at=(x,z),segs=_sides) for (x,z) in _centers]
+_heel = offset2d(_outline,-0.034)
+dark_backing = loft([(-0.187,_heel),(-0.036,_heel),(0,offset2d(_outline,-0.072))],t=0) | rot(90,0,0) | st_scale()
+_edge = offset2d(_outline,0)
+_bevel = offset2d(_outline,-0.043)
+armor_mantle = loft([(-0.57,_bevel),(-0.526,_edge),(-0.136,_edge),(-0.092,_bevel)],t=0) | rot(90,0,0) | cut(ms_front(_inside,0.04,0.83)) | st_scale()
+dark_face = extrude2d(offset2d(_outline,-0.102),-0.453,-0.128,holes=_slots) | rot(90,0,0) | st_scale()
+
+# Faceted lips cast a narrow line of light above the inset graphite wells.
+_lip = [(0.524,0.14),(0.538,0.33),(0.566,0.41),(0.573,0.477),(0.552,0.518),(0.5,0.518),(0.454,0.465),(0.44,0.14),(0.524,0.14)]
+def st_rim(i) = revolve(_lip,segs=_sides) | rot(-90,0,0) | move(_centers[i][0],0,_centers[i][1]) | st_scale()
+metal_lip_01 = st_rim(0)
+metal_lip_02 = st_rim(1)
+
+# Inset glass and local paint breaks.
+dark_mask = ms_panel(0,0.491,0,0.47,0.16,0.273,0.0546,0.018) | move(0,0,0.52) | st_scale()
+glass_eye = ms_glazing(0,0.566,0,0.2914,0.340938,0.15015,0.086,0.012012) | move(0,0,0.52) | st_scale()
+trim_tip_east = ms_front([(1.323,-0.163),(1.413,-0.208),(1.413,0.145),(1.323,0.099)],0.44,0.613) | bevel(sharp,0.012) | st_scale()
+trim_tip_west = ms_front([(-1.323,0.099),(-1.413,0.145),(-1.413,-0.208),(-1.323,-0.163)],0.44,0.613) | bevel(sharp,0.012) | st_scale()
+armor_keel = ms_front([(-0.29,-0.55),(-0.14,-0.42),(0.14,-0.42),(0.29,-0.55),(0.2,-0.62),(-0.2,-0.62)],0.4,0.6) | bevel(sharp,0.018) | st_scale()

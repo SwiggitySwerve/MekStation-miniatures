@@ -1,0 +1,36 @@
+# Medium pulse. Chamfered cuff, broad swept sides and a compact stepped eye.
+def turn(p,n)=revolve(p,segs=n) | rot(-90,0,0)
+# A short octagonal cuff gives way to a faceted sleeve.
+def cuff(p)=loft(p,t=0) | rot(-90,0,0)
+metal_rim = cuff([(0,ms_oct(0,0,2.31,1.89,0.54)),(0.12,ms_oct(0,0,2.59,2.14,0.59)),(0.38,ms_oct(0,0,2.61,2.14,0.61))]) | bevel(sharp,0.026)
+dark_seam = cuff([(0.253,ms_oct(0,0,2.67,2.2,0.62)),(0.415,ms_oct(0,0,2.74,2.32,0.65)),(0.69,ms_oct(0,0,2.7,2.33,0.66))]) | bevel(sharp,0.033)
+armor_sleeve = cuff([(0.39,ms_oct(0,0,2.68,2.35,0.66)),(0.69,ms_oct(0,0,2.85,2.52,0.71)),(1.41,ms_oct(0,0,2.6,2.43,0.67)),(2.15,ms_oct(0,0,1.88,1.89,0.52)),(2.44,ms_oct(0,0,1.73,1.62,0.48))]) | bevel(sharp,0.043)
+# The two enamel ridges catch the light above and below the broad cuff.
+_relief = ms_side([(0.669,1.077),(1.397,0.962),(1.944,0.944),(1.729,1.159),(1.304,1.298),(0.806,1.317)],-0.39,0.39) | bevel(sharp,0.025)
+metal_high_ridge = _relief
+metal_low_ridge = _relief | rot(0,180,0)
+# A divided prow over a dark inner cuff. The three marks follow the sloping edge.
+_sail = ms_side([(0.608,-0.363),(1.016,-0.791),(1.47,-0.73),(2.64,-0.225),(2.993,0.273),(2.901,0.438),(1.46,0.72),(0.834,0.583)],0.73,1.474) | bevel(sharp,0.061)
+armor_right_sail = _sail
+armor_left_sail = ms_left(_sail)
+_reveal = ms_side([(0.895,-0.274),(1.1,-0.5),(1.495,-0.424),(2.599,0.058),(2.668,0.218),(1.285,0.385),(1.04,0.237)],1.423,1.501) | bevel(sharp,0.021)
+dark_right_reveal = _reveal
+dark_left_reveal = ms_left(_reveal)
+def quill(y,z,h)=ms_side([(y-0.195,z-h/2),(y-0.043,z-h/2),(y+0.189,z+h/2),(y+0.032,z+h/2)],1.483,1.533) | bevel(sharp,0.014)
+metal_right_first = quill(1.262,-0.06,0.575)
+metal_left_first = ms_left(quill(1.262,-0.06,0.575))
+metal_right_second = quill(1.577,-0.018,0.487)
+metal_left_second = ms_left(quill(1.577,-0.018,0.487))
+trim_right_third = quill(1.891,0.051,0.291)
+trim_left_third = ms_left(quill(1.891,0.051,0.291))
+dark_mantle = turn([(0,2.244),(0.858,2.244),(0.926,2.404),(0.926,2.666),(0.764,2.811),(0.654,3.32),(0,3.32)],20)
+metal_terrace = turn([(0.686,2.783),(0.808,2.783),(0.868,2.84),(0.868,2.98),(0.764,3.035),(0.65,3.035),(0.686,2.783)],20)
+armor_roundel = turn([(0.523,3.11),(0.7,3.11),(0.85,3.248),(0.858,3.518),(0.765,3.76),(0.594,3.76),(0.523,3.11)],24)
+metal_underlip = turn([(0.524,3.423),(0.84,3.423),(0.901,3.467),(0.901,3.584),(0.848,3.626),(0.529,3.626),(0.524,3.423)],24)
+trim_lip = turn([(0.516,3.596),(0.669,3.596),(0.68,3.787),(0.629,3.851),(0.566,3.851),(0.516,3.776),(0.516,3.596)],24)
+# Convex glass and a glint seated below the lip. The last move places the eye.
+def eye(p)=turn(p,24) | scale(0.361,0.361,0.361) | move(0,3.621,0)
+dark_well = eye([(0,-0.42),(1.83,-0.42),(1.83,-0.04),(1.42,0),(0,0)])
+metal_halo = eye([(1.1,-0.08),(1.27,-0.08),(1.27,0.045),(1.22,0.1),(1.1,0.1),(1.06,0.06),(1.1,-0.08)])
+glass_iris = eye([(0,-0.13),(0.93,-0.13),(1,0.025),(0.93,0.13),(0.73,0.22),(0.41,0.28),(0,0.29)])
+glow_fleck = sphere(0.19,segs=12,rings=6) | scale(1.32,0.49,0.8) | rot(0,30,0) | move(0.34,0.247,0.34) | scale(0.361,0.361,0.361) | move(0,3.621,0)

@@ -1,0 +1,31 @@
+# AC/20 • flanked gauntlet
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+def ac_tile(ri,ro,a,y0,y1,b)=ms_front([(ro*sin(k*a*pi/360),ro*cos(k*a*pi/360)) for k in [2,1,0,-1,-2]]+[(ri*sin(k*a*pi/360),ri*cos(k*a*pi/360)) for k in [-2,-1,0,1,2]],y0,y1) | bevel(sharp,b)
+
+# A long wedge with a high circular front and two sweeping side shields.
+dark_heel = ac_round(0,1.13,1.246,0.083,12)
+armor_mantle = ac_hull([(0.24,0,3.05,3.01,0.85),(1.41,0,3.05,3.01,0.85),(2.39,0,2.65,2.66,0.74),(4.19,0,2.33,2.39,0.72)],0.064)
+dark_cove = ac_turn([(0,3.93),(1.147,3.93),(1.147,4.38),(1.021,4.53),(1.021,5.49),(1.163,5.87),(1.163,6.69),(0,6.69)],16)
+metal_lower_band = ac_round(4.57,4.89,1.113,0.038)
+trim_lower_band = ac_round(5.62,5.83,1.141,0.026)
+_shield = ms_side([(0.65,-0.53),(1.52,-0.85),(2.41,-0.85),(4.84,-0.43),(5.37,-0.075),(4.88,0.34),(2.02,0.77),(1.27,0.77),(0.65,0.49)],1.077,1.642) | bevel(sharp,0.064)
+armor_shield_r = _shield
+armor_shield_l = ms_left(_shield)
+_seam = ms_side([(1.34,-0.285),(2.12,-0.32),(4.51,-0.083),(4.1,0.115),(1.54,0.278)],1.6,1.689) | bevel(sharp,0.022)
+dark_seam_r = _seam
+dark_seam_l = ms_left(_seam)
+_flash = ms_side([(1.61,-0.151),(1.94,-0.17),(2.256,0.1),(1.921,0.133)],1.67,1.728) | bevel(sharp,0.012)
+trim_flash_r = _flash
+trim_flash_l = ms_left(_flash)
+# The broad front edge remains open around its single dark center.
+armor_cuff = ac_round(6.01,6.88,1.308,0.067,12)
+dark_face = ac_round(6.67,7.265,1.174,0.048,20)
+metal_lip = ac_lip(7.021,7.954,1.256,0.91,0.064,20)
+_side = ac_tile(1.177,1.414,29,6.53,7.684,0.042)
+armor_wing_r = _side | rot(0,90,0)
+armor_wing_l = _side | rot(0,-90,0)

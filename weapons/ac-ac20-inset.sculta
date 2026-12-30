@@ -1,0 +1,20 @@
+# AC/20 • recessed hood insert
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# Only the clipped rim belongs to this face. The shoulder silhouette stays with the host.
+dark_back = ac_hull([(0,0,2.77,2.74,0.67),(0.71,0,3.06,2.94,0.65),(0.97,0,3.06,2.94,0.65)],0.058)
+armor_hood = ac_hull([(0.34,0,3.12,3.02,0.65),(0.62,0,3.4,3.1,0.74),(1.57,0,3.4,3.1,0.74),(1.78,0,3.17,2.94,0.71)],0.05) | cut(cyl(1.373,2.3,segs=24,axis="y",at=(0,1.12,0)))
+dark_well = ac_turn([(0,0.65),(1.46,0.65),(1.46,1.14),(1.391,1.26),(1.391,1.695),(1.255,1.695),(1.255,1.104),(0,1.104)],24)
+metal_reveal = ac_lip(1.014,1.791,1.303,1.071,0.046,24)
+trim_inner = ac_lip(1.091,1.301,1.096,1.011,0.02,24)
+# Two short vertical enamel tabs sit on opposite facets.
+_key = ms_panel(1.471,1.771,0,0.151,0.16,0.729,0.055,0.017)
+metal_key_r = _key
+metal_key_l = ms_left(_key)
+_mark = ms_panel(1.471,1.866,0,0.103,0.062,0.29,0.031,0.012)
+trim_mark_r = _mark
+trim_mark_l = ms_left(_mark)

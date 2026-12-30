@@ -1,0 +1,37 @@
+# Arm roundel, a staggered field inside a shallow oval. Original miniature, +Y front, Z up.
+# Grid: lrm-20-round
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_row(n,z) = [((i-(n-1)/2)*_p,z) for i in range(n)]
+_centers = lr_row(2,2*_s) + lr_row(5,1*_s) + lr_row(6,0*_s) + lr_row(5,-1*_s) + lr_row(2,-2*_s)
+
+_outline = [(-2.947,-0.185),(-2.341,-1.193),(-0.668,-2.207),(0.668,-2.207),(2.341,-1.193),(2.947,-0.185),(2.947,0.185),(2.341,1.193),(0.668,2.207),(-0.668,2.207),(-2.341,1.193),(-2.947,0.185)]
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# The upper and lower arcs meet the stagger at four wide, tapered panels.
+armor_oval = ms_front(ellipse2d(3.035,2.814,segs=48),0.051,0.453) | bevel(sharp,0.028) | cut(ms_front(ellipse2d(2.848,2.628,segs=48),-0.05,0.6))
+_bridge = ms_front([(0.214,2.086),(0.625,2.084),(1.76,1.42),(2.044,1.944),(1.47,2.386),(0.771,2.67),(0.42,2.711)],0.114,0.418) | bevel(sharp,0.021)
+armor_upper_left = _bridge
+armor_upper_right = ms_left(_bridge)
+armor_lower_left = _bridge | scale(1,1,-1)
+armor_lower_right = _bridge | rot(0,180,0)
+_plate = ms_front([(0.754,2.132),(1.621,1.618),(1.84,1.901),(1.39,2.251),(0.87,2.472)],0.401,0.469) | bevel(sharp,0.014)
+metal_upper_left = _plate
+metal_upper_right = ms_left(_plate)
+metal_lower_left = _plate | scale(1,1,-1)
+metal_lower_right = _plate | rot(0,180,0)
+_tick = ms_front([(0.994,2.105),(1.544,1.769),(1.602,1.876),(1.052,2.214)],0.446,0.492) | bevel(sharp,0.009)
+trim_upper_left = _tick
+trim_upper_right = ms_left(_tick)
+trim_lower_left = _tick | scale(1,1,-1)
+trim_lower_right = _tick | rot(0,180,0)
+_ear = ms_front([(2.838,-0.159),(2.847,-0.509),(3.06,-0.277),(3.06,0.277),(2.847,0.509),(2.838,0.159)],0.089,0.529) | bevel(sharp,0.018)
+armor_left_ear = _ear
+armor_right_ear = ms_left(_ear)

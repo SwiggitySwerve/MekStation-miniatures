@@ -1,0 +1,24 @@
+# Original cosmetic large eye. +Y faces out. Only the broad sixteen-sided foot reaches Y=0.
+def pr_turn(path,n=20)=revolve(path,segs=n) | rot(-90,0,0)
+dark_foot = pr_turn([(0,0),(0.918,0),(0.98,0.062),(0.98,0.19),(0.905,0.266),(0,0.266)],16)
+metal_dish = pr_turn([(0,0.169),(0.839,0.169),(0.865,0.248),(0.803,0.367),(0.718,0.437),(0,0.437)],16)
+
+# Broken flanks leave a shadow line between the crown and its two swept returns.
+def pr_facets(outline,q)=[(q*x,q*z) for (x,z) in outline]
+_brow = [(-1.045,0.295),(-0.955,0.215),(-0.773,0.31),(-0.503,0.611),(-0.278,0.706),(0.278,0.706),(0.503,0.611),(0.773,0.31),(0.955,0.215),(1.045,0.295),(0.968,0.551),(0.491,0.951),(0.283,1.031),(-0.283,1.031),(-0.491,0.951),(-0.968,0.551)]
+armor_brow = loft([(-0.701,pr_facets(_brow,1)),(-0.473,pr_facets(_brow,1.066)),(-0.257,pr_facets(_brow,1.045)),(-0.121,pr_facets(_brow,0.958))],t=0) | rot(90,0,0) | bevel(sharp,0.013)
+trim_arrow = ms_front([(-0.451,0.842),(-0.269,0.784),(0.269,0.784),(0.451,0.842),(0.223,0.938),(-0.223,0.938)],0.638,0.729) | bevel(sharp,0.016)
+_return = [(0.205,-0.924),(0.488,-0.924),(0.953,-0.522),(1.128,-0.158),(1.113,0.107),(0.963,0.167),(0.804,0.09),(0.706,-0.309),(0.464,-0.609),(0.205,-0.747)]
+def pr_return()=loft([(-0.564,pr_facets(_return,1)),(-0.39,pr_facets(_return,1.042)),(-0.237,pr_facets(_return,1.021)),(-0.134,pr_facets(_return,0.9))],t=0) | rot(90,0,0) | bevel(sharp,0.01)
+armor_right_return = pr_return()
+armor_left_return = ms_left(pr_return())
+def pr_inlay()=ms_front([(0.695,-0.611),(0.869,-0.471),(1.047,-0.104),(1.044,0.037),(0.928,-0.015),(0.84,-0.295)],0.513,0.592) | bevel(sharp,0.014)
+trim_right_slash = pr_inlay()
+trim_left_slash = ms_left(pr_inlay())
+metal_keel = ms_front([(-0.146,-0.935),(-0.079,-1.019),(0.079,-1.019),(0.146,-0.935),(0.146,-0.73),(-0.146,-0.73)],0.157,0.472) | bevel(sharp,0.025)
+
+# A narrow bright inner edge steps down into a dark bowl around the convex glass.
+dark_well = pr_turn([(0,0.325),(0.69,0.325),(0.753,0.404),(0.753,0.519),(0.703,0.572),(0.561,0.572),(0.508,0.493),(0,0.472)])
+metal_bezel = pr_turn([(0.571,0.492),(0.687,0.492),(0.714,0.559),(0.677,0.632),(0.615,0.632),(0.571,0.588),(0.571,0.492)])
+glass_eye = pr_turn([(0,0.417),(0.401,0.417),(0.476,0.502),(0.445,0.538),(0.326,0.579),(0.176,0.596),(0,0.599)])
+glow_arc = ms_front([(0.049,0.253),(0.169,0.227),(0.275,0.129),(0.318,0.148),(0.28,0.241),(0.171,0.313),(0.061,0.31)],0.535,0.607) | bevel(sharp,0.008)

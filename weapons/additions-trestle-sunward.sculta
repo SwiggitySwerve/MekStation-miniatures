@@ -1,0 +1,45 @@
+# Sunward. Original decorative shoulder medallion, +Y forward, +Z up.
+# The broad deck shoe flares outboard into a swept cradle.
+metal_shoe = loft([(0,ms_oct(0,0,1.39,2.61,0.23)),(0.052,ms_oct(0,0,1.48,2.7,0.255)),(0.265,ms_oct(0,0,1.48,2.7,0.255)),(0.327,ms_oct(0.098,0,1.634,2.571,0.315))],t=0)
+dark_bearing = ms_transition(0.071,0,0.272,0.602,1.596,2.482,0.287,0.099,2.184,2.409,0.327) | bevel(sharp,0.029)
+armor_yoke = loft([(0.511,ms_oct(0.232,0.089,2.04,2.312,0.343)),(0.905,ms_oct(0.398,0.163,3.134,2.646,0.474)),(1.839,ms_oct(0.336,0.19,3.818,2.94,0.653))],t=0) | bevel(sharp,0.052)
+_x = 0.335
+_z = 3.534
+def su_disc(r,a,b)=cyl(r,b-a,segs=40,axis="y",at=(_x,(a+b)/2,_z))
+def su_profile(p)=revolve(p,segs=40) | rot(-90,0,0) | move(_x,0,_z)
+armor_dish = su_profile([(0,-1.714),(0.136,-1.702),(1.324,-1.574),(1.985,-1.334),(2.346,-0.994),(2.673,-0.277),(2.673,1.275),(0,1.275)])
+metal_girdle = su_profile([(0,-0.499),(2.657,-0.499),(2.777,-0.366),(2.777,-0.066),(2.703,0.017),(0,0.017)]) | cut(su_disc(2.413,-0.576,0.124))
+dark_rear = su_disc(1.782,-1.619,-1.385) | cut(su_disc(0.551,-1.73,-1.27)) | bevel(sharp,0.027)
+def su_spoke(a)=ms_front([(-0.197,0.604),(0.203,0.678),(0.312,1.927),(-0.388,1.71)],-1.662,-1.311) | bevel(sharp,0.039) | rot(0,a,0) | move(_x,0,_z)
+metal_ray_one = su_spoke(0)
+metal_ray_two = su_spoke(72)
+metal_ray_three = su_spoke(144)
+metal_ray_four = su_spoke(216)
+metal_ray_five = su_spoke(288)
+# Three full horizontal fives, each well at catalog diameter.
+_d = 0.7331536874414445
+_p = 1.32*_d
+_cells = [(_x+i*_p,_z+j*_p) for i in [-2,-1,0,1,2] for j in [-1,0,1]]
+dark_wells = su_disc(2.645,1.226,1.604) | cut([cyl(0.344,0.35,segs=20,axis="y",at=(x,1.584,z)) for (x,z) in _cells])
+def su_eye(x,z)=loft([(1.489,circle2d(0.332,segs=20)),(1.714,circle2d(0.332,segs=20)),(1.82,circle2d(_d/2,segs=20)),(1.922,circle2d(_d/2,segs=20))],t=0) | rot(-90,0,0) | move(x,0,z)
+metal_face = su_disc(2.643,1.562,1.707)
+  | add([cyl(0.418,0.162,segs=20,axis="y",at=(x,1.739,z)) for (x,z) in _cells])
+  | cut([su_eye(x,z) for (x,z) in _cells])
+armor_lip = su_profile([(0,1.047),(2.681,1.047),(2.794,1.18),(2.794,1.773),(2.706,1.861),(0,1.861)]) | cut(su_disc(2.601,0.945,2.061)) | bevel(sharp,0.018)
+# Two sculpted half-moons finish the gaps above and below the bank.
+_cap = ms_front([(-1.812,1.436),(1.812,1.436),(1.623,1.986),(0.764,2.501),(0,2.643),(-0.764,2.501),(-1.623,1.986)],1.648,1.893) | bevel(sharp,0.031)
+armor_zenith = _cap | move(_x,0,_z)
+armor_nadir = _cap | rot(0,180,0) | move(_x,0,_z)
+_inset = ms_front([(-1.47,1.587),(1.47,1.587),(0.726,2.137),(0,2.364),(-0.726,2.137)],1.858,1.926) | bevel(sharp,0.014)
+dark_upper = _inset | move(_x,0,_z)
+dark_lower = _inset | rot(0,180,0) | move(_x,0,_z)
+_flash = ms_front([(-1.073,1.701),(1.073,1.701),(0,2.143)],1.898,1.98) | bevel(sharp,0.016)
+trim_rise = _flash | move(_x,0,_z)
+trim_set = _flash | rot(0,180,0) | move(_x,0,_z)
+def su_leaf(a)=ms_front([(-0.488,2.476),(0.433,2.491),(0.282,2.767),(-0.367,2.865)],-0.165,1.259) | bevel(sharp,0.036) | rot(0,a,0) | move(_x,0,_z)
+armor_leaf_a = su_leaf(32)
+armor_leaf_b = su_leaf(90)
+armor_leaf_c = su_leaf(148)
+armor_leaf_d = su_leaf(212)
+armor_leaf_e = su_leaf(270)
+armor_leaf_f = su_leaf(328)

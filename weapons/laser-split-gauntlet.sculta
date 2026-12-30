@@ -1,0 +1,33 @@
+# Medium / segmented forearm with an open diagonal seam
+# +Y faces forward. Z is up. Rear begins at zero.
+def ls_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ls_disc(a,b,r,n=16,e=0.024)=ls_turn([(0,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(0,b)],n)
+def ls_span(y0,z0,w0,h0,c0,y1,z1,w1,h1,c1)=loft([(-y1,ms_oct(0,z1,w1,h1,c1)),(-y0,ms_oct(0,z0,w0,h0,c0))],t=0) | rot(90,0,0)
+def ls_lip(r,n)=ls_turn([(1.57,-1.32),(2.27,-1.32),(2.47,-1.12),(2.47,-0.38),(2.18,0),(1.85,0),(1.55,-0.32),(1.55,-0.99),(1.57,-1.32)],n) | scale(r,r,r)
+def ls_shade(r,n)=ls_turn([(0,-1.64),(2.08,-1.64),(2.21,-1.43),(2.21,-1.13),(1.68,-0.82),(1.30,-0.75),(1.18,-0.61),(0,-0.61)],n) | scale(r,r,r)
+def ls_glass(r)=ls_turn([(0,-0.85),(0.95,-0.85),(1,-0.59),(0.91,-0.43),(0.62,-0.29),(0,-0.29)],16) | scale(r,r,r)
+def ls_spark(r)=ls_turn([(0,-0.54),(0.205,-0.54),(0.205,-0.31),(0.15,-0.245),(0,-0.245)],8) | move(-0.34,0,0.27) | scale(r,r,r)
+
+# A pale folded ridge breaks above the snout and returns on the two sides.
+# The sloping gap between the two cheek plates reveals the dark core.
+dark_inner = ls_span(0,0,2.316,2.181,0.596,3.476,0,1.346,1.30,0.351) | bevel(sharp,0.05)
+armor_peak = ls_span(0.15,0,2.43,2.27,0.61,1.17,0,2.17,2.026,0.564) | bevel(sharp,0.065)
+armor_nose = ls_span(2.117,0,1.893,1.802,0.443,3.564,0,1.396,1.384,0.354) | bevel(sharp,0.052)
+_shield = ms_side([(0.213,-0.546),(1.647,-0.431),(1.919,-0.16),(1.156,0.514),(0.247,0.559)],0.842,1.267) | bevel(sharp,0.061)
+armor_left_fold = ms_left(_shield)
+armor_right_fold = _shield
+_beak = ms_side([(1.607,0.456),(2.491,-0.30),(3.032,-0.136),(3.084,0.071),(2.634,0.382)],0.703,1.009) | bevel(sharp,0.043)
+armor_left_beak = ms_left(_beak)
+armor_right_beak = _beak
+_arrow = ms_side([(0.526,-0.218),(1.521,-0.217),(1.163,0.087),(0.526,0.111)],1.224,1.316) | bevel(sharp,0.02)
+trim_left_arrow = ms_left(_arrow)
+trim_right_arrow = _arrow
+metal_shoulder = ls_turn([(0,3.424),(0.62,3.424),(0.671,3.645),(0.61,3.798),(0.471,3.916),(0.47,4.285),(0,4.285)],16)
+dark_step = ls_disc(3.729,3.857,0.638,16,0.024)
+armor_bridge = ms_rail(0,1.522,0.81,0.521,1.073,0.217,0.128,0.036)
+
+# The tip coordinates refer to the front of the hollow lip.
+dark_nose_cup = ls_shade(0.233,16) | move(0,4.562,0)
+metal_nose_lip = ls_lip(0.233,16) | move(0,4.562,0)
+glass_nose_lens = ls_glass(0.233) | move(0,4.562,0)
+glow_nose_glint = ls_spark(0.233) | move(0,4.562,0)

@@ -2,17 +2,18 @@
 
 This repository publishes the 3D miniature files that [MekStation](https://github.com/SwiggitySwerve/MekStation) shows for its units. MekStation is an unofficial, fan-made BattleTech tool.
 
-The miniatures are fan art. They include original MekStation bodies and adaptations of community prints. Each adaptation retains its source terms. This project is not affiliated with the holders of the BattleTech trademarks. See [LICENSE.md](LICENSE.md) for the licences and the trademark notice, and [CREDITS.md](CREDITS.md) for the creators.
+The miniatures are fan art. They include original MekStation bodies and weapons and adaptations of community prints. Each adaptation retains its source terms. This project is not affiliated with the holders of the BattleTech trademarks. See [LICENSE.md](LICENSE.md) for the licences and the trademark notice, and [CREDITS.md](CREDITS.md) for the creators.
 
-The files are too large for MekStation's git history, CI and desktop installer. The models are binary glTF (`.glb`) with `.webp` previews: 2,232 GLB files (2,433.2 MB) and 1,116 WebP files (17.7 MB).
+The files are too large for MekStation's git history, CI and desktop installer. The models are binary glTF (`.glb`) with `.webp` previews: 2,560 GLB files (2,461.6 MB) and 1,116 WebP files (17.7 MB).
 
-The GLB and WebP files are release assets. Git contains the model sources and built body STLs described in [Bodies](#bodies).
+The GLB and WebP files are release assets. Git contains the model sources and built body STLs described in [Bodies](#bodies), and the sources of the [weapon shapes](weapons/README.md).
 
 ## What is in a release
 
 | Release | Format | Download | Use |
 | --- | --- | --- | --- |
-| `pack-6` | 2, Brotli | 1,032 MB | Current |
+| `pack-7` | 3, Brotli | 1,039 MB | Current |
+| `pack-6` | 2, Brotli | 1,032 MB | Kept for MekStation versions that pin it |
 | `pack-5` | 2, Brotli | 1,027 MB | Kept for MekStation versions that pin it |
 | `pack-4` | 2, Brotli | 889 MB | Kept for MekStation versions that pin it |
 | `pack-3` | 2, Brotli | 822 MB | Kept for MekStation versions that pin it |
@@ -25,23 +26,27 @@ The GLB and WebP files are release assets. Git contains the model sources and bu
 
 `pack-6` adds 12 unarmed industrial bodies and revises 18 silhouettes. Its 1,074 gallery models include 464 unarmed body profiles covering 3,382 stock designs. The 42 weapon mounts are unchanged.
 
+`pack-7` adds 164 weapon shapes for the unarmed bodies, each as a board and a studio mesh without a preview. The files of `pack-6` are all unchanged, so a reader that has them downloads one bundle of 6.6 MB.
+
 GitHub release assets cannot be put in folders, so each asset name starts with its kind and the release page lists them as one flat list:
 
 - `thumbnails.bin.br`: every gallery `<id>.webp` in manifest order, then every mount `<id>.webp`. Fetch it first; the previews let the app show every model before the meshes arrive.
 - `gallery.<referenceId>.bin.br`: one per gallery body (538). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. One bundle per body lets a reader fetch only the bodies it needs.
 - `mounts.<baseId>.bin.br`: one per prepared weapon-mount base (3 today), with the same member order.
-- `index.json`, `gallery-manifest.json`, `mounts-manifest.json` and `CREDITS.md`, uncompressed. The two manifests are byte-for-byte copies of MekStation's.
+- `weapons.bin.br` (format 3): for each weapon shape in manifest order, `<id>.board.glb` then `<id>.studio.glb`.
+- `index.json`, `gallery-manifest.json`, `mounts-manifest.json`, `weapons-manifest.json` (format 3) and `CREDITS.md`, uncompressed. The manifests are byte-for-byte copies of MekStation's.
 
-A raw bundle is its member files joined end to end in index order, with no header and no padding. In format 2 each asset is the Brotli stream of the raw bundle. `index.json` is grouped the same way as the assets:
+A raw bundle is its member files joined end to end in index order, with no header and no padding. From format 2 on, each asset is the Brotli stream of the raw bundle. `index.json` is grouped the same way as the assets:
 
 ```json
 {
-  "version": 2,
-  "tag": "pack-2",
+  "version": 3,
+  "tag": "pack-7",
   "encoding": "br",
   "thumbnails": { "name": "thumbnails.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] },
   "gallery": [{ "referenceId": "antlion-lk-3d", "name": "gallery.antlion-lk-3d.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] }],
-  "mounts": [{ "baseId": "panther-alley-cat-1", "name": "mounts.panther-alley-cat-1.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] }]
+  "mounts": [{ "baseId": "panther-alley-cat-1", "name": "mounts.panther-alley-cat-1.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] }],
+  "weapons": { "name": "weapons.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] }
 }
 ```
 
@@ -54,13 +59,15 @@ A reader:
 3. Decompresses it with the output capped at `rawBytes`, for example `zlib.brotliDecompressSync(buf, { maxOutputLength: rawBytes })` in Node, and checks the length.
 4. Cuts the result by member `bytes` and checks each member's `sha256`.
 
-Decompress in Node or Electron's main process. A browser's `DecompressionStream` does not reliably accept Brotli, so do not build a browser-only reader for format 2.
+Decompress in Node or Electron's main process. A browser's `DecompressionStream` does not reliably accept Brotli, so do not build a browser-only reader for these formats.
+
+Format 2 (`pack-2` to `pack-6`) is the same without `weapons`.
 
 Format 1 (`pack-1`) is the same without compression: assets are `gallery-<referenceId>.bin`, `mounts-<baseId>.bin` and `thumbnails.bin`, and `index.json` has one `bundles` list in that order, without `encoding` or `rawBytes`.
 
 ## How MekStation uses it
 
-MekStation keeps a small pin: a release tag and the SHA-256 of `index.json`. A fetch command downloads the bundles named in the index, checks the hashes and writes the files into `public/miniatures/` and `public/miniature-mounts/`.
+MekStation keeps a small pin: a release tag and the SHA-256 of `index.json`. A fetch command downloads the bundles named in the index, checks the hashes and writes the files into `public/miniatures/`, `public/miniature-mounts/` and `public/miniature-weapons/`.
 
 Download URLs have this form:
 
@@ -82,10 +89,10 @@ certutil -hashfile <file> SHA256   # Windows
 With the verify tool, pass a local folder or a base URL:
 
 ```sh
-node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-6
+node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-7
 ```
 
-The tool reads both formats. It first checks that `index.json` is exactly what the two manifest copies describe. It then reads every bundle, checks its size and SHA-256, decompresses it within `rawBytes`, cuts it into members and checks every member. A failed download is retried three times. Options:
+The tool reads every format. It first checks that `index.json` is exactly what the manifest copies describe. It then reads every bundle, checks its size and SHA-256, decompresses it within `rawBytes`, cuts it into members and checks every member. A failed download is retried three times. Options:
 
 - `--index-sha256 <hex>` refuses an `index.json` with a different hash, for example the one in MekStation's pin.
 - `--extract <dir>` writes every member file out.
@@ -93,10 +100,11 @@ The tool reads both formats. It first checks that `index.json` is exactly what t
 
 ## Repository layout
 
-- `CREDITS.md`: generated by the build tool, in two parts: MekStation's own work, then adaptations of other artists' models. One entry per source with title, author, listing link, licence, model ids and a note. For `pack-6`, MekStation made 463 models from 463 sources and adapted 653 models from 185 other sources.
+- `CREDITS.md`: generated by the build tool, in three parts: MekStation's own bodies, adaptations of other artists' models, and MekStation's weapon shapes. One entry per source with title, author, listing link, licence, model ids and a note. For `pack-7`, MekStation made 463 models from 463 sources adapted 653 models from 185 other sources, and made the 164 weapon shapes.
 - `bodies/<mech>/` holds a body and the instructions for rebuilding it. See [Bodies](#bodies).
+- `weapons/` holds the source of each weapon shape. See its [README](weapons/README.md).
 - `tools/build-body.mjs`: builds and checks a body.
-- `packs/<tag>/`: the committed `index.json` and the two manifest copies of each release, so git records what it contains. See the [build record for pack 6](packs/pack-6/BUILD.md) for the inputs, settings and verification steps. Bundles are never committed.
+- `packs/<tag>/`: the committed `index.json` and the manifest copies of each release, so git records what it contains. See the [build record for pack 7](packs/pack-7/BUILD.md) for the inputs, settings and verification steps. Bundles are never committed.
 - `tools/check-packs.mjs`: checks every committed `packs/<tag>/index.json` against its manifest copies.
 - `tools/build-pack.mjs`: builds a pack.
 - `tools/verify-pack.mjs`: checks a pack.
@@ -151,15 +159,17 @@ Leave out `--check` to write a new STL and part list after editing the recipe. K
 
 ## Make a new pack
 
-The source data comes from a MekStation checkout: `public/miniatures/`, `public/miniature-mounts/` and `scripts/miniatures/sources.json`.
+The source data comes from a MekStation checkout: `public/miniatures/`, `public/miniature-mounts/`, `public/miniature-weapons/` and `scripts/miniatures/sources.json`.
 
 1. Build with a new tag into an empty folder:
 
    ```sh
-   node tools/build-pack.mjs --src <dir holding miniatures/ and miniature-mounts/> --sources <path to sources.json> --tag pack-7 --out <empty output dir>
+   node tools/build-pack.mjs --src <dir holding the three model folders> --sources <path to sources.json> --tag pack-8 --out <empty output dir> --reuse <folder with pack-7>
    ```
 
-   The build refuses to run if any file on disk disagrees with its manifest size or SHA-256. It writes the bundles, `index.json`, the two manifest copies and `CREDITS.md` into `--out`. Format 2 is the default; `--format 1` writes the older plain layout.
+   The build refuses to run if any file on disk disagrees with its manifest size or SHA-256. It writes the bundles, `index.json`, the manifest copies and `CREDITS.md` into `--out`. Format 3 is the default; `--format 2` and `--format 1` write the older layouts.
+
+   `--reuse` takes a folder with a published pack, for example from `gh release download pack-7`. Every bundle with the same name and members keeps its published bytes.
 
    Brotli output can change between Node versions, so the same files may compress to different bytes on another machine. Compare a rebuild by its decompressed members (`verify-pack.mjs --compare`), never by `.br` hashes, and record the Node version and settings the build prints in `packs/<tag>/BUILD.md`.
 2. Verify the output against MekStation's `public/` folder. Every member must be identical, and the check fails if `public/` holds a file the pack lacks:
@@ -168,7 +178,7 @@ The source data comes from a MekStation checkout: `public/miniatures/`, `public/
    node tools/verify-pack.mjs <out> --compare <MekStation>/public
    ```
 
-3. Copy `index.json` and the two manifests into `packs/<tag>/`, write its `BUILD.md`, and copy `CREDITS.md` to the repository root. Run `node tools/check-packs.mjs`.
+3. Copy `index.json` and the manifests into `packs/<tag>/`, write its `BUILD.md`, and copy `CREDITS.md` to the repository root. Run `node tools/check-packs.mjs`.
 4. Commit.
 5. Run `gh release create <tag>` and upload every file in the output folder.
 6. Verify again against the release URL, with `--index-sha256` set to the hash of the committed `index.json`.
@@ -224,7 +234,7 @@ Without that flag, Jest ignores every test under `app/`.
 
 ## Licence
 
-The models are not under MekStation's GPL. Each keeps its source's licence, as set out in [LICENSE.md](LICENSE.md) and [CREDITS.md](CREDITS.md). MekStation's own bodies, those in `bodies/` and those generated by [MekStation's body scripts](https://github.com/SwiggitySwerve/MekStation/tree/main/scripts/miniatures/bodies), are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tools, tests, harness and configuration files are GPL-3.0-or-later.
+The models are not under MekStation's GPL. Each keeps its source's licence, as set out in [LICENSE.md](LICENSE.md) and [CREDITS.md](CREDITS.md). MekStation's own bodies and weapon shapes, those in `bodies/` and `weapons/` and those generated by [MekStation's body scripts](https://github.com/SwiggitySwerve/MekStation/tree/main/scripts/miniatures/bodies), are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The tools, tests, harness and configuration files are GPL-3.0-or-later.
 
 MechWarrior, BattleMech, 'Mech, and AeroTech are registered trademarks of The Topps Company, Inc. The BattleTech name for electronic games is a trademark of Microsoft Corporation. This project is an unofficial, fan-created tool and is not affiliated with, endorsed by, or licensed by Microsoft Corporation, The Topps Company, Inc., or Catalyst Game Labs. The full notice is in [LICENSE.md](LICENSE.md).
 

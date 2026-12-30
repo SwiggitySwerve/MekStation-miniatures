@@ -1,0 +1,47 @@
+# Prism mantle. Original single ER PPC face for the tabletop miniature.
+# The only rear plane belongs to the clipped dark pad. Forward is +Y.
+def facet(p,a,b,r) = ms_front(p,a,b) | bevel(sharp,r)
+dark_pad = facet([(-1.32,0.50),(-1.32,-0.12),(-0.63,-0.76),(0.63,-0.76),(1.32,-0.12),(1.32,0.50),(1.13,0.72),(-1.13,0.72)],0,0.34,0.045)
+
+# Two close folds are exposed across the crown and under the eye.
+def pleat(p) = revolve(p,segs=20) | rot(-90,0,0) | scale(1,1,0.92)
+dark_drum = pleat([(0,0.176),(0.94,0.176),(1.015,0.29),(0.906,0.78),(0.836,0.944),(0,0.944)])
+metal_first_fold = pleat([(0.86,0.325),(1.019,0.325),(1.081,0.387),(1.081,0.456),(1.027,0.506),(0.86,0.506),(0.86,0.325)])
+metal_second_fold = pleat([(0.82,0.555),(0.982,0.555),(1.031,0.601),(1.031,0.669),(0.974,0.716),(0.82,0.716),(0.82,0.555)])
+
+# The raised tips turn away from the viewer. Three tapering reveals on each
+# shoulder open onto a separate dark layer. A folded seam follows the bevel.
+def sweepback(m) = m | move(-1.05,-0.55,0) | rot(0,0,-10) | move(1.05,0.55,0)
+_mantle = facet([(0.40,-0.795),(0.82,-0.855),(1.34,-0.411),(1.565,0.21),(1.565,0.724),(1.272,1.001),(0.892,0.924),(0.592,0.61),(0.831,0.247),(0.853,-0.216)],0.189,0.758,0.061)
+def gill(x,z,w) = ms_front([(x,z),(x+w,z+0.118),(x+w+0.023,z+0.252),(x+0.012,z+0.124)],0.475,0.883)
+_flutes = [gill(0.993,0.359,0.35),gill(1.014,0.131,0.374),gill(1.015,-0.097,0.341)]
+_groove = ms_side([(0.275,-0.29),(0.381,-0.176),(0.53,0.333),(0.53,0.584),(0.452,0.669),(0.31,0.50)],1.25,1.711) | bevel(sharp,0.022)
+armor_shoulder_right = sweepback(_mantle | cut(_flutes) | cut(_groove))
+armor_shoulder_left = ms_left(armor_shoulder_right)
+_fold = ms_side([(0.254,-0.327),(0.406,-0.195),(0.554,0.336),(0.554,0.599),(0.455,0.704),(0.285,0.518)],1.212,1.523) | bevel(sharp,0.014)
+    | intersect(facet([(1.112,-0.527),(1.303,-0.404),(1.526,0.226),(1.526,0.73),(1.111,0.756)],0.219,0.696,0.016))
+dark_seam_right = sweepback(_fold)
+dark_seam_left = ms_left(dark_seam_right)
+trim_scale_right = sweepback(ms_side([(0.362,0.149),(0.472,0.368),(0.472,0.507),(0.375,0.432)],1.446,1.548) | bevel(sharp,0.014))
+trim_scale_left = ms_left(trim_scale_right)
+dark_gills_right = sweepback(facet([(0.941,-0.152),(1.364,-0.016),(1.44,0.455),(1.408,0.671),(0.932,0.54)],0.413,0.689,0.024))
+dark_gills_left = ms_left(dark_gills_right)
+trim_peak_right = sweepback(facet([(0.835,0.688),(1.241,0.805),(1.39,0.694),(1.265,0.901),(0.971,0.830)],0.716,0.787,0.016))
+trim_peak_left = ms_left(trim_peak_right)
+_sill = facet([(0.564,-0.728),(0.786,-0.746),(1.239,-0.351),(1.32,-0.135),(1.114,-0.241)],0.703,0.798,0.024)
+metal_sill_right = sweepback(_sill)
+metal_sill_left = ms_left(metal_sill_right)
+
+# The tapered bezel frames a wide, twelve-facet opening. The dark inner
+# step and the faces of the glass all sit behind the forward edge.
+def leaf(w,h) = [(w,0),(0.824*w,0.485*h),(0.458*w,0.875*h),(0,h),(-0.458*w,0.875*h),(-0.824*w,0.485*h),(-w,0),(-0.824*w,-0.485*h),(-0.458*w,-0.875*h),(0,-h),(0.458*w,-0.875*h),(0.824*w,-0.485*h)]
+def leaf_loft(rows) = loft([(y,leaf(w,h)) for (y,w,h) in rows],t=0) | rot(-90,0,0)
+_collarpiece = leaf_loft([(0.665,0.853,0.729),(0.823,0.992,0.858),(0.954,0.974,0.841),(1.115,0.884,0.718)])
+armor_collar = _collarpiece | cut(leaf_loft([(0.607,0.73,0.562),(1.19,0.758,0.608)]))
+_rim = leaf_loft([(0.858,0.816,0.649),(1.098,0.881,0.729),(1.24,0.792,0.622)])
+_aperture = leaf_loft([(0.802,0.642,0.469),(1.131,0.642,0.469),(1.269,0.74,0.562)])
+metal_bezel = _rim | cut(_aperture)
+dark_well = leaf_loft([(0.831,0.729,0.585),(0.966,0.697,0.522)])
+glass_prism = leaf_loft([(0.918,0.547,0.405),(0.981,0.569,0.415),(1.062,0.331,0.314),(1.093,0.124,0.254)])
+dark_pupil = facet([(0,-0.345),(0.145,-0.093),(0.145,0.093),(0,0.345),(-0.145,0.093),(-0.145,-0.093)],0.975,1.112,0.014)
+glow_slit = facet([(0,-0.249),(0.077,-0.059),(0.077,0.059),(0,0.249),(-0.077,0.059),(-0.077,-0.059)],1.078,1.153,0.011)

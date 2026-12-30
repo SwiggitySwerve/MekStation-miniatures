@@ -1,0 +1,45 @@
+# Drum grip. Original tabletop study, +Y front, +Z up.
+# Both forearms use the same clipped sole. The rounded end has no rear seat.
+def kettle_turn(p,n=24)=revolve(p,segs=n) | rot(-90,0,0) | move(0,0,1.82)
+def kettle_band(y,r,w,b)=kettle_turn([(0,y),(r-b,y),(r,y+b),(r,y+w-b),(r-b,y+w),(0,y+w)])
+def kettle_cheek(p,a,b,d)=ms_side(p,a,b) | bevel(sharp,d)
+_sole = [(-0.075,-1.15),(0.445,-1.15),(0.56,-0.52),(0.56,0.415),(0.075,1.15),(-0.445,1.15),(-0.56,0.52),(-0.56,-0.415)]
+metal_grip = extrude2d(_sole,0,0.35) | bevel(sharp,0.038)
+dark_saddle = kettle_cheek([(-1.17,0.18),(1.32,0.18),(2.79,0.29),(3.55,0.71),(3.32,1.19),(-0.89,1.06),(-1.26,0.54)],-0.79,0.79,0.068)
+_grip_wing = kettle_cheek([(-0.96,0.37),(1.64,0.37),(2.75,0.51),(3.23,0.89),(2.60,1.39),(-0.77,1.28),(-1.06,0.73)],0.63,1.01,0.061)
+armor_right_grip = _grip_wing
+armor_left_grip = ms_left(_grip_wing)
+
+# The drum has a shallow domed cap and a pair of recessed pennants.
+dark_drum = kettle_turn([(0,-1.67),(0.66,-1.62),(1.32,-1.33),(1.43,-1.05),(1.43,2.81),(1.24,3.11),(0,3.11)])
+metal_cap = kettle_turn([(0,-1.93),(0.32,-1.90),(0.90,-1.81),(1.27,-1.64),(1.47,-1.44),(1.57,-1.22),(1.57,-1.03),(1.49,-0.96),(0,-0.96)])
+trim_rear_band = kettle_band(-0.962,1.502,0.135,0.029)
+_shell = kettle_turn([(0,-0.76),(1.49,-0.76),(1.58,-0.63),(1.58,2.31),(1.54,2.45),(1.45,2.57),(0,2.57)])
+_window = ms_side([(-0.46,1.95),(-0.04,1.30),(1.44,1.30),(2.26,1.88),(1.72,2.37),(-0.14,2.37)],-1.76,1.76)
+armor_drum = _shell | cut(_window) | bevel(sharp,0.037)
+_slip = kettle_cheek([(-0.23,1.95),(0.08,1.48),(1.37,1.48),(1.99,1.88),(1.64,2.19),(-0.06,2.19)],1.25,1.47,0.044)
+metal_right_pennant = _slip
+metal_left_pennant = ms_left(_slip)
+_flash = kettle_cheek([(0.03,1.94),(0.21,1.655),(1.32,1.655),(1.69,1.88),(0.55,1.88),(0.43,2.02),(0.09,2.02)],1.426,1.515,0.017)
+trim_right_flash = _flash
+trim_left_flash = ms_left(_flash)
+dark_spine = ms_rail(0,0.76,3.28,0.85,2.63,0.15,0.21,0.03)
+armor_spine = ms_rail(0,0.71,3.386,0.59,2.34,0.12,0.175,0.031)
+trim_clasp = ms_rail(0,1.28,3.48,0.65,0.29,0.067,0.07,0.014)
+
+# Broad, slightly tapering ribs stand proud of the dark waist.
+dark_throat = kettle_turn([(0,2.34),(1.29,2.34),(1.24,3.09),(1.094,5.68),(1.064,7.01),(0,7.01)])
+metal_shoulder = kettle_band(2.57,1.61,0.35,0.079)
+trim_waist = kettle_band(2.972,1.428,0.142,0.034)
+metal_first_rib = kettle_band(3.24,1.526,0.42,0.071)
+metal_second_rib = kettle_band(3.85,1.489,0.42,0.071)
+metal_third_rib = kettle_band(4.46,1.452,0.42,0.071)
+metal_fourth_rib = kettle_band(5.07,1.415,0.42,0.071)
+armor_cuff = kettle_turn([(0,5.63),(1.25,5.63),(1.36,5.75),(1.36,6.55),(1.23,6.74),(0,6.74)],16)
+trim_cuff = kettle_band(6.785,1.218,0.157,0.035)
+# A bevelled annulus surrounds the dark inset and its single glass eye.
+metal_rim = kettle_turn([(0.835,6.89),(1.2,6.89),(1.321,7.06),(1.321,7.45),(1.196,7.59),(1.018,7.59),(0.835,7.39),(0.835,6.89)])
+dark_well = kettle_band(6.96,0.931,0.277,0.036)
+trim_oculus = kettle_band(7.195,0.629,0.119,0.034)
+glass_lens = kettle_turn([(0,7.261),(0.512,7.261),(0.512,7.34),(0.413,7.412),(0,7.421)])
+glow_core = kettle_turn([(0,7.391),(0.255,7.391),(0.25,7.435),(0.18,7.462),(0,7.467)],16)

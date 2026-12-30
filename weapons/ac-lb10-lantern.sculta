@@ -1,0 +1,25 @@
+# LB 10-X • long fluted crown
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# The low elongated sleeve leaves room below the broad front.
+dark_root = ac_round(0,0.84,1.134,0.059,12)
+armor_mantle = ac_hull([(0.198,0,2.58,2.446,0.699),(0.804,0,2.58,2.446,0.699),(1.78,0,2.109,2.024,0.614),(2.816,0,1.84,1.845,0.485)],0.052)
+dark_collaret = ac_round(2.705,3.269,0.891,0.051)
+trim_collaret = ac_round(2.901,3.091,0.977,0.023)
+metal_body = ac_turn([(0,3.083),(0.844,3.083),(0.844,3.624),(0.697,3.921),(0.682,5.38),(0.753,5.755),(0,5.755)],20)
+dark_bell = ac_turn([(0,5.36),(0.729,5.36),(0.843,5.842),(1.035,6.539),(1.127,6.985),(1.127,7.516),(0,7.516)],24)
+# Six flutes splay from a narrow waist to the broad, uninterrupted lip.
+_flute = ac_hull([(5.661,0.774,0.28,0.233,0.067),(6.75,1.108,0.508,0.257,0.085),(7.524,1.152,0.714,0.25,0.069)],0.026)
+armor_flute_n = _flute
+metal_flute_ne = _flute | rot(0,60,0)
+metal_flute_se = _flute | rot(0,120,0)
+armor_flute_s = _flute | rot(0,180,0)
+metal_flute_sw = _flute | rot(0,240,0)
+metal_flute_nw = _flute | rot(0,300,0)
+trim_thin_ring = ac_lip(7.403,7.684,1.234,1.068,0.025,24)
+metal_bell_lip = ac_turn([(0.855,7.398),(1.059,7.398),(1.133,7.51),(1.189,7.98),(1.189,8.108),(1.116,8.171),(0.913,8.171),(0.855,8.115),(0.855,7.398)],24)

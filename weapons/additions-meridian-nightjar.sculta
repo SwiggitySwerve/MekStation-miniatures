@@ -1,0 +1,27 @@
+# Nightjar | Original miniature relief. Front +Y, up +Z.
+# Downward sweep and a broad arc distinguish the four apertures from a square or diamond.
+metal_plinth = ms_front([(-0.796,-0.117),(-0.319,-0.717),(0.319,-0.717),(0.796,-0.117),(0.633,0.336),(0,0.59),(-0.633,0.336)],0,0.306) | bevel(sharp,0.036)
+dark_face = ms_front([(-0.87,0.019),(-0.728,-0.232),(-0.266,-0.351),(0.266,-0.351),(0.728,-0.232),(0.87,0.019),(0.729,0.353),(0.291,0.518),(-0.291,0.518),(-0.729,0.353)],0.152,0.534) | bevel(sharp,0.032)
+_brow = ms_front([(0.018,0.422),(0.408,0.388),(0.792,0.179),(0.906,-0.099),(0.932,0.318),(0.527,0.664),(0.187,0.716),(0.018,0.643)],0.099,0.608) | bevel(sharp,0.025)
+armor_brow_r = _brow
+armor_brow_l = ms_left(_brow)
+_stripe = ms_front([(0.253,0.525),(0.592,0.479),(0.767,0.365),(0.525,0.58),(0.344,0.613)],0.568,0.637) | bevel(sharp,0.012)
+trim_tip_r = _stripe
+trim_tip_l = ms_left(_stripe)
+armor_hull = ms_front([(-0.81,-0.141),(-0.678,-0.485),(-0.29,-0.777),(0.29,-0.777),(0.678,-0.485),(0.81,-0.141),(0.395,-0.181),(0,-0.085),(-0.395,-0.181)],0.111,0.531) | bevel(sharp,0.024)
+dark_mask = ms_glazing(0,0.531,-0.356,0.614,1.078,0.327,0.14,0.029)
+glass_eye = ms_glazing(0,0.599,-0.347,0.502,0.758,0.147,0.081,0.016)
+metal_keel = ms_glazing(0,0.488,-0.666,0.294,0.649,0.228,0.169,0.021)
+trim_chin = ms_glazing(0,0.57,-0.659,0.154,0.336,0.092,0.057,0.011)
+
+# Each shaded inset has a separate faceted lip and a solid dark floor.
+def relief(x,z) = revolve([(0.63,0),(0.88,0),(1,0.16),(1,0.74),(0.88,0.94),(0.71,0.94),(0.63,0.82),(0.63,0)],segs=12) | rot(-90,0,0) | scale(0.169,0.169,0.169) | move(x,0.502,z)
+def shade(x,z) = cyl(0.12337,0.13689,axis="y",segs=12,at=(x,0.55101,z))
+metal_lip_1 = relief(-0.565,0.042)
+dark_recess_1 = shade(-0.565,0.042)
+metal_lip_2 = relief(-0.196,0.192)
+dark_recess_2 = shade(-0.196,0.192)
+metal_lip_3 = relief(0.196,0.192)
+dark_recess_3 = shade(0.196,0.192)
+metal_lip_4 = relief(0.565,0.042)
+dark_recess_4 = shade(0.565,0.042)

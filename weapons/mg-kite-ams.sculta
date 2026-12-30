@@ -1,0 +1,27 @@
+# A narrow alternate defensive motif. The four marks turn into a diamond.
+# The curved lower ribbon and high visor belong to the same shell.
+def lozenge(w,h)=[(-w,0.139),(-w,-0.139),(-0.175,-h),(0.175,-h),(w,-0.139),(w,0.139),(0.175,h),(-0.175,h)]
+dark_hull = ms_front([(-0.681,-0.182),(-0.426,-0.828),(-0.198,-1.054),(0.198,-1.054),(0.426,-0.828),(0.681,-0.182),(0.571,0.418),(0.336,0.951),(-0.336,0.951),(-0.571,0.418)],0,0.544) | bevel(sharp,0.052)
+armor_ridge = ms_front([(-0.437,0.408),(0.437,0.408),(0.437,0.883),(0.222,1.107),(-0.222,1.107),(-0.437,0.883)],0.107,0.826) | bevel(sharp,0.039)
+dark_visor = ms_glazing(0,0.826,0.873,0.41,0.749,0.243,0.121,0.026)
+glass_visor = ms_glazing(0,0.88,0.873,0.294,0.557,0.131,0.096,0.017)
+# The ribbon cups the lower corner with a narrow gap visible on each side.
+_ribbon = [(-0.771,0.05),(-0.726,-0.489),(-0.399,-0.945),(-0.186,-1.107),(0.186,-1.107),(0.399,-0.945),(0.726,-0.489),(0.771,0.05),(0.611,-0.092),(0.552,-0.424),(0.263,-0.824),(0.12,-0.947),(-0.12,-0.947),(-0.263,-0.824),(-0.552,-0.424),(-0.611,-0.092)]
+metal_arc = ms_front(_ribbon,0.288,0.765) | bevel(sharp,0.021)
+trim_arc = ms_glazing(0,0.762,-1.025,0.241,0.353,0.08,0.051,0.01)
+# A single dark inset lies under the four pale rims.
+dark_inlay = ms_front(lozenge(0.652,0.721),0.44,0.92) | bevel(sharp,0.027)
+_lights = [(0,0.452),(0.397,0),(0,-0.452),(-0.397,0)]
+def spot(x,z)=cyl(0.192,0.72,axis="y",segs=14,at=(x,0.953,z))
+armor_diamond = ms_front(lozenge(0.684,0.753),0.68,1.052) | bevel(sharp,0.039) | cut([spot(x,z) for (x,z) in _lights])
+def eye(x,z)=revolve([(0.119,0.889),(0.199,0.889),(0.209,1.04),(0.209,1.103),(0.182,1.13),(0.149,1.13),(0.119,1.098),(0.119,0.889)],segs=14) | rot(-90,0,0) | move(x,0,z)
+metal_upper = eye(0,0.452)
+metal_lower = eye(0,-0.452)
+metal_side_r = eye(0.397,0)
+metal_side_l = ms_left(metal_side_r)
+def pupil(x,z)=cyl(0.146,0.173,axis="y",segs=14,at=(x,0.977,z))
+dark_top = pupil(0,0.452)
+dark_bottom = pupil(0,-0.452)
+dark_side_r = pupil(0.397,0)
+dark_side_l = ms_left(dark_side_r)
+trim_star = ms_front([(0,0.175),(-0.094,0),(0,-0.175),(0.094,0)],1.023,1.079) | bevel(sharp,0.012)

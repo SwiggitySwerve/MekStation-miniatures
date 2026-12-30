@@ -1,0 +1,18 @@
+# Smile, original decorative chin inset. +Y front, +Z up.
+_d = 0.9557181997004544
+_centres = [-0.66*_d,0.66*_d]
+_shell = [(-1.203,-0.186),(-0.982,-0.501),(-0.738,-0.608),(0.738,-0.608),(0.982,-0.501),(1.203,-0.186),(1.203,0.257),(0.921,0.562),(0.397,0.592),(0,0.498),(-0.397,0.592),(-0.921,0.562),(-1.203,0.257)]
+# The broad lower flat seats on the jaw. The two shorter steps wrap the chin.
+_return = [(0,-0.64),(0.626,-0.64),(0.626,0.64),(0.067,0.64),(0.067,0.594),(0.220,0.532),(0.208,0.387),(0.338,0.283),(0.352,0.242),(0.352,-0.236),(0.211,-0.307),(0.211,-0.452),(0,-0.529)]
+dark_heel = ms_side(_return,-1.3,1.3) | intersect(ms_front(_shell,-0.1,0.711))
+  | cut([cyl(0.444,0.361,segs=24,axis="y",at=(x,0.6845,0)) for x in _centres])
+def smile_opening(x)=revolve([(0,0.524),(0.433,0.524),(0.433,0.693),(_d/2,0.776),(_d/2,0.924),(0,0.924)],segs=24) | rot(-90,0,0) | move(x,0,0)
+metal_mask = ms_front(offset2d(_shell,-0.048),0.594,0.776) | bevel(sharp,0.011)
+  | cut([smile_opening(x) for x in _centres])
+armor_rim = ms_front(offset2d(_shell,-0.004),0.508,0.803)
+  | cut(ms_front(offset2d(_shell,-0.066),0.433,0.864)) | bevel(sharp,0.009)
+# A split enamel smile rests on a shallow central lip.
+armor_lip = ms_front([(-0.361,-0.528),(0,-0.448),(0.361,-0.528),(0.244,-0.593),(-0.244,-0.593)],0.721,0.832) | bevel(sharp,0.009)
+_half = ms_front([(0.022,-0.487),(0.257,-0.534),(0.193,-0.562),(0.022,-0.547)],0.810,0.848) | bevel(sharp,0.005)
+trim_left = ms_left(_half)
+trim_right = _half

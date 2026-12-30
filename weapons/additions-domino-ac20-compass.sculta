@@ -1,0 +1,19 @@
+# Compass. A broad concave silver facing interrupted by four raised facets.
+# Only a shallow insert belongs here. Surrounding shoulder mass stays with the body.
+def dial(p)=revolve(p,segs=32) | rot(-90,0,0)
+dark_shadow = dial([(0,0),(1.21,0),(1.362,0.16),(1.362,0.46),(1.338,0.55),(1.338,0.84),(1.228,0.84),(1.11,0.55),(0,0.55)])
+metal_dish = dial([(1.015,0.497),(1.19,0.497),(1.28,0.73),(1.446,0.764),(1.515,0.93),(1.515,1.181),(1.457,1.235),(1.309,1.235),(1.178,1.131),(1.015,0.765),(1.015,0.497)])
+# The clipped islands are wider at the back. Gaps between them show the outer rim.
+def corner(y,r)=(y,[(x*r,z*r) for (x,z) in [(0.34,1.18),(0.67,1.59),(1.04,1.59),(1.665,0.92),(1.665,0.52),(1.21,0.3)]])
+_island = loft([corner(0.077,0.84),corner(0.48,1),corner(0.94,1),corner(1.39,0.973)],t=0) | rot(-90,0,0) | bevel(sharp,0.043) | cut(cyl(1.409,2,segs=32,axis="y",at=(0,0.8,0)))
+def flip(m)=m | scale(1,1,-1)
+armor_south_east = _island
+armor_south_west = ms_left(_island)
+armor_north_east = flip(_island)
+armor_north_west = ms_left(flip(_island))
+# Four short gold lozenges stand clear of the concave silver border.
+_dash = ms_front([(0.867,1.31),(1.193,1.028),(1.316,1.02),(1.309,1.118),(1.015,1.419),(0.886,1.422)],1.32,1.425) | bevel(sharp,0.016)
+trim_north_east = _dash
+trim_north_west = ms_left(_dash)
+trim_south_east = flip(_dash)
+trim_south_west = ms_left(flip(_dash))

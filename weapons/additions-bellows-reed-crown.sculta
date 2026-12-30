@@ -1,0 +1,41 @@
+# Original left sleeve study. The narrow vertical span of the rear flat
+# sits above the incised seal. The broad flanks begin clear of the sleeve.
+def br_turn(p,n=20)=revolve(p,segs=n) | rot(-90,0,0)
+def br_shoulder(y,w,h,e)=ms_oct(0,0,w,h,e)
+dark_yoke = loft([(-0.918,br_shoulder(0,3.225,2.887,0.606)),(-0.471,br_shoulder(0,2.998,2.391,0.525)),(-0.382,br_shoulder(0,2.559,1.174,0.317)),(0,br_shoulder(0,2.428,0.917,0.228))],t=0) | rot(90,0,0) | bevel(sharp,0.041)
+armor_bolster = loft([(-2.881,br_shoulder(0,2.478,2.491,0.699)),(-2.539,br_shoulder(0,2.963,2.755,0.695)),(-1.457,br_shoulder(0,3.536,3.226,0.839)),(-0.856,br_shoulder(0,3.651,3.286,0.834)),(-0.616,br_shoulder(0,3.291,2.977,0.734))],t=0) | rot(90,0,0) | bevel(sharp,0.071)
+def br_cheek()=ms_side([(0.943,-0.606),(1.561,-0.751),(2.645,-0.36),(3.526,0.248),(2.306,0.267),(1.258,0.645),(0.943,0.525)],1.173,1.897) | bevel(sharp,0.053)
+metal_near = br_cheek()
+metal_far = ms_left(br_cheek())
+_badge = ms_side([(1.211,-0.309),(1.494,-0.413),(2.691,0.012),(2.227,0.051),(1.211,0.273)],1.857,1.952) | bevel(sharp,0.022)
+dark_near = _badge
+dark_far = ms_left(_badge)
+_flash = ms_side([(1.335,-0.202),(1.506,-0.248),(2.078,-0.044),(1.336,0.083)],1.926,1.986) | bevel(sharp,0.015)
+trim_near = _flash
+trim_far = ms_left(_flash)
+
+# Eight separate, tapering reeds carry the light along a dark waist.
+dark_waist = br_turn([(0,2.339),(1.248,2.339),(1.189,2.996),(1.071,3.319),(1.004,8.751),(1.064,9.408),(0,9.408)],24)
+def br_reed(a)=ms_side([(2.487,1.105),(3.107,0.976),(8.972,0.914),(9.093,1.126),(8.565,1.204),(3.466,1.298),(2.657,1.424)],-0.183,0.183) | bevel(sharp,0.041) | rot(0,a,0)
+metal_north = br_reed(0)
+metal_south = br_reed(180)
+metal_east = br_reed(90)
+metal_west = br_reed(270)
+armor_ne = br_reed(45)
+armor_nw = br_reed(315)
+armor_se = br_reed(135)
+armor_sw = br_reed(225)
+trim_ferrule = br_turn([(1.028,3.038),(1.313,3.038),(1.361,3.101),(1.361,3.241),(1.305,3.298),(1.028,3.298),(1.028,3.038)],16)
+
+# Stepped bell and deep scalloped shadow between the outer two collars.
+armor_bell = br_turn([(0,8.545),(1.133,8.545),(1.26,8.653),(1.316,9.119),(1.611,9.785),(1.705,10.713),(1.578,10.845),(0,10.845)],16)
+dark_ruff = br_turn([(0,10.554),(1.482,10.554),(1.517,10.818),(1.517,11.395),(1.376,11.689),(0,11.689)],24)
+def br_fold(y)=br_turn([(1.47,y),(1.555,y),(1.604,y+0.04),(1.604,y+0.102),(1.543,y+0.139),(1.47,y+0.139),(1.47,y)],24)
+metal_fold_a = br_fold(10.841)
+metal_fold_b = br_fold(11.121)
+armor_crown = br_turn([(0,11.314),(1.578,11.314),(1.803,11.687),(1.886,12.297),(1.805,12.65),(1.567,13.039),(1.347,13.133),(0,13.133)],20)
+trim_circlet = br_turn([(1.791,12.029),(1.872,12.029),(1.926,12.076),(1.926,12.205),(1.871,12.266),(1.791,12.266),(1.791,12.029)],20)
+dark_well = br_turn([(0,12.886),(1.353,12.886),(1.428,13.022),(1.416,13.242),(1.264,13.374),(0,13.374)],24)
+metal_oculus = br_turn([(0.962,13.242),(1.269,13.242),(1.467,13.342),(1.467,13.537),(1.273,13.746),(1.069,13.746),(0.948,13.602),(0.962,13.242)],24)
+glass_iris = br_turn([(0,13.279),(0.637,13.279),(0.75,13.389),(0.75,13.454),(0.642,13.548),(0.384,13.616),(0,13.616)],24)
+glow_spark = br_turn([(0,13.51),(0.14,13.51),(0.14,13.61),(0.09,13.656),(0,13.656)],12) | move(-0.253,0,0.228)

@@ -1,0 +1,25 @@
+# Small / flush lens framed by two folded wings
+# +Y faces forward. Z is up. Rear begins at zero.
+def ls_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ls_disc(a,b,r,n=16,e=0.024)=ls_turn([(0,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(0,b)],n)
+def ls_rim(a,b,r,h,n=16,e=0.024)=ls_turn([(h,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(h+e,b),(h,b-e),(h,a)],n)
+def ls_lip(r,n)=ls_turn([(1.57,-1.32),(2.27,-1.32),(2.47,-1.12),(2.47,-0.38),(2.18,0),(1.85,0),(1.55,-0.32),(1.55,-0.99),(1.57,-1.32)],n) | scale(r,r,r)
+def ls_shade(r,n)=ls_turn([(0,-1.64),(2.08,-1.64),(2.21,-1.43),(2.21,-1.13),(1.68,-0.82),(1.30,-0.75),(1.18,-0.61),(0,-0.61)],n) | scale(r,r,r)
+def ls_glass(r)=ls_turn([(0,-0.85),(0.95,-0.85),(1,-0.59),(0.91,-0.43),(0.62,-0.29),(0,-0.29)],16) | scale(r,r,r)
+def ls_spark(r)=ls_turn([(0,-0.54),(0.205,-0.54),(0.205,-0.31),(0.15,-0.245),(0,-0.245)],8) | move(-0.34,0,0.27) | scale(r,r,r)
+
+# A dark opening continues behind the lip. Two separate armor wings turn
+# away from that opening and leave a narrow seam above and below it.
+dark_panel = ms_panel(0,0.155,0,1.77,0.31,1.56,0.33,0.041)
+_wing = ms_front([(0.07,-0.85),(0.65,-0.85),(0.98,-0.32),(0.98,0.44),(0.57,0.85),(0.07,0.85),(0.07,0.65),(0.39,0.53),(0.62,0.24),(0.62,-0.24),(0.39,-0.53),(0.07,-0.65)],0.088,0.578) | bevel(sharp,0.043)
+armor_right_wing = _wing
+armor_left_wing = ms_left(_wing)
+dark_well = ls_disc(0.175,0.445,0.678,16)
+trim_inner_step = ls_rim(0.35,0.531,0.614,0.53,16,0.016)
+metal_key = ms_panel(0,0.345,-0.703,0.225,0.27,0.171,0.042,0.018)
+
+# The tip coordinates refer to the front of the hollow lip.
+dark_single_cup = ls_shade(0.2,16) | move(0,0.663,0)
+metal_single_lip = ls_lip(0.2,16) | move(0,0.663,0)
+glass_single_lens = ls_glass(0.2) | move(0,0.663,0)
+glow_single_glint = ls_spark(0.2) | move(0,0.663,0)

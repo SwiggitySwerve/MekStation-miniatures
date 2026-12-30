@@ -1,0 +1,24 @@
+# Split crown. Original low-profile cosmetic study, front +Y, up +Z.
+# One unit in this sketch is one catalog mouth diameter. face-16-0 centers.
+_d = 0.9557181997004544
+def ks_size(m) = m | scale(_d,_d,_d)
+_centers = [-0.66,0.66]
+_arch = [(-1.35,-0.282),(-0.952,-0.68),(0.952,-0.68),(1.35,-0.282),(1.35,0.282),(0.942,0.69),(0.37,0.69),(0.04,0.36),(-0.04,0.36),(-0.37,0.69),(-0.942,0.69),(-1.35,0.282)]
+
+# A broad central heel tapers into the dark, continuous floor of both wells.
+dark_foot = loft([(-0.173,ms_oct(0,0,2.23,0.718,0.18)),(-0.044,ms_oct(0,0,2.06,0.65,0.16)),(0,ms_oct(0,0,1.98,0.6,0.14))],t=0) | rot(90,0,0) | ks_size()
+dark_wells = ms_front(offset2d(_arch,-0.032),0.126,0.201) | bevel(sharp,0.017) | ks_size()
+
+# Two separate octagonal seats leave a hairline shadow around each metal bezel.
+_windows = [ms_oct(x,0,1.204,1.204,0.353) for x in _centers]
+armor_yoke = extrude2d(_arch,-0.426,-0.162,holes=_windows) | rot(90,0,0) | bevel(sharp,0.022) | ks_size()
+def ks_collar(x) = extrude2d(ms_oct(x,0,1.15,1.15,0.337),-0.485,-0.174,holes=[circle2d(0.5,at=(x,0),segs=24)]) | rot(90,0,0) | bevel(sharp,0.016) | ks_size()
+metal_collar_l = ks_collar(-0.66)
+metal_collar_r = ks_collar(0.66)
+
+# Paired folds follow the outside breaks. The lower bridge carries one inset kite.
+_fillet = [(0.837,0.627),(0.922,0.627),(1.285,0.264),(1.285,0.387),(0.947,0.725),(0.837,0.725)]
+trim_fold_r = ms_front(_fillet,0.246,0.452) | bevel(sharp,0.015) | ks_size()
+trim_fold_l = ms_left(trim_fold_r)
+dark_inlay = ms_front([(-0.232,-0.532),(0,-0.656),(0.232,-0.532),(0.052,-0.286),(-0.052,-0.286)],0.37,0.469) | bevel(sharp,0.019) | ks_size()
+glass_kite = ms_front([(-0.145,-0.517),(0,-0.59),(0.145,-0.517),(0,-0.347)],0.451,0.504) | bevel(sharp,0.013) | ks_size()

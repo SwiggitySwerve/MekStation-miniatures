@@ -1,0 +1,33 @@
+# Oval cuff. Original cosmetic forearm study. +Y forward, +Z up.
+# The seat is a level oval. Its flared edge rolls clear of the arm bevels.
+def esc_oval(w,h,d) = [(x*w,z*h+d) for (x,z) in circle2d(1,segs=32)]
+def esc_section(y,w,h,lift) = (y,esc_oval(w,h,-lift))
+dark_bed = loft([esc_section(0,1.977,1.713,0),esc_section(0.069,2.038,1.762,-0.026),esc_section(0.174,2.098,1.821,-0.052),esc_section(0.224,2.102,1.822,-0.052)],t=0) | rot(-90,0,0)
+
+# A compact stagger leaves shoulders on the oval for two recessed flashes.
+_radius = 0.36657684372072225
+def esc_line(n,j) = [((i-(n-1)/2)*0.826,j*0.696-0.052) for i in range(n)]
+_pts = esc_line(1,2)+esc_line(4,1)+esc_line(5,0)+esc_line(4,-1)+esc_line(1,-2)
+def esc_blank(w,h,a,b) = ms_front(esc_oval(w,h,-0.052),a,b)
+def esc_reveal(x,z) = revolve([(0,0.244),(0.316,0.244),(0.330,0.369),(_radius,0.438),(0.389,0.485),(0,0.485)],segs=20) | rot(-90,0,0) | move(x,0,z)
+dark_sockets = esc_blank(2.094,1.826,0.187,0.32) | cut([cyl(0.321,0.17,segs=20,axis="y",at=(x,0.321,z)) for (x,z) in _pts])
+metal_scallops = esc_blank(2.088,1.816,0.297,0.393) | add([cyl(0.393,0.087,segs=20,axis="y",at=(x,0.3945,z)) for (x,z) in _pts]) | cut([esc_reveal(x,z) for (x,z) in _pts])
+
+# A continuous canted band with a finer reveal under its leading edge.
+armor_cuff = loft([esc_section(0.109,2.063,1.801,-0.035),esc_section(0.231,2.174,1.901,-0.052),esc_section(0.393,2.174,1.901,-0.052),esc_section(0.47,2.127,1.87,-0.052)],t=0) | rot(-90,0,0) | cut(esc_blank(2.053,1.793,0.031,0.534))
+
+# Folded quadrants sit between the upper and lower ports, clear of the rims.
+_fold = ms_front([(0.405,1.076),(1.15,1.063),(1.315,1.09),(1.01,1.313),(0.657,1.461),(0.455,1.472)],0.365,0.463) | bevel(sharp,0.018)
+_groove = ms_front([(0.487,1.146),(1.124,1.135),(0.989,1.252),(0.565,1.369)],0.443,0.482) | bevel(sharp,0.009)
+_flute = ms_front([(0.526,1.176),(1.029,1.161),(0.919,1.225),(0.597,1.293)],0.463,0.513) | bevel(sharp,0.009)
+def esc_low(m) = m | scale(1,1,-1) | move(0,0,-0.104)
+armor_fold_r = _fold
+armor_fold_l = ms_left(_fold)
+dark_flute_r = _groove
+dark_flute_l = ms_left(_groove)
+trim_feather_r = _flute
+trim_feather_l = ms_left(_flute)
+armor_return_r = esc_low(_fold)
+armor_return_l = ms_left(esc_low(_fold))
+dark_cut_r = esc_low(_groove)
+dark_cut_l = ms_left(esc_low(_groove))

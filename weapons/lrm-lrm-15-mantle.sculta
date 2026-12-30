@@ -1,0 +1,26 @@
+# Low chest mantle, three staggered horizontal fives. Original miniature, +Y front, Z up.
+# Grid: lrm-15-wide
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_across(line,shift) = [((i-2)*_p+shift,line) for i in range(5)]
+_centers = lr_across(1*_s,-0.25*_p) + lr_across(-0*_s,0.25*_p) + lr_across(-1*_s,-0.25*_p)
+
+_outline = [(-2.701,-1.026),(-2.375,-1.352),(1.863,-1.352),(2.117,-1.188),(2.706,-0.171),(2.706,0.171),(2.117,1.188),(1.863,1.352),(-2.375,1.352),(-2.701,1.026),(-2.701,0.631),(-2.344,0),(-2.701,-0.631)]
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# A brow sweeps toward the single leading point. The other end stays split.
+armor_brow = ms_front([(-2.473,1.269),(1.982,1.269),(2.075,1.417),(-0.503,1.417),(-0.887,1.502),(-2.167,1.502)],0.085,0.534) | bevel(sharp,0.009)
+armor_sill = ms_front([(-1.916,-1.253),(-1.458,-1.502),(0.737,-1.502),(1.084,-1.255)],0.112,0.448) | bevel(sharp,0.02)
+trim_crest = ms_front([(-2.197,1.28),(-1.17,1.28),(-1.377,1.446),(-2.065,1.446)],0.49,0.56) | bevel(sharp,0.013)
+_end = ms_front([(-2.777,0.584),(-2.487,0.331),(-2.605,0.897),(-2.777,1.128)],0.132,0.469) | bevel(sharp,0.013)
+armor_upper_end = _end
+armor_lower_end = _end | scale(1,1,-1)
+armor_point = ms_front([(2.399,-0.501),(2.777,-0.167),(2.777,0.167),(2.399,0.501),(2.597,0.153),(2.597,-0.153)],0.095,0.468) | bevel(sharp,0.009)
+trim_point = ms_front([(2.613,-0.129),(2.75,-0.203),(2.75,0.203),(2.613,0.129)],0.354,0.494) | bevel(sharp,0.012)

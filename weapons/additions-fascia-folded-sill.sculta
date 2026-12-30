@@ -1,0 +1,25 @@
+# Folded sill. Compact original chest relief. Front +Y, up +Z.
+_centers = [(i*0.648,j*0.625) for i in [-1.5,-0.5,0.5,1.5] for j in [-2,-1,0,1,2]]
+_outline = ms_oct(0,0,2.796,3.356,0.304)
+_inner = ms_oct(0,0,2.601,3.092,0.223)
+
+# Broad clipped landing with a short rise to clear the mantle border.
+dark_pad = ms_panel(0,0.074,0,2.204,0.148,2.743,0.485,0.019)
+armor_return = loft([(0.093,ms_oct(0,0,2.347,2.857,0.428)),(0.162,ms_oct(0,0,2.751,3.278,0.301)),(0.214,_outline)],t=0) | rot(-90,0,0) | bevel(sharp,0.014)
+
+# One recessed curtain behind all four fives and a chamfer at each opening.
+dark_wells = ms_front(ms_oct(0,0,2.654,3.181,0.246),0.179,0.327)
+  | cut([cyl(0.239,0.252,segs=16,axis="y",at=(x,0.353,z)) for (x,z) in _centers])
+def fs_eye(x,z)=loft([(0.267,circle2d(0.231,segs=16)),(0.356,circle2d(0.231,segs=16)),(0.411,circle2d(0.264,segs=16)),(0.504,circle2d(0.264,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+metal_screen = ms_front(ms_oct(0,0,2.649,3.154,0.229),0.305,0.411)
+  | cut([fs_eye(x,z) for (x,z) in _centers])
+armor_surround = ms_front(_outline,0.19,0.449)
+  | cut(ms_front(_inner,0.077,0.534)) | bevel(sharp,0.013)
+
+# Opposing folds slope toward the center. An enamel lozenge sits in each notch.
+_fold = ms_front([(-1.17,1.539),(-0.78,1.536),(-0.268,1.538),(0,1.474),(0.268,1.538),(0.78,1.536),(1.17,1.539),(1.032,1.677),(0.328,1.677),(0,1.619),(-0.328,1.677),(-1.032,1.677)],0.359,0.495) | bevel(sharp,0.013)
+armor_brow = _fold
+armor_sill = _fold | scale(1,1,-1)
+_mark = ms_front([(-0.197,1.557),(0,1.514),(0.197,1.557),(0,1.592)],0.481,0.514) | bevel(sharp,0.005)
+trim_upper = _mark
+trim_lower = _mark | scale(1,1,-1)

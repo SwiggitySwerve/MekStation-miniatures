@@ -1,0 +1,34 @@
+# Large / long handheld profile with a swept loop and raised crest
+# +Y faces forward. Z is up. Rear begins at zero.
+def ls_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ls_disc(a,b,r,n=16,e=0.024)=ls_turn([(0,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(0,b)],n)
+def ls_rim(a,b,r,h,n=16,e=0.024)=ls_turn([(h,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(h+e,b),(h,b-e),(h,a)],n)
+def ls_lip(r,n)=ls_turn([(1.57,-1.32),(2.27,-1.32),(2.47,-1.12),(2.47,-0.38),(2.18,0),(1.85,0),(1.55,-0.32),(1.55,-0.99),(1.57,-1.32)],n) | scale(r,r,r)
+def ls_shade(r,n)=ls_turn([(0,-1.64),(2.08,-1.64),(2.21,-1.43),(2.21,-1.13),(1.68,-0.82),(1.30,-0.75),(1.18,-0.61),(0,-0.61)],n) | scale(r,r,r)
+def ls_glass(r)=ls_turn([(0,-0.85),(0.95,-0.85),(1,-0.59),(0.91,-0.43),(0.62,-0.29),(0,-0.29)],16) | scale(r,r,r)
+def ls_spark(r)=ls_turn([(0,-0.54),(0.205,-0.54),(0.205,-0.31),(0.15,-0.245),(0,-0.245)],8) | move(-0.34,0,0.27) | scale(r,r,r)
+
+# The open loop is a silhouette cue for the miniature. The narrow portion
+# below the body is separate from the dark band that surrounds the lens.
+dark_loop = ms_side([(0.113,-1.045),(0.238,-1.382),(1.733,-1.382),(2.603,-0.23),(2.513,0.193),(0.517,0.032)],-0.303,0.303) | cut(ms_side([(0.763,-1.031),(1.53,-1.031),(2.081,-0.327),(0.94,-0.286)],-0.415,0.415)) | bevel(sharp,0.056)
+metal_heel = ms_side([(0.122,-1.218),(0.217,-1.444),(0.956,-1.444),(1.105,-1.12),(0.211,-1.093)],-0.367,0.367) | bevel(sharp,0.041)
+armor_mantle = ms_side([(0,-0.197),(0.36,-0.454),(2.617,-0.454),(3.585,-0.176),(3.745,0.685),(2.668,1.184),(0.333,1.184),(0,0.838)],-0.767,0.767) | bevel(sharp,0.091)
+dark_crest = ms_side([(0.26,1.054),(2.552,1.052),(2.122,1.402),(0.61,1.402)],-0.32,0.32) | bevel(sharp,0.037)
+trim_rail = ms_rail(0,1.363,1.372,0.313,1.143,0.072,0.07,0.012)
+_inset = ms_side([(0.357,0.193),(0.667,-0.12),(2.508,-0.115),(3.29,0.213),(3.244,0.441),(1.096,0.441),(0.643,0.717),(0.357,0.717)],0.708,0.794) | bevel(sharp,0.026)
+dark_right_field = _inset
+dark_left_field = ms_left(_inset)
+_flash = ms_side([(0.892,0.018),(2.401,0.024),(2.887,0.23),(1.211,0.223)],0.771,0.818) | bevel(sharp,0.014)
+trim_right_flash = _flash
+trim_left_flash = ms_left(_flash)
+metal_taper = ls_turn([(0,2.886),(0.671,2.886),(0.698,3.927),(0.535,5.511),(0.508,6.251),(0,6.251)],16) | move(0,0,0.382)
+dark_lapel = ls_disc(3.71,4.092,0.754,16,0.043) | move(0,0,0.382)
+armor_scarf = ls_turn([(0.529,5.006),(0.643,5.006),(0.762,5.265),(0.762,5.813),(0.639,5.982),(0.506,5.982),(0.529,5.006)],12) | move(0,0,0.382)
+trim_edge = ls_rim(5.593,5.721,0.782,0.689,12,0.018) | move(0,0,0.382)
+dark_neck = ls_disc(5.904,6.383,0.571,16,0.03) | move(0,0,0.382)
+
+# The tip coordinates refer to the front of the hollow lip.
+dark_crest_cup = ls_shade(0.266,16) | move(0,6.69,0.382)
+metal_crest_lip = ls_lip(0.266,16) | move(0,6.69,0.382)
+glass_crest_lens = ls_glass(0.266) | move(0,6.69,0.382)
+glow_crest_glint = ls_spark(0.266) | move(0,6.69,0.382)

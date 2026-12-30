@@ -1,0 +1,27 @@
+# Standard PPC arm. Broad shoulders drop in two steps to a perforated silver jacket.
+def turn(profile,n=24) = revolve(profile,segs=n) | rot(-90,0,0)
+def roundband(y,r,w) = turn([(0,y),(r-0.045,y),(r,y+0.045),(r,y+w-0.045),(r-0.045,y+w),(0,y+w)])
+def stage(a,b,w,h,c) = ms_panel(0,(a+b)/2,0,w,b-a,h,c,0.065)
+dark_root = stage(0,2.53,2.72,2.63,0.67)
+armor_mantle = loft([(0.20,ms_oct(0,0,2.99,2.88,0.66)),(0.53,ms_oct(0,0,3.24,3.14,0.65)),(1.31,ms_oct(0,0,3.24,3.14,0.65)),(2.28,ms_oct(0,0,2.69,2.64,0.71))],t=0) | rot(-90,0,0) | bevel(sharp,0.059)
+_side = ms_side([(0.39,-0.48),(0.93,-0.67),(1.34,-0.57),(2.06,0.20),(1.56,0.73),(0.70,0.73),(0.39,0.45)],1.27,1.689) | bevel(sharp,0.058)
+metal_guard_right = _side
+metal_guard_left = ms_left(_side)
+_inset = ms_side([(0.62,-0.31),(0.99,-0.40),(1.67,0.21),(1.35,0.48),(0.7,0.48)],1.61,1.711) | bevel(sharp,0.025)
+dark_panel_right = _inset
+dark_panel_left = ms_left(_inset)
+trim_crossbar = ms_panel(0,2.48,0,2.91,0.17,2.77,0.68,0.029)
+armor_step = loft([(2.497,ms_oct(0,0,2.68,2.59,0.62)),(3.05,ms_oct(0,0,2.68,2.59,0.62)),(3.46,ms_oct(0,0,2.32,2.27,0.60))],t=0) | rot(-90,0,0) | bevel(sharp,0.065)
+dark_column = turn([(0,3.12),(1.045,3.12),(1.045,3.92),(0.77,4.13),(0.77,7.81),(0,7.81)])
+metal_rib_a = roundband(3.53,1.15,0.18)
+metal_rib_b = roundband(3.82,1.12,0.18)
+metal_rib_c = roundband(4.11,1.065,0.18)
+_jacket = turn([(0.70,4.38),(0.87,4.38),(0.96,4.52),(0.96,6.84),(0.91,6.99),(0.7,6.99),(0.70,4.38)])
+_windows = [cyl(0.225,2.63,axis="x",segs=12,at=(0,y,0)) for y in [5.14,5.76,6.38]]
+metal_jacket = _jacket | cut(_windows) | cut([cyl(0.185,2.51,segs=12,at=(0,y,0)) for y in [5.45,6.07]])
+trim_seam = roundband(7.05,0.92,0.135)
+armor_brow = turn([(0.73,7.24),(0.9,7.24),(1.03,7.4),(1.03,7.77),(0.97,7.9),(0.73,7.9),(0.73,7.24)])
+metal_crown = turn([(0.65,7.69),(0.83,7.69),(0.83,7.84),(1.015,7.94),(1.015,8.11),(0.94,8.21),(0.74,8.21),(0.65,8.115),(0.65,7.69)])
+dark_well = roundband(7.72,0.71,0.16)
+trim_iris = roundband(7.84,0.425,0.15)
+glow_pupil = turn([(0,7.92),(0.326,7.92),(0.326,8.01),(0.24,8.065),(0,8.082)],16)

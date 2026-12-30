@@ -1,0 +1,31 @@
+# Round shoulder medallion with a staggered diamond center. Original miniature, +Y front, Z up.
+# Grid: lrm-15-round
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_row(n,z) = [((i-(n-1)/2)*_p,z) for i in range(n)]
+_centers = lr_row(1,2*_s) + lr_row(4,1*_s) + lr_row(5,0*_s) + lr_row(4,-1*_s) + lr_row(1,-2*_s)
+
+_outline = [(-2.463,-0.167),(-1.895,-1.147),(-1.659,-1.317),(-0.166,-2.203),(0.166,-2.203),(1.659,-1.317),(1.895,-1.147),(2.463,-0.167),(2.463,0.167),(1.895,1.147),(1.659,1.317),(0.166,2.203),(-0.166,2.203),(-1.659,1.317),(-1.895,1.147),(-2.463,0.167)]
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# Four separate crest pieces interrupt a slim circular rim.
+def lr_round(r,y,d) = cyl(r,d,segs=40,axis="y",at=(0,y,0))
+armor_circle = lr_round(2.524,0.246,0.38) | bevel(sharp,0.027) | cut(lr_round(2.354,0.25,0.61))
+_keystone = ms_front([(-0.527,1.932),(-0.203,2.098),(0.203,2.098),(0.527,1.932),(0.405,2.476),(-0.405,2.476)],0.091,0.449) | bevel(sharp,0.016)
+armor_upper_key = _keystone
+armor_lower_key = _keystone | scale(1,1,-1)
+_ribbon = ms_front([(-0.328,2.222),(0.328,2.222),(0.23,2.435),(-0.23,2.435)],0.424,0.477) | bevel(sharp,0.01)
+trim_upper_key = _ribbon
+trim_lower_key = _ribbon | scale(1,1,-1)
+_fin = ms_front([(1.633,1.26),(1.911,0.978),(2.186,1.261),(1.982,1.518),(1.73,1.782),(1.246,1.554)],0.117,0.42) | bevel(sharp,0.019)
+metal_left_wing = _fin
+metal_right_wing = ms_left(_fin)
+metal_left_foot = _fin | scale(1,1,-1)
+metal_right_foot = _fin | rot(0,180,0)

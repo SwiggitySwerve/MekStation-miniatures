@@ -1,0 +1,32 @@
+# Standard Gauss  /  Long gauntlet
+# The long forearm treatment wraps the middle of the piece, leaving a short smooth tip.
+def lg_sweep(p,n)=revolve(p,segs=n) | rot(-90,0,0)
+def lg_plane(y,w,h,z)=(y,ms_oct(0,-z,w,h,h*0.267))
+
+dark_underlayer = lg_sweep([(0,0),(1.07,0),(1.214,0.124),(1.214,1.383),(1.036,2.375),(1.036,6.338),(0.951,6.978),(0.796,7.414),(0.796,9.608),(0.662,9.721),(0.602,9.721),(0.532,9.463),(0,9.463)],24)
+metal_hem = lg_sweep([(1.056,0.15),(1.249,0.15),(1.334,0.253),(1.334,0.777),(1.22,0.918),(1.056,0.918),(1.056,0.15)],16)
+armor_upper = loft([lg_plane(0.582,2.204,0.82,0.571),lg_plane(1.587,2.775,1.381,0.788),lg_plane(3.527,2.741,1.22,0.842),lg_plane(6.214,2.376,0.82,0.834),lg_plane(7.626,1.311,0.348,0.801)],t=0) | rot(-90,0,0) | bevel(sharp,0.045)
+armor_lower = loft([lg_plane(0.751,2.111,0.953,-0.576),lg_plane(2.279,2.457,1.306,-0.802),lg_plane(4.542,2.014,1.087,-0.923),lg_plane(5.505,1.795,0.733,-0.862),lg_plane(6.766,1.492,0.353,-0.801)],t=0) | rot(-90,0,0) | bevel(sharp,0.055)
+
+# Overlapping, angular scales around a narrow recessed stripe.
+_scale = ms_side([(0.624,-0.18),(1.691,-1.011),(2.794,-0.859),(4.482,0.072),(3.891,0.538),(2.034,0.971),(1.107,0.644)],0.884,1.641) | bevel(sharp,0.054)
+armor_scale_r = _scale
+armor_scale_l = ms_left(_scale)
+_shadow = ms_side([(1.127,-0.087),(1.744,-0.678),(2.641,-0.563),(3.784,0.048),(1.657,0.432)],1.589,1.655) | bevel(sharp,0.024)
+dark_shadow_r = _shadow
+dark_shadow_l = ms_left(_shadow)
+_trim = ms_side([(1.441,-0.102),(1.779,-0.418),(2.521,-0.335),(3.196,-0.057),(1.966,-0.174),(1.684,0.098)],1.61,1.686) | bevel(sharp,0.021)
+trim_hook_r = _trim
+trim_hook_l = ms_left(_trim)
+_next = ms_side([(2.519,-0.854),(3.406,-1.166),(5.249,-0.86),(6.783,0.206),(6.134,0.574),(4.291,0.745),(4.678,0.047)],0.77,1.424) | bevel(sharp,0.044)
+metal_second_r = _next
+metal_second_l = ms_left(_next)
+_tip = ms_side([(4.619,-0.965),(5.317,-0.938),(7.294,-0.51),(7.983,0.052),(6.732,0.591),(6.96,0.178)],0.671,1.218) | bevel(sharp,0.036)
+armor_vambrace_r = _tip
+armor_vambrace_l = ms_left(_tip)
+
+# The lower cutouts belong to the exposed tip. A bright edge frames the dark center.
+def lg_eye(y)=cyl(0.128,2.397,axis="x",segs=12) | scale(1,1.385,1) | move(0,y,-0.196)
+metal_sleeve = lg_sweep([(0.727,7.143),(0.95,7.143),(0.95,7.821),(0.879,7.988),(0.879,9.83),(0.727,9.83),(0.727,7.143)],24) | cut([lg_eye(y) for y in [8.298,8.785,9.272]])
+dark_edge = lg_sweep([(0.807,9.594),(0.934,9.594),(0.934,9.822),(0.807,9.822),(0.807,9.594)],24)
+trim_edge = lg_sweep([(0.698,9.744),(0.912,9.744),(0.912,9.949),(0.851,10.015),(0.651,10.015),(0.608,9.971),(0.608,9.664),(0.698,9.664),(0.698,9.744)],24)

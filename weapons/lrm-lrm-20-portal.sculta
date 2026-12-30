@@ -1,0 +1,34 @@
+# Four straight upright fives with wide slotted corner guards. Original miniature, +Y front, Z up.
+# Grid: lrm-20-upright
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_down(line,shift) = [(line,(2-i)*_p+shift) for i in range(5)]
+_centers = lr_down(-1.5*_p,0) + lr_down(-0.5*_p,0) + lr_down(0.5*_p,0) + lr_down(1.5*_p,0)
+
+_outline = ms_oct(0,0,3.943,4.914,0.29)
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# Stepped guards frame the four corners. The two long edges dip in the middle.
+_corner = ms_front([(1.178,2.363),(1.662,2.363),(1.858,2.139),(1.858,1.347),(2.085,1.637),(2.085,2.273),(1.793,2.576),(1.355,2.576)],0.091,0.548) | bevel(sharp,0.02)
+armor_upper_left = _corner
+armor_upper_right = ms_left(_corner)
+armor_lower_left = _corner | scale(1,1,-1)
+armor_lower_right = _corner | rot(0,180,0)
+_panel = ms_front([(1.924,1.612),(2.027,1.738),(2.027,2.178),(1.924,2.268)],0.523,0.574) | bevel(sharp,0.011)
+dark_upper_left = _panel
+dark_upper_right = ms_left(_panel)
+dark_lower_left = _panel | scale(1,1,-1)
+dark_lower_right = _panel | rot(0,180,0)
+_bridge = ms_front([(-0.908,2.397),(-0.656,2.515),(0.656,2.515),(0.908,2.397),(0,2.333)],0.092,0.444) | bevel(sharp,0.018)
+armor_crown = _bridge
+armor_sill = _bridge | scale(1,1,-1)
+_flag = ms_front([(-0.514,2.376),(0,2.316),(0.514,2.376),(0.423,2.478),(-0.423,2.478)],0.421,0.476) | bevel(sharp,0.009)
+trim_upper = _flag
+trim_lower = _flag | scale(1,1,-1)

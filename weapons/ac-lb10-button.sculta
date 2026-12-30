@@ -1,0 +1,18 @@
+# LB 10-X • short plain projection
+# Original miniature study. +Y faces the viewer and +Z is up.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+
+# A rounded, low-profile silhouette with two true channels in the enamel.
+dark_shoulder = ac_round(0,0.819,1.304,0.074,16)
+metal_bezel = ac_round(0.27,0.624,1.423,0.068,16)
+dark_sleeve = ac_turn([(0,0.771),(1.187,0.771),(1.187,2.624),(1.076,2.984),(1.076,3.217),(0,3.217)],20)
+_cutout = ms_side([(1.111,-0.132),(2.345,-0.132),(2.587,0.087),(2.487,0.151),(1.248,0.151),(1.111,0.053)],-1.626,1.626)
+armor_wrap = ac_round(0.804,2.779,1.262,0.059,16) | cut(_cutout)
+_mark = ms_side([(1.289,-0.075),(1.496,-0.075),(1.689,0.082),(1.485,0.082)],1.133,1.212) | bevel(sharp,0.013)
+trim_groove_r = _mark
+trim_groove_l = ms_left(_mark)
+# The external lip is wider than the straight sleeve, with no projecting ears.
+metal_flare = ac_turn([(0.91,2.866),(1.139,2.866),(1.193,2.945),(1.295,3.389),(1.295,3.705),(1.227,3.779),(0.962,3.779),(0.91,3.72),(0.91,2.866)],24)
+dark_liner = ac_lip(3.108,3.488,0.974,0.836,0.031,24)

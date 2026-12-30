@@ -1,0 +1,30 @@
+# Gatepost. Original raised chest relief, +Y out and +Z up.
+# The pivot stays central on the rear landing. A slight outward bias at
+# the face leaves the inboard return clear of the adjoining throat.
+_c = 0.138
+_d = 0.7331536874414445
+_bank = [(_c+i*0.793,j*0.800) for i in [-1.5,-0.5,0.5,1.5] for j in [-2,-1,0,1,2]]
+def gp_section(y,x,w,h,c)=(y,ms_oct(x,0,w,h,c))
+def gp_edge(w,h,c)=ms_oct(_c,0,w,h,c)
+
+# A shallow, flared support with a narrow shadow line behind the rim.
+metal_landing = ms_panel(0,0.074,0,2.176,0.148,2.708,0.475,0.016)
+armor_flare = loft([gp_section(0.092,0,2.261,2.832,0.471),gp_section(0.178,0.041,2.796,3.565,0.359),gp_section(0.382,0.123,3.212,4.062,0.32),gp_section(0.443,_c,3.215,4.064,0.32)],t=0) | rot(-90,0,0) | bevel(sharp,0.013)
+dark_bed = loft([gp_section(0.404,_c,3.128,3.981,0.312),gp_section(0.501,_c,3.275,4.098,0.296),gp_section(0.623,_c,3.275,4.098,0.296)],t=0) | rot(-90,0,0)
+  | cut([cyl(0.349,0.321,segs=20,axis="y",at=(x,0.6595,z)) for (x,z) in _bank])
+
+# All twenty mouths retain the full catalog diameter at the front plane.
+def gp_window(x,z)=loft([(0.532,circle2d(0.344,segs=20)),(0.684,circle2d(0.344,segs=20)),(0.741,circle2d(_d/2,segs=20)),(0.87,circle2d(_d/2,segs=20))],t=0) | rot(-90,0,0) | move(x,0,z)
+metal_field = ms_front(gp_edge(3.231,4.071,0.232),0.601,0.741)
+  | cut([gp_window(x,z) for (x,z) in _bank])
+_outer = gp_edge(3.334,4.17,0.319)
+armor_edge = ms_front(_outer,0.469,0.784)
+  | cut(ms_front(gp_edge(3.171,4.002,0.223),0.414,0.835)) | bevel(sharp,0.012)
+
+# Two opposed diagonal keys on each side tuck into the perimeter.
+_key = ms_front([(1.725,0.813),(1.784,0.645),(1.784,1.645),(1.725,1.709)],0.754,0.817) | bevel(sharp,0.006)
+metal_east = _key
+metal_west = _key | scale(-1,1,-1) | move(2*_c,0,0)
+_tab = ms_front([(1.729,0.372),(1.786,0.249),(1.786,0.546),(1.729,0.714)],0.749,0.827) | bevel(sharp,0.006)
+trim_east = _tab
+trim_west = _tab | scale(-1,1,-1) | move(2*_c,0,0)

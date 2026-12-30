@@ -1,0 +1,34 @@
+# Reeffold. Original cosmetic study. +Y front, +Z up.
+_radius = 0.9557181997004544/2
+_ports = [(i*1.19,z) for i in [-1,0,1] for z in [0.587,-0.587]]
+
+# A broad diagonal heel opens into a folded shoulder above the cuff step.
+def fold_sections(rows,b)=loft([(y,[(u,v-max(0,1-y/0.36)*u*0.173) for (u,v) in ms_oct(0,-z,w,h,c)]) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+metal_saddle = fold_sections([(0,0,1.17,0.236,0.066),(0.189,-0.075,1.54,0.393,0.127),(0.405,-0.139,2.01,0.891,0.224),(0.566,0,2.943,1.739,0.397),(0.796,0,3.312,1.978,0.436)],0.023)
+dark_fold = fold_sections([(0.506,-0.051,2.699,1.629,0.392),(0.668,0,3.38,2.1,0.449),(1.12,0,3.528,2.182,0.437)],0.025)
+metal_sole = ms_rail(0,1.14,-1.348,1.772,0.9,0.399,0.163,0.035)
+
+# The banks pinch in between their rows and break at each crown.
+_outline = [(-1.43,-1.208),(-0.913,-1.208),(-0.6,-1.058),(-0.286,-1.208),(0.286,-1.208),(0.6,-1.058),(0.913,-1.208),(1.43,-1.208),(1.812,-0.839),(1.812,-0.343),(1.647,0),(1.812,0.343),(1.812,0.839),(1.43,1.208),(0.913,1.208),(0.6,1.058),(0.286,1.208),(-0.286,1.208),(-0.6,1.058),(-0.913,1.208),(-1.43,1.208),(-1.812,0.839),(-1.812,0.343),(-1.647,0),(-1.812,-0.343),(-1.812,-0.839)]
+armor_mantle = ms_front(_outline,0.731,1.624) | bevel(sharp,0.054)
+dark_bank = ms_front(offset2d(_outline,-0.042),1.579,1.916) | bevel(sharp,0.024)
+  | cut([extrude2d(circle2d(_radius,at=(x,z),segs=24),-2.24,-1.666) | rot(90,0,0) for (x,z) in _ports])
+armor_fascia = extrude2d(_outline,-1.987,-1.871,holes=[circle2d(0.536,at=(x,z),segs=24) for (x,z) in _ports]) | rot(90,0,0) | bevel(sharp,0.015)
+def fold_lip(x,z)=revolve([(0.454,1.889),(0.554,1.889),(0.554,1.994),(0.535,2.028),(_radius,2.028),(0.454,1.969),(0.454,1.889)],segs=24) | rot(-90,0,0) | move(x,0,z)
+metal_collar_ul = fold_lip(-1.19,0.587)
+metal_collar_um = fold_lip(0,0.587)
+metal_collar_ur = fold_lip(1.19,0.587)
+metal_collar_ll = fold_lip(-1.19,-0.587)
+metal_collar_lm = fold_lip(0,-0.587)
+metal_collar_lr = fold_lip(1.19,-0.587)
+
+# A short flush inset crosses the waist of each side between the two banks.
+_inlay = ms_side([(0.771,-0.269),(0.951,-0.433),(1.478,-0.428),(1.708,-0.199),(1.708,0.217),(1.428,0.443),(1.061,0.443),(0.771,0.194)],1.57,1.842) | bevel(sharp,0.029)
+dark_inlay_r = _inlay
+dark_inlay_l = ms_left(_inlay)
+_fin = ms_side([(0.868,-0.136),(1.03,-0.311),(1.438,-0.311),(1.617,-0.129),(1.617,0.05),(1.324,-0.04),(1.109,-0.04),(0.868,0.104)],1.814,1.889) | bevel(sharp,0.018)
+armor_fin_r = _fin
+armor_fin_l = ms_left(_fin)
+_mark = ms_side([(1.046,0.171),(1.29,0.086),(1.563,0.161),(1.435,0.286),(1.176,0.286)],1.814,1.86) | bevel(sharp,0.013)
+trim_rise_r = _mark
+trim_rise_l = ms_left(_mark)

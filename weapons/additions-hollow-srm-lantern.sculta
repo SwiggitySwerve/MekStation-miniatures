@@ -1,0 +1,33 @@
+# Lantern. An original cosmetic study, front +Y and up +Z.
+# A compressed horizontal pitch keeps the full catalog mouth on a narrow face.
+_mouth = 0.9557181997004544
+_column = 0.546
+_row = 1.188
+
+# Only the broad octagonal back reaches Y = 0. Each pair opens onto a dark sill.
+def hollow_sill(z) = ms_front(ms_oct(0,z,2.151,1.052,0.309),0.389,0.422) | bevel(sharp,0.008)
+dark_pad = ms_front(ms_oct(0,0,1.392,3.918,0.268),0,0.405) | bevel(sharp,0.017)
+  | add([hollow_sill(z) for z in [-_row,0,_row]])
+
+# The two peaked bands point away from a shorter, waisted middle band.
+_end = [(-0.823,-0.556),(-0.305,-0.556),(0,-0.402),(0.305,-0.556),(0.823,-0.556),(1.108,-0.27),(1.108,0.198),(0.914,0.466),(0.505,0.613),(0.245,0.871),(-0.245,0.871),(-0.505,0.613),(-0.914,0.466),(-1.108,0.198),(-1.108,-0.27)]
+_waist = [(-0.768,-0.556),(-0.302,-0.556),(0,-0.391),(0.302,-0.556),(0.768,-0.556),(1.086,-0.337),(1.121,0),(1.086,0.337),(0.768,0.556),(0.302,0.556),(0,0.391),(-0.302,0.556),(-0.768,0.556),(-1.086,0.337),(-1.121,0),(-1.086,-0.337)]
+def hollow_band(p,y) = ms_front(p,0.396,y) | bevel(sharp,0.019) | cut([cyl(0.486,0.34,segs=24,axis="y",at=(x,0.488,0)) for x in [-_column,_column]])
+armor_crown = hollow_band(_end,0.504) | move(0,0,_row)
+armor_waist = hollow_band(_waist,0.488)
+armor_pendant = hollow_band(_end,0.504) | rot(0,180,0) | move(0,0,-_row)
+
+# The flared metal edge sits across each cut, leaving the floor and return visible.
+_lip = [(0.431,0.413),(0.49,0.413),(0.501,0.474),(0.529,0.51),(0.529,0.541),(0.51,0.565),(_mouth/2,0.565),(0.431,0.506),(0.431,0.413)]
+_rim = revolve(_lip,segs=24) | rot(-90,0,0)
+metal_rim_1 = _rim | move(-_column,0,_row)
+metal_rim_2 = _rim | move(_column,0,_row)
+metal_rim_3 = _rim | move(-_column,-0.015,0)
+metal_rim_4 = _rim | move(_column,-0.015,0)
+metal_rim_5 = _rim | move(-_column,0,-_row)
+metal_rim_6 = _rim | move(_column,0,-_row)
+
+# These swept enamel marks meet the end facets below their bevels.
+_mark = ms_front([(-0.396,0.598),(0,0.439),(0.396,0.598),(0.207,0.746),(0,0.678),(-0.207,0.746)],0.478,0.537) | bevel(sharp,0.013)
+trim_peak = _mark | move(0,0,_row)
+trim_drop = _mark | rot(0,180,0) | move(0,0,-_row)

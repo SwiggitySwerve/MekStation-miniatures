@@ -1,0 +1,25 @@
+# AC/2 • long faceted forearm
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# Two narrow enamel flanks taper around a raised, dark seam.
+dark_root = ac_hull([(0,0,1.78,1.76,0.42),(0.48,0,1.78,1.76,0.42),(2.52,0,1.36,1.28,0.37)],0.046)
+armor_spar = ac_hull([(0.22,0,2.02,1.96,0.51),(1.15,0,2.02,1.96,0.51),(1.76,0,1.77,1.68,0.48),(4.86,0,1.30,1.28,0.36),(5.23,0,1.13,1.09,0.32)],0.047)
+dark_spine = ms_side([(0.5,0.89),(1.08,0.86),(4.86,0.55),(4.71,0.7),(1.16,1.034),(0.5,1.034)],-0.19,0.19) | bevel(sharp,0.019)
+armor_keel = ms_side([(0.32,-0.82),(0.32,-0.953),(0.49,-1.034),(1.13,-1.034),(2.18,-0.846),(2.43,-0.68)],-0.36,0.36) | bevel(sharp,0.023)
+_sweep = ms_side([(0.38,-0.25),(0.7,-0.4),(1.03,-0.4),(2.73,-0.12),(2.4,0.08),(0.72,0.41),(0.38,0.29)],0.78,1.059) | bevel(sharp,0.033)
+metal_sweep_r = _sweep
+metal_sweep_l = ms_left(_sweep)
+_dash = ms_side([(0.66,-0.21),(0.84,-0.21),(1.16,0.25),(0.97,0.29)],1.033,1.087) | bevel(sharp,0.012)
+trim_dash_r = _dash
+trim_dash_l = ms_left(_dash)
+# The long exposed tip remains narrower than its octagonal root.
+dark_cuff = ac_round(5.12,5.58,0.558,0.042,12)
+metal_spear = ac_turn([(0,5.47),(0.485,5.47),(0.485,5.98),(0.382,6.33),(0.363,8.49),(0.43,8.72),(0.43,9.06),(0,9.06)])
+trim_cuff = ac_round(5.6,5.78,0.512,0.018,12)
+dark_tip = ac_round(8.63,9.16,0.461,0.035)
+metal_rim = ac_lip(8.89,9.5,0.501,0.352,0.039)

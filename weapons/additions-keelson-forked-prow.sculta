@@ -1,0 +1,42 @@
+# Forked prow. Original cosmetic miniature study. +Y front and +Z up.
+_d = 0.9557181997004544
+_p = 0.66*_d
+_r = 0.5*_d
+_quartet = [(-_p,_p),(_p,_p),(-_p,-_p),(_p,-_p)]
+
+# Sloping closed stern with a continuous chamfer toward the wider face.
+def kl_section(w,h,c) = ms_oct(0,0,w,h,c)
+dark_hull = loft([(-3.215,kl_section(2.56,2.56,0.425)),(-2.83,kl_section(2.59,2.55,0.46)),(-1.13,kl_section(2.34,2.24,0.405)),(-0.35,kl_section(2.12,1.97,0.37)),(-0.08,kl_section(1.68,1.51,0.31))],t=0) | rot(90,0,0)
+armor_stern = loft([(-0.98,kl_section(2.42,2.35,0.45)),(-0.45,kl_section(2.27,2.17,0.415)),(-0.12,kl_section(1.91,1.805,0.345)),(0,kl_section(1.54,1.36,0.255))],t=0) | rot(90,0,0) | bevel(sharp,0.028)
+dark_return = ms_panel(0,0.008,0,1.31,0.145,1.06,0.23,0.028)
+metal_return = ms_panel(0,-0.06,0,1.10,0.119,0.79,0.17,0.023)
+armor_return = ms_glazing(0,-0.12,0.008,0.62,0.84,0.47,0.075,0.024)
+
+# Two swept forks wrap the dark waist. A narrow stripe follows the inner edge.
+_cheek = ms_side([(0.68,-0.27),(1.22,-0.66),(2.68,-0.875),(3.12,-0.61),(3.12,0.59),(2.71,0.87),(1.27,0.67),(0.67,0.24),(1.33,0.02)],1.025,1.368) | bevel(sharp,0.049)
+_inlay = ms_side([(1.16,-0.235),(1.58,-0.4),(2.81,-0.235),(2.97,0.04),(2.72,0.36),(1.69,0.22),(1.51,0.10),(2.31,0.045)],1.325,1.403) | bevel(sharp,0.019)
+_flash = ms_side([(2.335,-0.13),(2.62,-0.083),(2.769,0.10),(2.45,0.072)],1.383,1.424) | bevel(sharp,0.009)
+armor_port = _cheek
+armor_starboard = _cheek | scale(-1,1,1)
+metal_port = _inlay
+metal_starboard = _inlay | scale(-1,1,1)
+trim_port = _flash
+trim_starboard = _flash | scale(-1,1,1)
+armor_spine = loft([(0.89,ms_oct(0,1.95,1.58,2.28,0.23)),(1.188,ms_oct(0,2.00,1.58,2.27,0.24)),(1.32,ms_oct(0,2.34,1.315,1.65,0.19))],t=0) | bevel(sharp,0.035)
+dark_spine = extrude2d([(-0.425,1.88),(0.425,1.88),(0.425,2.65),(0,2.445),(-0.425,2.65)],1.282,1.354) | bevel(sharp,0.014)
+trim_spine = extrude2d([(-0.32,2.055),(0.32,2.055),(0.32,2.336),(0,2.207),(-0.32,2.336)],1.335,1.387) | bevel(sharp,0.011)
+
+# Flat clipped sole. The flared shoulders disappear inside the lower facets.
+metal_keel = loft([(-1.65,ms_oct(0,1.2,1.46,1.46,0.192)),(-1.501,ms_oct(0,1.2,1.46,1.46,0.192)),(-1.24,ms_oct(0,1.43,1.77,2.02,0.25)),(-0.82,ms_oct(0,1.46,1.77,2.07,0.25))],t=0) | bevel(sharp,0.03)
+
+# The continuous graphite floor sits behind the rolled lips.
+_bezel = kl_section(2.71,2.71,0.536)
+armor_bezel = ms_front(_bezel,2.913,3.47) | cut(ms_front(offset2d(_bezel,-0.123),2.80,3.7)) | bevel(sharp,0.025)
+_lips = [(0.556,3.148),(0.564,3.375),(0.591,3.43),(0.591,3.496),(0.563,3.54),(_r,3.54),(_r,3.148),(0.556,3.148)]
+def kl_lip(i) = revolve(_lips,segs=24) | rot(-90,0,0) | move(_quartet[i][0],0,_quartet[i][1])
+metal_rim_1 = kl_lip(0)
+metal_rim_2 = kl_lip(1)
+metal_rim_3 = kl_lip(2)
+metal_rim_4 = kl_lip(3)
+armor_bridge = ms_glazing(0,3.388,0,0.315,0.51,0.255,0.395,0.027)
+glass_slit = ms_glazing(0,3.581,0,0.205,0.338,0.105,0.077,0.014)

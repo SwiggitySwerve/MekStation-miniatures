@@ -1,0 +1,22 @@
+# AC/5 • lower element for a shared arm
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# A flat upper edge leaves the common cradle clear. The enamel keel runs below the silver line.
+dark_base = ac_hull([(0,0,1.77,1.713,0.452),(0.604,0,1.77,1.713,0.452)],0.051)
+metal_neck = ac_turn([(0,0.495),(0.811,0.495),(0.811,1.373),(0.647,1.704),(0.647,2.717),(0.555,3.044),(0.555,3.945),(0,3.945)],16)
+armor_keel = ms_side([(0.421,-0.491),(0.676,-0.852),(2.27,-0.852),(4.727,-0.663),(5.183,-0.401),(2.047,-0.312)],-0.295,0.295) | bevel(sharp,0.037)
+_bar = ms_side([(1.369,-0.805),(1.627,-0.805),(1.819,-0.625),(1.566,-0.625)],0.261,0.346) | bevel(sharp,0.011)
+trim_bar_r = _bar
+trim_bar_l = ms_left(_bar)
+dark_valley = ac_round(3.803,4.276,0.587,0.038,12)
+metal_stem = ac_turn([(0,4.173),(0.532,4.173),(0.45,6.887),(0.56,7.273),(0.56,7.649),(0,7.649)],16)
+dark_well = ac_round(7.366,7.815,0.598,0.031,16)
+metal_rim = ac_lip(7.575,8.222,0.667,0.467,0.042,20)
+_cap = ms_side([(7.218,-0.21),(7.497,-0.32),(7.939,-0.28),(7.939,0.28),(7.497,0.32),(7.218,0.21)],0.512,0.731) | bevel(sharp,0.033)
+armor_cheek_r = _cap
+armor_cheek_l = ms_left(_cap)

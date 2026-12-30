@@ -1,0 +1,20 @@
+# Split rail. Two transverse runs of five with a fine folded outer rim.
+# The common pitch and openings match the miniature studies. Forward is +Y.
+_r = 0.36657684372
+_p = 2.64*_r
+_cs = [((i-2)*_p,_p/2) for i in range(5)] + [((i-2)*_p,-_p/2) for i in range(5)]
+_outline = ms_oct(0,0,4.91,2.00,0.276)
+def rail_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+def rail_well(x,z) = loft([(0.13,circle2d(0.304,segs=20)),(0.245,circle2d(0.33,segs=20)),(0.335,circle2d(_r,segs=20)),(0.403,circle2d(0.393,segs=20))],t=0) | rot(-90,0,0) | move(x,0,z)
+dark_back = rail_layer(0.042,0,0.185) | bevel(sharp,0.016) | cut([cyl(0.305,0.25,segs=20,axis="y",at=(x,0.185,z)) for (x,z) in _cs])
+metal_rims = rail_layer(0.07,0.148,0.271) | add([cyl(0.402,0.09,segs=20,axis="y",at=(x,0.29,z)) for (x,z) in _cs]) | cut([rail_well(x,z) for (x,z) in _cs])
+armor_contour = rail_layer(0,0.044,0.362) | bevel(sharp,0.017) | cut(rail_layer(0.089,-0.043,0.526))
+# Split shoulders around a narrow central reveal.
+_side = ms_front([(2.063,0.957),(2.423,0.597),(2.495,0.595),(2.495,0.778),(2.218,1.047),(1.933,1.047)],0.104,0.391) | bevel(sharp,0.012)
+armor_left = _side
+armor_right = ms_left(_side)
+armor_keel = ms_front([(-1.36,-0.961),(-1.225,-1.062),(1.225,-1.062),(1.36,-0.961)],0.105,0.369) | bevel(sharp,0.014)
+trim_divider = ms_panel(0,0.291,0,4.39,0.064,0.085,0.021,0.009)
+_mark = ms_front([(2.119,0.952),(2.377,0.696),(2.407,0.757),(2.209,0.955)],0.378,0.41) | bevel(sharp,0.005)
+trim_wing_a = _mark
+trim_wing_b = ms_left(_mark)

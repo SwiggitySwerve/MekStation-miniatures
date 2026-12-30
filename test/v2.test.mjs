@@ -94,7 +94,7 @@ test('bundlesOf lists v2 bundles thumbnails first, then gallery, then mounts', (
 test('buildPack format 2 writes Brotli bundles that decompress to their members joined end to end', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  const r = await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2' });
+  const r = await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2', format: 2 });
   assert.deepEqual(readdirSync(out).sort(), [
     'CREDITS.md',
     'gallery-manifest.json',
@@ -126,7 +126,7 @@ test('buildPack format 2 writes Brotli bundles that decompress to their members 
 test('verifyPack checks a v2 pack locally, extracts it and compares it with the source', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2' });
+  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2', format: 2 });
   const r = await verifyPack({ location: out, compare: src, extract: join(root, 'cut'), log: () => {} });
   assert.deepEqual([r.bundles, r.files, r.compared], [5, 18, 18]);
   assert.ok(readFileSync(join(root, 'cut/miniature-mounts/trial-beta-one.webp')).equals(readFileSync(join(src, 'miniature-mounts/trial-beta-one.webp'))));
@@ -135,7 +135,7 @@ test('verifyPack checks a v2 pack locally, extracts it and compares it with the 
 test('verifyPack names a corrupted v2 asset', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2' });
+  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2', format: 2 });
   const p = join(out, 'gallery.alpha-a1.bin.br');
   const buf = readFileSync(p);
   buf[buf.length - 2] ^= 0xff;
@@ -146,7 +146,7 @@ test('verifyPack names a corrupted v2 asset', async () => {
 test('verifyPack stops decompressing at rawBytes even when the asset hash matches the index', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2' });
+  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2', format: 2 });
   const index = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
   // A well-hashed asset that expands far beyond what the index promises.
   const bomb = zlib.brotliCompressSync(Buffer.alloc(5_000_000));
@@ -161,7 +161,7 @@ test('verifyPack stops decompressing at rawBytes even when the asset hash matche
 test('verifyPack downloads a v2 pack from a base URL', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2' });
+  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2', format: 2 });
   const server = createServer((req, res) => {
     const m = /^\/releases\/download\/pack-2\/([^/]+)$/.exec(req.url);
     const file = m && join(out, m[1]);
@@ -189,7 +189,7 @@ test('buildPack format 1 still writes the pack-1 layout', async () => {
 test('verifyPack refuses a v2 asset that decompresses to fewer bytes than rawBytes', async () => {
   const { root, src, sourcesPath } = makeFixture();
   const out = join(root, 'out');
-  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2' });
+  await buildPack({ src, sources: sourcesPath, out, tag: 'pack-2', format: 2 });
   const index = JSON.parse(readFileSync(join(out, 'index.json'), 'utf8'));
   const short = zlib.brotliCompressSync(Buffer.alloc(3));
   writeFileSync(join(out, 'mounts.beta-b2.bin.br'), short);

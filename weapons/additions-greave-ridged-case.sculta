@@ -1,0 +1,40 @@
+# Ridged greave. Original cosmetic forearm study. +Y forward, +Z up.
+def gr_section(y,z,w,h,b)=(y,ms_oct(0,-z,w,h,b))
+def gr_hull(seq,b)=loft(seq,t=0) | rot(-90,0,0) | bevel(sharp,b)
+def gr_side(pts,x0,x1,b)=ms_side(pts,x0,x1) | bevel(sharp,b)
+def gr_round(pts,n=20)=revolve(pts,segs=n) | rot(-90,0,0) | move(0,0,-0.176)
+
+# A high heel bears against the slope. The underside falls toward the wrist
+# and turns up again over the hand. The back flat owns the only rear seat.
+dark_heel = gr_hull([gr_section(0,0,1.02,0.62,0.17),gr_section(0.42,-0.06,1.165,0.929,0.207),gr_section(1.58,-0.35,1.35,1.236,0.212),gr_section(2.17,-0.39,1.29,1.15,0.24),gr_section(2.52,-0.28,1.13,0.872,0.19)],0.036)
+armor_mantle = gr_hull([gr_section(0.197,0.095,0.855,0.604,0.159),gr_section(0.714,-0.029,1.320,1.156,0.263),gr_section(1.725,-0.139,1.610,1.448,0.306),gr_section(3.397,-0.139,1.610,1.448,0.306),gr_section(3.945,-0.176,1.287,1.245,0.288)],0.045)
+metal_chin = gr_hull([gr_section(2.083,-0.667,1.104,0.521,0.142),gr_section(2.508,-0.714,1.164,0.537,0.152),gr_section(3.443,-0.718,1.097,0.476,0.129),gr_section(3.913,-0.586,0.793,0.414,0.119)],0.033)
+
+# Two overlapping scales with a lightning-shaped break in the outer wall.
+_reveal = gr_side([(1.644,-0.296),(1.998,-0.588),(3.400,-0.588),(3.766,-0.317),(3.766,0.069),(3.318,0.326),(1.970,0.326),(1.644,0.092)],0.628,0.828,0.027)
+dark_port_reveal = ms_left(_reveal)
+dark_starboard_reveal = _reveal
+_aft = gr_side([(1.714,-0.243),(2.019,-0.517),(2.165,-0.517),(2.491,-0.135),(2.270,-0.135),(2.584,0.261),(1.973,0.261),(1.714,0.039)],0.766,0.946,0.029) | rot(0,-5,0)
+armor_port_scale = ms_left(_aft)
+armor_starboard_scale = _aft
+_fore = gr_side([(2.318,-0.517),(3.341,-0.517),(3.694,-0.282),(3.694,0.019),(3.282,0.261),(2.751,0.261),(2.506,-0.046),(2.718,-0.046)],0.758,0.906,0.027)
+armor_port_prow = ms_left(_fore)
+armor_starboard_prow = _fore
+_mark = gr_side([(2.744,-0.361),(3.283,-0.361),(3.549,-0.189),(3.065,-0.189),(2.821,-0.259)],0.881,0.937,0.014)
+trim_port_inlay = ms_left(_mark)
+trim_starboard_inlay = _mark
+
+# A narrow raised spine descends into the nose.
+dark_channel = gr_side([(1.127,0.412),(3.792,0.384),(3.429,0.61),(1.311,0.623),(1.137,0.576)],-0.294,0.294,0.021)
+armor_ridge = gr_side([(0.823,0.556),(1.263,0.499),(3.683,0.483),(3.229,0.711),(1.436,0.732)],-0.202,0.202,0.024)
+trim_dorsal = ms_rail(0,1.792,0.696,0.218,0.594,0.068,0.061,0.012)
+
+# Round stepped collar with a real open annulus over recessed glass.
+dark_gorget = gr_round([(0,3.726),(0.582,3.726),(0.633,3.903),(0.633,4.051),(0.541,4.223),(0.539,4.653),(0,4.653)],16)
+metal_collar = gr_round([(0.509,4.123),(0.606,4.123),(0.635,4.176),(0.635,4.354),(0.567,4.453),(0.509,4.453),(0.509,4.123)],16)
+trim_cinch = gr_round([(0.507,4.509),(0.550,4.509),(0.567,4.531),(0.567,4.599),(0.542,4.623),(0.507,4.623),(0.507,4.509)])
+armor_cowl = gr_round([(0.305,4.629),(0.533,4.629),(0.557,4.704),(0.506,4.911),(0.415,5.102),(0.317,5.102),(0.305,5.065),(0.305,4.629)],12)
+dark_recess = gr_round([(0,4.607),(0.327,4.607),(0.342,4.711),(0.342,4.946),(0.287,5.136),(0,5.136)])
+metal_lip = gr_round([(0.274,4.991),(0.351,4.991),(0.371,5.079),(0.371,5.174),(0.337,5.242),(0.298,5.242),(0.274,5.197),(0.274,4.991)])
+glass_lens = gr_round([(0,5.102),(0.196,5.102),(0.220,5.199),(0.213,5.203),(0.175,5.211),(0.104,5.219),(0,5.223)],24)
+glow_fleck = gr_round([(0,5.181),(0.041,5.181),(0.039,5.218),(0.028,5.229),(0,5.231)],12) | move(-0.068,0,0.068)

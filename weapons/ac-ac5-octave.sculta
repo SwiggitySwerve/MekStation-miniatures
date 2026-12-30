@@ -1,0 +1,22 @@
+# AC/5 • eight-sided forearm
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# Three planar sweeps with an exposed interruption between the painted sections.
+dark_root = ac_round(0,1.66,1.053,0.063,12)
+armor_elbow = ac_hull([(0.16,0,2.51,2.47,0.67),(0.93,0,2.51,2.47,0.67),(2.15,0,2.10,2.03,0.60)],0.062)
+dark_gap = ac_hull([(1.88,0,1.97,1.96,0.53),(2.67,0,1.93,1.85,0.55)],0.04)
+armor_wrist = ac_hull([(2.38,0,2.11,2.04,0.58),(3.74,0,2.03,1.98,0.58),(5.63,0,1.47,1.46,0.43)],0.048)
+_slash = ms_side([(2.77,-0.28),(3.12,-0.28),(3.62,0.28),(3.27,0.28)],0.953,1.081) | bevel(sharp,0.019)
+trim_dash_r = _slash
+trim_dash_l = ms_left(_slash)
+metal_wrist = ac_round(5.5,6.39,0.691,0.04,12)
+dark_undercoat = ac_round(6.18,8.58,0.635,0.038,16)
+# The flared eight-sided end contrasts with a bright, round inner edge.
+armor_facet = ac_turn([(0.58,6.51),(0.745,6.51),(0.8,6.61),(0.805,7.75),(0.929,8.05),(0.929,8.63),(0.85,8.72),(0.58,8.72),(0.58,6.51)],8) | rot(0,22.5,0)
+metal_lip = ac_lip(8.45,8.93,0.709,0.486,0.049,16)
+trim_edge = ac_lip(8.77,8.99,0.79,0.637,0.021,8) | rot(0,22.5,0)

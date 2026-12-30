@@ -1,0 +1,28 @@
+# Sash socket | Original standard Narc miniature study. +Y front, +Z up.
+# One face-79-0 opening. The folds meet across a diagonal reveal on each flank.
+_d = 1.3783289323899155
+def ps_turn(profile) = revolve(profile,segs=32) | rot(-90,0,0)
+def ps_rake(part) = part | rot(0,0,5) | move(0,0.478,0)
+
+# The shaded floor and the flat contact are opposite faces of a single plate.
+_sweep = [(0.811,0.531),(0.709,0.807),(0.575,0.89),(-0.19,0.831),(-0.472,0.721),(-0.738,0.451),(-0.849,0.103)]
+_half = [(0.842,0.157)] + _sweep
+_seat = [(0.952*x,0.952*z) for (x,z) in _half] + [(-0.952*x,-0.952*z) for (x,z) in _half]
+_bowl = ps_turn([(0,0.074),(0.39,0.074),(0.446,0.092),(0.493,0.137),(0.53,0.137),(0.59,0.208),(0,0.208)])
+dark_seat = ms_front(_seat,0,0.174) | bevel(sharp,0.061) | cut(_bowl)
+
+# A thin return tucks under the two folds. The silver edge sits below their tips.
+metal_rim_01 = ps_turn([(0.553,0.108),(0.773,0.108),(0.773,0.255),(0.746,0.293),(0.746,0.385),(0.735,0.407),(_d/2,0.407),(0.615,0.34),(0.566,0.207),(0.553,0.191),(0.553,0.108)])
+
+# Rake both faces from a low tail to a high wing, then turn the lower fold over.
+_fold = [(0.688,0.057),(0.819,0.208)] + _sweep + [(-0.836,-0.135),(-0.665,0.014)]
+_plane = ps_rake(ms_front([(-1,-1),(1,-1),(1,1),(-1,1)],-1,0))
+_wing = ms_front(_fold,0.067,0.61) | intersect(_plane) | cut(cyl(0.762,1.6,segs=24,axis="y")) | bevel(sharp,0.012)
+armor_sash_upper = _wing
+armor_sash_lower = _wing | rot(0,180,0)
+
+# One glass dash and a hooked stripe on the swept corners.
+_stripe = [(0.257,0.793),(0.483,0.747),(0.635,0.585),(0.757,0.378),(0.743,0.548),(0.654,0.756),(0.557,0.817)]
+trim_lower = ps_rake(ms_front(_stripe,-0.038,0.018) | bevel(sharp,0.007)) | rot(0,180,0)
+trim_upper = ps_rake(ms_front([(0.232,0.798),(0.45,0.737),(0.58,0.605),(0.654,0.753),(0.557,0.817)],-0.039,0.02) | bevel(sharp,0.008))
+glass_dash = ps_rake(ms_front([(0.61,0.561),(0.755,0.366),(0.746,0.526),(0.683,0.677)],-0.035,0.024) | bevel(sharp,0.008))

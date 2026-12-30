@@ -1,0 +1,25 @@
+# SRM 2 / Crossbar. Front +Y, up +Z. Points are (X,Z).
+# Change a center once to move its shadow, aperture and rim together.
+_ports = [(-0.6307740118,0),(0.6307740118,0)]
+_edge = [(0.095,-0.4),(0.405,-0.62),(0.863,-0.62),(1.139,-0.424),(1.25,-0.19),(1.25,0.227),(1.067,0.481),(0.817,0.62),(0.327,0.62),(0.14,0.54),(-0.14,0.54),(-0.327,0.62),(-0.817,0.62),(-1.067,0.481),(-1.25,0.227),(-1.25,-0.19),(-1.139,-0.424),(-0.863,-0.62),(-0.405,-0.62),(-0.095,-0.4)]
+_mouth = 0.9557181997004544
+
+def srm_disc(x,z,r,a,b) = cyl(r,b-a,segs=20,axis="y",at=(x,(a+b)/2,z))
+def srm_shadow(pts,u,v,k) = ms_front([(u+(x-u)*k,v+(z-v)*k) for (x,z) in pts],0.14,0.421)
+_seam_0 = [(-0.163,0.488),(-0.061,0.159),(-0.06,-0.185),(0,-0.33),(0.06,-0.185),(0.061,0.159),(0.163,0.488)]
+dark_inset = ms_front(_edge,0,0.164) | scale(0.972,1,0.972) | bevel(sharp,0.023)
+  | add(srm_shadow(_seam_0,0,0.079,0.91))
+  | add([srm_disc(x,z,0.536,0.139,0.38) for (x,z) in _ports])
+  | cut([srm_disc(x,z,0.442,0.151,0.575) for (x,z) in _ports])
+armor_face = ms_front(_edge,0.132,0.462) | bevel(sharp,0.036)
+  | cut([srm_disc(x,z,0.522,-0.1,0.61) for (x,z) in _ports])
+  | cut(ms_front(_seam_0,0.399,0.62))
+
+# The rim is open to the dark return behind it.
+_profile = [(0.431,0.35),(0.524,0.35),(0.556,0.471),(0.556,0.509),(0.53,0.538),(_mouth/2,0.538),(0.431,0.475),(0.431,0.35)]
+_rim = revolve(_profile,segs=20) | rot(-90,0,0)
+metal_rim_1 = _rim | move(_ports[0][0],0,_ports[0][1])
+metal_rim_2 = _rim | move(_ports[1][0],0,_ports[1][1])
+
+# Beveled inlays seat below the face.
+trim_bridge = ms_front([(-0.108,0.46),(-0.047,0.136),(-0.047,-0.159),(0,-0.278),(0.047,-0.159),(0.047,0.136),(0.108,0.46)],0.36,0.493) | bevel(sharp,0.012)

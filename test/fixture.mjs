@@ -15,6 +15,14 @@ function fakeFile(label, size) {
   return buf;
 }
 
+/** A made-up weapon shape: two meshes and no preview. */
+function makeShape(dir, id, sizes) {
+  const files = { board: fakeFile(`${id}.board`, sizes[0]), studio: fakeFile(`${id}.studio`, sizes[1]) };
+  for (const level of ['board', 'studio']) writeFileSync(join(dir, `${id}.${level}.glb`), files[level]);
+  const entry = (level) => ({ sha256: sha(files[level]), bytes: files[level].length, triangles: 10 });
+  return { id, name: id, style: 'laser.s1', sourceHash: sha(Buffer.from(id)), board: entry('board'), studio: entry('studio') };
+}
+
 function makeModel(dir, id, source, sizes, extra = {}) {
   const files = {
     board: fakeFile(`${id}.board`, sizes[0]),
@@ -97,9 +105,15 @@ export function makeFixture() {
       makeModel(mdir, 'trial-alpha-two', 'alpha-src', [9, 14, 2], { mountTrial: trial('alpha-a1') }),
     ],
   };
+  const wdir = join(src, 'miniature-weapons');
+  mkdirSync(wdir);
+  const weapons = { version: 1, shapes: [makeShape(wdir, 'zap-long', [6, 8]), makeShape(wdir, 'boom-short', [3, 5])], bodies: [] };
+
   // Manifests are written with a distinctive layout so byte-for-byte copying is observable.
   writeFileSync(join(gdir, 'manifest.json'), JSON.stringify(gallery, null, '\t'));
   writeFileSync(join(mdir, 'manifest.json'), JSON.stringify(mounts) + '\r\n');
+
+  writeFileSync(join(wdir, 'manifest.json'), JSON.stringify(weapons, null, 1));
 
   const sourcesPath = join(root, 'sources.json');
   const rows = [
@@ -107,7 +121,7 @@ export function makeFixture() {
     { referenceId: 'beta-b2', source: { ...SOURCES['beta-src'] }, models: [] },
   ];
   writeFileSync(sourcesPath, JSON.stringify(rows, null, 2));
-  return { root, src, sourcesPath, gallery, mounts };
+  return { root, src, sourcesPath, gallery, mounts, weapons };
 }
 
 export { sha };

@@ -1,0 +1,43 @@
+# Scalloped shoulder five. Original cosmetic study, +Y front and +Z up.
+# The flat lower seam is the pairing edge. This model contains one bank only.
+# Catalog LRM profile. The mouth and lip share the 16 facets of the earlier studies.
+_mouth = 0.36657684372
+_pitch = 2.64*_mouth
+def five(z,dx) = [(dx+j*_pitch,z) for j in [-2,-1,0,1,2]]
+_ports = five(0,0)
+
+# The outer edge follows each opening down into a separate V.
+def arch(x) = [(x+0.324,0.443),(x+0.134,0.556),(x-0.134,0.556),(x-0.324,0.443)]
+_ends = [(-2.209,-0.556),(2.209,-0.556),(2.465,-0.287),(2.465,0.171)]
+_right = arch(2*_pitch) + [(1.5*_pitch,0.255)] + arch(_pitch) + [(0.5*_pitch,0.255)]
+_left = [(-0.5*_pitch,0.255)] + arch(-_pitch) + [(-1.5*_pitch,0.255)] + arch(-2*_pitch)
+_edge = _ends + _right + arch(0) + _left + [(-2.465,0.171),(-2.465,-0.287)]
+
+# The recessed floor is at 0.08. A narrow tapered reveal leads to the raised metal lip.
+def face_layer(i,near,far) = ms_front(offset2d(_edge,-i),near,far)
+def opening_section(y,r) = (y,circle2d(r,segs=16))
+_reveal = loft([opening_section(0.17,0.324),opening_section(0.31,0.335),opening_section(0.36,_mouth),opening_section(0.45,0.399)],t=0) | rot(-90,0,0)
+def disc(x,z,r,a,b) = cyl(r,b-a,segs=16,axis="y",at=(x,(a+b)/2,z))
+dark_wells = face_layer(0.041,0,0.236) | bevel(sharp,0.015)
+  | cut([disc(x,z,0.311,0.08,0.34) for (x,z) in _ports])
+metal_face = face_layer(0.062,0.207,0.303)
+  | add([disc(x,z,0.404,0.28,0.36) for (x,z) in _ports])
+  | cut([_reveal | move(x,0,z) for (x,z) in _ports])
+armor_rim = ms_front(_edge,0.053,0.398) | bevel(sharp,0.017)
+  | cut(face_layer(0.089,-0.01,0.49))
+
+# Each folded accent follows the valley between two arches.
+_pleat = ms_front([(1.452,0.08),(1.636,0.343),(1.593,0.408),(1.452,0.265),(1.311,0.408),(1.268,0.343)],0.266,0.422) | bevel(sharp,0.009)
+trim_east_fold = _pleat
+trim_west_fold = ms_left(_pleat)
+_tuck = ms_front([(0.484,0.136),(0.65,0.368),(0.59,0.388),(0.484,0.273),(0.378,0.388),(0.318,0.368)],0.284,0.409) | bevel(sharp,0.006)
+armor_east_fold = _tuck
+armor_west_fold = ms_left(_tuck)
+
+# A split shadow stripe and two tapered ends leave the lower silhouette uninterrupted.
+_seam = ms_front([(0.044,-0.526),(1.865,-0.526),(1.941,-0.475),(0.121,-0.475)],0.354,0.419) | bevel(sharp,0.006)
+dark_east_join = _seam
+dark_west_join = ms_left(_seam)
+_tail = ms_front([(1.971,-0.529),(2.18,-0.529),(2.329,-0.373),(2.198,-0.415)],0.163,0.431) | bevel(sharp,0.009)
+armor_east_tail = _tail
+armor_west_tail = ms_left(_tail)

@@ -1,0 +1,31 @@
+# Gullwing / original short SRM 2 miniature. +Y front, +Z up.
+# The two side-by-side centers and clear mouths follow face-16-0.
+_offset = 0.6307740118022999
+_radius = 0.9557181997004544 / 2
+_sides = 24
+def gull_disc(x,r,y0,y1) = cyl(r,y1-y0,segs=_sides,axis="y",at=(x,(y0+y1)/2,0))
+
+# The broad rear pad continues under both recesses. Its waist stays open below.
+_pad = [(-1.167,-0.157),(-1.034,-0.373),(-0.788,-0.537),(-0.473,-0.534),(-0.27,-0.404),(-0.104,-0.158),(0.104,-0.158),(0.27,-0.404),(0.473,-0.534),(0.788,-0.537),(1.034,-0.373),(1.167,-0.157),(1.167,0.157),(1.034,0.373),(0.788,0.537),(0.473,0.534),(0.27,0.404),(0.104,0.158),(-0.104,0.158),(-0.27,0.404),(-0.473,0.534),(-0.788,0.537),(-1.034,0.373),(-1.167,0.157)]
+_underwing = [(-1.224,0.033),(-1.124,-0.084),(-0.805,0.079),(-0.394,0.114),(-0.07,-0.111),(0.07,-0.111),(0.394,0.114),(0.805,0.079),(1.124,-0.084),(1.224,0.033),(1.191,0.283),(0.889,0.559),(0.242,0.628),(-0.242,0.628),(-0.889,0.559),(-1.191,0.283)]
+_socket = [(-0.359,0.602),(-0.29,0.487),(0,0.208),(0.29,0.487),(0.359,0.602),(0.185,0.564),(0,0.434),(-0.185,0.564)]
+# The attachment center of the rear plane follows the stock crossbar.
+dark_pad = loft([(-0.152,offset2d(_pad,-0.014)),(-0.134,_pad),(-0.03,_pad),(0,offset2d(_pad,-0.026))],t=0) | rot(90,0,0) | move(0,0,0.0122287)
+  | add(ms_front(_underwing,0.084,0.334) | bevel(sharp,0.021))
+  | add(ms_front(_socket,0.302,0.377) | scale(1.04,1,1.04) | move(0,0,-0.016))
+  | add([gull_disc(x,0.534,0.104,0.311) for x in [-_offset,_offset]])
+  | cut([gull_disc(x,0.495,0.12,0.58) for x in [-_offset,_offset]])
+
+# Thin stepped rings sit forward of the lower edge of the hood.
+_lip = [(_radius,0.267),(0.518,0.267),(0.552,0.304),(0.552,0.371),(0.539,0.392),(0.539,0.457),(0.519,0.486),(_radius,0.486),(_radius,0.267)]
+_round = revolve(_lip,segs=_sides) | rot(-90,0,0)
+metal_left = _round | move(-_offset,0,0)
+metal_right = _round | move(_offset,0,0)
+
+# Cut two rising arcs through one continuous brow. The narrow shadow
+# above each ring is open at its lower end.
+_wing = [(-1.289,0.083),(-1.248,-0.086),(-1.141,-0.161),(-0.912,0.168),(-0.414,0.173),(-0.055,-0.059),(0.055,-0.059),(0.414,0.173),(0.912,0.168),(1.141,-0.161),(1.248,-0.086),(1.289,0.083),(1.228,0.299),(0.912,0.603),(0.319,0.673),(0.174,0.717),(-0.174,0.717),(-0.319,0.673),(-0.912,0.603),(-1.228,0.299)]
+armor_brow = loft([(-0.436,offset2d(_wing,-0.054)),(-0.351,_wing),(-0.166,_wing),(-0.118,offset2d(_wing,-0.031))],t=0) | rot(90,0,0)
+  | cut([gull_disc(x,0.572,0.087,0.55) for x in [-_offset,_offset]])
+  | cut(ms_front(_socket,0.312,0.53))
+trim_chevron = ms_front([(-0.301,0.561),(-0.262,0.499),(0,0.248),(0.262,0.499),(0.301,0.561),(0.197,0.535),(0,0.398),(-0.197,0.535)],0.354,0.423) | bevel(sharp,0.009)

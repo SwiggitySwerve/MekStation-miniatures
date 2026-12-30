@@ -1,0 +1,12 @@
+# A single flush socket for odd-sized banks. Each shield has one dark mark.
+# The two halves slope in opposite directions around the silver inset.
+_field = [(-0.665,-0.088),(-0.351,-0.423),(0.167,-0.423),(0.612,-0.194),(0.665,0.088),(0.351,0.423),(-0.167,0.423),(-0.612,0.194)]
+dark_field = ms_front(_field,0,0.277) | bevel(sharp,0.031)
+_shingle = [(-0.65,-0.123),(-0.294,-0.107),(-0.218,0.161),(-0.049,0.235),(0.209,0.194),(0.314,0.06),(0.624,0.119),(0.345,0.427),(-0.194,0.427),(-0.643,0.206)]
+_clear = cyl(0.303,0.79,axis="y",segs=16,at=(0,0.374,0))
+armor_upper = ms_front(_shingle,0.145,0.477) | bevel(sharp,0.021) | cut(_clear)
+armor_lower = ms_front(_shingle,0.147,0.414) | bevel(sharp,0.021) | cut(_clear) | rot(0,180,0)
+metal_eyelid = revolve([(0.186,0.227),(0.324,0.227),(0.324,0.371),(0.289,0.445),(0.239,0.445),(0.186,0.396),(0.186,0.227)],segs=16) | rot(-90,0,0)
+dark_shadow = cyl(0.211,0.122,axis="y",segs=16,at=(0,0.3,0))
+trim_fleck_top = ms_front([(0.333,0.16),(0.419,0.16),(0.34,0.282),(0.252,0.282)],0.452,0.492) | bevel(sharp,0.008)
+trim_fleck_under = ms_front([(0.333,0.16),(0.419,0.16),(0.34,0.282),(0.252,0.282)],0.388,0.429) | bevel(sharp,0.008) | rot(0,180,0)
