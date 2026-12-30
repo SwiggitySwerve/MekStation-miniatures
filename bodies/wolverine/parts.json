@@ -1,6 +1,6 @@
 {
   "original": "wolverine.stl",
-  "sha256": "8ecb54658d9f09f6e0b6251c56f6f52ce92b3d2e50201ff5222a708ab94c4d02",
+  "sha256": "398071f8c11f02e0bfc1044ed31649f80e60d658690c0b90e1ef75e1c748e3c4",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -144,7 +144,7 @@
     ["rl-shin-frame-hinge", 124],
     ["rl-shin-frame-patella", 92],
     ["rl-shin-frame-tibia", 92],
-    ["rl-shin-greave", 164],
+    ["rl-shin-greave", 156],
     ["rl-shin-kneecap", 124],
     ["rl-shin-patella", 64],
     ["rl-shin-rim-hinge", 124],

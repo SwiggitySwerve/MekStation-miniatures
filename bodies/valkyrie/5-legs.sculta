@@ -1,12 +1,12 @@
 # Legs. Each limb is drawn upright in its own frame (+X outward, +Y front, Z along the limb) and then put in the stance.
 # the wide side of both calves is the unit's left one
-def rs(m)=m | scale(-1,1,1) | rot(-27.55,0,0) | rot(0,-0.8,0) | rot(0,0,-12.95) | move(12.4,-13,10)
-def ls(m)=m | scale(-1,1,1) | rot(-5.31,0,0) | rot(0,4.63,0) | rot(0,0,-8.53) | move(-12.4,12.5,10)
-# the trailing thigh leans by shifting its sections, so its cuff and lower edge stay level
-def rt(m)=m | rot(2.5,0,0) | rot(0,-3,0) | rot(0,0,-12.95) | move(15.25,1.1,37.57)
-def lt(m)=m | scale(-1,1,1) | rot(38.67,0,0) | rot(0,2.29,0) | rot(0,0,-8.53) | move(-9.5,14.98,40.87)
-def rf(m)=m | rot(0,0,-21) | move(13.1,-13.4,0)
-def lf(m)=m | scale(-1,1,1) | rot(0,0,-7) | move(-13.1,12.1,0)
+def rs(m)=m | scale(-1,1,1) | rot(-18.5,0,0) | rot(0,-13,0) | rot(0,0,-12.95) | move(22.4,-5,10)
+def ls(m)=m | scale(-1,1,1) | rot(-7.6,0,0) | rot(0,7.15,0) | rot(0,0,-8.53) | move(-18.4,9.5,10)
+# The thigh frames start at the knee axles and angle back into the existing hip blocks.
+def rt(m)=m | rot(20,0,0) | rot(0,-8,0) | rot(0,0,-12.95) | move(18.14,6.12,38.74)
+def lt(m)=m | scale(-1,1,1) | rot(33.5,0,0) | rot(0,17.5,0) | rot(0,0,-8.53) | move(-14,13,40.58)
+def rf(m)=m | rot(0,0,-21) | move(23.1,-5.4,0)
+def lf(m)=m | scale(-1,1,1) | rot(0,0,-7) | move(-19.1,9.1,0)
 def oct(l,r,b,f,c)=[(r-c,f),(r,f-c),(r,b+c),(r-c,b),(l+c,b),(l,b+c),(l,f-c),(l+c,f)]
 def fr(pts)=extrude2d(pts,-30,0) | rot(90,0,0)
 def bk(pts)=extrude2d(pts,0,30) | rot(90,0,0)

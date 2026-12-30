@@ -1,6 +1,6 @@
 {
   "original": "crusader.stl",
-  "sha256": "8df6720922c9bc72526fb1c611ebbc33c7b4cf232e4a056f262ac16da9ecd17d",
+  "sha256": "8f57d25b72bce18eea5f7845a34f271a25486e194b815cfff115e5c7b69538ab",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -50,7 +50,7 @@
     ["lt-breast", 154],
     ["lt-chest-plate", 124],
     ["lt-collar", 128],
-    ["lt-fin", 156],
+    ["lt-fin", 240],
     ["lt-flank", 108],
     ["lt-frame-exhaust-67-0", 12],
     ["lt-frame-exhaust-67-1", 12],
@@ -69,7 +69,7 @@
     ["rt-breast", 154],
     ["rt-chest-plate", 124],
     ["rt-collar", 128],
-    ["rt-fin", 156],
+    ["rt-fin", 240],
     ["rt-flank", 108],
     ["rt-frame-exhaust-67-0", 12],
     ["rt-frame-exhaust-67-1", 12],

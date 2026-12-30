@@ -1,6 +1,6 @@
 {
   "original": "daishi.stl",
-  "sha256": "859e140c8a762b15b68a03ccf9353422bf232f242795d45c13b631cab1e3e06c",
+  "sha256": "c91dc02b0218df584318991eb3c16feedec43677a5ecffc1178c032a746701f7",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -207,7 +207,7 @@
     ["la-upper-back", 92],
     ["la-upper-band", 88],
     ["la-upper-bearing-root", 188],
-    ["la-upper-breast", 52],
+    ["la-upper-breast", 56],
     ["la-upper-case", 156],
     ["la-upper-collar", 92],
     ["la-upper-door", 92],
@@ -228,7 +228,7 @@
     ["ra-upper-back", 92],
     ["ra-upper-band", 88],
     ["ra-upper-bearing-root", 188],
-    ["ra-upper-breast", 52],
+    ["ra-upper-breast", 56],
     ["ra-upper-case", 156],
     ["ra-upper-collar", 92],
     ["ra-upper-door", 92],

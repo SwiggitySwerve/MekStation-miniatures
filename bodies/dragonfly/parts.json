@@ -1,6 +1,6 @@
 {
   "original": "dragonfly.stl",
-  "sha256": "3287e71032efb4ca7ab0d867d617722401bef484c83e2cd4897a8c6182b0751c",
+  "sha256": "971cc008be6c9f44578fe0565c5727ab2bf680718b3eb68fc02f3e0e3fcc7c35",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -87,7 +87,7 @@
     ["rt-root", 80],
     ["ll-foot-axle", 92],
     ["ll-foot-bearing", 156],
-    ["ll-foot-bell", 124],
+    ["ll-foot-bell", 260],
     ["ll-foot-bib", 92],
     ["ll-foot-frame-heel", 92],
     ["ll-foot-frame-sole", 92],
@@ -127,7 +127,7 @@
     ["ll-thigh-wheel", 156],
     ["rl-foot-axle", 92],
     ["rl-foot-bearing", 156],
-    ["rl-foot-bell", 124],
+    ["rl-foot-bell", 260],
     ["rl-foot-bib", 92],
     ["rl-foot-frame-heel", 92],
     ["rl-foot-frame-sole", 92],

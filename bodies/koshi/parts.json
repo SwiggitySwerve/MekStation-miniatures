@@ -1,6 +1,6 @@
 {
   "original": "koshi.stl",
-  "sha256": "6fabf0334b2522413ed413ddb6079a7ecf8f06ff81b3ca7c24f56c680eff4d93",
+  "sha256": "69ff71731f2d8979135c308d4e5a2a7e5c2da55fe99e54f35c460f260b63b057",
   "sculta": {
     "version": "0.5.0",
     "sha256": "b8aa89542cb1985642fdb1d93ff48932fe3c32829485bf64a3ef63adf2c8e593"
@@ -18,7 +18,7 @@
     ["ct-rim-vane-2", 92],
     ["ct-rim-vane-3", 92],
     ["ct-rim-vane-4", 92],
-    ["ct-spine", 60],
+    ["ct-spine", 68],
     ["ct-tail", 92],
     ["hd-brow", 92],
     ["hd-chin", 68],
