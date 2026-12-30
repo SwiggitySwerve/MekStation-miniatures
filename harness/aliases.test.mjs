@@ -56,6 +56,7 @@ write(
 `,
 );
 write('app/jest.setup.js', '');
+write('app/config/jest/transform-ignore.js', 'module.exports = [];');
 write('app/src/both.ts', "export const both = 'first' as const;\n");
 write('app/packages/engine/src/both.ts', "export const both = 'second';\n");
 write(

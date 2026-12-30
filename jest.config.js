@@ -16,10 +16,7 @@ function appAliases() {
       /("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
       (_, string) => string ?? '',
     )
-    .replace(
-      /("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g,
-      (_, string) => string ?? '',
-    );
+    .replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g, (_, string) => string ?? '');
   const paths = JSON.parse(json).compilerOptions?.paths;
   if (!paths?.['@/*']) throw new Error(`${file} lists no "@/*" path`);
   return Object.entries(paths);
@@ -59,7 +56,8 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/app/jest.setup.js'],
   moduleNameMapper: {
     ...aliasMapper,
-    '^.+\\.module\\.(css|sass|scss)$': 'identity-obj-proxy',
+    '^.+\\.module\\.(css|sass|scss)$':
+      '<rootDir>/app/config/jest/css-module-proxy.js',
   },
   transform: {
     '^.+\\.(ts|tsx|js|jsx)$': [
@@ -74,8 +72,7 @@ module.exports = {
       },
     ],
   },
-  // ESM-only packages that Jest must transform, three's examples among them.
-  transformIgnorePatterns: [
-    'node_modules/(?!(react-dnd|dnd-core|@react-dnd|react-dnd-html5-backend|react-window|three/examples/jsm)/)',
-  ],
+  transformIgnorePatterns: existsSync(join(__dirname, 'app'))
+    ? require('./app/config/jest/transform-ignore')
+    : [],
 };

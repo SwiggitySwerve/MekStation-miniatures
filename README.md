@@ -219,6 +219,13 @@ node --test "harness/*.test.mjs"
 node node_modules/typescript7/bin/tsc -p tsconfig.json
 ```
 
+To move to a newer MekStation, check its commit out in `app/` and run `repin`. It writes `app.pin`, takes MekStation's version of every package named in `package.json`, and cuts `package-lock.json` out of MekStation's lockfile. It downloads nothing. A package MekStation has dropped stops it with a message.
+
+```sh
+git -C app fetch origin && git -C app checkout --detach origin/main
+node harness/repin.mjs && npm ci
+```
+
 `test` takes test files and, after `--`, Jest options. `--require-models` makes a missing model file or a skipped test fail the run. A run also fails when no test ran.
 
 `check` fails when a tracked or new file is a print file or archive (`stl`, `3mf`, `obj`, `step`, `zip`, `7z`, `rar`; only a body's own `bodies/<mech>/<mech>.stl` is allowed), a `glb` or `webp`, holds a path into a user's home folder, or lies under `app/`. It also fails when a package version in `package.json` or `package-lock.json` differs from the pinned MekStation's, or a package in `package.json` has no lockfile entry. When you change the pin, make both files match it again.
