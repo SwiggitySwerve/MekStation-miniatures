@@ -3,8 +3,8 @@
 //
 //   node tools/verify-pack.mjs <folder | base URL> [--index-sha256 <hex>] [--extract <empty dir>] [--compare <dir>]
 //
-// Reads index.json and both manifest copies, checks that the index is exactly what the manifests
-// describe, then fetches every bundle, checks its size and SHA-256, decompresses a format 2 bundle
+// Reads index.json and its manifest copies, checks that the index is exactly what the manifests
+// describe, then fetches every bundle, checks its size and SHA-256, decompresses a Brotli bundle
 // (never past its rawBytes), cuts it into members and checks each member. --extract writes the members out; --compare checks them byte for byte
 // against a folder laid out like MekStation's public/ (and reports files the pack lacks).
 
@@ -16,8 +16,10 @@ import { promisify } from 'node:util';
 import zlib from 'node:zlib';
 
 import { parseArgs, sha256 } from './lib/hash.mjs';
-import { bundlesOf, checkIndexMatchesManifests, validateIndex } from './lib/index-file.mjs';
-import { GALLERY_DIR, MOUNTS_DIR } from './lib/plan.mjs';
+import { bundlesOf, checkIndexMatchesManifests, manifestNames, validateIndex } from './lib/index-file.mjs';
+import { GALLERY_DIR, MOUNTS_DIR, WEAPONS_DIR } from './lib/plan.mjs';
+
+const DIRS = [GALLERY_DIR, MOUNTS_DIR, WEAPONS_DIR];
 
 const brotliDecompress = promisify(zlib.brotliDecompress);
 const isUrl = (location) => /^https?:\/\//i.test(location);
@@ -53,9 +55,9 @@ function makeReader(location, { retries = 3, retryDelayMs = 2000, log }) {
 }
 
 /** Members present in the compare folder that the pack does not contain. */
-function extraFiles(compareDir, paths) {
+function extraFiles(compareDir, paths, dirs) {
   const extras = [];
-  for (const dir of [GALLERY_DIR, MOUNTS_DIR]) {
+  for (const dir of dirs) {
     const full = join(compareDir, dir);
     if (!existsSync(full)) continue;
     for (const name of readdirSync(full)) {
@@ -83,9 +85,10 @@ export async function verifyPack({
     throw new Error(`index.json: sha256 ${indexSha}, expected ${expectIndexSha256}`);
   }
   const index = validateIndex(JSON.parse(indexRaw.toString('utf8')));
-  const galleryRaw = await read('gallery-manifest.json');
-  const mountsRaw = await read('mounts-manifest.json');
-  checkIndexMatchesManifests(index, JSON.parse(galleryRaw.toString('utf8')), JSON.parse(mountsRaw.toString('utf8')));
+  /** The manifest copy of each folder this pack fills. */
+  const manifests = [];
+  for (const [i, name] of manifestNames(index.version).entries()) manifests.push([DIRS[i], await read(name)]);
+  checkIndexMatchesManifests(index, ...manifests.map(([, raw]) => JSON.parse(raw.toString('utf8'))));
   const bundles = bundlesOf(index);
   log(`index.json ${indexRaw.length} bytes sha256 ${indexSha}: format ${index.version}, ${bundles.length} bundles match the manifests`);
 
@@ -179,15 +182,14 @@ export async function verifyPack({
 
   if (compare) {
     const paths = new Set(bundles.flatMap((b) => b.files.map((f) => f.path)));
-    for (const extra of extraFiles(compare, paths)) problems.push(`${extra}: present in ${compare} but not in the pack`);
-    for (const [dir, raw] of [[GALLERY_DIR, galleryRaw], [MOUNTS_DIR, mountsRaw]]) {
+    for (const extra of extraFiles(compare, paths, manifests.map(([dir]) => dir))) problems.push(`${extra}: present in ${compare} but not in the pack`);
+    for (const [dir, raw] of manifests) {
       const theirs = await readFile(join(compare, dir, 'manifest.json')).catch(() => null);
       if (!theirs || !theirs.equals(raw)) problems.push(`${dir}/manifest.json: differs from the pack's manifest copy`);
     }
   }
   if (extract) {
-    await writeFile(join(extract, GALLERY_DIR, 'manifest.json'), galleryRaw, { flag: 'wx' });
-    await writeFile(join(extract, MOUNTS_DIR, 'manifest.json'), mountsRaw, { flag: 'wx' });
+    for (const [dir, raw] of manifests) await writeFile(join(extract, dir, 'manifest.json'), raw, { flag: 'wx' });
   }
 
   if (problems.length) {

@@ -1,0 +1,33 @@
+# SRM 6 / Cutaway cheek. Front +Y, up +Z. Points are (X,Z).
+# Change a center once to move its shadow, aperture and rim together.
+_ports = [(-1.2615480236,0.6307740118),(0,0.6307740118),(1.2615480236,0.6307740118),(-1.2615480236,-0.6307740118),(0,-0.6307740118),(1.2615480236,-0.6307740118)]
+_edge = [(-1.882,-0.856),(-1.483,-1.25),(-0.898,-1.25),(-0.685,-1.104),(-0.561,-1.104),(-0.344,-1.25),(0.321,-1.25),(0.533,-1.104),(0.687,-1.104),(0.918,-1.25),(1.512,-1.25),(1.882,-0.88),(1.882,-0.392),(1.681,-0.101),(1.681,0.085),(1.882,0.372),(1.882,0.854),(1.541,1.25),(-1.569,1.25),(-1.882,0.908)]
+_mouth = 0.9557181997004544
+
+def srm_disc(x,z,r,a,b) = cyl(r,b-a,segs=16,axis="y",at=(x,(a+b)/2,z))
+def srm_shadow(pts,u,v,k) = ms_front([(u+(x-u)*k,v+(z-v)*k) for (x,z) in pts],0.14,0.421)
+_seam_0 = [(-0.7217740118,1.283),(-0.6587740118,0.868),(-0.6027740118,0.868),(-0.5397740118,1.283)]
+_seam_1 = [(0.5397740118,1.283),(0.6027740118,0.868),(0.6587740118,0.868),(0.7217740118,1.283)]
+dark_inset = ms_front(_edge,0,0.164) | scale(0.972,1,0.972) | bevel(sharp,0.023)
+  | add(srm_shadow(_seam_0,-0.6307740118,1.0755,0.78))
+  | add(srm_shadow(_seam_1,0.6307740118,1.0755,0.78))
+  | add([srm_disc(x,z,0.536,0.139,0.38) for (x,z) in _ports])
+  | cut([srm_disc(x,z,0.442,0.151,0.575) for (x,z) in _ports])
+armor_face = ms_front(_edge,0.132,0.462) | bevel(sharp,0.036)
+  | cut([srm_disc(x,z,0.522,-0.1,0.61) for (x,z) in _ports])
+  | cut(ms_front(_seam_0,0.399,0.62))
+  | cut(ms_front(_seam_1,0.399,0.62))
+
+# The rim is open to the dark return behind it.
+_profile = [(0.431,0.35),(0.524,0.35),(0.556,0.471),(0.556,0.509),(0.53,0.538),(_mouth/2,0.538),(0.431,0.475),(0.431,0.35)]
+_rim = revolve(_profile,segs=16) | rot(-90,0,0)
+metal_rim_1 = _rim | move(_ports[0][0],0,_ports[0][1])
+metal_rim_2 = _rim | move(_ports[1][0],0,_ports[1][1])
+metal_rim_3 = _rim | move(_ports[2][0],0,_ports[2][1])
+metal_rim_4 = _rim | move(_ports[3][0],0,_ports[3][1])
+metal_rim_5 = _rim | move(_ports[4][0],0,_ports[4][1])
+metal_rim_6 = _rim | move(_ports[5][0],0,_ports[5][1])
+
+# Beveled inlays seat below the face.
+trim_inner = ms_front([(-0.7837740118,0.155),(-0.6827740118,-0.162),(-0.5797740118,-0.162),(-0.4777740118,0.155),(-0.6307740118,0.09)],0.36,0.493) | bevel(sharp,0.012)
+trim_outer = ms_front([(0.4777740118,0.155),(0.5787740118,-0.162),(0.6817740118,-0.162),(0.7837740118,0.155),(0.6307740118,0.09)],0.36,0.493) | bevel(sharp,0.012)

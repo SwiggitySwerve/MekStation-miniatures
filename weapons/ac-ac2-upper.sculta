@@ -1,0 +1,20 @@
+# AC/2 • slim upper element for a shared arm
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# A compact base, flat underside and one upper streak. The common arm is a separate silhouette.
+dark_foot = ac_hull([(0,0,1.405,1.467,0.384),(0.641,0,1.405,1.467,0.384)],0.055)
+metal_neck = ac_turn([(0,0.477),(0.656,0.477),(0.656,1.242),(0.496,1.669),(0.496,3.681),(0.402,3.883),(0.402,4.376),(0,4.376)],16)
+armor_crest = ms_side([(0.446,0.429),(0.668,0.711),(1.246,0.711),(4.039,0.503),(4.134,0.315),(1.056,0.288)],-0.237,0.237) | bevel(sharp,0.029)
+trim_glint = ms_side([(1.412,0.521),(1.615,0.529),(1.718,0.649),(1.516,0.663)],0.206,0.268) | bevel(sharp,0.01)
+dark_armlet = ac_round(4.052,4.568,0.501,0.027,12)
+metal_line = ac_turn([(0,4.493),(0.383,4.493),(0.339,7.435),(0.393,7.664),(0.393,8.016),(0,8.016)],16)
+dark_face = ac_round(7.868,8.35,0.454,0.029,16)
+metal_cuff = ac_lip(8.116,8.707,0.478,0.335,0.031,16)
+_ear = ms_side([(7.87,-0.173),(8.233,-0.257),(8.435,-0.19),(8.435,0.19),(8.233,0.255),(7.87,0.173)],0.391,0.556) | bevel(sharp,0.024)
+armor_ear_r = _ear
+armor_ear_l = ms_left(_ear)

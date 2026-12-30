@@ -1,0 +1,41 @@
+# Original forearm study. +Y forward, +Z up. One continuous flat landing.
+def anvil_turn(profile,n=20) = revolve(profile,segs=n) | rot(-90,0,0)
+def anvil_fold(y,r) = anvil_turn([(0,y),(r-0.09,y),(r,y+0.06),(r,y+0.20),(r-0.06,y+0.25),(0,y+0.25)])
+dark_landing = ms_rail(0,3.67,-2.48,2.68,1.64,0.53,0.49,0.045)
+metal_saddle = ms_rail(0,3.47,-2.23,3.18,4.15,0.59,0.49,0.074)
+armor_case = loft([(0.22,ms_oct(0,0,3.84,3.39,0.49)),(1.09,ms_oct(0,0,4.44,4.02,0.55)),(5.67,ms_oct(0,0,4.44,4.02,0.55)),(6.54,ms_oct(0,0,4.04,3.88,0.44))],t=0) | rot(-90,0,0) | bevel(sharp,0.082)
+dark_aft = ms_panel(0,0.245,0,3.49,0.49,3.07,0.43,0.081)
+metal_aft = ms_panel(0,0.068,0,2.76,0.22,2.26,0.35,0.057)
+armor_tail = ms_panel(0,0.003,0,2.28,0.20,1.81,0.28,0.055)
+
+# Recessed shadow under each cheek. A clipped window and three short diagonal vents.
+_cheek = ms_side([(0.91,-0.81),(1.31,-1.28),(4.49,-1.28),(5.85,-0.54),(5.85,0.81),(5.44,1.26),(1.27,1.26),(0.91,0.86)],2.06,2.29) | bevel(sharp,0.051)
+dark_right_reveal = _cheek
+dark_left_reveal = ms_left(_cheek)
+def anvil_slot(y) = ms_side([(y,-0.75),(y+0.245,-0.75),(y+0.765,0.71),(y+0.52,0.71)],2.17,2.62)
+_skin = ms_side([(1.04,-0.71),(1.42,-1.15),(4.41,-1.15),(5.71,-0.46),(5.71,0.74),(5.32,1.13),(1.39,1.13),(1.04,0.79)],2.246,2.411)
+_panel = _skin | cut([anvil_slot(y) for y in [1.39,1.93,2.47]]) | bevel(sharp,0.041)
+armor_cheek_right = _panel
+armor_cheek_left = ms_left(_panel)
+_inlay = ms_side([(3.13,-0.76),(4.26,-0.76),(5.42,-0.13),(5.42,0.12),(4.23,-0.47),(3.24,-0.47)],2.365,2.446) | bevel(sharp,0.022)
+trim_right_flash = _inlay
+trim_left_flash = ms_left(_inlay)
+
+# The stepped dorsal armor carries a flush contrasting spine.
+dark_spine = ms_rail(0,3.38,1.89,2.93,4.79,0.23,0.41,0.041)
+armor_dorsal = ms_rail(0,3.38,2.073,2.64,4.51,0.20,0.36,0.048)
+metal_seam = ms_rail(0,4.63,2.226,2.69,0.29,0.107,0.082,0.024)
+metal_frame = ms_panel(0,6.506,0,4.09,0.42,3.93,0.48,0.073)
+dark_throat = anvil_turn([(0,6.57),(1.88,6.57),(1.88,6.84),(1.68,7.12),(1.59,8.09),(0,8.09)])
+metal_first_fold = anvil_fold(6.78,1.963)
+metal_second_fold = anvil_fold(7.16,1.908)
+metal_third_fold = anvil_fold(7.54,1.853)
+trim_collar = anvil_turn([(0,7.841),(1.708,7.841),(1.774,7.908),(1.774,8.054),(1.716,8.09),(0,8.09)])
+
+# A single uninterrupted taper dominates the profile, with a deep annular lip.
+armor_cone = anvil_turn([(0,8.014),(1.698,8.014),(1.794,8.12),(1.156,13.47),(1.103,13.56),(0.947,13.56),(0.947,13.105),(0,13.105)],16)
+metal_aperture = anvil_turn([(0.897,13.29),(1.034,13.29),(1.034,13.502),(1.153,13.563),(1.153,13.774),(1.073,13.856),(0.97,13.856),(0.897,13.752),(0.897,13.29)],24)
+dark_recess = anvil_turn([(0,13.075),(0.966,13.075),(0.966,13.358),(0,13.358)],24)
+trim_eye = anvil_turn([(0,13.315),(0.574,13.315),(0.574,13.42),(0.508,13.489),(0,13.489)])
+glass_oculus = anvil_turn([(0,13.446),(0.439,13.446),(0.439,13.523),(0.32,13.614),(0,13.626)])
+glow_heart = anvil_turn([(0,13.593),(0.184,13.593),(0.184,13.648),(0.13,13.686),(0,13.692)],12)

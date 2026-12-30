@@ -1,0 +1,23 @@
+# Kite eye. Original ER medium miniature, +Y front, +Z up.
+# Broad flared backing. Only its clipped rear face reaches Y = 0.
+def kite_outline(w,h)=[(-w,-0.102*h),(-0.81*w,-0.400*h),(-0.335*w,-h),(0.335*w,-h),(0.81*w,-0.400*h),(w,-0.102*h),(w,0.102*h),(0.81*w,0.400*h),(0.335*w,h),(-0.335*w,h),(-0.81*w,0.400*h),(-w,0.102*h)]
+dark_setting = loft([(0,kite_outline(0.967,0.594)),(0.095,kite_outline(1.211,0.641)),(0.176,kite_outline(1.350,0.653)),(0.277,kite_outline(1.288,0.595)),(0.316,kite_outline(1.106,0.515))],t=0) | rot(-90,0,0)
+
+# Each brow falls toward one corner and closes into the opposite cheek.
+_brow = [(-1.328,0.076),(-0.805,0.076),(-0.561,0.222),(-0.309,0.331),(0.290,0.331),(0.592,0.219),(0.799,0.076),(1.322,0.076),(1.135,0.349),(0.455,0.813),(0.131,0.892),(-0.616,0.749),(-1.187,0.334)]
+_rake = [(-1.221,0.092),(-0.832,0.092),(-0.605,0.234),(-0.322,0.347),(0.301,0.347),(0.616,0.242),(0.832,0.092),(1.205,0.092),(1.056,0.279),(0.459,0.584),(0.105,0.651),(-0.557,0.567),(-1.104,0.258)]
+_fold = loft([(-0.424,offset2d(_rake,-0.027)),(-0.385,_rake),(-0.240,_brow),(-0.142,_brow),(-0.092,offset2d(_brow,-0.048))],t=0) | rot(90,0,0)
+armor_brow = _fold
+armor_chin = _fold | rot(0,180,0)
+_fleck = ms_front([(0.842,0),(1.178,-0.056),(1.273,-0.028),(1.273,0.028),(1.178,0.056)],0.217,0.378) | bevel(sharp,0.012)
+trim_east = _fleck
+trim_west = ms_left(_fleck)
+
+# The recessed collar keeps a dark reveal around the pointed glass.
+def kite_ring(profile)=revolve(profile,segs=12) | rot(-90,0,0) | rot(0,15,0) | scale(1.84,1,1)
+metal_step = kite_ring([(0.279,0.226),(0.375,0.226),(0.423,0.322),(0.423,0.428),(0.376,0.522),(0.350,0.522),(0.315,0.471),(0.295,0.366),(0.279,0.226)])
+
+# Decagonal jewel with an off-center crown and one reflected glint.
+def kite_gem(w,h,x,z)=[(x-w,-z),(x-0.67*w,-z-0.76*h),(x-0.21*w,-z-h),(x+0.31*w,-z-h),(x+0.74*w,-z-0.65*h),(x+w,-z),(x+0.67*w,-z+0.76*h),(x+0.21*w,-z+h),(x-0.31*w,-z+h),(x-0.74*w,-z+0.65*h)]
+glass_kite = loft([(0.298,kite_gem(0.182,0.118,0,0)),(0.405,kite_gem(0.398,0.245,0,0)),(0.449,kite_gem(0.307,0.189,-0.011,0.007)),(0.478,kite_gem(0.165,0.099,-0.035,0.027))],t=0) | rot(-90,0,0)
+glow_glint = ms_front([(-0.082,-0.009),(0.003,-0.063),(0.084,0.003),(-0.034,0.067)],-0.059,0.018) | bevel(sharp,0.010) | rot(8,0,0) | rot(0,0,5) | move(-0.150,0.466,0.101)

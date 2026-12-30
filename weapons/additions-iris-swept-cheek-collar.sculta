@@ -1,0 +1,48 @@
+# Swept cheek collar. Original cosmetic medium laser study. +Y forward, +Z up.
+def iris_eye(profile)=revolve(profile,segs=20) | rot(-90,0,0) | move(0,1.094,0)
+def iris_sweep(m)=m | rot(0,0,-24) | move(-0.183,0.484,0)
+
+# A shallow socket leaves the circular steps exposed at the crown and chin.
+dark_socket = iris_eye([(0,-1.043),(0.529,-1.043),(0.624,-0.984),(0.625,-0.799),(0.502,-0.709),(0,-0.709)])
+metal_back = ms_front(ms_oct(0,0,0.852,0.837,0.243),0,0.169)
+  | cut(ms_front([(-0.311,0.123),(0,-0.137),(0.311,0.123),(0.254,0.208),(0,0.062),(-0.254,0.208)],-0.075,0.202))
+  | bevel(sharp,0.024)
+armor_mantle = iris_eye([(0.368,-0.931),(0.593,-0.931),(0.698,-0.826),(0.698,-0.656),(0.645,-0.572),(0.518,-0.497),(0.368,-0.497),(0.368,-0.931)])
+metal_step = iris_eye([(0,-0.745),(0.561,-0.745),(0.632,-0.604),(0.632,-0.524),(0.575,-0.457),(0.512,-0.397),(0,-0.397)])
+dark_seam = iris_eye([(0.446,-0.518),(0.552,-0.518),(0.583,-0.486),(0.583,-0.425),(0.517,-0.370),(0.446,-0.370),(0.446,-0.518)])
+
+# The two wings fold back. Each shadow and gilt blade sits down in a real recess.
+_silhouette = [(0.326,-0.458),(0.385,-0.520),(0.702,-0.497),(1.153,-0.206),(1.393,0.402),(1.286,0.515),(0.781,0.547),(0.559,0.507),(0.359,0.405),(0.514,0.221),(0.561,0.010),(0.513,-0.231)]
+_slash = [(0.679,-0.261),(0.802,-0.219),(1.054,-0.027),(1.259,0.379),(0.927,0.286),(0.731,0.044)]
+_back = [(0.332,-0.419),(0.402,-0.475),(0.630,-0.447),(0.988,-0.214),(1.222,0.339),(1.154,0.431),(0.768,0.503),(0.569,0.481),(0.370,0.383),(0.508,0.200),(0.545,0.010),(0.480,-0.197)]
+_plate = loft([(-0.632,_silhouette),(-0.489,_silhouette),(-0.127,_back)],t=0)
+  | rot(90,0,0)
+  | cut(ms_front(_slash,0.387,0.764))
+  | bevel(sharp,0.042)
+armor_right_cheek = iris_sweep(_plate)
+armor_left_cheek = ms_left(iris_sweep(_plate))
+# The inset extends beneath all six walls so its hidden edges do not coincide with the cut.
+_backing = [(0.644,-0.302),(0.824,-0.250),(1.078,-0.045),(1.288,0.411),(0.907,0.314),(0.699,0.053)]
+_recess = ms_front(_backing,0.377,0.490) | bevel(sharp,0.011)
+dark_right_slash = iris_sweep(_recess)
+dark_left_slash = ms_left(iris_sweep(_recess))
+_blade = ms_front([(0.808,-0.097),(0.980,0.032),(1.138,0.276),(1.001,0.222),(0.860,0.052)],0.458,0.552) | bevel(sharp,0.013)
+trim_right_blade = iris_sweep(_blade)
+trim_left_blade = ms_left(iris_sweep(_blade))
+
+# A second, shorter fold only shows below the cheeks.
+_lower = [(0.267,-0.478),(0.372,-0.611),(0.707,-0.592),(1.038,-0.318),(1.075,-0.193),(0.874,-0.243),(0.573,-0.331)]
+_return = [(0.281,-0.464),(0.382,-0.572),(0.655,-0.540),(0.883,-0.319),(0.932,-0.179),(0.759,-0.249),(0.525,-0.307)]
+_fold = loft([(-0.540,_lower),(-0.425,_lower),(-0.183,_return)],t=0)
+  | rot(90,0,0)
+  | bevel(sharp,0.033)
+metal_right_fold = iris_sweep(_fold)
+metal_left_fold = ms_left(iris_sweep(_fold))
+
+# The stepped eye is inset behind the lip. A single crescent catches the light.
+dark_cup = iris_eye([(0,-0.475),(0.456,-0.475),(0.514,-0.420),(0.514,-0.303),(0.437,-0.238),(0.367,-0.227),(0.309,-0.164),(0.272,-0.164),(0.242,-0.201),(0.170,-0.220),(0,-0.220)])
+metal_lip = iris_eye([(0.384,-0.319),(0.526,-0.319),(0.561,-0.281),(0.561,-0.202),(0.535,-0.173),(0.535,-0.062),(0.484,0),(0.431,0),(0.367,-0.041),(0.351,-0.119),(0.351,-0.272),(0.384,-0.319)])
+glass_eye = iris_eye([(0,-0.236),(0.158,-0.236),(0.233,-0.175),(0.233,-0.136),(0.198,-0.095),(0.129,-0.066),(0,-0.057)])
+glow_crescent = ms_front([(-0.146,0.065),(-0.110,0.079),(-0.062,0.118),(-0.041,0.153),(-0.091,0.149),(-0.138,0.112)],-0.119,-0.052)
+  | bevel(sharp,0.008)
+  | move(0,1.094,0)

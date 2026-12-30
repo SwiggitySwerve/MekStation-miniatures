@@ -1,0 +1,26 @@
+# Prism Mantle, an original single-eye tabletop miniature. +Y faces out, +Z up.
+# The shoulder of the stepped shoe narrows before reaching the common sole.
+dark_shoe = loft([(0,ms_oct(0,1.08,1.024,1.46,0.173)),(0.082,ms_oct(0,1.08,1.170,1.59,0.201)),(0.23,ms_oct(0,1.08,1.167,1.59,0.209)),(0.361,ms_oct(0,1.08,1.340,1.752,0.258))],t=0)
+metal_cinch = loft([(0.132,ms_oct(0,1.08,1.141,1.54,0.194)),(0.173,ms_oct(0,1.08,1.251,1.67,0.209)),(0.229,ms_oct(0,1.08,1.258,1.70,0.218)),(0.281,ms_oct(0,1.08,1.170,1.608,0.227))],t=0)
+
+# A low ridge peeks through two opposed scoops. The broad waist contracts to a neck.
+def shu_section(w,h,c)=ms_oct(0,0.875,w,h,c)
+dark_core = loft([(-2.774,shu_section(1.114,0.861,0.23)),(-2.154,shu_section(1.310,1.066,0.268)),(-1.280,shu_section(1.497,1.206,0.368)),(-0.459,shu_section(1.158,1.165,0.286)),(-0.062,shu_section(0.581,0.738,0.184))],t=0) | rot(90,0,0) | bevel(sharp,0.029)
+_fin = loft([(-2.365,ms_oct(0.449,0.875,0.345,0.852,0.126)),(-1.904,ms_oct(0.534,0.901,0.685,1.119,0.260)),(-1.284,ms_oct(0.499,0.935,0.903,1.238,0.293)),(-0.506,ms_oct(0.461,0.888,0.622,1.125,0.219)),(-0.198,ms_oct(0.265,0.862,0.358,0.728,0.147))],t=0) | rot(90,0,0) | bevel(sharp,0.033)
+armor_port = _fin
+armor_starboard = ms_left(_fin)
+_keel = ms_side([(0.865,0.809),(1.167,0.733),(1.787,0.934),(1.614,1.037),(1.195,0.943),(0.997,1.037)],0.694,0.974) | bevel(sharp,0.021)
+trim_wing_a = _keel
+trim_wing_b = ms_left(trim_wing_a)
+metal_spine = ms_side([(0.275,1.098),(0.714,1.226),(1.745,1.303),(2.292,1.158),(2.155,1.369),(1.119,1.539),(0.607,1.437)],-0.082,0.082) | bevel(sharp,0.021)
+
+# A broad hexagonal prow and side notches frame one bright clipped lozenge.
+def shu_gem(w,h)=[(-w,0.875),(-w*0.54,0.875-h),(w*0.54,0.875-h),(w,0.875),(w*0.54,0.875+h),(-w*0.54,0.875+h)]
+armor_prow = loft([(-3.009,shu_gem(0.826,0.496)),(-2.767,shu_gem(0.997,0.592)),(-2.591,shu_gem(0.997,0.592)),(-2.353,shu_gem(0.576,0.396))],t=0) | rot(90,0,0) | bevel(sharp,0.022)
+metal_prism = loft([(-3.105,shu_gem(0.691,0.435)),(-3.001,shu_gem(0.779,0.464)),(-2.899,shu_gem(0.716,0.408))],t=0) | rot(90,0,0) | cut(ms_front(shu_gem(0.486,0.314),2.813,3.187)) | bevel(sharp,0.014)
+dark_recess = ms_front(shu_gem(0.507,0.334),2.937,3.045) | bevel(sharp,0.013)
+glass_lozenge = loft([(-3.085,shu_gem(0.294,0.208)),(-3.052,shu_gem(0.367,0.248)),(-3.002,shu_gem(0.351,0.230))],t=0) | rot(90,0,0)
+glow_sliver = ms_front([(-0.241,0.921),(-0.145,0.962),(-0.071,1.027),(-0.167,1.026)],3.061,3.091) | bevel(sharp,0.004)
+_tab = ms_front([(0.526,0.875),(0.644,0.778),(0.679,0.875),(0.644,0.972)],3.048,3.122) | bevel(sharp,0.008)
+trim_east = _tab
+trim_west = ms_left(_tab)

@@ -1,0 +1,22 @@
+# Slim exposed alternative. The strong negative space is on the side of the tip.
+# All the decoration belongs to one unit. No adjacent module or arm is included.
+def spindle(profile,n=20)=revolve(profile,segs=n) | rot(-90,0,0)
+dark_heel=spindle([(0,0),(0.74,0),(0.85,0.12),(0.85,1.69),(0.71,2.34),(0.66,2.54),(0,2.54)],12)
+metal_back=spindle([(0.69,0.18),(0.89,0.18),(0.94,0.24),(0.94,0.42),(0.92,0.45),(0.69,0.45),(0.69,0.18)],12)
+# Two long half-shells leave a dark seam along each side.
+_cap=ms_front([(-0.99,0.09),(0.99,0.09),(0.93,0.53),(0.50,0.91),(-0.50,0.91),(-0.93,0.53)],0.36,2.27)
+_limit=ms_side([(0.16,0),(2.39,0),(2.28,0.42),(1.61,1.06),(0.16,1.06)],-1.2,1.2)
+armor_upper=_cap | intersect(_limit) | bevel(sharp,0.044)
+armor_lower=armor_upper | scale(1,1,-1)
+_mark=ms_side([(0.51,0.79),(1.56,0.79),(1.70,0.86),(1.59,0.96),(0.71,0.96),(0.51,0.88)],-0.16,0.16) | bevel(sharp,0.018)
+trim_crest=_mark
+trim_keel=_mark | scale(1,1,-1)
+metal_girdle=spindle([(0.60,2.18),(0.77,2.18),(0.78,2.26),(0.78,2.46),(0.56,2.69),(0.44,2.69),(0.60,2.18)],12)
+trim_band=spindle([(0.61,2.37),(0.80,2.37),(0.80,2.47),(0.72,2.55),(0.61,2.55),(0.61,2.37)],12)
+dark_tongue=spindle([(0,2.48),(0.49,2.48),(0.49,4.95),(0.45,5.02),(0.31,5.02),(0.23,4.92),(0,4.92)])
+# Dark circles on alternating facets rather than a single large bell.
+_shell=spindle([(0.41,2.57),(0.58,2.57),(0.58,4.91),(0.55,5.06),(0.55,5.27),(0.51,5.32),(0.38,5.32),(0.34,5.27),(0.34,5.08),(0.41,4.91),(0.41,2.57)])
+def dotrow(a,y)=cyl(0.139,1.60,segs=10,axis="x") | rot(0,a,0) | move(0,y,0)
+metal_lace=_shell | cut([dotrow(0,2.93+i*0.42) for i in range(5)]) | cut([dotrow(90,3.05+i*0.42) for i in range(5)]) | cut([dotrow(45,3.16+i*0.42) for i in range(4)]) | cut([dotrow(135,3.16+i*0.42) for i in range(4)])
+trim_lip=spindle([(0.46,4.96),(0.57,4.96),(0.59,5.00),(0.59,5.08),(0.55,5.12),(0.46,5.12),(0.46,4.96)])
+trim_inner=spindle([(0.27,4.97),(0.39,4.99),(0.39,5.15),(0.32,5.15),(0.27,5.09),(0.27,4.97)])

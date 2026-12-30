@@ -1,0 +1,29 @@
+# Upright chest inset, two intact columns of five. Original miniature, +Y front, Z up.
+# Grid: lrm-10-upright
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_down(line,shift) = [(line,(2-i)*_p+shift) for i in range(5)]
+_centers = lr_down(-0.5*_p,0) + lr_down(0.5*_p,0)
+
+_outline = ms_oct(0,0,2.005,4.91,0.273)
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# Reversed points pick out the valley between the two columns.
+_brow = ms_front([(-0.85,2.353),(-0.25,2.353),(0,2.21),(0.25,2.353),(0.85,2.353),(0.67,2.54),(-0.67,2.54)],0.133,0.475) | bevel(sharp,0.021)
+armor_brow = _brow
+armor_sill = _brow | scale(1,1,-1)
+trim_peak = ms_front([(-0.37,2.475),(-0.245,2.394),(0,2.274),(0.245,2.394),(0.37,2.475)],0.461,0.495) | bevel(sharp,0.007)
+dark_sill_mark = ms_panel(0,0.472,-2.424,0.69,0.042,0.075,0.021,0.006)
+_flank = ms_front([(0.915,-1.56),(1.071,-1.37),(1.071,0.44),(0.915,0.68)],0.079,0.443) | bevel(sharp,0.019)
+armor_left_flank = _flank
+armor_right_flank = ms_left(_flank)
+_flag = ms_front([(0.908,-0.67),(1.082,-0.795),(1.082,-0.56),(0.908,-0.435)],0.255,0.467) | bevel(sharp,0.012)
+trim_left_flag = _flag
+trim_right_flag = ms_left(_flag)

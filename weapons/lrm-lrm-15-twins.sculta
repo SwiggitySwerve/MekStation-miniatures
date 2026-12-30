@@ -1,0 +1,29 @@
+# Round-ended banded chest panel, three even rows of five. Original miniature, +Y front, Z up.
+# Grid: lrm-15-straight
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_across(line,shift) = [((i-2)*_p+shift,line) for i in range(5)]
+_centers = lr_across(1*_p,0) + lr_across(-0*_p,0) + lr_across(-1*_p,0)
+
+_outline = rect2d(4.93,2.988,r=0.56,segs=4)
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# Two contrasting straps continue over the short edges of this soft-cornered face.
+_strap = ms_front([(0.762,1.427),(0.972,1.391),(1.182,1.427),(1.303,1.568),(0.641,1.568)],0.045,0.469) | bevel(sharp,0.014)
+trim_upper_left = _strap
+trim_upper_right = ms_left(_strap)
+trim_lower_left = _strap | scale(1,1,-1)
+trim_lower_right = _strap | rot(0,180,0)
+_flange = ms_front([(2.348,-0.86),(2.548,-0.463),(2.548,0.463),(2.348,0.86),(2.292,0.498),(2.385,0),(2.292,-0.498)],0.097,0.517) | bevel(sharp,0.016)
+armor_left_flange = _flange
+armor_right_flange = ms_left(_flange)
+_spot = ms_panel(2.458,0.51,0,0.095,0.053,0.473,0.035,0.007)
+dark_left_slit = _spot
+dark_right_slit = ms_left(_spot)

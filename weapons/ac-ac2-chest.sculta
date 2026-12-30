@@ -1,0 +1,22 @@
+# AC/2 • smooth chest projection
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# A shallow, softly clipped border leaves the larger chest outline to the host.
+dark_foot = ms_panel(0,0.29,0,1.88,0.58,2.16,0.31,0.046)
+armor_border = ac_hull([(0.12,0,2.05,2.32,0.43),(0.53,0,2.05,2.32,0.43),(0.81,0,1.81,2.02,0.39)],0.051)
+dark_reveal = ms_panel(0,0.772,0,1.58,0.239,1.81,0.40,0.043)
+_tab = ms_panel(0,0.899,0.793,0.6,0.123,0.153,0.055,0.018)
+trim_brow = _tab
+trim_chin = _tab | rot(0,180,0)
+metal_socket = ac_turn([(0,0.77),(0.708,0.77),(0.708,1.12),(0.58,1.33),(0.58,1.56),(0,1.56)],12)
+dark_shadow = ac_round(1.3,1.74,0.602,0.043)
+# A mild flare interrupts the otherwise smooth outline only at its very end.
+metal_stem = ac_turn([(0,1.63),(0.467,1.63),(0.426,2.31),(0.414,5.65),(0.47,6.07),(0,6.07)],20)
+dark_face = ac_round(5.96,6.24,0.469,0.02,20)
+armor_rim = ac_lip(5.8,6.41,0.519,0.398,0.027,12)
+metal_edge = ac_lip(6.16,6.57,0.458,0.341,0.025,20)

@@ -1,0 +1,64 @@
+# Merlon. Freestanding deck miniature with a single forward eye.
+# Y points forward. A stepped shoe clears the rear ridge and broadens on the outboard side.
+def tw_side(pts,x0,x1,e)=ms_side(pts,x0,x1) | bevel(sharp,e)
+def tw_lathe(p,n=24)=revolve(p,segs=n) | rot(-90,0,0) | move(0,0,0.36)
+def tw_cuff(y,w,r,e)=tw_lathe([(0,y),(r-e,y),(r,y+e),(r,y+w-e),(r-e,y+w),(0,y+w)],16)
+# The seat remains on the low flat. The surrounding shoe meets the wider roof.
+_seat = ms_rail(0,2.5,-2.365,1.21,1.07,0.465,0.165,0.044)
+_shoe = extrude2d([(-0.49,2.12),(-0.28,1.973),(1.38,1.973),(1.654,2.236),(1.654,3.592),(1.305,4.221),(0.859,4.221),(-0.49,3.048)],-2.36,-1.92) | bevel(sharp,0.018)
+_heel = tw_side([(0.835,-2.331),(1.81,-2.192),(1.985,-2.316),(2.282,-2.316),(2.407,-1.897),(1.164,-1.866),(0.835,-2.022)],0.01,1.615,0.022)
+metal_foot = _seat | add(_shoe) | add(_heel)
+dark_plinth = loft([(-2.124,ms_oct(0.595,2.725,2.252,3.26,0.305)),(-1.943,ms_oct(0.52,2.77,2.51,3.604,0.42)),(-1.54,ms_oct(0.154,3.014,3.076,4.12,0.576)),(-1.216,ms_oct(0.05,3.057,2.997,3.896,0.588))],t=0) | bevel(sharp,0.034)
+armor_saddle = ms_rail(0,3.05,-1.581,3.25,4.12,0.55,0.71,0.076)
+metal_pivot = ms_pin(0,2.56,-0.39,0.965,3.88,16,0.064)
+dark_roundel = ms_pin(0,2.56,-0.39,0.689,3.97,16,0.038)
+trim_boss = ms_pin(0,2.56,-0.39,0.378,4.04,8,0.038)
+
+# The rear falls to a bevel. Split shoulders sweep over the long glass carrier.
+armor_socket = tw_side([(0,0.19),(0.91,-1.01),(1.55,-1.32),(4.68,-1.32),(7.21,-0.81),(8.87,0.39),(6.03,1.79),(3.04,2.035),(1.14,1.84)],-1.68,1.68,0.122) | move(0,-0.069349,0)
+dark_crown = tw_side([(0.88,1.37),(1.33,2.11),(3.41,2.32),(5.78,2.12),(6.67,1.56),(3.39,1.65)],-0.84,0.84,0.075)
+metal_comb = tw_side([(1.39,1.97),(1.73,2.195),(3.25,2.365),(4.79,2.2),(5.18,1.953)],-0.39,0.39,0.044)
+_brow = tw_side([(0.67,0.55),(1.57,0.254),(3.04,0.571),(5.06,0.16),(8.5,0.383),(6.12,1.395),(2.73,1.682),(1.46,1.55)],1.513,1.818,0.05)
+metal_brow_right = _brow
+metal_brow_left = ms_left(_brow)
+_ribbon = tw_side([(1.3,1.213),(2.746,1.406),(5.945,1.144),(7.07,0.684),(5.62,0.943),(2.72,1.133)],1.775,1.879,0.022)
+trim_ribbon_right = _ribbon
+trim_ribbon_left = ms_left(_ribbon)
+_field = tw_side([(3.67,-0.996),(4.84,-1.035),(6.61,-0.685),(7.43,-0.003),(4.73,-0.101),(3.96,0.116)],1.585,1.752,0.044)
+dark_field_right = _field
+dark_field_left = ms_left(_field)
+def tw_mark(y)=tw_side([(y,-0.772),(y+0.244,-0.772),(y+0.568,-0.247),(y+0.32,-0.247)],1.709,1.831,0.025)
+metal_bar_one = tw_mark(4.29)
+metal_bar_two = tw_mark(4.91)
+metal_bar_three = tw_mark(5.53)
+metal_bar_four = ms_left(tw_mark(4.29))
+metal_bar_five = ms_left(tw_mark(4.91))
+metal_bar_six = ms_left(tw_mark(5.53))
+
+# Long bevels pick up the light on the upper and lower edges.
+dark_spine = tw_lathe([(0,5.69),(1.271,5.69),(1.271,9.65),(1.074,18.56),(1.074,21.84),(0.942,22.87),(0.942,24.67),(0,24.67)],16)
+armor_bridge = loft([(6.13,ms_oct(0,-0.36,3.05,2.815,0.71)),(8.71,ms_oct(0,-0.36,2.867,2.703,0.69)),(16.81,ms_oct(0,-0.36,2.474,2.44,0.638)),(18.34,ms_oct(0,-0.36,2.177,2.185,0.555))],t=0) | rot(-90,0,0) | bevel(sharp,0.068)
+_recess = tw_side([(8.17,0.295),(8.96,-0.151),(15.92,-0.035),(17.23,0.394),(15.88,0.782),(9.13,0.849)],1.097,1.481,0.043)
+dark_inlay_r = _recess
+dark_inlay_l = ms_left(_recess)
+_lancet = tw_side([(8.81,0.359),(9.55,0.139),(15.771,0.201),(16.451,0.368),(15.655,0.503),(9.42,0.593)],1.392,1.534,0.031)
+metal_lancet_r = _lancet
+metal_lancet_l = ms_left(_lancet)
+armor_dorsal = tw_side([(6.14,1.398),(7.17,1.841),(9.22,1.837),(17.48,1.478),(18.47,1.171),(15.4,1.33),(8.04,1.559)],-0.55,0.55,0.047)
+metal_underrail = tw_side([(6.63,-0.493),(8.17,-1.201),(15.64,-1.043),(17.65,-0.615),(14.61,-0.606),(8.84,-0.677)],-0.362,0.362,0.051)
+metal_shoulder = ms_panel(0,7.889,0.36,3.189,0.539,3.057,0.754,0.071)
+trim_fillet = ms_panel(0,8.266,0.36,3.097,0.18,2.931,0.739,0.041)
+metal_transition = tw_cuff(17.861,0.483,1.407,0.084)
+trim_transition = tw_cuff(18.542,0.208,1.279,0.041)
+metal_telescope = tw_lathe([(0,18.645),(1.223,18.645),(1.285,18.839),(1.285,19.39),(1.192,19.64),(1.168,21.46),(1.091,21.684),(0,21.684)],16)
+
+# Three diamond recesses on each side of a flared optical guard.
+_shroud = tw_lathe([(1.016,21.292),(1.308,21.292),(1.497,21.629),(1.497,23.903),(1.356,24.177),(1.016,24.177),(1.016,21.292)],16)
+def tw_diamond(y)=ms_side([(y-0.275,0.36),(y,0.037),(y+0.275,0.36),(y,0.683)],-1.83,1.83)
+armor_gorget = _shroud | cut([tw_diamond(y) for y in [22.02,22.775,23.53]])
+dark_barrel = tw_cuff(21.605,2.77,1.122,0.051)
+trim_ring = tw_cuff(24.257,0.245,1.249,0.05)
+metal_bezel = tw_lathe([(0.883,24.35),(1.148,24.35),(1.357,24.596),(1.357,25.19),(1.204,25.458),(1.032,25.458),(0.883,25.183),(0.883,24.35)])
+dark_cup = tw_lathe([(0,24.548),(0.977,24.548),(0.979,24.903),(0.818,25.037),(0,25.037)])
+glass_lens = tw_lathe([(0,24.881),(0.68,24.881),(0.68,25.081),(0.571,25.182),(0.351,25.249),(0,25.26)])
+glow_reflection = tw_lathe([(0,25.102),(0.124,25.102),(0.124,25.248),(0.088,25.292),(0,25.301)],12) | move(-0.221,0,0.163)

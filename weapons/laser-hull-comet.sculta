@@ -1,0 +1,28 @@
+# ER medium / tapered hull eye with long crescent cheeks
+# +Y faces forward. Z is up. Rear begins at zero.
+def ls_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ls_disc(a,b,r,n=16,e=0.024)=ls_turn([(0,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(0,b)],n)
+def ls_rim(a,b,r,h,n=16,e=0.024)=ls_turn([(h,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(h+e,b),(h,b-e),(h,a)],n)
+def ls_lip(r,n)=ls_turn([(1.57,-1.32),(2.27,-1.32),(2.47,-1.12),(2.47,-0.38),(2.18,0),(1.85,0),(1.55,-0.32),(1.55,-0.99),(1.57,-1.32)],n) | scale(r,r,r)
+def ls_shade(r,n)=ls_turn([(0,-1.64),(2.08,-1.64),(2.21,-1.43),(2.21,-1.13),(1.68,-0.82),(1.30,-0.75),(1.18,-0.61),(0,-0.61)],n) | scale(r,r,r)
+def ls_glass(r)=ls_turn([(0,-0.85),(0.95,-0.85),(1,-0.59),(0.91,-0.43),(0.62,-0.29),(0,-0.29)],16) | scale(r,r,r)
+def ls_spark(r)=ls_turn([(0,-0.54),(0.205,-0.54),(0.205,-0.31),(0.15,-0.245),(0,-0.245)],8) | move(-0.34,0,0.27) | scale(r,r,r)
+
+# The wide end rolls into a shallow cup. A leaf on either flank narrows
+# to a point, leaving a sliver of the middle layer between the colors.
+dark_root = ls_disc(0,0.378,0.976,20,0.039)
+metal_roll = ls_turn([(0,0.113),(0.941,0.113),(1.019,0.22),(1.019,0.412),(0.871,0.598),(0,0.598)],20)
+dark_neck = ls_disc(0.454,0.936,0.826,20,0.032)
+armor_taper = ls_turn([(0,0.655),(0.831,0.655),(0.868,0.804),(0.826,1.438),(0.644,2.833),(0.507,3.142),(0,3.142)],16)
+def ls_leaf(a)=ms_side([(0.792,0.723),(2.653,0.514),(2.81,0.521),(2.59,0.719),(1.241,0.967),(0.965,0.97)],-0.214,0.214) | bevel(sharp,0.028) | rot(0,a,0)
+metal_right_leaf = ls_leaf(90)
+metal_left_leaf = ls_leaf(-90)
+trim_band = ls_rim(0.688,0.818,0.898,0.803,16,0.02)
+metal_band = ls_rim(0.892,0.989,0.879,0.804,16,0.016)
+dark_landing = ls_disc(2.901,3.308,0.562,16,0.031)
+
+# The tip coordinates refer to the front of the hollow lip.
+dark_comet_cup = ls_shade(0.233,20) | move(0,3.593,0)
+metal_comet_lip = ls_lip(0.233,20) | move(0,3.593,0)
+glass_comet_lens = ls_glass(0.233) | move(0,3.593,0)
+glow_comet_glint = ls_spark(0.233) | move(0,3.593,0)

@@ -1,0 +1,21 @@
+# AC/10 • shoulder ledge
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# A clipped visor above an exposed circular face. The host supplies the shoulder.
+dark_back = ac_hull([(0,0,2.58,2.42,0.54),(0.79,0,2.58,2.42,0.54),(1.42,0,2.10,2.04,0.52)],0.06)
+armor_visor = ms_front([(-1.49,-0.19),(-1.14,-0.04),(-0.988,0.62),(-0.601,0.981),(0.601,0.981),(0.988,0.62),(1.14,-0.04),(1.49,-0.19),(1.49,0.87),(0.896,1.39),(-0.896,1.39),(-1.49,0.87)],0.19,1.81) | bevel(sharp,0.052)
+armor_chin = ms_front([(-1.362,-0.4),(-1.362,-0.89),(-0.808,-1.39),(0.808,-1.39),(1.362,-0.89),(1.362,-0.4),(0.53,-0.837),(-0.53,-0.837)],0.25,1.28) | bevel(sharp,0.049)
+dark_shade = ms_panel(0,1.81,1.17,1.5,0.082,0.235,0.104,0.016)
+trim_brow = ms_panel(0,1.853,1.17,0.78,0.068,0.129,0.047,0.013)
+metal_skirt = ac_round(1.185,1.984,1.033,0.065,16)
+dark_collaret = ac_round(1.88,2.33,0.927,0.052,16)
+# The tip is plain enough to stay legible under the visor.
+metal_tip = ac_turn([(0,2.21),(0.843,2.21),(0.843,2.5),(0.784,2.73),(0.784,3.48),(0,3.48)],16)
+dark_well = ac_round(3.26,3.71,0.805,0.03,16)
+armor_band = ac_lip(3.03,3.87,0.875,0.751,0.038,12)
+metal_rim = ac_lip(3.56,4.17,0.795,0.607,0.037,20)

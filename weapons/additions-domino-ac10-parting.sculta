@@ -1,0 +1,27 @@
+# Parting. Cut-away leaves reveal a round central face on a shoulder.
+# The two diagonals continue around the outside in contrasting colors.
+def span(p,n)=revolve(p,segs=n) | rot(-90,0,0)
+dark_valley = span([(0,0),(1.09,0),(1.25,0.21),(1.25,0.77),(1.08,1.22),(0.99,1.48),(0,1.48)],16)
+metal_bridge = span([(0,1.29),(1.06,1.29),(1.12,1.46),(1.12,1.77),(1.01,2.02),(0,2.02)],20)
+_leaf = ms_side([(0.08,-0.63),(0.08,0.73),(0.66,1.35),(1.54,1.35),(2.44,0.56),(2.56,0.20),(2.14,-0.38),(1.22,-1.28),(0.54,-1.28)],0.78,1.56) | bevel(sharp,0.086)
+_scoop = cyl(1.065,4,segs=24,axis="y",at=(0,1.8,0))
+_camber = ms_front([(0.76,-1.52),(1.06,-1.52),(1.56,-0.71),(1.56,0.61),(0.99,1.52),(0.76,1.52)],-0.4,3)
+_scallop = _leaf | intersect(_camber) | cut(_scoop)
+armor_leaf_r = _scallop
+armor_leaf_l = ms_left(_scallop)
+# Front insert along each angled shoulder edge.
+_fore = ms_front([(1.15,-0.04),(1.44,-0.04),(1.44,0.45),(1.15,0.59)],2.08,2.552) | bevel(sharp,0.035)
+metal_fold_r = _fore
+metal_fold_l = ms_left(_fore)
+_tag = ms_panel(1.29,2.56,0.23,0.128,0.093,0.337,0.047,0.016)
+trim_tick_r = _tag
+trim_tick_l = ms_left(_tag)
+# Tapered side stripes stop short of the leaf tips.
+_shadow = ms_side([(0.32,-0.30),(0.32,0.35),(0.74,0.704),(1.49,0.704),(2.18,0.26),(1.30,0.45),(0.84,0.45)],1.48,1.603) | bevel(sharp,0.027)
+dark_intaglio_r = _shadow
+dark_intaglio_l = ms_left(_shadow)
+_sweep = ms_side([(0.44,0.12),(0.815,0.643),(1.40,0.643),(1.74,0.447),(1.26,0.53),(0.85,0.53)],1.576,1.647) | bevel(sharp,0.015)
+trim_streak_r = _sweep
+trim_streak_l = ms_left(_sweep)
+dark_seat = span([(0,1.89),(0.952,1.89),(0.952,2.69),(0.885,2.82),(0,2.82)],24)
+metal_satin = span([(0.648,2.47),(0.972,2.47),(1.014,2.54),(1.014,2.79),(0.923,3.29),(0.84,3.38),(0.72,3.38),(0.648,3.32),(0.648,2.47)],24)

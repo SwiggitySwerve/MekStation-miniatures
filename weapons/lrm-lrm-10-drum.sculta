@@ -1,0 +1,29 @@
+# Open shoulder drum, three staggered ranks. Original miniature, +Y front, Z up.
+# Grid: lrm-10-stagger
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+def lr_row(n,z) = [((i-(n-1)/2)*_p,z) for i in range(n)]
+_centers = lr_row(3,1*_s) + lr_row(4,0*_s) + lr_row(3,-1*_s)
+
+_outline = [(-1.97,-0.155),(-1.365,-1.204),(-1.105,-1.357),(1.105,-1.357),(1.365,-1.204),(1.97,-0.155),(1.97,0.155),(1.365,1.204),(1.105,1.357),(-1.105,1.357),(-1.365,1.204),(-1.97,0.155)]
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# Negative space above and below the compact face keeps the round outline light.
+def lr_round(r,y,d)=cyl(r,d,segs=40,axis="y",at=(0,y,0))
+armor_halo = lr_round(2.014,0.255,0.393) | cut(lr_round(1.87,0.25,0.64)) | bevel(sharp,0.018)
+_bridge = ms_front([(-0.377,1.249),(0.377,1.249),(0.221,1.934),(-0.221,1.934)],0.114,0.43) | bevel(sharp,0.019)
+armor_north = _bridge
+armor_south = _bridge | scale(1,1,-1)
+_wedge = ms_front([(-0.223,1.389),(0.223,1.389),(0.131,1.799),(-0.131,1.799)],0.421,0.47) | bevel(sharp,0.011)
+trim_north = _wedge
+trim_south = _wedge | scale(1,1,-1)
+_lobe = ms_front([(1.857,-0.25),(1.977,-0.346),(2.061,-0.175),(2.061,0.175),(1.977,0.346),(1.857,0.25)],0.134,0.51) | bevel(sharp,0.018)
+metal_left_lobe = _lobe
+metal_right_lobe = ms_left(_lobe)

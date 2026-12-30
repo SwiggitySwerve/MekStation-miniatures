@@ -1,0 +1,34 @@
+# Sunwheel. Original cosmetic miniature study, +Y forward and +Z up.
+_mouth = 0.9557181997004544
+_step = 1.32*_mouth
+_row = 0.8660254037844386*_step
+_centers = [(-_step/2,_row),(_step/2,_row),(-_step,0),(_step,0),(-_step/2,-_row),(_step/2,-_row)]
+def rs_round(path,n=28)=revolve(path,segs=n) | rot(-90,0,0)
+
+# A flat heel widens into a low cradle under the drum.
+metal_heel = ms_rail(0,2.854,-2.310,1.816,0.891,0.282,0.148,0.031)
+dark_cradle = loft([(-2.073,ms_oct(0,2.854,1.589,0.778,0.13)),(-1.834,ms_oct(0,2.854,1.843,1.983,0.235)),(-1.457,ms_oct(0,2.854,2.379,2.764,0.31))],t=0) | bevel(sharp,0.039)
+
+# The aft cap closes in broad facets. Two swept windows break the shoulder.
+metal_cap = rs_round([(0,0),(1.091,0),(1.287,0.115),(1.444,0.353),(1.438,0.62),(0,0.62)])
+dark_reveal = rs_round([(0,0.283),(1.429,0.283),(1.498,0.347),(1.566,0.541),(1.655,0.918),(1.695,5.053),(1.81,5.387),(0,5.387)])
+_cut = ms_side([(0.883,-0.112),(1.284,-0.314),(3.138,-0.314),(5.138,0.127),(5.148,0.295),(1.219,0.295)],1.485,2.04) | rot(0,-28,0)
+armor_shell = rs_round([(0,0.462),(1.498,0.462),(1.701,0.795),(1.77,1.115),(1.809,4.884),(1.856,5.107),(1.845,5.277),(0,5.277)])
+  | cut(_cut) | cut(ms_left(_cut))
+_fin = ms_side([(1.081,-0.093),(1.327,-0.224),(3.081,-0.224),(4.936,0.205),(3.592,0.205),(2.572,-0.022)],1.547,1.729) | bevel(sharp,0.019) | rot(0,-28,0)
+metal_fin_right = _fin
+metal_fin_left = ms_left(_fin)
+_flare = ms_side([(1.279,0.084),(2.479,0.084),(2.861,0.204),(1.298,0.204)],1.54,1.734) | bevel(sharp,0.013) | rot(0,-28,0)
+trim_flare_right = _flare
+trim_flare_left = ms_left(_flare)
+
+# One thin rolled edge, six recessed wells and a solid enamel sun.
+armor_lip = rs_round([(1.742,5.194),(1.825,5.194),(1.919,5.394),(1.919,5.743),(1.877,5.801),(1.818,5.801),(1.782,5.729),(1.742,5.194)],36)
+dark_wells = rs_round([(0,5.273),(1.761,5.273),(1.835,5.384),(1.811,5.634),(0,5.634)],36)
+  | cut([cyl(0.438,0.5,segs=20,axis="y",at=(x,5.669,z)) for (x,z) in _centers])
+def rs_opening(x,z)=rs_round([(0,5.451),(0.423,5.451),(0.423,5.668),(_mouth/2,5.748),(_mouth/2,5.871),(0,5.871)],20) | move(x,0,z)
+metal_face = rs_round([(0,5.597),(1.82,5.597),(1.808,5.748),(0,5.748)],36)
+  | cut([rs_opening(x,z) for (x,z) in _centers])
+_emblem = [(0,0.596),(-0.14,0.083),(-0.516,-0.298),(0,-0.159),(0.516,-0.298),(0.14,0.083)]
+armor_star = ms_front(_emblem,5.717,5.790) | bevel(sharp,0.014)
+trim_sun = ms_front(_emblem,5.762,5.816) | scale(0.692,1,0.692) | bevel(sharp,0.008)

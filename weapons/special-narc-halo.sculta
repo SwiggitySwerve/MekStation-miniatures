@@ -1,0 +1,17 @@
+# Narc / iNarc / Halo. Original miniature study, missile.narc.s1.
+# face-79-0. Coordinates are X,Z in opening widths. +Y faces the viewer.
+# Change _d for uniform scale. The centers drive the cutouts and the rings.
+_d = 1.3783289323899155
+_centers = [(0,0)]
+
+dark_inset = revolve([(0,0),(0.574,0),(0.623,0.055),(0.623,0.157),(0.347,0.157),(0.282,0.08),(0,0.08)],segs=32) | rot(-90,0,0) | scale(_d,_d,_d)
+armor_sleeve = revolve([(0.531,0.075),(0.607,0.075),(0.658,0.121),(0.658,0.297),(0.632,0.331),(0.632,0.452),(0.606,0.479),(0.53,0.479),(0.531,0.075)],segs=16) | rot(-90,0,0) | scale(_d,_d,_d)
+trim_band = revolve([(0.592,0.327),(0.629,0.327),(0.653,0.349),(0.653,0.412),(0.631,0.427),(0.593,0.427),(0.592,0.327)],segs=32) | rot(-90,0,0) | scale(_d,_d,_d)
+
+# Closed annular profile. The face stays open to the dark inset.
+_rim = [(0.407,0.106),(0.562,0.106),(0.566,0.464),(0.593,0.498),(0.593,0.577),(0.56,0.621),(0.5,0.621),(0.434,0.541),(0.434,0.265),(0.407,0.234),(0.407,0.106)]
+def sp_rim(p) = revolve(_rim,segs=32) | rot(-90,0,0) | move(p[0],0,p[1])
+metal_rim_01 = sp_rim(_centers[0]) | scale(_d,_d,_d)
+armor_ear_right = ms_front([(0.57,-0.192),(0.683,-0.134),(0.683,0.134),(0.57,0.192)],0.106,0.474) | bevel(sharp,0.024) | scale(_d,_d,_d)
+armor_ear_left = ms_front([(-0.57,0.192),(-0.683,0.134),(-0.683,-0.134),(-0.57,-0.192)],0.106,0.474) | bevel(sharp,0.024) | scale(_d,_d,_d)
+glow_index = ms_front([(0.606,-0.103),(0.655,-0.068),(0.655,0.068),(0.606,0.103)],0.433,0.492) | bevel(sharp,0.008) | scale(_d,_d,_d)

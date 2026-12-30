@@ -1,0 +1,44 @@
+# Raised arm visor, 1-3-5-4-2 on a square diagonal grid. Original miniature, +Y front, Z up.
+# Grid: lrm-15-diagonal
+
+_radius = 0.36657684372
+_p = 2.64*_radius
+_s = sqrt(3)*_p/2
+# Runs are ordered by increasing x-z, from the single corner to the pair.
+_d = _p/sqrt(2)
+_one = [(-2*_d,2.5*_d)]
+_three = [((i-2)*_d,(i+0.5)*_d) for i in range(3)]
+_five = [((i-2)*_d,(i-1.5)*_d) for i in range(5)]
+_four = [((i-1)*_d,(i-2.5)*_d) for i in range(4)]
+_two = [((i+1)*_d,(i-2.5)*_d) for i in range(2)]
+_centers = _one + _three + _five + _four + _two
+
+_outline = [(-1.896,-1.244),(-0.91,-2.23),(0.91,-2.23),(1.896,-1.244),(1.896,1.918),(1.575,2.239),(-1.575,2.239),(-1.896,1.918)]
+# A separate shadow floor, a faceted metal reveal and a slim raised edge.
+def lr_opening(x,z) = loft([(0.17,circle2d(0.324,segs=16)),(0.31,circle2d(0.335,segs=16)),(0.36,circle2d(_radius,segs=16)),(0.45,circle2d(0.399,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def lr_layer(inset,a,b) = ms_front(offset2d(_outline,-inset),a,b)
+dark_wells = lr_layer(0.042,0,0.236) | bevel(sharp,0.021) | cut([cyl(0.311,0.26,segs=16,axis="y",at=(x,0.21,z)) for (x,z) in _centers])
+metal_face = lr_layer(0.066,0.207,0.303) | add([cyl(0.404,0.08,segs=16,axis="y",at=(x,0.32,z)) for (x,z) in _centers]) | cut([lr_opening(x,z) for (x,z) in _centers])
+armor_bezel = ms_front(_outline,0.066,0.405) | bevel(sharp,0.024) | cut(lr_layer(0.095,-0.04,0.55))
+
+# Short folded lid. The center cutaway and two swept paint bars read from above.
+def lr_lid(m) = m | rot(11,0,0) | move(0,0,2.12)
+_peak = [(-1.735,0.22),(1.735,0.22),(1.815,0.52),(1.56,1.1),(0.72,1.1),(0.50,0.956),(-0.50,0.956),(-0.72,1.1),(-1.56,1.1),(-1.815,0.52)]
+armor_lid = lr_lid(extrude2d(_peak,-0.064,0.064) | bevel(sharp,0.018))
+dark_lid_inlay = lr_lid(extrude2d([(-1.198,0.387),(1.198,0.387),(0.897,0.774),(-0.897,0.774)],-0.074,-0.041) | bevel(sharp,0.007))
+_slash = lr_lid(extrude2d([(1.236,0.493),(1.522,0.493),(1.249,1.011),(0.963,1.011)],0.048,0.092) | bevel(sharp,0.008))
+trim_left_lid = _slash
+trim_right_lid = ms_left(_slash)
+metal_fold = ms_pin(0,0.312,2.233,0.115,3.52,16,0.008)
+_ear = ms_side([(0.107,2.065),(0.319,2.054),(0.517,2.177),(0.438,2.333),(0.202,2.333),(0.107,2.237)],1.169,1.481) | bevel(sharp,0.018) | move(0,0,0.045)
+armor_left_ear = _ear
+armor_right_ear = ms_left(_ear)
+# The cut corners under the last pair leave the bottom visually lighter.
+armor_sill = ms_front([(-1.115,-1.964),(-0.811,-2.40169),(0.811,-2.40169),(1.115,-1.964),(0.799,-2.119),(-0.799,-2.119)],0.098,0.474) | bevel(sharp,0.018)
+dark_sill = ms_panel(0,0.474,-2.258,1.023,0.047,0.11,0.037,0.009)
+_cheek = ms_front([(1.759,0.852),(1.966,0.609),(1.966,1.49),(1.759,1.298)],0.103,0.473) | bevel(sharp,0.018)
+armor_left_cheek = _cheek
+armor_right_cheek = ms_left(_cheek)
+_badge = ms_front([(1.796,0.922),(1.981,0.754),(1.981,1.003),(1.796,1.171)],0.272,0.502) | bevel(sharp,0.01)
+trim_left_badge = _badge
+trim_right_badge = ms_left(_badge)

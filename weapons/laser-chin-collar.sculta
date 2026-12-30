@@ -1,0 +1,26 @@
+# Medium / short chin collar with a suspended round eye
+# +Y faces forward. Z is up. Rear begins at zero.
+def ls_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ls_disc(a,b,r,n=16,e=0.024)=ls_turn([(0,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(0,b)],n)
+def ls_rim(a,b,r,h,n=16,e=0.024)=ls_turn([(h,a),(r-e,a),(r,a+e),(r,b-e),(r-e,b),(h+e,b),(h,b-e),(h,a)],n)
+def ls_lip(r,n)=ls_turn([(1.57,-1.32),(2.27,-1.32),(2.47,-1.12),(2.47,-0.38),(2.18,0),(1.85,0),(1.55,-0.32),(1.55,-0.99),(1.57,-1.32)],n) | scale(r,r,r)
+def ls_shade(r,n)=ls_turn([(0,-1.64),(2.08,-1.64),(2.21,-1.43),(2.21,-1.13),(1.68,-0.82),(1.30,-0.75),(1.18,-0.61),(0,-0.61)],n) | scale(r,r,r)
+def ls_glass(r)=ls_turn([(0,-0.85),(0.95,-0.85),(1,-0.59),(0.91,-0.43),(0.62,-0.29),(0,-0.29)],16) | scale(r,r,r)
+def ls_spark(r)=ls_turn([(0,-0.54),(0.205,-0.54),(0.205,-0.31),(0.15,-0.245),(0,-0.245)],8) | move(-0.34,0,0.27) | scale(r,r,r)
+
+# The smooth lip projects below a cropped arch. The side circles are inset.
+dark_root = ls_disc(0,0.39,0.869,16,0.042)
+armor_arch = ms_front([(-0.99,-0.21),(-0.58,-0.74),(0.58,-0.74),(0.99,-0.21),(0.99,0.45),(0.54,0.91),(-0.54,0.91),(-0.99,0.45)],0.12,0.76) | bevel(sharp,0.068)
+metal_arc = ls_turn([(0,0.54),(0.80,0.54),(0.91,0.70),(0.91,0.82),(0.76,0.97),(0.67,1.02),(0,1.02)],20)
+dark_gorge = ls_turn([(0,0.91),(0.66,0.91),(0.69,1.04),(0.58,1.19),(0.51,1.56),(0,1.56)],16)
+armor_hood = ls_rim(1.123,1.412,0.657,0.524,16,0.042)
+trim_line = ls_rim(1.325,1.395,0.674,0.599,16,0.014)
+metal_axis = ms_pin(0,0.434,0.082,0.217,2.081,12,0.024)
+dark_right_stamp = ms_pin(1.024,0.434,0.082,0.124,0.096,8,0.012)
+dark_left_stamp = ms_pin(-1.024,0.434,0.082,0.124,0.096,8,0.012)
+
+# The tip coordinates refer to the front of the hollow lip.
+dark_chin_cup = ls_shade(0.233,16) | move(0,1.82,0)
+metal_chin_lip = ls_lip(0.233,16) | move(0,1.82,0)
+glass_chin_lens = ls_glass(0.233) | move(0,1.82,0)
+glow_chin_glint = ls_spark(0.233) | move(0,1.82,0)

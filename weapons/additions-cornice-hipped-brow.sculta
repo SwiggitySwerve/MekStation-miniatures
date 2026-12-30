@@ -1,0 +1,21 @@
+# Hipped brow. Original game sculpture, +Y forward and +Z up.
+_radius = 0.9557181997004544/2
+_ports = [(x,z) for z in [0.64,-0.48] for x in [-0.565,0.565]]
+# A level bar fits the unbroken strip. The apron flares out ahead of the seam.
+metal_bearing = loft([(0,ms_oct(0,0,2.494,1.082,0.171)),(0.201,ms_oct(0,-0.068,2.63,1.941,0.338)),(0.281,ms_oct(0,-0.08,2.571,2.17,0.326))],t=0) | rot(-90,0,0) | bevel(sharp,0.022)
+_outline = [(-0.79,-1.074),(0.79,-1.074),(1.169,-0.712),(1.169,0.846),(0.934,1.141),(0.699,1.207),(-0.699,1.207),(-0.934,1.141),(-1.169,0.846),(-1.169,-0.712)]
+dark_wells = ms_front(_outline,0.209,0.482) | bevel(sharp,0.019)
+  | cut([cyl(0.464,0.52,segs=24,axis="y",at=(x,0.581,z)) for (x,z) in _ports])
+metal_web = extrude2d(_outline,-0.558,-0.443,holes=[circle2d(0.509,at=(x,z),segs=24) for (x,z) in _ports]) | rot(90,0,0) | bevel(sharp,0.011)
+def hip_lip(p)=revolve([(0.448,0.455),(0.526,0.455),(0.532,0.565),(0.509,0.604),(_radius,0.604),(0.448,0.549),(0.448,0.455)],segs=24) | rot(-90,0,0) | move(p[0],0,p[1])
+armor_eye_ul = hip_lip(_ports[0])
+armor_eye_ur = hip_lip(_ports[1])
+armor_eye_ll = hip_lip(_ports[2])
+armor_eye_lr = hip_lip(_ports[3])
+# An unbroken peaked arch with little stepped ends echoes the breast shield.
+_arch = [(-1.343,0.104),(-1.164,0.236),(-1.138,0.839),(-0.896,1.114),(-0.602,1.173),(0.602,1.173),(0.896,1.114),(1.138,0.839),(1.164,0.236),(1.343,0.104),(1.343,0.766),(0.991,1.183),(0,1.303),(-0.991,1.183),(-1.343,0.766)]
+armor_arch = ms_front(_arch,0.356,0.631) | bevel(sharp,0.016)
+_shoe = ms_front([(0.436,-1.039),(0.784,-1.039),(1.127,-0.705),(1.135,-0.028),(1.309,-0.16),(1.309,-0.61),(0.858,-1.135),(0.551,-1.135)],0.265,0.58) | bevel(sharp,0.018)
+armor_shoe_r = _shoe
+armor_shoe_l = ms_left(_shoe)
+trim_peak = ms_front([(-0.25,1.223),(0,1.194),(0.25,1.223),(0,1.277)],0.608,0.653) | bevel(sharp,0.007)

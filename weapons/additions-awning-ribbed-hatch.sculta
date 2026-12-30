@@ -1,0 +1,56 @@
+# Original miniature study. +Y front, +Z up. One static lid and a flush seat.
+# Four vertical fives on the lrm-20-upright centers.
+_r = 0.36657684372072225
+_step = 2.64*_r
+def aw_run(k) = [(k*_step,(2-i)*_step) for i in range(5)]
+_ports = aw_run(-1.5) + aw_run(-0.5) + aw_run(0.5) + aw_run(1.5)
+
+# Broad centered bearing. The shadow floor sits behind twenty flared metal lips.
+dark_seat = ms_panel(0,0.117,0,3.82,0.142,4.78,0.274,0.027)
+  | add(ms_panel(0,0.057,0,3.79,0.114,4.75,0.432,0.021))
+def aw_mouth(x,z) = loft([(0.13,circle2d(0.326,segs=20)),(0.268,circle2d(0.326,segs=20)),(0.359,circle2d(_r,segs=20)),(0.401,circle2d(0.389,segs=20))],t=0) | rot(-90,0,0) | move(x,0,z)
+metal_bank = ms_panel(0,0.222,0,3.825,0.12,4.785,0.24,0.016)
+  | add([cyl(0.415,0.102,axis="y",segs=20,at=(x,0.308,z)) for (x,z) in _ports])
+  | cut([aw_mouth(x,z) for (x,z) in _ports])
+armor_frame = ms_panel(0,0.221,0,3.986,0.294,4.96,0.292,0.024)
+  | cut(ms_front(ms_oct(0,0,3.757,4.723,0.216),0.02,0.45))
+
+# A long dark runner on each edge, with swept clasps interrupted at the waist.
+_rail = cyl(0.085,3.987,segs=12,at=(1.96,0.374,0)) | bevel(sharp,0.012)
+metal_starboard_rail = _rail
+metal_port_rail = ms_left(_rail)
+_clasp = ms_side([(0.115,0.34),(0.365,0.10),(0.484,0.33),(0.499,1.51),(0.562,1.81),(0.424,2.205),(0.115,2.096)],1.883,2.075) | bevel(sharp,0.029)
+armor_starboard_upper = _clasp
+armor_port_upper = ms_left(_clasp)
+armor_starboard_lower = _clasp | scale(1,1,-1)
+armor_port_lower = _clasp | rot(0,180,0)
+_key = ms_panel(1.978,0.504,1.685,0.133,0.105,0.357,0.037,0.014)
+trim_starboard_lock = _key
+trim_port_lock = ms_left(_key)
+armor_chin = ms_front([(-1.302,-2.379),(-0.837,-2.564),(0.837,-2.564),(1.302,-2.379)],0.122,0.409) | bevel(sharp,0.022)
+dark_chin_groove = ms_panel(0,0.403,-2.467,1.447,0.048,0.083,0.032,0.01)
+
+# A slim folded lip, two raised lugs and an exposed transverse hinge.
+armor_lip = ms_panel(0,0.329,2.449,3.404,0.365,0.175,0.065,0.019)
+metal_hinge = ms_pin(0,0.442,2.563,0.118,3.725,16,0.014)
+_lug = ms_side([(0.116,2.36),(0.48,2.36),(0.606,2.524),(0.549,2.691),(0.363,2.718),(0.116,2.523)],1.211,1.506) | bevel(sharp,0.022)
+armor_starboard_lug = _lug
+armor_port_lug = ms_left(_lug)
+_ferrule = ms_pin(1.71,0.442,2.563,0.154,0.187,16,0.014)
+dark_starboard_cuff = _ferrule
+dark_port_cuff = ms_left(_ferrule)
+
+# One raked leaf. The inside shows shallow pressed ribs and a clipped end rail.
+def aw_lift(m) = m | rot(-64,0,0) | move(0,0.442,2.563)
+_leaf = [(-1.163,0.024),(1.163,0.024),(1.163,0.247),(1.819,0.416),(1.819,1.032),(1.688,2.722),(1.411,3.016),(-1.411,3.016),(-1.688,2.722),(-1.819,1.032),(-1.819,0.416),(-1.163,0.247)]
+armor_hatch = aw_lift(ms_front(_leaf,-0.102,0.102) | bevel(sharp,0.041))
+_inside = [(-1.516,0.579),(-0.995,0.428),(0.995,0.428),(1.516,0.579),(1.371,2.61),(1.23,2.738),(-1.23,2.738),(-1.371,2.61)]
+metal_lining = aw_lift(ms_front(_inside,0.079,0.137) | bevel(sharp,0.023))
+def aw_rib(z,w) = aw_lift(ms_front([(-w,z+0.086),(-w+0.115,z-0.05),(0,z-0.148),(w-0.115,z-0.05),(w,z+0.086),(0,z+0.006)],0.122,0.194) | bevel(sharp,0.019))
+dark_low_rib = aw_rib(0.93,1.532)
+dark_mid_rib = aw_rib(1.555,1.483)
+dark_high_rib = aw_rib(2.18,1.438)
+trim_hatch_end = aw_lift(ms_panel(0,0.097,2.891,2.196,0.095,0.168,0.056,0.018))
+_keel = aw_lift(ms_front([(0.29,0.336),(0.575,0.416),(1.421,2.47),(1.203,2.616)],-0.162,-0.078) | bevel(sharp,0.022))
+armor_starboard_fold = _keel
+armor_port_fold = ms_left(_keel)

@@ -1,0 +1,33 @@
+# AC/10 • segmented forearm crown
+# Original miniature study. +Y faces the viewer and +Z is up.
+# Hull rows specify height offset, width, height and corner after each Y position.
+def ac_turn(pts,n=16)=revolve(pts,segs=n) | rot(-90,0,0)
+def ac_round(a,b,r,t=0.035,n=16)=ac_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def ac_lip(a,b,r,i,t=0.03,n=16)=ac_turn([(i,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(i+t,b),(i,b-t),(i,a)],n)
+def ac_hull(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+def ac_tile(ri,ro,a,y0,y1,b)=ms_front([(ro*sin(k*a*pi/360),ro*cos(k*a*pi/360)) for k in [2,1,0,-1,-2]]+[(ri*sin(k*a*pi/360),ri*cos(k*a*pi/360)) for k in [-2,-1,0,1,2]],y0,y1) | bevel(sharp,b)
+
+# The elbow tapers into a continuous sleeve. A narrow pinstripe crosses the join.
+dark_heel = ac_round(0,0.72,1.218,0.072,12)
+armor_elbow = ac_hull([(0.22,0,2.89,2.78,0.78),(1.04,0,2.89,2.78,0.78),(2.16,0,2.49,2.44,0.77)],0.074)
+dark_fold = ac_round(2.04,2.55,1.202,0.042)
+trim_fold = ac_round(2.205,2.36,1.226,0.023)
+armor_sleeve = ac_hull([(2.45,0,2.58,2.5,0.72),(3.08,0,2.58,2.5,0.72),(5.36,0,2.24,2.2,0.64),(5.98,0,2.07,2.05,0.58)],0.057)
+_badge = ms_side([(2.8,-0.22),(4.69,-0.22),(5.04,0.04),(4.87,0.21),(3.01,0.21),(2.8,0.043)],1.106,1.325) | bevel(sharp,0.024)
+dark_badge_r = _badge
+dark_badge_l = ms_left(_badge)
+_inlay = ms_side([(3.11,-0.094),(4.38,-0.094),(4.67,0.094),(3.4,0.094)],1.30,1.358) | bevel(sharp,0.014)
+metal_inlay_r = _inlay
+metal_inlay_l = ms_left(_inlay)
+# Six broad leaves, with a dark gap between neighbors, frame a single recessed disk.
+metal_chin = ac_turn([(0,5.81),(1.01,5.81),(1.01,6.22),(0.913,6.38),(0.913,6.72),(0,6.72)],20)
+dark_ground = ac_turn([(0,6.5),(1.017,6.5),(1.084,6.68),(1.084,7.79),(0.982,7.98),(0,7.98)],24)
+_leaf = ac_tile(1.012,1.215,25.5,6.78,8.105,0.041)
+armor_leaf_n = _leaf
+metal_leaf_ne = _leaf | rot(0,60,0)
+metal_leaf_se = _leaf | rot(0,120,0)
+armor_leaf_s = _leaf | rot(0,180,0)
+metal_leaf_sw = _leaf | rot(0,240,0)
+metal_leaf_nw = _leaf | rot(0,300,0)
+trim_lining = ac_lip(7.9,8.24,1.029,0.915,0.022,24)
+metal_rim = ac_lip(7.81,8.59,0.967,0.729,0.048,24)

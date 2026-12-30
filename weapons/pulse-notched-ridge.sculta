@@ -1,0 +1,35 @@
+# Large pulse. A falling row of ribs between the arched body and split lip.
+def turn(p,n)=revolve(p,segs=n) | rot(-90,0,0)
+def hood(p)=loft(p,t=0) | rot(-90,0,0)
+dark_heel = hood([(0,ms_oct(0,0,2.29,2.11,0.45)),(0.16,ms_oct(0,0,2.64,2.34,0.56)),(0.61,ms_oct(0,0,2.57,2.3,0.54))]) | bevel(sharp,0.035)
+armor_bow = hood([(0.26,ms_oct(0,0,2.67,2.4,0.64)),(0.638,ms_oct(0,0,3.065,2.724,0.74)),(1.546,ms_oct(0,0,2.72,2.65,0.72)),(2.33,ms_oct(0,0,1.79,1.92,0.51))]) | bevel(sharp,0.06)
+# Hooked cheek plates descend into the first rib.
+_wing = ms_side([(0.48,-0.23),(0.881,-0.732),(1.481,-0.687),(1.927,-0.392),(2.129,0.26),(1.935,0.798),(1.305,0.454),(0.616,0.397)],0.841,1.607) | bevel(sharp,0.056)
+armor_right_hook = _wing
+armor_left_hook = ms_left(_wing)
+_insert = ms_side([(0.738,-0.135),(0.98,-0.476),(1.393,-0.439),(1.767,-0.225),(1.846,0.153),(1.404,0.063),(0.891,0.128)],1.563,1.644) | bevel(sharp,0.023)
+dark_right_inlay = _insert
+dark_left_inlay = ms_left(_insert)
+_flash = ms_side([(0.864,-0.128),(1.044,-0.321),(1.446,-0.267),(1.694,-0.14),(1.063,-0.105),(0.975,-0.026)],1.611,1.663) | bevel(sharp,0.013)
+trim_right_flash = _flash
+trim_left_flash = ms_left(_flash)
+dark_spindle = turn([(0,1.985),(0.962,1.985),(0.981,2.36),(0.751,4.635),(0,4.635)],20)
+def ridge(y,r)=turn([(0.742,-0.099),(0.925,-0.099),(1,-0.055),(1,0.093),(0.943,0.14),(0.682,0.14),(0.742,-0.099)],16) | scale(r,1,r) | move(0,y,0)
+metal_ridge_one = ridge(2.453,1.245)
+metal_ridge_two = ridge(2.822,1.186)
+metal_ridge_three = ridge(3.183,1.116)
+metal_ridge_four = ridge(3.533,1.054)
+metal_ridge_five = ridge(3.871,0.997)
+armor_ridge_six = ridge(4.195,0.951)
+# The framed recess remains unbroken inside the two opposed bites.
+dark_notch = turn([(0.596,4.881),(0.959,4.881),(0.955,4.999),(0.897,5.042),(0.624,5.042),(0.596,4.881)],24)
+def scallop(m)=m | cut(box(0.394,0.917,0.749,at=(0,5.433,1.036))) | cut(box(0.394,0.917,0.749,at=(0,5.433,-1.036)))
+armor_crown = scallop(turn([(0.612,4.39),(0.813,4.39),(1.014,4.597),(1.046,4.909),(0.992,5.364),(0.926,5.43),(0.705,5.43),(0.625,5.318),(0.612,4.39)],24))
+metal_border = turn([(0.91,4.677),(1.048,4.677),(1.096,4.72),(1.096,4.828),(1.056,4.865),(0.93,4.865),(0.91,4.677)],24)
+trim_crescent = turn([(0.558,4.945),(0.704,4.945),(0.698,5.329),(0.675,5.395),(0.607,5.395),(0.558,5.269),(0.558,4.945)],24)
+# Convex glass and a glint seated below the lip. The last move places the eye.
+def eye(p)=turn(p,24) | scale(0.393,0.393,0.393) | move(0,5.104,0)
+dark_well = eye([(0,-0.42),(1.77,-0.42),(1.77,-0.04),(1.42,0),(0,0)])
+metal_halo = eye([(1.1,-0.08),(1.27,-0.08),(1.27,0.045),(1.22,0.1),(1.1,0.1),(1.06,0.06),(1.1,-0.08)])
+glass_iris = eye([(0,-0.13),(0.93,-0.13),(1,0.025),(0.93,0.13),(0.73,0.22),(0.41,0.28),(0,0.29)])
+glow_fleck = sphere(0.19,segs=12,rings=6) | scale(1.32,0.49,0.8) | rot(0,30,0) | move(0.34,0.247,0.34) | scale(0.393,0.393,0.393) | move(0,5.104,0)

@@ -2,3 +2,5 @@
 *.json -text
 *.bin binary
 *.stl binary
+# A weapon source is identified by the hash of its exact bytes.
+weapons/*.sculta -text

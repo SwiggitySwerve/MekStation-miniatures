@@ -1,0 +1,15 @@
+# Pennant. A shallow kite at the torso and a long, clean silhouette.
+# The shoulders of the kite sit above center, with a narrow point below.
+def pennant(y,s)=(y,[(x*s,-z*s) for (x,z) in [(-1.39,0.05),(-1.02,0.74),(-0.34,1.18),(0.34,1.18),(1.02,0.74),(1.39,0.05),(0.49,-1.05),(0,-1.22),(-0.49,-1.05)]])
+dark_kite = loft([pennant(0,0.87),pennant(0.19,1),pennant(0.51,1)],t=0) | rot(-90,0,0) | bevel(sharp,0.047)
+armor_fall = loft([pennant(0.39,0.96),pennant(0.69,0.98),pennant(1.31,0.70)],t=0) | rot(-90,0,0) | bevel(sharp,0.046)
+_flag = ms_front([(0.34,0.84),(0.84,0.55),(1.11,0.04),(1.00,-0.11),(0.697,0.405),(0.30,0.694)],0.65,1.355) | bevel(sharp,0.027)
+trim_flash_r = _flag
+trim_flash_l = ms_left(_flag)
+metal_seam = ms_front([(-0.14,-0.97),(0,-1.06),(0.14,-0.97),(0.2,-0.51),(-0.2,-0.51)],0.57,1.32) | bevel(sharp,0.036)
+def face(p)=revolve(p,segs=20) | rot(-90,0,0)
+dark_ruff = face([(0,1.17),(0.76,1.17),(0.76,1.51),(0.65,1.67),(0,1.67)])
+metal_spire = face([(0,1.52),(0.60,1.52),(0.60,1.88),(0.469,2.12),(0.44,4.94),(0.49,5.19),(0.49,5.38),(0,5.38)])
+armor_piping = face([(0.43,1.73),(0.618,1.73),(0.671,1.79),(0.671,1.93),(0.618,2.01),(0.43,2.01),(0.43,1.73)])
+dark_inset = face([(0,5.33),(0.483,5.33),(0.50,5.43),(0.50,5.59),(0,5.59)])
+metal_end = face([(0.405,5.46),(0.539,5.46),(0.563,5.51),(0.563,5.91),(0.528,5.954),(0.441,5.954),(0.405,5.913),(0.405,5.46)])

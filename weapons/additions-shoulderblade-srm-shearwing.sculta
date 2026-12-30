@@ -1,0 +1,57 @@
+# Shearwing. Original cosmetic SRM 4 miniature. +Y forward, +Z up, +X to the arm.
+# The pitch and clear mouth follow the tight square, face-17-0.
+_d = 0.9557181997004544
+_a = 0.66*_d
+_grid = [(-_a,_a),(_a,_a),(-_a,-_a),(_a,-_a)]
+def sw_cut(r,y0,y1) = [cyl(r,y1-y0,segs=24,axis="y",at=(x,(y0+y1)/2,z)) for (x,z) in _grid]
+def sw_fan(rows) = loft([(y,ms_oct(x,-z,w,h,c)) for (y,x,z,w,h,c) in rows],t=0) | rot(-90,0,0)
+
+# One flared dark return beneath the folded cheeks. Its four wells are blind.
+dark_return = sw_fan([(0.065,0.093,0.083,1.774,1.734,0.282),(0.388,0,0,2.284,2.268,0.392),(0.897,0,0,2.342,2.355,0.339),(1.282,0,0,2.385,2.385,0.321)])
+  | bevel(sharp,0.025)
+  | cut(sw_cut(0.485,1.032,1.65))
+_tail = [(-0.537,0.606),(-0.045,0.116),(0.205,0.116),(0.697,0.606),(0.368,0.606),(0.08,0.349),(-0.208,0.606)]
+armor_heel = sw_fan([(0,0.09,0.08,1.707,1.637,0.289),(0.092,0.063,0.059,1.973,1.889,0.329),(0.288,0,0,2.263,2.213,0.411),(0.388,0,0,2.301,2.288,0.402)])
+  | bevel(sharp,0.024)
+  | cut(ms_front(_tail,-0.14,0.121))
+metal_tail = ms_front(offset2d(_tail,-0.02),0.034,0.148) | bevel(sharp,0.013)
+
+# Folded covers bridge the taper, with a sliver of shadow between each pair of points.
+_mantle = [(-0.816,0.576),(-0.578,0.326),(0.593,0.326),(0.868,0.641),(0.706,0.991),(0.234,0.991),(0.061,0.658),(-0.061,0.658),(-0.234,0.991),(-0.724,0.991)]
+_cover = extrude2d(_mantle,1.047,1.209) | bevel(sharp,0.027)
+armor_crown = _cover
+armor_keel = _cover | rot(0,180,0)
+
+# The opposing cheeks interlock across a cut in the center. Their ends taper at the crown.
+_leaf = [(0.165,-1.178),(0.433,-1.248),(0.835,-1.248),(1.091,-1.103),(1.245,-0.837),(1.245,-0.361),(1.179,-0.063),(1.243,0.37),(1.243,0.877),(0.873,1.247),(0.357,1.247),(0.125,1.149),(0.064,0.826),(0.064,0.437),(0.136,0.302),(0.312,0.116),(0.294,0.056),(-0.043,-0.167),(0.068,-0.401),(0.068,-0.828)]
+_cheek = ms_front(_leaf,0.928,1.409) | bevel(sharp,0.024) | cut(sw_cut(0.541,0.825,1.55))
+armor_cheek_in = _cheek
+armor_cheek_out = _cheek | rot(0,180,0)
+_dart = [(0.018,0.023),(0.201,0.126),(0.069,0.252),(-0.009,0.366),(-0.009,0.218),(0.047,0.139),(-0.038,0.067)]
+trim_flash_top = ms_front(_dart,1.246,1.427) | bevel(sharp,0.01)
+trim_flash_bottom = trim_flash_top | rot(0,180,0)
+
+# The metal lips retain the full clear radius down to the separate shadow layer.
+_section = [(_d/2,1.241),(0.529,1.241),(0.55,1.35),(0.557,1.431),(0.52,1.476),(_d/2,1.476),(_d/2,1.241)]
+_lip = revolve(_section,segs=24) | rot(-90,0,0)
+def sw_lip(i) = _lip | move(_grid[i][0],0,_grid[i][1])
+metal_lip_1 = sw_lip(0)
+metal_lip_2 = sw_lip(1)
+metal_lip_3 = sw_lip(2)
+metal_lip_4 = sw_lip(3)
+
+# This clipped pad is the outermost +X plane. Its long diagonal follows the side armor.
+_pad = [(0.108,0.089),(0.912,-0.715),(1.048,-0.715),(1.192,-0.571),(1.192,-0.089),(0.388,0.715),(0.252,0.715),(0.108,0.571)]
+armor_root = ms_side(offset2d(_pad,0.088),0.863,1.267) | bevel(sharp,0.036)
+  | cut(sw_cut(0.557,0.979,1.54))
+metal_right_pad = ms_side(_pad,1.222,1.355) | bevel(sharp,0.031)
+
+# A folded fin on the exposed flank carries a recessed sweep of color.
+_fin = [(0.114,0.344),(0.212,-0.188),(0.624,-0.91),(0.951,-1.053),(1.265,-0.845),(1.29,-0.57),(1.078,-0.187),(1.271,0.258),(1.214,0.892),(0.904,1.091),(0.607,0.962),(0.146,0.613)]
+_channel = [(0.246,0.398),(0.366,-0.074),(0.717,-0.702),(0.941,-0.83),(1.099,-0.75),(0.846,-0.139),(1.082,0.508),(0.931,0.79),(0.723,0.727),(0.797,0.485),(0.635,0.042),(0.422,0.457)]
+armor_wing = ms_side(_fin,-1.288,-0.934) | bevel(sharp,0.033)
+  | cut(ms_side(_channel,-1.37,-1.196))
+  | cut(sw_cut(0.557,0.979,1.54))
+dark_slip = ms_side(offset2d(_channel,0.013),-1.254,-1.155) | bevel(sharp,0.013)
+trim_quill = ms_side([(0.331,0.348),(0.428,-0.042),(0.769,-0.653),(0.959,-0.736),(0.708,-0.122),(0.621,-0.047),(0.388,0.348)],-1.282,-1.211) | bevel(sharp,0.011)
+metal_barb = ms_side([(0.727,0.088),(0.811,0.005),(1.002,0.489),(0.915,0.706),(0.834,0.677),(0.872,0.481)],-1.278,-1.203) | bevel(sharp,0.012)

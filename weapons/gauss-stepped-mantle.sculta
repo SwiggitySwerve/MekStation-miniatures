@@ -1,0 +1,36 @@
+# Standard Gauss  /  Stepped mantle
+# A shoulder silhouette with a shallow root, a broad step and a smooth open end.
+def sm_turn(p,n)=revolve(p,segs=n) | rot(-90,0,0)
+def sm_row(y,z,w,h,c)=(y,ms_oct(0,-z,w,h,c))
+def sm_bank(rows)=loft(rows,t=0) | rot(-90,0,0) | scale(1,1,0.897)
+
+dark_hub = sm_bank([sm_row(0,0,2.74,2.4,0.602),sm_row(0.31,0,3.012,2.72,0.672),sm_row(1.95,0,2.75,2.425,0.61),sm_row(4.65,0,2.161,2.045,0.529),sm_row(5.44,0,1.91,1.84,0.416)]) | bevel(sharp,0.046)
+armor_mantle = sm_bank([sm_row(0.212,0,2.855,2.562,0.643),sm_row(0.723,0,3.209,2.964,0.682),sm_row(2.4,0,3.209,2.964,0.682),sm_row(2.945,0,2.895,2.68,0.58)]) | bevel(sharp,0.055)
+metal_step = sm_bank([sm_row(2.85,0,2.826,2.607,0.541),sm_row(3.067,0,2.811,2.56,0.54),sm_row(3.194,0,2.62,2.396,0.48)]) | bevel(sharp,0.028)
+armor_hood = sm_bank([sm_row(3.35,0.023,2.648,2.462,0.525),sm_row(4.213,0.023,2.648,2.462,0.525),sm_row(5.022,0.014,2.282,2.236,0.581),sm_row(5.617,0,2.144,2.096,0.536)]) | bevel(sharp,0.052)
+dark_sail = ms_side([(0.88,1.34),(2.6,1.28),(4.2,1.12),(4.41,1.249),(3.29,1.442),(2.058,1.613),(1.16,1.608)],-0.492,0.492) | scale(1,1,0.897) | bevel(sharp,0.015)
+trim_sightline = ms_side([(1.229,1.58),(2.246,1.572),(3.018,1.44),(2.193,1.655),(1.416,1.668)],-0.274,0.274) | scale(1,1,0.897) | bevel(sharp,0.014)
+armor_chin = ms_side([(0.93,-1.36),(1.275,-1.664),(3.416,-1.57),(5.162,-1.105),(4.01,-1.06)],-0.614,0.614) | scale(1,1,0.897) | bevel(sharp,0.048)
+
+# Folded, dark side panels. Each stripe emerges from the same backing.
+_badge = ms_side([(0.806,-0.396),(1.034,-0.617),(2.152,-0.617),(2.403,-0.183),(2.403,0.45),(1.106,0.45),(0.806,0.202)],1.526,1.614) | bevel(sharp,0.023)
+dark_badge_r = _badge
+dark_badge_l = ms_left(_badge)
+def sm_slip(y)=ms_side([(y,-0.452),(y+0.182,-0.452),(y+0.495,0.273),(y+0.307,0.273)],1.582,1.654) | bevel(sharp,0.021)
+_bar = sm_slip(1.004)
+_mid = sm_slip(1.402)
+_tip = sm_slip(1.794)
+metal_mark_r = _bar
+metal_mark_l = ms_left(_bar)
+metal_slant_r = _mid
+metal_slant_l = ms_left(_mid)
+trim_lead_r = _tip
+trim_lead_l = ms_left(_tip)
+
+# Smooth forward sleeve, with a line of low oval shadows under the highlight.
+dark_well = sm_turn([(0,5.27),(0.794,5.27),(0.794,9.562),(0.705,9.693),(0.61,9.693),(0.562,9.407),(0,9.407)],24)
+def sm_port(y)=cyl(0.145,2.45,segs=12,axis="x") | scale(1,1.74,1) | move(0,y,-0.239)
+metal_sleeve = sm_turn([(0.744,5.46),(0.872,5.46),(0.872,5.558),(1.014,5.704),(1.014,5.898),(0.918,6.143),(0.918,9.241),(0.85,9.324),(0.744,9.324),(0.744,5.46)],24) | cut([sm_port(y) for y in [7.134,7.832,8.53]])
+trim_belt = sm_turn([(0.882,6.23),(0.968,6.23),(0.968,6.412),(0.882,6.412),(0.882,6.23)],24)
+armor_brow = sm_turn([(0.758,9.053),(0.952,9.053),(0.997,9.134),(0.997,9.761),(0.938,9.85),(0.758,9.85),(0.758,9.053)],24)
+metal_lip = sm_turn([(0.741,9.713),(0.875,9.713),(0.875,9.955),(0.814,10.015),(0.671,10.015),(0.628,9.958),(0.628,9.608),(0.741,9.608),(0.741,9.713)],24)

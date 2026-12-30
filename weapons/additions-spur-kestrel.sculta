@@ -1,0 +1,36 @@
+# Kestrel. Original decorative shoulder study. +Y forward, +Z up.
+_bore = 0.9557181997004544
+_pitch = 1.32*_bore
+_ports = [(i*_pitch,0.127+j*_pitch) for j in [0.5,-0.5] for i in [-1,0,1]]
+def spur_body(rows,e)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,e)
+# A single level polygon contacts the deck beneath a widening saddle.
+metal_foot = ms_rail(0,1.105,-1.39,1.853,0.856,0.286,0.163,0.038)
+dark_saddle = loft([(-1.253,ms_oct(0,1.105,1.703,0.759,0.142)),(-0.985,ms_oct(0,1.105,2.247,1.129,0.244)),(-0.665,ms_oct(0,1.105,2.449,1.183,0.25))],t=0) | bevel(sharp,0.03)
+
+# The back slopes both ways and the wide front sits below a fine eave.
+metal_tail = spur_body([(0,0.087,2.64,1.519,0.385),(0.298,0.109,3.076,1.85,0.428),(0.728,0.092,3.289,1.985,0.481)],0.038)
+dark_reveal = spur_body([(0.208,0.09,2.989,1.793,0.362),(0.439,0.091,3.338,1.962,0.42),(1.792,0.127,3.613,2.306,0.313)],0.041)
+armor_shell = spur_body([(0.42,0.115,3.377,2.087,0.469),(1.099,0.136,3.516,2.316,0.398),(1.794,0.127,3.732,2.444,0.314)],0.049)
+_pocket = [(0.385,-0.165),(0.895,-0.514),(1.521,-0.526),(1.611,-0.256),(1.611,0.243),(0.902,0.421),(0.385,0.275)]
+_cheek = ms_side([(0.233,-0.281),(0.928,-0.769),(1.661,-0.788),(1.751,-0.456),(1.751,0.742),(1.121,0.832),(0.561,0.658),(0.233,0.372)],1.461,1.897) | bevel(sharp,0.049)
+  | cut(ms_side(_pocket,1.805,1.98))
+armor_cheek_r = _cheek
+armor_cheek_l = ms_left(_cheek)
+_inset = ms_side(offset2d(_pocket,0.014),1.782,1.869) | bevel(sharp,0.012)
+dark_inset_r = _inset
+dark_inset_l = ms_left(_inset)
+_flight = ms_side([(0.553,-0.044),(0.911,-0.242),(1.431,-0.294),(1.304,-0.139),(0.975,0.036),(0.553,0.139)],1.853,1.893) | bevel(sharp,0.012)
+trim_flight_r = _flight
+trim_flight_l = ms_left(_flight)
+# The reveal wraps behind a single close rim. All six wells share the same depth.
+def spur_hole(x,z)=loft([(1.758,ms_oct(x,-z,0.821,0.821,0.115)),(2.049,ms_oct(x,-z,0.869,0.869,0.112)),(2.148,ms_oct(x,-z,_bore,_bore,0.146)),(2.33,ms_oct(x,-z,_bore,_bore,0.146))],t=0) | rot(-90,0,0)
+_face = ms_oct(0,0.127,3.808,2.526,0.286)
+dark_wells = ms_front(offset2d(_face,-0.051),1.698,2.075) | bevel(sharp,0.026)
+  | cut([ms_front(ms_oct(x,z,0.853,0.853,0.134),1.823,2.32) for (x,z) in _ports])
+metal_grid = ms_front(offset2d(_face,-0.093),2.021,2.148) | bevel(sharp,0.015)
+  | cut([spur_hole(x,z) for (x,z) in _ports])
+armor_rim = ms_front(_face,1.797,2.21) | cut(ms_front(offset2d(_face,-0.124),1.719,2.311)) | bevel(sharp,0.022)
+# A pair of split diamond inlays on the central web.
+_pip = ms_front([(0.512,0.127),(0.634,0.049),(0.746,0.127),(0.634,0.205)],2.121,2.172) | bevel(sharp,0.009)
+trim_kite_r = _pip
+trim_kite_l = ms_left(_pip)

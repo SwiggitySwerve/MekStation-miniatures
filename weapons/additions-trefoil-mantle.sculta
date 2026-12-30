@@ -1,0 +1,46 @@
+# Trefoil mantle. Original single-eye pulse miniature, +Y forward and +Z up.
+# The foot is the only low point. Its long, flat center seats on either arm.
+def tf_sweep(rows,b)=loft(rows,t=0) | rot(90,0,0) | bevel(sharp,b)
+def tf_eye(profile,n)=revolve(profile,segs=n) | rot(-90,0,0) | move(0,0,0.035)
+metal_pad = ms_rail(0,1.76,-1.445,1.18,2.28,0.345,0.23,0.06)
+dark_saddle = ms_transition(0,1.76,-1.22,-0.733,1.17,2.22,0,2.006,1.97,3.39,0.225) | bevel(sharp,0.051)
+
+# A compact faceted back turns into a continuous dark bed under the three leaves.
+metal_heel = tf_sweep([(-0.662,ms_oct(0,-0.059,2.642,1.955,0.602)),(-0.337,ms_oct(0,-0.046,2.455,1.827,0.615)),(-0.132,ms_oct(0,0.03,2.025,1.682,0.449))],0.044)
+dark_rear_reveal = ms_panel(0,0.127,0.061,1.847,0.138,1.481,0.408,0.031)
+metal_back = ms_panel(0,0.077,0.061,1.34,0.154,1.122,0.332,0.038)
+_rear = ms_front([(0.353,0.693),(0.747,0.299),(0.804,0.323),(0.804,0.407),(0.503,0.708),(0.392,0.708)],0.039,0.15) | bevel(sharp,0.012)
+armor_right_facet = _rear
+armor_left_facet = ms_left(_rear)
+dark_mantle = tf_sweep([(-5.316,ms_oct(0,0.035,1.975,1.974,0.582)),(-4.075,ms_oct(0,0.046,2.293,2.269,0.704)),(-2.011,ms_oct(0,0.067,2.842,2.247,0.747)),(-0.774,ms_oct(0,-0.041,2.776,2.101,0.727)),(-0.423,ms_oct(0,-0.035,2.42,1.933,0.652))],0.043)
+
+# The high folded brow overhangs the shoulder seams and narrows to a chamfered tip.
+def tf_hood(w,a,h)=[(-w,a+0.1),(-w*0.63,a),(w*0.63,a),(w,a+0.1),(w*0.93,a+(h-a)*0.592),(w*0.49,h),(-w*0.49,h),(-w*0.93,a+(h-a)*0.592)]
+armor_brow = tf_sweep([(-5.646,tf_hood(0.565,0.708,1.107)),(-5.253,tf_hood(0.747,0.605,1.284)),(-3.224,tf_hood(1.154,0.446,1.368)),(-1.374,tf_hood(1.319,0.447,1.368)),(-0.614,tf_hood(1.229,0.365,1.221)),(-0.204,tf_hood(0.893,0.426,1.049))],0.036)
+dark_brow_inset = extrude2d([(-0.41,1.412),(0.41,1.412),(0.476,1.708),(0.342,2.681),(0,3.403),(-0.342,2.681),(-0.476,1.708)],1.305,1.4) | bevel(sharp,0.021)
+trim_blaze = extrude2d([(-0.308,1.558),(0.308,1.558),(0.334,1.744),(0,2.74),(-0.334,1.744)],1.371,1.445) | bevel(sharp,0.019)
+metal_brow_edge = extrude2d([(-0.297,2.22),(0,2.973),(0.297,2.22),(0.25,2.659),(0,3.197),(-0.25,2.659)],1.381,1.432) | bevel(sharp,0.011)
+
+# Cheeks sweep forward, with two deep diagonal breaks under the brow.
+def tf_cheek(w,l,h)=[(0.487,l+0.2),(0.698,l),(w-0.279,l+0.077),(w,l+0.456),(w,h-0.213),(w-0.184,h),(0.649,h-0.057),(0.496,-0.231)]
+_cheek = tf_sweep([(-5.421,tf_cheek(1.049,-0.866,0.218)),(-4.93,tf_cheek(1.257,-1.049,0.349)),(-3.229,tf_cheek(1.598,-1.146,0.434)),(-1.023,tf_cheek(1.598,-1.138,0.438)),(-0.358,tf_cheek(1.271,-0.85,0.275))],0.046)
+armor_right_cheek = _cheek
+armor_left_cheek = ms_left(_cheek)
+_panel = ms_side([(1.126,-0.26),(1.339,-0.553),(2.787,-0.562),(3.089,-0.391),(2.453,0.16),(1.577,0.199)],1.51,1.625) | bevel(sharp,0.031)
+dark_right_channel = _panel
+dark_left_channel = ms_left(_panel)
+_leaf = ms_side([(1.526,-0.429),(2.743,-0.446),(2.896,-0.378),(2.409,0.056),(2.101,0.06)],1.57,1.651) | bevel(sharp,0.022)
+metal_right_leaf = _leaf
+metal_left_leaf = ms_left(_leaf)
+_tick = ms_side([(1.298,-0.242),(1.42,-0.386),(1.91,0.069),(1.617,0.074)],1.58,1.66335) | bevel(sharp,0.017)
+trim_right_tick = _tick
+trim_left_tick = ms_left(_tick)
+
+# One short circular step, a deep graphite reveal and a domed inset of glass.
+dark_throat = tf_eye([(0,4.671),(0.984,4.671),(1.071,5.071),(1.039,5.565),(0.959,5.711),(0.811,5.842),(0.757,5.842),(0.688,5.723),(0,5.723)],24)
+metal_step = tf_eye([(0.898,5.292),(1.026,5.292),(1.088,5.442),(1.088,5.675),(1.043,5.742),(0.922,5.742),(0.898,5.292)],24)
+armor_rim = tf_eye([(0.824,5.531),(0.961,5.531),(1.01,5.807),(0.944,6.044),(0.88,6.102),(0.803,6.102),(0.737,6.027),(0.749,5.876),(0.824,5.531)],28)
+trim_inner_lip = tf_eye([(0.704,5.763),(0.789,5.763),(0.798,5.964),(0.767,6.008),(0.724,6.008),(0.667,5.926),(0.667,5.824),(0.704,5.763)],28)
+glass_lens = tf_eye([(0,5.674),(0.566,5.674),(0.618,5.759),(0.618,5.839),(0.551,5.892),(0.401,5.945),(0.212,5.974),(0,5.981)],28)
+glow_arc = ms_front([(0.045,0.37),(0.199,0.326),(0.349,0.192),(0.397,0.261),(0.264,0.395),(0.071,0.457)],5.839,5.961) | bevel(sharp,0.007)
+glow_point = sphere(0.058,segs=10,rings=5) | scale(1,0.57,0.87) | move(-0.083,5.945,0.457)

@@ -1,0 +1,30 @@
+# Split crown. Original decorative wrist collar. +Y front, +Z up.
+_d = 0.9557181997004544
+_pitch = 0.66*_d
+_r = _d/2
+_cells = [(-_pitch,_pitch),(_pitch,_pitch),(-_pitch,-_pitch),(_pitch,-_pitch)]
+
+# Narrow heel bears on the flat of the wrist. The four circular mouths
+# emerge from one flared return that ends at the graphite floor.
+dark_heel = loft([(-0.278,ms_oct(0,0,2.305,2.35,0.365)),(-0.232,ms_oct(0,0,2.345,2.38,0.353)),(-0.071,ms_oct(0,0,1.844,2.25,0.296)),(0,ms_oct(0,0,1.43,2.07,0.255))],t=0) | rot(90,0,0)
+def bz_ring(i) = revolve([(0.552,0.215),(0.571,0.319),(0.565,0.369),(0.536,0.42),(0.536,0.534),(0.517,0.57),(_r,0.57),(_r,0.215),(0.552,0.215)],segs=24) | rot(-90,0,0) | move(_cells[i][0],0,_cells[i][1])
+metal_well_1 = bz_ring(0)
+metal_well_2 = bz_ring(1)
+metal_well_3 = bz_ring(2)
+metal_well_4 = bz_ring(3)
+
+# Folded crown and heel guards reveal the ring edges on the flanks.
+def bz_clear(x,z) = cyl(0.548,0.72,axis="y",at=(x,0.36,z),segs=24)
+_cuts = [bz_clear(x,z) for (x,z) in _cells]
+_arc = [(0,0.295),(0.468,0.706),(1.093,0.588),(1.158,0.704),(1.11,0.94),(0.807,1.224),(0.372,1.224),(0.118,1.082),(0,1.074),(-0.118,1.082),(-0.372,1.224),(-0.807,1.224),(-1.11,0.94),(-1.158,0.704),(-1.093,0.588),(-0.468,0.706)]
+_guard = ms_front(_arc,0.223,0.509) | bevel(sharp,0.023) | cut(_cuts)
+armor_crown = _guard
+armor_chin = _guard | scale(1,1,-1)
+# The recessed stripe finishes between the two rolled edges.
+_tip = ms_front([(-0.108,0.91),(-0.061,0.523),(0,0.414),(0.061,0.523),(0.108,0.91),(0,1.003)],0.474,0.542) | bevel(sharp,0.012)
+trim_north = _tip
+trim_south = _tip | scale(1,1,-1)
+_bow = ms_front([(-1.14,0.105),(-0.957,0.245),(-0.284,0.167),(0,0.282),(0.284,0.167),(0.957,0.245),(1.14,0.105),(1.14,-0.105),(0.957,-0.245),(0.284,-0.167),(0,-0.282),(-0.284,-0.167),(-0.957,-0.245),(-1.14,-0.105)],0.229,0.455) | bevel(sharp,0.026) | cut(_cuts)
+armor_bow = _bow
+dark_key = ms_panel(0,0.461,0,0.454,0.112,0.272,0.061,0.02)
+glass_key = ms_glazing(0,0.525,0,0.225,0.319,0.111,0.071,0.014)

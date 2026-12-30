@@ -1,0 +1,40 @@
+# ER PPC arm tube. A recessed central point and a dotted circle mark the face.
+def turn(profile,n=24) = revolve(profile,segs=n) | rot(-90,0,0)
+def rib(y,r,w) = turn([(0,y),(r-0.04,y),(r,y+0.04),(r,y+w-0.04),(r-0.04,y+w),(0,y+w)])
+dark_spine = turn([(0,0),(1.24,0),(1.34,0.14),(1.34,1.12),(1.18,1.62),(0.943,2.5),(0.943,5.7),(1.013,5.96),(1.013,8.55),(0,8.55)])
+armor_socket = turn([(1.08,0.16),(1.47,0.16),(1.57,0.32),(1.57,0.94),(1.29,1.51),(1.08,1.51),(1.08,0.16)],16)
+_cheek = ms_side([(0.3,-0.38),(0.61,-0.64),(1.04,-0.64),(2.45,-0.21),(2.45,0.25),(1.35,0.67),(0.56,0.67),(0.3,0.37)],1.015,1.623) | bevel(sharp,0.068)
+armor_ear_right = _cheek
+armor_ear_left = ms_left(_cheek)
+metal_disk_right = ms_pin(1.60,0.97,0,0.404,0.125,12,0.026)
+metal_disk_left = ms_left(metal_disk_right)
+dark_witness_right = ms_pin(1.656,0.97,0,0.24,0.052,8,0.012)
+dark_witness_left = ms_left(dark_witness_right)
+trim_joint = rib(1.58,1.245,0.16)
+metal_step = turn([(0,1.82),(1.21,1.82),(1.21,2.20),(1.05,2.50),(0,2.5)])
+
+# The seven exposed folds leave a narrow waist between the two broad ends.
+metal_fold_one = rib(2.62,1.125,0.22)
+metal_fold_two = rib(3.07,1.093,0.22)
+metal_fold_three = rib(3.52,1.075,0.22)
+metal_fold_four = rib(3.97,1.058,0.22)
+metal_fold_five = rib(4.42,1.075,0.22)
+metal_fold_six = rib(4.87,1.093,0.22)
+metal_fold_seven = rib(5.32,1.125,0.22)
+_lance = ms_side([(1.14,1.09),(1.14,1.42),(1.96,1.42),(3.3,1.21),(5.72,1.21),(6.1,1.08),(6.10,0.94),(1.66,0.98)],-0.203,0.203) | bevel(sharp,0.046)
+armor_crest = _lance
+armor_keel = _lance | rot(0,180,0)
+trim_seam = rib(5.68,1.165,0.155)
+armor_cylinder = turn([(0.92,5.91),(1.135,5.91),(1.205,6.09),(1.205,7.94),(1.268,8.14),(1.268,8.4),(0.92,8.4),(0.92,5.91)])
+metal_bracelet = rib(6.29,1.248,0.185)
+dark_collar = rib(8.24,1.32,0.405)
+trim_brink = rib(8.46,1.341,0.123)
+
+# The void under every dot is real. All dots share one inset dark floor.
+_face = turn([(0.735,8.59),(1.224,8.59),(1.302,8.70),(1.302,9.08),(1.18,9.25),(0.87,9.25),(0.735,9.10),(0.735,8.59)])
+_dots = [cyl(0.097,0.94,axis="y",segs=10,at=(0,8.94,1.027)) | rot(0,15+i*30,0) for i in range(12)]
+metal_peristyle = _face | cut(_dots)
+dark_floor = rib(8.5,1.172,0.286)
+glass_disk = rib(8.74,0.628,0.13)
+glow_annulus = turn([(0.275,8.83),(0.536,8.83),(0.536,8.936),(0.48,8.98),(0.275,8.98),(0.275,8.83)])
+metal_point = turn([(0,8.82),(0.325,8.82),(0.325,8.944),(0.24,9.026),(0.068,9.209),(0,9.21)],12)

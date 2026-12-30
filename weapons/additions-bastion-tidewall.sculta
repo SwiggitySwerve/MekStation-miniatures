@@ -1,0 +1,43 @@
+# Tidewall. Original cosmetic tabletop shoulder study. Front +Y, up +Z.
+# The sole is a single broad uninterrupted patch at z = 0.
+metal_plinth = ms_rail(0,1.49,0,2.74,2.56,0.29,0.34,0.048)
+dark_course = ms_rail(0,1.46,0.245,2.55,2.46,0.28,0.28,0.042)
+armor_keel = ms_transition(0,1.43,0.38,1.03,2.82,2.57,0,1.31,3.16,2.25,0.26) | bevel(sharp,0.054)
+
+# Clipped trapezoid crown. The sloping planes narrow toward the rear.
+def tide_shell(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+dark_casing = tide_shell([(0,1.55,2.09,1.96,0.51),(0.36,1.63,2.69,2.28,0.58),(1.64,1.68,2.81,2.36,0.65),(2.22,1.64,2.58,2.25,0.54)],0.052)
+armor_crown = tide_shell([(0.195,2.15,1.98,0.88,0.28),(0.85,2.39,2.44,1.078,0.37),(1.68,2.43,2.31,1.148,0.42),(2.38,2.44,1.72,0.84,0.27)],0.062)
+ | cut([extrude2d(ms_oct(0,y,w,0.152,0.054),2.605,3.6) for (y,w) in [(0.815,0.875),(1.19,1.18),(1.565,1.015)]])
+dark_reveal = ms_rail(0,1.19,2.59,1.38,1.11,0.192,0.17,0.025)
+
+# Two haunches with three recessed slashes each and long, low apron facets.
+def tide_slash(y,z,h)=ms_side([(y-0.096,z),(y+0.054,z),(y+0.383,z+h-0.068),(y+0.359,z+h),(y+0.194,z+h),(y-0.124,z+0.064)],1.22,1.93)
+_wall=ms_side([(0.19,0.742),(0.605,0.471),(2.22,0.512),(2.601,0.836),(2.26,1.124),(2.204,2.172),(1.831,2.511),(1.243,2.507),(0.448,1.984)],1.041,1.648) | bevel(sharp,0.073)
+ | cut([tide_slash(y,z,h) for (y,z,h) in [(0.685,1.003,0.928),(1.135,1.065,1.14),(1.585,1.147,1.066)]])
+armor_wall_r = _wall
+armor_wall_l = ms_left(_wall)
+_lining=ms_side([(0.353,0.937),(1.677,0.886),(2.105,1.252),(2.082,2.241),(1.56,2.396),(1.097,2.342),(0.484,1.817)],1.19,1.523) | bevel(sharp,0.033)
+dark_lining_r = _lining
+dark_lining_l = ms_left(_lining)
+_strake=ms_side([(0.586,0.745),(1.935,0.7),(2.353,0.846),(2.143,0.944),(0.871,0.86)],1.586,1.712) | bevel(sharp,0.024)
+metal_strake_r = _strake
+metal_strake_l = ms_left(_strake)
+_flash=ms_side([(1.263,0.789),(1.986,0.772),(2.158,0.836),(2.051,0.874),(1.434,0.838)],1.693,1.734) | bevel(sharp,0.009)
+trim_flash_r = _flash
+trim_flash_l = ms_left(_flash)
+
+# Folded rear plate and paired blind reveals, with a flat spine at the center.
+def tide_notch(x)=ms_front(ms_oct(x,1.584,0.178,0.862,0.063),-0.26,0.091)
+metal_heel = ms_front([(-0.764,1.282),(-0.381,0.949),(0.381,0.949),(0.764,1.282),(0.764,1.946),(0.51,2.187),(-0.51,2.187),(-0.764,1.946)],-0.105,0.191) | bevel(sharp,0.049)
+ | cut([tide_notch(x) for x in [-0.418,0.418]])
+dark_heel_inlay = ms_panel(0,0.025,1.59,1.168,0.136,0.98,0.082,0.017)
+
+# A single, broad twelve-facet reveal. Its dark back ends behind the lip.
+def tide_eye(points)=revolve(points,segs=12) | rot(-90,0,0) | scale(1.115,1,0.94) | move(0,0,1.704)
+dark_eye = tide_eye([(0,1.79),(1.17,1.79),(1.315,1.973),(1.315,2.447),(1.198,2.661),(0,2.661)])
+armor_bezel = tide_eye([(1.18,1.876),(1.345,1.876),(1.445,2.058),(1.445,2.328),(1.344,2.533),(1.196,2.572),(1.18,1.876)])
+metal_lip = tide_eye([(1.017,2.415),(1.243,2.415),(1.302,2.558),(1.302,2.786),(1.37,2.888),(1.37,3.057),(1.294,3.139),(1.091,3.139),(1.007,3.043),(1.007,2.712),(1.017,2.415)])
+# Small enamel V in the stepped forward edge of the foot.
+dark_gorget = ms_front([(-0.598,0.335),(0,0.219),(0.598,0.335),(0.737,0.567),(0.477,0.602),(0,0.486),(-0.477,0.602),(-0.737,0.567)],2.412,2.836) | bevel(sharp,0.0028)
+trim_tide = ms_front([(-0.426,0.374),(0,0.284),(0.426,0.374),(0.498,0.499),(0,0.393),(-0.498,0.499)],2.811,2.878) | bevel(sharp,0.009)

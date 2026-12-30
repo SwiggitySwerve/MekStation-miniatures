@@ -1,0 +1,28 @@
+# Escarpment. Original cosmetic torso study. Front +Y, up +Z.
+def esc_turn(points,n)=revolve(points,segs=n) | rot(-90,0,0)
+def esc_oct(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# A single flat foot inside the breast door. The raised shoulder draws
+# down to a smaller, slightly high octagon around the circular silhouette.
+dark_back = ms_panel(0,0.285,0,3.96,0.57,3.92,0.965,0.063)
+armor_escarpment = esc_oct([(0.19,0,4.19,4.13,1.02),(0.48,0.035,4.39,4.32,1.08),(1.47,0.035,4.39,4.32,1.08),(2.48,0.115,3.83,3.79,1.045),(2.85,0.115,3.63,3.59,1.00)],0.072)
+# Paired recessed side marks on the short vertical facets.
+_reveal = ms_side([(0.61,-0.71),(0.98,-0.71),(1.375,-0.29),(1.375,0.765),(1.02,0.765),(0.61,0.345)],2.075,2.238) | bevel(sharp,0.039)
+dark_reveal_r = _reveal
+dark_reveal_l = ms_left(_reveal)
+_inlay = ms_side([(0.755,-0.42),(1.222,-0.005),(1.222,0.485),(0.755,0.067)],2.195,2.275) | bevel(sharp,0.019)
+trim_inlay_r = _inlay
+trim_inlay_l = ms_left(_inlay)
+
+# A dark seam separates the shroud from the long twelve-plane jacket.
+dark_gorge = esc_turn([(0,2.54),(1.733,2.54),(1.733,2.935),(1.595,3.112),(1.595,3.53),(0,3.53)],16)
+metal_jacket = esc_turn([(0,3.235),(1.58,3.235),(1.746,3.405),(1.746,3.93),(1.616,4.37),(1.616,6.09),(1.55,6.21),(0,6.21)],12) | rot(0,15,0)
+# Low sweeping splines run off the high facets into a clipped point.
+_sweep = ms_side([(2.01,1.64),(2.01,1.922),(2.56,1.922),(3.61,1.87),(5.41,1.746),(5.94,1.54),(5.94,1.434),(3.53,1.434)],-0.395,0.395) | bevel(sharp,0.043)
+armor_sweep_n = _sweep
+armor_sweep_s = _sweep | rot(0,180,0)
+# A single dark floor well behind the luminous bevel of the mouth.
+dark_pool = esc_turn([(0,5.911),(1.54,5.911),(1.668,6.035),(1.668,6.44),(1.555,6.63),(0,6.63)],24)
+armor_cuff = esc_turn([(1.49,6.18),(1.69,6.18),(1.805,6.34),(1.805,6.704),(1.69,6.855),(1.49,6.855),(1.49,6.18)],12) | rot(0,15,0)
+metal_rim = esc_turn([(1.135,6.378),(1.523,6.378),(1.578,6.562),(1.578,7.082),(1.431,7.307),(1.29,7.345),(1.135,7.224),(1.135,6.378)],24)
+trim_fillet = esc_turn([(1.55,6.90),(1.615,6.90),(1.64,6.928),(1.64,7.023),(1.608,7.054),(1.55,7.054),(1.55,6.90)],24)

@@ -1,6 +1,6 @@
 // Renders CREDITS.md from the manifests: one entry per source, with every model made from it.
 
-import { listModels } from './plan.mjs';
+import { listModels, listShapes } from './plan.mjs';
 
 const LICENCES = new Map([
   ['https://creativecommons.org/licenses/by-nc-sa/4.0/', 'CC BY-NC-SA 4.0'],
@@ -19,7 +19,26 @@ export function licenceName(url) {
 const escape = (text) => String(text).replace(/([\\`*_[\]<>#|])/g, '\\$1');
 const oneLine = (text) => String(text).replace(/\s+/g, ' ').trim();
 
-export function renderCredits({ gallery, mounts, tag }) {
+/** Every weapon shape is MekStation's own; weapons/ in this repository holds the sources. */
+function weaponLines(shapes) {
+  const licence = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
+  return [
+    '## Weapons made by MekStation',
+    '',
+    `1 source, ${shapes.length} weapon shapes for the unarmed bodies.`,
+    '',
+    '### MekStation weapon shapes (original 3D models)',
+    '',
+    '- Author: MekStation',
+    '- Listing: <https://github.com/SwiggitySwerve/MekStation-miniatures>',
+    `- Licence: [${licenceName(licence)}](${licence})`,
+    `- Models: ${shapes.map((s) => '`' + s.id + '`').join(', ')}`,
+    '- Note: MekStation made the 3D geometry. The licence applies only to these models. The underlying BattleTech designs and published artwork remain with their respective rights holders.',
+    '',
+  ];
+}
+
+export function renderCredits({ gallery, mounts, weapons, tag }) {
   const sources = gallery.sources;
   if (!sources || typeof sources !== 'object') throw new Error('gallery manifest has no sources');
   const used = new Map(Object.keys(sources).map((k) => [k, { gallery: [], mounts: [] }]));
@@ -69,5 +88,6 @@ export function renderCredits({ gallery, mounts, tag }) {
       lines.push('');
     }
   }
+  if (weapons) lines.push(...weaponLines(listShapes(weapons)));
   return lines.join('\n').replace(/\n+$/, '\n');
 }

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// Builds a release pack from a folder holding MekStation's miniatures/ and miniature-mounts/.
+// Builds a release pack from a folder holding MekStation's miniatures/, miniature-mounts/ and miniature-weapons/.
 //
-//   node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir> [--format 1|2]
+//   node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir> [--format 1|2|3] [--reuse <dir>]
 //
-// Format 2 (the default) compresses each bundle with Brotli using BROTLI_SETTINGS. Brotli output can
-// change between Node versions, so a rebuild is checked on decompressed members, never on .br bytes.
+// Formats 2 and 3 compress each bundle with Brotli using BROTLI_SETTINGS. Format 3 (the default) also
+// carries the weapon shapes. Brotli output can change between Node versions, so a rebuild is checked on
+// decompressed members, never on .br bytes. --reuse names a folder with a published pack: a bundle with
+// the same name and members keeps those published bytes.
 //
 // Every file is checked against its manifest size and SHA-256 before anything is written.
 // index.json is written last, so a failed build never leaves a usable-looking pack.
@@ -18,8 +20,8 @@ import { pathToFileURL } from 'node:url';
 
 import { renderCredits } from './lib/credits.mjs';
 import { parseArgs, sha256 } from './lib/hash.mjs';
-import { makeIndex, serializeIndex, TAG, validateIndex } from './lib/index-file.mjs';
-import { FORMATS, GALLERY_DIR, MOUNTS_DIR, planBundles } from './lib/plan.mjs';
+import { bundlesOf, makeIndex, serializeIndex, TAG, validateIndex } from './lib/index-file.mjs';
+import { FORMATS, GALLERY_DIR, MOUNTS_DIR, planBundles, WEAPONS_DIR } from './lib/plan.mjs';
 
 const brotli = promisify(zlib.brotliCompress);
 
@@ -58,11 +60,8 @@ function checkSources(rows, gallery) {
   if (missing.length) throw new Error(`sources.json: no row for manifest sources ${missing.join(', ')}`);
 }
 
-function checkFolderContents(src, bundles) {
-  const expected = new Map([
-    [GALLERY_DIR, new Set([MANIFEST])],
-    [MOUNTS_DIR, new Set([MANIFEST])],
-  ]);
+function checkFolderContents(src, bundles, dirs) {
+  const expected = new Map(dirs.map((dir) => [dir, new Set([MANIFEST])]));
   for (const f of bundles.flatMap((b) => b.files)) {
     const [dir, name] = f.path.split('/');
     expected.get(dir).add(name);
@@ -84,7 +83,22 @@ async function readChecked(src, f) {
   return buf;
 }
 
-export async function buildPack({ src, sources, out, tag, format = 2, concurrency = 4, log = () => {} }) {
+/** The published asset of each bundle in `folder` with exactly these members, or undefined. */
+async function publishedAssets(folder) {
+  if (!folder) return async () => undefined;
+  const index = validateIndex(JSON.parse(await readFile(join(folder, 'index.json'), 'utf8')));
+  if (index.version === 1) throw new Error('--reuse needs a pack of format 2 or later');
+  const old = new Map(bundlesOf(index).map((b) => [b.name, b]));
+  return async (b) => {
+    const prev = old.get(b.name);
+    if (!prev || JSON.stringify(prev.files) !== JSON.stringify(b.files)) return undefined;
+    const asset = await readFile(join(folder, b.name));
+    if (asset.length !== prev.bytes || sha256(asset) !== prev.sha256) throw new Error(`${b.name}: the copy in ${folder} is not the published asset`);
+    return asset;
+  };
+}
+
+export async function buildPack({ src, sources, out, tag, format = 3, reuse, concurrency = 4, log = () => {} }) {
   if (typeof tag !== 'string' || !TAG.test(tag)) throw new Error(`invalid tag ${JSON.stringify(tag)}`);
   format = Number(format);
   if (!FORMATS.includes(format)) throw new Error(`unknown format ${format}`);
@@ -96,11 +110,14 @@ export async function buildPack({ src, sources, out, tag, format = 2, concurrenc
   const mountsRaw = await readFile(join(src, MOUNTS_DIR, MANIFEST));
   const gallery = JSON.parse(galleryRaw.toString('utf8'));
   const mounts = JSON.parse(mountsRaw.toString('utf8'));
+  const weaponsRaw = format === 3 ? await readFile(join(src, WEAPONS_DIR, MANIFEST)) : undefined;
+  const weapons = weaponsRaw && JSON.parse(weaponsRaw.toString('utf8'));
   checkSources(JSON.parse(await readFile(sources, 'utf8')), gallery);
 
-  const plan = planBundles(gallery, mounts, format);
-  const credits = renderCredits({ gallery, mounts, tag });
-  checkFolderContents(src, plan);
+  const plan = planBundles(gallery, mounts, format, weapons);
+  const credits = renderCredits({ gallery, mounts, weapons, tag });
+  checkFolderContents(src, plan, [GALLERY_DIR, MOUNTS_DIR, ...(weapons ? [WEAPONS_DIR] : [])]);
+  const published = await publishedAssets(reuse && resolve(reuse));
 
   // Pass 1: every member matches its manifest before anything is written.
   let checked = 0;
@@ -112,9 +129,12 @@ export async function buildPack({ src, sources, out, tag, format = 2, concurrenc
 
   // Pass 2: write each bundle, re-checking every member as it is read.
   mkdirSync(out, { recursive: true });
+  let reused = 0;
   const writeBundle = async (b) => {
     const raw = Buffer.concat(await Promise.all(b.files.map((f) => readChecked(src, f))));
-    const asset = format === 1 ? raw : await compress(raw);
+    const kept = format === 1 ? undefined : await published(b);
+    if (kept) reused++;
+    const asset = kept ?? (format === 1 ? raw : await compress(raw));
     if (format !== 1) {
       const back = zlib.brotliDecompressSync(asset, { maxOutputLength: raw.length });
       if (!back.equals(raw)) throw new Error(`${b.name}: Brotli round trip differs`);
@@ -145,6 +165,7 @@ export async function buildPack({ src, sources, out, tag, format = 2, concurrenc
   validateIndex(JSON.parse(indexText));
   await writeFile(join(out, 'gallery-manifest.json'), galleryRaw, { flag: 'wx' });
   await writeFile(join(out, 'mounts-manifest.json'), mountsRaw, { flag: 'wx' });
+  if (weaponsRaw) await writeFile(join(out, 'weapons-manifest.json'), weaponsRaw, { flag: 'wx' });
   await writeFile(join(out, 'CREDITS.md'), credits, { flag: 'wx' });
   await writeFile(join(out, 'index.json'), indexText, { flag: 'wx' });
   const files = bundles.reduce((n, b) => n + b.files.length, 0);
@@ -153,6 +174,7 @@ export async function buildPack({ src, sources, out, tag, format = 2, concurrenc
     bundles: bundles.length,
     files,
     format,
+    reused,
     bytes: bundles.reduce((n, b) => n + b.bytes, 0),
     rawBytes: bundles.reduce((n, b) => n + b.rawBytes, 0),
     indexBytes: Buffer.byteLength(indexText),
@@ -163,10 +185,11 @@ export async function buildPack({ src, sources, out, tag, format = 2, concurrenc
 async function main() {
   const { flags } = parseArgs(process.argv.slice(2));
   for (const k of ['src', 'sources', 'tag', 'out']) {
-    if (!flags[k]) throw new Error('usage: node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir> [--format 1|2]');
+    if (!flags[k]) throw new Error('usage: node tools/build-pack.mjs --src <dir> --sources <sources.json> --tag <tag> --out <empty dir> [--format 1|2|3] [--reuse <dir>]');
   }
   const r = await buildPack({ ...flags, log: (m) => console.log(m) });
   console.log(`built format ${r.format}: ${r.bundles} bundles holding ${r.files} files (${r.bytes} bytes, ${r.rawBytes} raw) in ${r.out}`);
+  if (flags.reuse) console.log(`${r.reused} bundles keep their published bytes from ${flags.reuse}`);
   if (r.format !== 1) console.log(`brotli ${JSON.stringify(BROTLI_SETTINGS)} node ${process.version}`);
   console.log(`index.json ${r.indexBytes} bytes sha256 ${r.indexSha256}`);
 }

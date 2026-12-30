@@ -1,0 +1,42 @@
+# Fluted mantle. Original cosmetic miniature, +Y front, +Z up.
+# The centered pad is the pivot. The face opens a little farther toward +X.
+_mouth = 0.36657684372
+_pitch = 0.825
+_mid = 0.26
+_xs = [-1,-0.19,0.71,1.52]
+def quay_run(x) = [(x,i*_pitch) for i in [-2,-1,0,1,2]]
+_wells = quay_run(_xs[0])+quay_run(_xs[1])+quay_run(_xs[2])+quay_run(_xs[3])
+
+# Low relief back with a flat foot. The outline dips between the four reeds.
+_scallop = [(-1.394,-1.859),(-1.166,-2.067),(-0.834,-2.067),(-0.595,-1.887),(-0.356,-2.067),(-0.024,-2.067),(0.26,-1.922),(0.544,-2.067),(0.876,-2.067),(1.115,-1.887),(1.354,-2.067),(1.686,-2.067),(1.914,-1.859)]
+_back = _scallop + [(0.52-x,-z) for (x,z) in _scallop]
+_foot = ms_panel(0,0.055,0,2.706,0.11,3.902,0.209,0.016)
+dark_bed = ms_front(_back,0.021,0.208) | bevel(sharp,0.012) | add(_foot)
+  | cut([cyl(0.303,0.24,axis="y",segs=16,at=(x,0.206,z)) for (x,z) in _wells])
+
+# Each flute has an independent bevel and five flared reveals. The inner pair
+# stands forward, leaving dark parallel seams in the valleys between flutes.
+def quay_reveal(x,z,y) = loft([(0.127,circle2d(0.306,segs=16)),(y-0.066,circle2d(0.315,segs=16)),(y,circle2d(_mouth,segs=16)),(y+0.054,circle2d(0.405,segs=16))],t=0) | rot(-90,0,0) | move(x,0,z)
+def quay_flute(x,y) = ms_front(ms_oct(x,0,0.794,4.156,0.223),0.173,y-0.052) | bevel(sharp,0.009) | add([cyl(0.391,0.081,axis="y",segs=16,at=(u,y-0.0405,v)) for (u,v) in quay_run(x)]) | cut([quay_reveal(u,v,y) for (u,v) in quay_run(x)])
+metal_outer_one = quay_flute(_xs[0],0.329)
+metal_inner_one = quay_flute(_xs[1],0.376)
+metal_inner_two = quay_flute(_xs[2],0.376)
+metal_outer_two = quay_flute(_xs[3],0.329)
+
+# A folded central rib swells between wells, then fans into painted tips.
+def quay_knot(i) = [(0.045,i*_pitch-0.096),(0.045,i*_pitch+0.096),(0.164,(i+0.5)*_pitch)]
+_half = [(0.164,-2.5*_pitch)]+quay_knot(-2)+quay_knot(-1)+quay_knot(0)+quay_knot(1)+[(0.045,2*_pitch-0.096),(0.045,2*_pitch+0.096),(0.164,2.5*_pitch)]
+_rib = _half+ [(-x,-z) for (x,z) in _half]
+armor_weave = ms_front(_rib,0.112,0.413) | bevel(sharp,0.005) | move(_mid,0,0)
+_head = ms_front([(-0.759,2.047),(-0.326,2.085),(0,1.86),(0.326,2.085),(0.759,2.047),(0.487,2.226),(0,2.18),(-0.487,2.226)],0.104,0.43) | bevel(sharp,0.011)
+armor_fold = _head | move(_mid,0,0)
+_tip = ms_front([(-0.45,2.14),(-0.295,2.102),(0,1.948),(0.295,2.102),(0.45,2.14),(0.27,2.159),(0,2.105),(-0.27,2.159)],0.416,0.463) | bevel(sharp,0.008)
+trim_chevron = _tip | move(_mid,0,0)
+_heel = ms_front([(-0.521,-2.13),(0,-1.942),(0.521,-2.13),(0.214,-2.186),(0,-2.252),(-0.214,-2.186)],0.117,0.425) | bevel(sharp,0.014)
+armor_heel = _heel | move(_mid,0,0)
+trim_drop = ms_front([(-0.194,-2.094),(0,-1.974),(0.194,-2.094),(0,-2.187)],0.411,0.454) | bevel(sharp,0.009) | move(_mid,0,0)
+
+# Slim folded borders hug the outer two scallops without projecting guards.
+_flank = ms_front([(-1.434,-1.877),(-1.177,-2.143),(-0.889,-2.143),(-0.715,-2.056),(-1.167,-2.087),(-1.395,-1.847),(-1.395,1.847),(-1.167,2.087),(-0.715,2.056),(-0.889,2.143),(-1.177,2.143),(-1.434,1.877)],0.067,0.349) | bevel(sharp,0.009)
+armor_outer_fold = _flank
+armor_inboard_fold = ms_left(_flank) | move(0.52,0,0)
