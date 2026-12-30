@@ -1,0 +1,12 @@
+{
+  "forbid": {
+    "right-arm-1": ["additions-parapet-crown-socket"]
+  },
+  "prefer": {
+    "right-arm-1": [
+      "additions-bellows-reed-crown",
+      "additions-archcap-lrm-15-vault"
+    ],
+    "right-arm-x1": ["additions-bellows-reed-crown"]
+  }
+}
