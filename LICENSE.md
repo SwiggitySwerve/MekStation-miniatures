@@ -34,7 +34,7 @@ Model counts include gallery and weapon-mount models. Pack-1 and pack-2 hold the
 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | 7 | 13 | 7 | 13 | 7 | 13 | 7 | 13 |
 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-The 21 sources that pack 3 adds are 20 bodies modelled by MekStation and the Cicada. For the Cicada, CC BY-NC-SA 4.0 covers MekStation's changes only. MekStation made the 126 additional unarmed models in pack 4 and the 305 additional unarmed models in pack 5.
+The 21 sources that pack 3 adds are 20 bodies modelled by MekStation and the Cicada. For the Cicada, CC BY-NC-SA 4.0 covers MekStation's changes only. MekStation made the 126 additional unarmed models in pack 4, the 305 in pack 5 and the 12 in pack 6.
 
 ### CC BY-NC-SA 4.0
 
