@@ -1,0 +1,688 @@
+[
+{"id":"apollo-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r15","face":"top","origin":[-8.2,1.15,46.542246],"normal":[0,0.03562953715243929,0.9993650664708582],"shapes":["additions-archcap-lrm-15-vault","additions-drumline-tidewheel"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s2.r15","face":"top","origin":[8.2,1.15,46.542246],"normal":[0,0.03562953715243929,0.9993650664708582],"shapes":["additions-archcap-lrm-15-vault","additions-drumline-tidewheel"]},
+{"id":"center-torso-1","location":"Center Torso","style":"pulse.s1","face":"front","origin":[-1.2,7.5636,35.6],"shapes":["pulse-sidecar-eye"]},
+{"id":"center-torso-2","location":"Center Torso","style":"pulse.s1","face":"front","origin":[1.2,7.5636,35.6],"shapes":["pulse-sidecar-eye","additions-binnacle-pole-star"]}
+]},
+{"id":"archer-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-16.8,5.76045,29.2],"normal":[0.05256931347,0.64138220414,0.76541840551],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[16.75,3.105,26.35],"normal":[-0.07052929504,0.86807815804,0.49139182948],"shapes":["laser-short-sling","laser-split-gauntlet"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s3.r20","face":"front","origin":[-8.435,6.02423,44.7],"normal":[3.0678e-7,0.74740969397,0.66436341663],"shapes":["lrm-lrm-20-portal","additions-gatepost-splayed-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s3.r20","face":"front","origin":[8.435,6.02423,44.7],"normal":[-3.0678e-7,0.74740969397,0.66436341663],"shapes":["lrm-lrm-20-portal","additions-gatepost-splayed-collar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[-1.5276,-7.0684,35.32],"normal":[0,-0.91365167657,-0.40649798758],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[1.4124,-7.0684,35.32],"normal":[0,-0.91365167657,-0.40649798758],"shapes":["additions-iris-swept-cheek-collar"]}
+]},
+{"id":"assassin-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[12.618172626,11.636471547,25.217145759],"normal":[0.10196936861,0.990702778304,0.090056942689],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r2","face":"front","origin":[-6.31862,4.786838531494141,38.06659],"shapes":["srm-crossbar","additions-reeds-gullwing"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s1.r5","face":"front","origin":[6.25306,4.786838531494141,38.05535],"shapes":["lrm-lrm-5-keel","lrm-lrm-5-fan"]}
+]},
+{"id":"atlas-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-15.1,7.022,34],"normal":[0.00178273757867,0.64084642852936,0.76766703517078],"shapes":["laser-short-sling","laser-chin-collar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[15.39,5.2099,31.48],"normal":[-0.1097774493324,0.89272993455997,0.43701507474985],"shapes":["laser-short-sling","laser-chin-collar"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s3.r20","face":"front","origin":[-6.72,7.6124,41.46],"shapes":["lrm-lrm-20-portal"]},
+{"id":"left-torso-2","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-7.25,5.6059,35.06],"shapes":["srm-cheek"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s3.r20","face":"front","origin":[6.72,7.6503,40.6],"shapes":["additions-bulwark-ac20-breakwater","ac-ac20-inset"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[-1.795,-7.6241,37.07],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[1.674,-7.6241,37.07],"shapes":["additions-iris-swept-cheek-collar"]}
+]},
+{"id":"awesome-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[15.9848,7.0814,29.3956],"shapes":["ppc-fluted-gauntlet","ppc-stepped-arm"]},
+{"id":"left-torso-1","location":"Left Torso","style":"ppc.s2","face":"front","origin":[-6.942,7.0086,36.7224],"shapes":["ppc-torso-collar","ppc-stepped-arm"]},
+{"id":"right-torso-1","location":"Right Torso","style":"ppc.s2","face":"front","origin":[6.942,7.0086,36.7224],"shapes":["ppc-torso-collar","ppc-stepped-arm"]},
+{"id":"head-1","location":"Head","style":"laser.s1","face":"top","origin":[1.46,-1.65,49.1],"shapes":["laser-inset-shield"]}
+]},
+{"id":"banshee-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"autocannon.s1.r5","face":"front","origin":[-5.457,6.0455,37.6],"shapes":["additions-domino-ac5-pennant","ac-ac5-saddle"]},
+{"id":"right-torso-1","location":"Right Torso","style":"ppc.s2","face":"front","origin":[5.468,6.0455,36.98],"shapes":["ppc-torso-collar","ppc-fluted-gauntlet"]},
+{"id":"head-1","location":"Head","style":"laser.s1","face":"front","origin":[0,4.1842957,51.225],"shapes":["laser-inset-shield"]}
+]},
+{"id":"battlemaster-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"machine-gun.s1","face":"left","origin":[-19.489627,-2.9,31.65],"normal":[-0.987142721,-0.126164964,0.098140972],"forward":[-0.065988035,0.880886468,0.468705249],"shapes":["mg-ruff-drum"]},
+{"id":"left-arm-2","location":"Left Arm","style":"machine-gun.s1","face":"left","origin":[-19.823654,-1.5,30.09],"normal":[-0.987142721,-0.126164964,0.098140972],"forward":[-0.065988035,0.880886468,0.468705249],"shapes":["mg-ruff-drum"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[14.895825,20.173147,35.16975],"shapes":["ppc-fluted-gauntlet","additions-firn-kestrel-mantle"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-6.468,1.942437,46.06968],"normal":[-0.013347501,0.999910044,-0.001322],"shapes":["srm-tower","srm-shoulder"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-5.082,2.344282,39.879],"shapes":["laser-chin-collar"]},
+{"id":"left-torso-3","location":"Left Torso","style":"laser.s2","face":"front","origin":[-8.65725,2.39925,40.65075],"shapes":["laser-chin-collar"]},
+{"id":"left-torso-4","location":"Left Torso","style":"laser.s2","rear":true,"face":"front","origin":[-4.22625,-7.187737,36.5715],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[5.082,2.344282,39.879],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[8.65725,2.39925,40.65075],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-3","location":"Right Torso","style":"laser.s2","rear":true,"face":"front","origin":[4.22625,-7.187737,36.5715],"shapes":["laser-chin-collar"]}
+]},
+{"id":"black-hawk-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.er.s2","face":"top","origin":[-20.3778755,4.7995007,33.2911434],"normal":[0.004561379138762707,0.0870362988312832,0.9961946980917455],"forward":[0.05213680212878223,0.994829447880333,-0.08715574274765817],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.er.s2","face":"top","origin":[-22.1501696,4.8923827,33.2911434],"normal":[0.004561379138762707,0.0870362988312832,0.9961946980917455],"forward":[0.05213680212878223,0.994829447880333,-0.08715574274765817],"shapes":["additions-ferrule-swift-sleeve","additions-shuttle-prism-mantle"]},
+{"id":"left-arm-3","location":"Left Arm","style":"laser.er.s2","face":"left","origin":[-26.3805868,2.5595291,29.3060697],"normal":[-0.9986295347545738,0.05233595624294383,0],"forward":[0.05213680212878223,0.994829447880333,-0.08715574274765817],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"left-arm-4","location":"Left Arm","style":"laser.er.s2","face":"left","origin":[-26.4074314,2.4294498,27.8052355],"normal":[-0.9986295347545738,0.05233595624294383,0],"forward":[0.05213680212878223,0.994829447880333,-0.08715574274765817],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"left-arm-5","location":"Left Arm","style":"laser.er.s2","face":"bottom","origin":[-20.2763111,4.5016235,24.2584851],"normal":[-0.0029557709919683793,-0.05639947031537063,-0.9984039078278835],"forward":[0.05213680212878223,0.994829447880333,-0.08715574274765817],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"left-arm-6","location":"Left Arm","style":"laser.er.s2","face":"bottom","origin":[-22.2823143,4.6067537,24.2584851],"normal":[-0.0029557709919683793,-0.05639947031537063,-0.9984039078278835],"forward":[0.05213680212878223,0.994829447880333,-0.08715574274765817],"shapes":["additions-ferrule-swift-sleeve","additions-shuttle-prism-mantle"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.er.s2","face":"top","origin":[19.5801036,5.287211,31.6413719],"normal":[-0.038361305549484706,0.27295487201793284,0.9612616959383189],"forward":[-0.13378177105786737,0.9519067631920857,-0.27563735581699916],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.er.s2","face":"top","origin":[21.3375584,5.5342052,31.6413719],"normal":[-0.038361305549484706,0.27295487201793284,0.9612616959383189],"forward":[-0.13378177105786737,0.9519067631920857,-0.27563735581699916],"shapes":["additions-ferrule-swift-sleeve","additions-shuttle-prism-mantle"]},
+{"id":"right-arm-3","location":"Right Arm","style":"laser.er.s2","face":"right","origin":[25.8545016,2.8723601,28.2162803],"normal":[0.9902680687415704,0.13917310096006544,0],"forward":[-0.13378177105786737,0.9519067631920857,-0.27563735581699916],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"right-arm-4","location":"Right Arm","style":"laser.er.s2","face":"right","origin":[25.9321008,2.4639187,26.768075],"normal":[0.9902680687415704,0.13917310096006544,0],"forward":[-0.13378177105786737,0.9519067631920857,-0.27563735581699916],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"right-arm-5","location":"Right Arm","style":"laser.er.s2","face":"bottom","origin":[19.7440069,3.2801915,22.8304145],"normal":[0.03422874424044014,-0.24355017040366064,-0.969284121176072],"forward":[-0.13378177105786737,0.9519067631920857,-0.27563735581699916],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"right-arm-6","location":"Right Arm","style":"laser.er.s2","face":"bottom","origin":[21.733214,3.5597563,22.8304145],"normal":[0.03422874424044014,-0.24355017040366064,-0.969284121176072],"forward":[-0.13378177105786737,0.9519067631920857,-0.27563735581699916],"shapes":["additions-ferrule-swift-sleeve"]}
+]},
+{"id":"black-knight-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"left","origin":[-16.7339150465,1.2698089894,23.8360143709],"normal":[-0.996874633201,-0.078860031628,-0.004696923695],"forward":[-0.011981426812,0.929645907987,-0.368259325984],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"right","origin":[16.0680393208,8.5860799794,29.1310549134],"normal":[0.966434456005,0.069115284922,-0.247441952055],"forward":[-0.043769068244,0.994892448754,-0.090957594944],"shapes":["ppc-stepped-arm"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"right","origin":[15.4743568703,7.7799490639,26.5871498063],"normal":[0.966434456005,0.069115284922,-0.247441952055],"forward":[-0.043769068244,0.994892448754,-0.090957594944],"shapes":["laser-short-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s3","face":"front","origin":[-6.68,5.5316152573,37.91],"shapes":["additions-parapet-crown-socket"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.53,5.5316152573,34.85],"shapes":["laser-chin-collar","additions-sparrow-kestrel-eye"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s3","face":"front","origin":[6.68,5.5316152573,37.91],"shapes":["additions-parapet-crown-socket"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.53,5.5316152573,34.85],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]},
+{"id":"head-1","location":"Head","style":"laser.s1","face":"front","origin":[-0.98,4.4175846036,45.32],"normal":[-0.468607278197,0.855835151303,-0.218982676518],"shapes":["laser-inset-shield"]}
+]},
+{"id":"blackjack-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-11.4,4.70607,32.85],"normal":[0,0.9103565662472292,0.41382474828187105],"shapes":["additions-iris-hooked-carry","laser-short-sling"]},
+{"id":"left-arm-2","location":"Left Arm","style":"autocannon.s1.r2","face":"front","origin":[-11.4,3.70601,35.05],"normal":[0,0.9103565662472292,0.41382474828187105],"shapes":["ac-ac2-long-spar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[11.4,1.37514,31.67],"normal":[0,0.9999531431207301,-0.009680473282471198],"shapes":["additions-iris-hooked-carry","laser-split-gauntlet"]},
+{"id":"right-arm-2","location":"Right Arm","style":"autocannon.s1.r2","face":"front","origin":[11.4,1.39673,33.9],"normal":[0,0.9999531431207301,-0.009680473282471198],"shapes":["ac-ac2-long-spar"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-5.33,5.5782,34.035],"normal":[-0.5446379461094506,0.8386712750879688,0],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[5.33,5.5782,34.035],"normal":[0.544637803794298,0.8386713675082295,0],"shapes":["additions-iris-swept-cheek-collar"]}
+]},
+{"id":"bombardier-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"missile.srm.s1.r4","face":"top","origin":[16.09616234,4.1729367,36.8244085],"normal":[0.0555544089,0.4805791472,0.875189917],"forward":[-0.0975275981,0.8749638705,-0.4742642649],"shapes":["additions-shoulderblade-srm-shearwing"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s3.r20","face":"front","origin":[-7.4235,7.415,41.31],"shapes":["lrm-lrm-20-portal","additions-gatepost-splayed-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s3.r20","face":"front","origin":[7.4235,7.415,41.31],"shapes":["lrm-lrm-20-portal","additions-gatepost-splayed-collar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"machine-gun.ams.s1","face":"front","origin":[0,9.983,40.01],"shapes":["additions-meridian-nightjar","mg-kite-ams"]}
+]},
+{"id":"cataphract-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"top","origin":[-17.7707257273,6.3401028511,30.9798847735],"normal":[-0.194310795832,0.697833266527,0.689399772811],"forward":[0.038521134574,0.707681653763,-0.705480544819],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[15.1779256241,8.5623306347,28.6017681066],"normal":[-0.127446632487,0.939976438844,-0.316546442541],"shapes":["ppc-fluted-gauntlet"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"top","origin":[16.9779845233,6.5770239903,33.8558063103],"normal":[0.446104495851,0.33937013321,0.828141709774],"forward":[-0.127446632487,0.939976438844,-0.316546442541],"shapes":["laser-short-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","rear":true,"face":"front","origin":[-7.2486176986,-8.0733003616,41.5783310233],"shapes":["additions-iris-swept-cheek-collar","laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s2.r10","face":"front","origin":[7.3695,8.3180999756,35.139],"shapes":["ac-ac10-step"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","rear":true,"face":"front","origin":[7.1333823014,-8.0733003616,41.5783310233],"shapes":["additions-iris-swept-cheek-collar","laser-chin-collar"]}
+]},
+{"id":"catapult-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.lrm.s2.r15","face":"front","origin":[-13.792,5.35145,45.15],"normal":[0,0.9945218953682733,0.10452846326765346],"shapes":["lrm-lrm-15-catapult"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.lrm.s2.r15","face":"front","origin":[13.792,5.35145,45.15],"normal":[0,0.9945218953682733,0.10452846326765346],"shapes":["lrm-lrm-15-catapult"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.65,10.561671,35.15],"shapes":["laser-chin-collar","additions-iris-hooked-carry"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.65,10.557944,35.15],"shapes":["laser-chin-collar","additions-iris-hooked-carry"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[-1.5,16.790645,33.13],"shapes":["laser-chin-collar"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","face":"front","origin":[1.5,16.764109,33.13],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]}
+]},
+{"id":"centurion-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s2.r10","face":"front","origin":[12.226,8.12248,31.6],"shapes":["ac-ac10-crown","ac-ac10-step"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r10","face":"front","origin":[-2.259,7.02803,36.65],"shapes":["lrm-lrm-10-upright"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[1.626,5.977749,37.015],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[0,-8.66234,37.49],"shapes":["laser-chin-collar","laser-short-sling"]}
+]},
+{"id":"chameleon-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"top","origin":[-14.240164642,3.499916876,28.139932519],"normal":[-0.6593356761161,0.5629991957455,0.4983055004618],"forward":[0,0.8,-0.6],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"top","origin":[9.095297327,11.010278547,30.167351283],"normal":[-0.5751250435621,0.1062411712115,0.8111374715838],"forward":[-0.3569328249265,0.8595859315889,-0.3656651264537],"shapes":["laser-handheld-crest"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"top","origin":[14.343481803,7.374317415,30.848932555],"normal":[0.7360899118231,0.499826422056,0.4564484522123],"forward":[-0.3569328249265,0.8595859315889,-0.3656651264537],"shapes":["laser-short-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s1","face":"front","origin":[-5.72,5.306699752807617,39.76],"shapes":["laser-inset-shield"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s1","face":"front","origin":[-7.52,5.306699752807617,40.61],"shapes":["laser-inset-shield","additions-wick-split-quill"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s1","face":"front","origin":[5.72,5.306699752807617,39.76],"shapes":["laser-inset-shield"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s1","face":"front","origin":[7.52,5.306699752807617,40.61],"shapes":["laser-inset-shield","additions-minnow-small-laser"]},
+{"id":"center-torso-1","location":"Center Torso","style":"machine-gun.s1","face":"front","origin":[-0.73,7.557,36.635],"shapes":["mg-shingle-socket"]},
+{"id":"center-torso-2","location":"Center Torso","style":"machine-gun.s1","face":"front","origin":[0.73,7.557,36.635],"shapes":["mg-shingle-socket"]}
+]},
+{"id":"champion-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-9.465,5.95,38.75],"shapes":["additions-spur-kestrel"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-10.92,5.95,41.21],"shapes":["laser-short-sling","additions-sparrow-kestrel-eye"]},
+{"id":"left-torso-3","location":"Left Torso","style":"laser.s2","face":"front","origin":[-8.64,5.95,41.21],"shapes":["laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.lb-x.s2.r10","face":"front","origin":[9.9,5.95,39.8],"shapes":["ac-lb10-button","ac-lb10-lantern"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s1","face":"front","origin":[-0.93,15.945,40.5],"shapes":["additions-minnow-small-laser"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s1","face":"front","origin":[0.93,15.945,40.5],"shapes":["additions-minnow-small-laser"]}
+]},
+{"id":"charger-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s1","face":"front","origin":[-13.7,11.9487,27.98],"normal":[0.21184892093889823,0.8854382739241947,-0.41366544183333365],"shapes":["laser-inset-shield","additions-minnow-small-laser"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s1","face":"front","origin":[16.38,3.428958,28.98],"normal":[0.07082965014049077,0.9092341818034682,0.41021502081366246],"shapes":["laser-inset-shield","additions-minnow-small-laser"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s1","face":"front","origin":[-5.19,7.8926,38.49],"shapes":["laser-inset-shield"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s1","face":"front","origin":[5.19,7.8926,38.49],"shapes":["laser-inset-shield"]},
+{"id":"head-1","location":"Head","style":"laser.s1","face":"front","origin":[1.875,7.514,50.08],"normal":[0.2174849904441871,0.944628640730098,0.24571733769496074],"shapes":["additions-minnow-small-laser"]}
+]},
+{"id":"cicada-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-8.681465,7.2279744148254395,36.83],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[8.681465,7.2279744148254395,36.83],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s1","face":"front","origin":[0,10.81572437286377,33.46],"shapes":["laser-inset-shield","additions-wick-split-quill"]}
+]},
+{"id":"clint-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s2.r10","face":"front","origin":[11.41,7.836458901655265,25.915],"normal":[0.013707771601565489,0.8499269438861536,-0.5267222105190384],"shapes":["ac-ac10-crown","ac-ac10-step"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[-0.425,4.67834052562768,29.78],"normal":[0.02153047298671933,0.8435560043822156,-0.5366094540759414],"shapes":["additions-iris-swept-cheek-collar","additions-iris-hooked-carry"]}
+]},
+{"id":"commando-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-15,0.577,20.8],"normal":[-0.027053380054060886,0.6284286812557918,-0.7773966215534751],"shapes":["additions-iris-swept-cheek-collar","laser-chin-collar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.srm.s1.r4","face":"front","origin":[12.5,14.91,28],"normal":[-0.1151880443464498,0.9909656891604754,0.0686929206421154],"shapes":["srm-cuff","additions-bezel-split-crown"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.srm.s1.r6","face":"front","origin":[0,7.899,32.7],"shapes":["srm-cheek"]}
+]},
+{"id":"crab-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s3","face":"front","origin":[-12.345798775,16.177655589,30.209018259],"normal":[0.32536982713401846,0.9449425912301187,-0.03489949670250097],"shapes":["laser-arm-spindle"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"front","origin":[11.881580273,13.592968256,24.534106332],"normal":[-0.34615685778006333,0.9017694448716104,-0.25881904510252074],"shapes":["laser-arm-spindle"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"top","origin":[0,1.35,47.976118563991655],"normal":[0,0.2505669907800496,0.9680992630569607],"shapes":["laser-short-sling","additions-killick-sunfish"]},
+{"id":"head-1","location":"Head","style":"laser.s1","face":"front","origin":[0,17.321498871,38.808],"shapes":["additions-minnow-small-laser","laser-inset-shield"]}
+]},
+{"id":"cronus-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"top","origin":[14.6,11.05,31.312819468],"normal":[-0.0241007343,0.3551814036,0.934486664],"forward":[-0.1012707895,0.929082296,-0.3557391102],"shapes":["laser-handheld-crest"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.48,5.583600044250488,37.6],"shapes":["laser-chin-collar","laser-split-gauntlet"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.58,5.8805999755859375,41.15],"shapes":["laser-chin-collar","laser-split-gauntlet"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.58,5.8805999755859375,37.45],"shapes":["laser-chin-collar","additions-sparrow-kestrel-eye"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.srm.s1.r4","face":"front","origin":[0,4.776749610900879,33.2],"shapes":["srm-cuff"]}
+]},
+{"id":"crusader-original","seats":[
+{"id":"left-leg-1","location":"Left Leg","style":"missile.srm.s1.r6","face":"front","origin":[-7.985425,4.889532,27.833],"normal":[0.13052619222,0.99144486137,0],"shapes":["additions-hollow-srm-lantern"]},
+{"id":"right-leg-1","location":"Right Leg","style":"missile.srm.s1.r6","face":"front","origin":[8.979085,2.656278,27.833],"normal":[0.13052619222,0.99144486137,0],"shapes":["additions-hollow-srm-lantern"]},
+{"id":"left-arm-1","location":"Left Arm","style":"missile.lrm.s2.r15","face":"front","origin":[-16.875,8.40667,32.653],"shapes":["additions-archcap-lrm-15-vault"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"front","origin":[-19.7085,9.26498,27.218],"shapes":["additions-iris-hooked-carry"]},
+{"id":"left-arm-3","location":"Left Arm","style":"machine-gun.s1","face":"front","origin":[-14.35,10.181,27.623],"shapes":["mg-ruff-drum","mg-kestrel-arm"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.lrm.s2.r15","face":"front","origin":[18.49,8.45716,34.9],"shapes":["additions-archcap-lrm-15-vault"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[21.0295,9.31542,29.465],"shapes":["additions-iris-hooked-carry"]},
+{"id":"right-arm-3","location":"Right Arm","style":"machine-gun.s1","face":"front","origin":[15.966,10.2495,29.87],"shapes":["mg-ruff-drum","mg-kestrel-arm"]}
+]},
+{"id":"cyclops-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"top","origin":[-18.779569498,3.542827104,32.419905195],"normal":[-0.512025904,0.329306745,0.793338857],"forward":[0.13717676,0.943088083,-0.302931352],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"top","origin":[17.156511268,5.560788079,30.960342611],"normal":[0.055393641,0.625850553,0.777973412],"forward":[-0.100349306,0.77871421,-0.619301377],"shapes":["laser-short-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r10","face":"front","origin":[-7.706104517,7.091733455657959,37.153491974],"shapes":["lrm-lrm-10-upright"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s3.r20","face":"front","origin":[7.70610714,7.091733455657959,35.432197571],"shapes":["ac-ac20-gauntlet","ac-ac20-inset"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.srm.s1.r4","face":"front","origin":[0,8.474068641662598,37.48],"shapes":["srm-cuff","additions-cornice-hipped-brow"]}
+]},
+{"id":"dasher-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.er.s2","face":"top","origin":[-13.745,0.04,45.630027771],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.er.s2","face":"top","origin":[-11.895,0.04,45.630027771],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.srm.s1.r6","face":"top","origin":[12.926224,0.15,45.149360974],"normal":[0,0.139173288,0.990268042],"shapes":["additions-spur-kestrel","additions-rosette-sunwheel"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r4","face":"front","origin":[6.440274054,4.969518185,33.571641346],"shapes":["srm-cuff","additions-bezel-split-crown"]}
+]},
+{"id":"dervish-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-13.346657228,5.978732693,25.869001266],"normal":[-0.073595672323,0.770304048531,-0.633415621715],"shapes":["additions-iris-swept-cheek-collar","additions-sparrow-kestrel-eye"]},
+{"id":"left-arm-2","location":"Left Arm","style":"missile.srm.s1.r2","face":"front","origin":[-13.350704366,5.074800034,24.770188557],"normal":[-0.073595672323,0.770304048531,-0.633415621715],"shapes":["srm-crossbar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[11.8757678,8.879370469,29.704184056],"normal":[-0.108580160339,0.954493640577,-0.277762918474],"shapes":["additions-iris-swept-cheek-collar","laser-short-sling"]},
+{"id":"right-arm-2","location":"Right Arm","style":"missile.srm.s1.r2","face":"front","origin":[11.791338658,8.471401126,28.335258297],"normal":[-0.108580160339,0.954493640577,-0.277762918474],"shapes":["srm-crossbar"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r10","face":"front","origin":[-5.841,6.482053512,38.926362357],"normal":[0,0.974370064785,0.224951054344],"shapes":["lrm-lrm-10-upright"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s2.r10","face":"front","origin":[5.841,6.482053512,38.926362357],"normal":[0,0.974370064785,0.224951054344],"shapes":["lrm-lrm-10-upright"]}
+]},
+{"id":"dragon-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-18.56075,3.9298999309539795,25.34995],"shapes":["laser-split-gauntlet","additions-iris-hooked-carry"]},
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s1.r5","face":"front","origin":[19.209,3.140549898147583,31.2545],"shapes":["ac-ac5-octave","additions-domino-ac5-pennant"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","rear":true,"face":"front","origin":[-4.6,-5.5,39.66],"shapes":["additions-iris-hooked-carry"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.lrm.s2.r10","face":"top","origin":[0,19.22,32.154998779296875],"shapes":["lrm-lrm-10-prow"]}
+]},
+{"id":"dragonfly-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.srm.s1.r4","face":"left","origin":[-18.341376658019016,2.91717,28.25066],"normal":[-0.829214331859,-0.005480178563,-0.558903891097],"forward":[0.083224414841,0.987594240385,-0.133158976914],"shapes":["additions-shoulderblade-srm-shearwing"]},
+{"id":"right-arm-1","location":"Right Arm","style":"pulse.s2","face":"right","origin":[18.6777060775461,-1.64221928,26.57643764],"normal":[0.9718614224138625,-0.08003500151790555,-0.2215395543819046],"forward":[-0.06293089405324487,0.8181005393323297,-0.5716215619776869],"shapes":["additions-cufflink-lodestar","additions-tandem-kingfisher"]},
+{"id":"right-arm-2","location":"Right Arm","style":"pulse.s2","face":"right","origin":[19.255174088582024,-0.19346566,28.58630876],"normal":[0.9718614224138625,-0.08003500151790555,-0.2215395543819046],"forward":[-0.06293089405324487,0.8181005393323297,-0.5716215619776869],"shapes":["additions-cufflink-lodestar"]},
+{"id":"left-torso-1","location":"Left Torso","style":"machine-gun.ams.s1","face":"front","origin":[-7.872,7.572741218311359,40.32],"normal":[0,0.8910065241883679,0.45399049973954675],"shapes":["additions-meridian-nightjar","mg-kite-ams"]},
+{"id":"right-torso-1","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[7.872,7.083597512550442,41.28],"normal":[0,0.8910065241883679,0.45399049973954675],"shapes":["mg-shingle-socket"]},
+{"id":"right-torso-2","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[7.872,8.061885296017241,39.36],"normal":[0,0.8910065241883679,0.45399049973954675],"shapes":["mg-shingle-socket"]}
+]},
+{"id":"enforcer-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s3","face":"front","origin":[-11.99,9.48,31.55],"shapes":["laser-arm-spindle","laser-handheld-crest"]},
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s2.r10","face":"front","origin":[11.99,11.232,31.98],"shapes":["ac-ac10-crown"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s1","face":"front","origin":[-2.654,9.215,31.685],"shapes":["laser-inset-shield","additions-wick-split-quill"]}
+]},
+{"id":"falcon-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s1","face":"front","origin":[-10.5392,4.895929115,29.10934],"normal":[0,0.6691306063981,0.7431448254421],"shapes":["laser-inset-shield","additions-minnow-small-laser"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[10.5392,1.641484254,27.394656991],"normal":[0,0.9335804262812,0.358367950108],"shapes":["laser-split-gauntlet","laser-short-sling"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s1","face":"front","origin":[10.5392,2.297297243,25.686204662],"normal":[0,0.9335804262812,0.358367950108],"shapes":["additions-minnow-small-laser"]},
+{"id":"left-torso-1","location":"Left Torso","style":"machine-gun.s1","rear":true,"face":"front","origin":[-4.365,-4.931654282,32.28],"normal":[-0.0303780549978,-0.9690209239301,-0.2451032899823],"shapes":["mg-ruff-drum"]},
+{"id":"right-torso-1","location":"Right Torso","style":"machine-gun.s1","rear":true,"face":"front","origin":[4.365,-4.931654282,32.28],"normal":[0.0303780549978,-0.9690209239301,-0.2451032899823],"shapes":["mg-ruff-drum"]}
+]},
+{"id":"fenris-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"ppc.er.s2","face":"front","origin":[-16.68,0.39549,32.8],"normal":[-0.10502182111215001,0.9757190045448527,-0.19220520612171013],"shapes":["ppc-er-split-visor","additions-lanternfish-prism-mantle"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.er.s1","face":"front","origin":[-15.18,0.428482,36.01],"normal":[-0.13497428995113,0.9595632388213645,-0.24702293770992453],"shapes":["additions-monocle-dipping-visor","laser-keel-socket"]},
+{"id":"right-arm-1","location":"Right Arm","style":"streak.srm.s1.r2","face":"front","origin":[13.11,3.944439,41.265],"shapes":["streak-srm2-sweep"]}
+]},
+{"id":"firestarter-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-12.34,4.697009016517306,18.34],"normal":[0.017562809657520096,0.44345396187286407,-0.8961250646066061],"shapes":["laser-chin-collar"]},
+{"id":"left-arm-2","location":"Left Arm","style":"flamer.s1","face":"front","origin":[-10.26,4.937954890058489,18.5],"normal":[0.017564453510372106,0.4434527752845783,-0.896125619578688],"shapes":["flamer-flare-bell"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[13.11,9.720348664669864,24.26],"normal":[0.01663146724099873,0.8746593470303865,-0.4844527024899226],"shapes":["laser-chin-collar"]},
+{"id":"right-arm-2","location":"Right Arm","style":"flamer.s1","face":"front","origin":[11.52,9.169012528677621,23.21],"normal":[0.01663146724099873,0.8746593470303865,-0.4844527024899226],"shapes":["flamer-flare-bell"]},
+{"id":"left-torso-1","location":"Left Torso","style":"machine-gun.s1","face":"front","origin":[-5.52,5.352380752563477,35.15],"shapes":["mg-ruff-drum","mg-kestrel-arm"]},
+{"id":"right-torso-1","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[5.52,5.352380752563475,35.15],"shapes":["mg-ruff-drum","mg-kestrel-arm"]},
+{"id":"center-torso-1","location":"Center Torso","style":"flamer.s1","face":"front","origin":[0,4.321621417999267,28.63],"shapes":["additions-plume-ember-wheel"]},
+{"id":"center-torso-2","location":"Center Torso","style":"flamer.s1","rear":true,"face":"front","origin":[0,-5.680990695953369,32.86],"shapes":["additions-plume-ember-wheel"]}
+]},
+{"id":"flashman-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s3","face":"front","origin":[-14.174000000000001,11.648647823463294,29.04333765059577],"normal":[0,0.9743700647852352,-0.224951054343865],"shapes":["laser-arm-spindle"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"front","origin":[-14.314,11.165003056623984,26.948442011307517],"normal":[0,0.9743700647852352,-0.224951054343865],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"front","origin":[14.174000000000001,6.616318700512953,24.742612387251558],"normal":[0,0.7660444431189781,-0.6427876096865394],"shapes":["laser-arm-spindle"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[14.314,5.2718615173997225,23.064120241671116],"normal":[0,0.7660444431189781,-0.6427876096865394],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.641,6.243,37.57],"normal":[-0.6,0.8,0],"shapes":["laser-short-sling","laser-split-gauntlet"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","rear":true,"face":"front","origin":[-7.92,-6.225,38],"normal":[-0.6344931724127164,-0.7729284663936544,0],"shapes":["laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.65,6.255,37.57],"normal":[0.6,0.8,0],"shapes":["laser-short-sling","laser-split-gauntlet"]},
+{"id":"right-torso-2","location":"Right Torso","style":"machine-gun.ams.s1","face":"front","origin":[6.65,6.255,39.59],"normal":[0.6,0.8,0],"shapes":["additions-meridian-nightjar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s3","face":"front","origin":[2.66,7.018,32.6],"normal":[0,0.8696859198770807,-0.49360551128158603],"shapes":["additions-parapet-crown-socket","laser-handheld-crest"]},
+{"id":"head-1","location":"Head","style":"flamer.s1","face":"left","origin":[-9.9725,1.35,44.8],"shapes":["flamer-chin-visor"]}
+]},
+{"id":"flea-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s1","face":"front","origin":[-9.155,3.863999843597412,38.75],"shapes":["additions-minnow-small-laser"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s1","face":"front","origin":[-10.675,3.863999843597412,38.75],"shapes":["additions-minnow-small-laser"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"front","origin":[9.915,3.863999843597412,38.75],"shapes":["laser-arm-spindle","laser-handheld-crest"]},
+{"id":"center-torso-1","location":"Center Torso","style":"flamer.s1","rear":true,"face":"front","origin":[0,-7.495999878012665,33.23],"normal":[0,-0.9284767572618781,-0.37139051041251353],"shapes":["additions-plume-ember-wheel","flamer-split-gauntlet"]}
+]},
+{"id":"gladiator-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"gauss.s2","face":"front","origin":[-15.8,3.8680500984191895,32.4],"shapes":["gauss-long-gauntlet","gauss-stepped-mantle"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.er.s3","face":"bottom","origin":[14.4,5.78,25.328481784567657],"normal":[-0.055447283933846084,-0.12871690913214268,-0.9901300702472514],"shapes":["laser-long-sail"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.er.s3","face":"bottom","origin":[16.84,5.78,25.1891717020583],"normal":[-0.055447283933846084,-0.12871690913214268,-0.9901300702472514],"shapes":["laser-long-sail"]},
+{"id":"right-torso-1","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[5.99,8.67770004272461,44.58],"shapes":["mg-shingle-socket"]},
+{"id":"right-torso-2","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[5.99,8.67770004272461,45.64],"shapes":["mg-shingle-socket","additions-gorget-open-torc"]}
+]},
+{"id":"goliath-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r10","face":"left","origin":[-13.94,5.85,42.95],"shapes":["additions-kestrelpod-saddle-drum","additions-fairlead-lrm-10-breakwater"]},
+{"id":"left-torso-2","location":"Left Torso","style":"machine-gun.s1","face":"front","origin":[-11.1,9.607,41.64],"shapes":["mg-kestrel-arm"]},
+{"id":"right-torso-1","location":"Right Torso","style":"ppc.s2","face":"front","origin":[8,9.607,43.22],"shapes":["additions-firn-kestrel-mantle"]},
+{"id":"right-torso-2","location":"Right Torso","style":"missile.lrm.s2.r10","face":"right","origin":[13.94,5.85,42.95],"shapes":["additions-kestrelpod-saddle-drum","additions-fairlead-lrm-10-breakwater"]},
+{"id":"right-torso-3","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[11.1,9.607,41.64],"shapes":["mg-kestrel-arm"]}
+]},
+{"id":"grand-dragon-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-14.271152,4.6980356,21.49906],"normal":[-0.07979870385276092,0.6472556680545131,-0.758084604140412],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[13.136042,9.6315377,26.66868],"normal":[-0.05148185130245528,0.9219915607205117,-0.3837723035168468],"shapes":["ppc-torso-collar","ppc-fluted-gauntlet"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","rear":true,"face":"front","origin":[-6.34,-6.4759212,43.03],"normal":[0,-0.9969509733027802,0.07803048654621939],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.29,8.92618,34.18],"normal":[0.4782234372361103,0.7366169344937453,-0.47822362540459795],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.lrm.s2.r10","face":"front","origin":[0,14.1,37.9],"shapes":["lrm-lrm-10-prow","additions-split-rail"]}
+]},
+{"id":"grasshopper-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-12.8367,0.24480000138282776,30.79],"shapes":["laser-split-gauntlet","additions-iris-hooked-carry"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[13.0917,1.5401999950408936,30.58],"shapes":["laser-split-gauntlet","additions-iris-hooked-carry"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-4.28,4.467600345611572,33.7],"shapes":["laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[4.28,4.467600345611572,33.7],"shapes":["laser-short-sling"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s3","face":"front","origin":[0,6.079200267791748,34.17],"shapes":["additions-parapet-crown-socket"]},
+{"id":"head-1","location":"Head","style":"missile.lrm.s1.r5","face":"front","origin":[5.32,-1.4076000452041626,48.42],"shapes":["lrm-lrm-5-fan"]}
+]},
+{"id":"griffin-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[11.21,10.787824,28.16],"shapes":["ppc-coil-rifle","additions-bridle-skylark"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s2.r10","face":"top","origin":[4.496,4.02,37.956414],"normal":[0.17372555876943077,0.3657446153510276,0.914357865702471],"forward":[0.050815054472188134,0.9239100813125115,-0.37922024192821907],"shapes":["additions-kestrelpod-saddle-drum","additions-fairlead-lrm-10-breakwater"]}
+]},
+{"id":"guillotine-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s3","face":"front","origin":[-13.63,5.132,31.67],"shapes":["laser-arm-spindle","laser-handheld-crest"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[13.435,8.14,25.08],"shapes":["additions-iris-hooked-carry"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[14.845,8.14,25.08],"shapes":["additions-iris-hooked-carry"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.73,5.962,35.67],"shapes":["laser-chin-collar","additions-sparrow-kestrel-eye"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.73,5.962,35.67],"shapes":["laser-chin-collar","additions-sparrow-kestrel-eye"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.srm.s1.r6","face":"front","origin":[0,8.18,35.14],"shapes":["srm-tower"]}
+]},
+{"id":"hatamoto-chi-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"ppc.s2","face":"left","origin":[-15.717876564,1.6,29.45],"normal":[-0.9982940522,-3.499e-7,0.0583865165],"forward":[-0.0500162975,0.5159289823,-0.8551699569],"shapes":["ppc-coil-rifle","additions-kettle-drum-grip"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"right","origin":[15.652411836,4.2,31.46],"normal":[0.9971897207,-6.59e-7,0.0749176939],"forward":[0.0373528397,0.8668434872,-0.4971791769],"shapes":["ppc-coil-rifle","additions-kettle-drum-grip"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-4.1306963,5.702892303466797,39.77],"shapes":["srm-cheek","srm-shoulder"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r6","face":"front","origin":[4.0804237,5.702892303466797,39.77],"shapes":["srm-cheek"]}
+]},
+{"id":"hatchetman-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-12.925,7.888,29.768],"normal":[-0.03872051,0.99897997,-0.02323235],"shapes":["laser-short-sling","laser-split-gauntlet"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[17.722,3.805,25.106],"shapes":["laser-short-sling","laser-split-gauntlet"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s2.r10","face":"front","origin":[5.004,4.927,35.737],"shapes":["additions-lintel-ac10-belfry"]}
+]},
+{"id":"hermes-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"flamer.s1","face":"front","origin":[-12.04,1.7036023686,22.2],"normal":[-0.1115677507,0.9845819753,0.1347255394],"shapes":["flamer-flare-bell","flamer-lace-sleeve"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"top","origin":[11.63,4.36,30.2922875258],"normal":[0.1711507864,-0.0181313327,0.9850779985],"forward":[-0.1011567257,0.9942234673,0.0358749761],"shapes":["laser-short-sling"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[0,5.2210119542,30.6],"normal":[0,0.9916965166,-0.1286002292],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]}
+]},
+{"id":"hermes-ii-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"flamer.s1","face":"front","origin":[-11.18,9.181,26],"normal":[0.04954281986187715,0.881070410855099,-0.4703832906425998],"shapes":["flamer-flare-bell"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[11.32,2.38,26.9],"normal":[0.16190146245064865,0.9753786921205602,0.14974753224519793],"shapes":["laser-short-sling","laser-split-gauntlet"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s1.r5","face":"front","origin":[5.97,4.526,38.68],"normal":[0,0.9840722988550415,0.17776869979316787],"shapes":["ac-ac5-saddle","additions-dovetail-ac5-broadmantle"]}
+]},
+{"id":"highlander-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.srm.s1.r6","face":"front","origin":[-14.84,3.45684583,29.76],"normal":[-0.181457339,0.825164364,0.534955144],"shapes":["srm-tower","additions-spur-kestrel"]},
+{"id":"right-arm-1","location":"Right Arm","style":"gauss.s2","face":"front","origin":[14.93836919,9.75806952,27.96618164],"normal":[0.07947278,0.871017028,-0.484781821],"shapes":["gauss-long-gauntlet"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s3.r20","face":"front","origin":[-7.788,6.95889797,40.089],"shapes":["additions-quay-fluted-mantle"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.35,6.95876627,43.29],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.35,6.13298591,35.18],"shapes":["additions-iris-swept-cheek-collar","additions-sparrow-kestrel-eye"]}
+]},
+{"id":"hornet-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s1","face":"front","origin":[-12.48,6.866,33.59],"normal":[0,0.95630139715,0.29238269068],"shapes":["additions-minnow-small-laser","additions-yardarm-twin-spar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[12.48,6.866,33.59],"normal":[0,0.95630139715,0.29238269068],"shapes":["laser-split-gauntlet","laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s1.r5","face":"front","origin":[4.075,10.495,35.87],"normal":[0.35503690315,0.93430763986,0.0319066059],"shapes":["lrm-lrm-5-keel"]}
+]},
+{"id":"hunchback-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-19.06,2.803131,27.67],"normal":[-0.23915554033452735,0.9566221613381094,-0.16636907153706254],"shapes":["laser-short-sling","laser-chin-collar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[18.07,3.574737,28.1],"normal":[0.15476258713813196,0.9801630518748357,-0.12381006971050555],"shapes":["laser-short-sling","laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s3.r20","face":"front","origin":[7.546,9.460035,44.6635],"shapes":["additions-bulwark-ac20-breakwater","additions-domino-ac20-compass"]},
+{"id":"head-1","location":"Head","style":"laser.s1","face":"right","origin":[-2.289,1.52,48.28],"shapes":["laser-inset-shield"]}
+]},
+{"id":"hunchback-iic-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"autocannon.ultra.s3.r20","face":"front","origin":[-7.15,6.025147914886475,41.65],"shapes":["additions-bastion-tidewall","additions-caisson-sunken-halo"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.ultra.s3.r20","face":"front","origin":[7.15,6.025147914886475,41.65],"shapes":["additions-bastion-tidewall","additions-caisson-sunken-halo"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.er.s2","face":"front","origin":[-1.22,7.452153249164718,31.93],"normal":[0,0.9271838545667874,-0.374606593415912],"shapes":["laser-hull-comet"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.er.s2","face":"front","origin":[1.22,7.452153249164718,31.93],"normal":[0,0.9271838545667874,-0.374606593415912],"shapes":["laser-hull-comet","laser-underhand-cuff"]}
+]},
+{"id":"jackal-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"streak.srm.s1.r2","face":"front","origin":[-11.765,2.650124302887486,35.89],"normal":[0.05063778060532396,0.9931168743052402,0.10561576182349161],"shapes":["streak-srm2-sweep","additions-keystone-split-crown"]},
+{"id":"right-torso-1","location":"Right Torso","style":"ppc.er.s2","face":"front","origin":[4.982,6.85260009765625,35.49],"shapes":["ppc-er-needle","ppc-er-hull-recess"]},
+{"id":"head-1","location":"Head","style":"machine-gun.ams.s1","face":"front","origin":[0,6.912415857842182,41.96],"normal":[0,0.9799015439372628,-0.1994817389872284],"shapes":["additions-meridian-nightjar"]}
+]},
+{"id":"jagermech-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"autocannon.s1.r5","face":"front","origin":[-16.3519,5.713794348,45.734313309],"normal":[0,0.92050485345244,0.39073112848927],"shapes":["ac-ac5-lower"]},
+{"id":"left-arm-2","location":"Left Arm","style":"autocannon.s1.r2","face":"front","origin":[-16.3519,5.010477984,47.391222045],"normal":[0,0.92050485345244,0.39073112848927],"shapes":["ac-ac2-upper"]},
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s1.r5","face":"front","origin":[16.3519,5.837800026,43.23],"shapes":["ac-ac5-lower"]},
+{"id":"right-arm-2","location":"Right Arm","style":"autocannon.s1.r2","face":"front","origin":[16.3519,5.837800026,45.03],"shapes":["ac-ac2-upper"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-7.822609738,7.066745428,34.89],"normal":[0,0.97171325655366,-0.23616381398909],"shapes":["additions-iris-swept-cheek-collar","additions-sparrow-kestrel-eye"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[7.94,7.066745428,34.89],"normal":[0,0.97171325655366,-0.23616381398909],"shapes":["additions-iris-swept-cheek-collar","laser-short-sling"]}
+]},
+{"id":"javelin-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-3.073,8.661940892,35.006349073],"normal":[0,0.994521895368,-0.104528463268],"shapes":["srm-tower","srm-cheek"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r6","face":"front","origin":[3.073,8.661940892,35.006349073],"normal":[0,0.994521895368,-0.104528463268],"shapes":["srm-tower","srm-cheek"]}
+]},
+{"id":"jenner-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-17.1,5.86625,39.75],"shapes":["laser-chin-collar","laser-split-gauntlet"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"front","origin":[-17.1,5.86625,37.35],"shapes":["laser-chin-collar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[17.1,5.86625,39.75],"shapes":["laser-chin-collar","laser-split-gauntlet"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[17.1,5.86625,37.35],"shapes":["laser-chin-collar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.srm.s1.r4","face":"front","origin":[4.8,6.855,41],"normal":[0,0.7071067811865476,0.7071067811865476],"shapes":["srm-cuff","additions-tuck-srm-swept-square"]}
+]},
+{"id":"king-crab-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"autocannon.s3.r20","face":"front","origin":[-24.3631807988,9.9334637114,28.1070030219],"normal":[0.629104738669,0.776879652946,0.026176948308],"shapes":["ac-ac20-gauntlet"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s3.r20","face":"front","origin":[24.7549964544,10.2692532413,23.9091841422],"normal":[-0.665832275791,0.714017698683,-0.216439613938],"shapes":["ac-ac20-gauntlet"]},
+{"id":"left-torso-2","location":"Left Torso","style":"missile.lrm.s2.r15","face":"front","origin":[-13.6704515949,10.1151584422,40.7630131348],"normal":[-0.587785252292,0.809016994375,0],"shapes":["lrm-lrm-15-twins","lrm-lrm-15-mantle"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s3","face":"front","origin":[13.3953858169,10.3150064231,40.7630131348],"normal":[0.587785252292,0.809016994375,0],"shapes":["laser-arm-spindle","additions-parapet-crown-socket"]}
+]},
+{"id":"kintaro-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.lrm.s1.r5","face":"front","origin":[-14.853,5.889,28.456],"normal":[-0.23102241026074566,0.8620836261678041,0.4510437533662177],"shapes":["lrm-lrm-5-fan"]},
+{"id":"left-arm-2","location":"Left Arm","style":"missile.srm.s1.r6","face":"front","origin":[-14.572,7.449,24.408],"normal":[-0.21315067746075936,0.9688667157307244,0.12595267304499416],"shapes":["additions-alcove-reeffold"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"right","origin":[15.2,3.1,25.36],"normal":[0.8742422343474456,-0.021100053926531734,-0.48503123962017475],"shapes":["laser-short-sling"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"right","origin":[16.131,2.95,27.098],"normal":[0.8742422343474456,-0.021100053926531734,-0.48503123962017475],"shapes":["laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r6","face":"front","origin":[5.97,5.948,36.92],"shapes":["srm-cheek","srm-shoulder"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.narc.s1","face":"front","origin":[0,7.537,36.42],"normal":[0,0.9992388466299285,-0.03900932434291012],"shapes":["additions-pennant-narc-sash-socket","special-narc-halo"]}
+]},
+{"id":"koshi-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.lrm.s2.r10","face":"top","origin":[-13.65,2.98,30.13949581828902],"normal":[0.15800045424623457,0.5147346819001323,0.8426648584740872],"forward":[-0.09486,0.85735,-0.50592],"shapes":["additions-kestrelpod-saddle-drum","additions-fairlead-lrm-10-breakwater"]},
+{"id":"right-arm-1","location":"Right Arm","style":"streak.srm.s1.r4","face":"top","origin":[14,3.65,32.876334105214454],"normal":[0.38219532197439204,0.2551834120819135,0.8881487274432833],"forward":[-0.10087035387703279,0.9668926652929345,-0.23440082233526316],"shapes":["additions-keelson-forked-prow","streak-srm4-offset"]},
+{"id":"right-arm-2","location":"Right Arm","style":"machine-gun.s1","face":"right","origin":[16.3105093511471,1.5,28.2],"normal":[0.9185594535788257,-8.803149877399854e-7,-0.39528284840123584],"forward":[-0.10087,0.96689,-0.2344],"shapes":["mg-ruff-drum"]},
+{"id":"right-arm-3","location":"Right Arm","style":"machine-gun.s1","face":"right","origin":[17.110921290083564,1.98,30.06],"normal":[0.9185595138819275,0.0000010208823515259872,-0.39528270826834166],"forward":[-0.10087,0.96689,-0.2344],"shapes":["mg-ruff-drum"]}
+]},
+{"id":"lineholder-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s3","face":"front","origin":[-13.73,5.03,22.99],"normal":[-0.013070154978241414,0.9660572193863882,0.2579973254130449],"shapes":["laser-handheld-crest"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.lrm.s1.r5","face":"front","origin":[11.88,4.654,41.03],"shapes":["lrm-lrm-5-keel"]},
+{"id":"right-arm-2","location":"Right Arm","style":"missile.lrm.s1.r5","face":"front","origin":[13.74,4.654,41.03],"shapes":["lrm-lrm-5-keel"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.61,5.789,35.91],"shapes":["laser-short-sling","additions-iris-hooked-carry"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.61,5.789,37.68],"shapes":["laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.61,5.789,35.91],"shapes":["laser-short-sling","additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.61,5.789,37.68],"shapes":["laser-short-sling"]}
+]},
+{"id":"locust-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"machine-gun.s1","face":"front","origin":[-13.3,4.775,38.17],"shapes":["mg-kestrel-arm","mg-shingle-socket"]},
+{"id":"right-arm-1","location":"Right Arm","style":"machine-gun.s1","face":"front","origin":[13.3,4.775,38.17],"shapes":["mg-kestrel-arm","mg-shingle-socket"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[0,9.624,35.32],"normal":[0,0.6108029286265289,-0.791782661076419],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]}
+]},
+{"id":"longbow-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.lrm.s3.r20","face":"front","origin":[-24.18,8.352,42.94],"shapes":["lrm-lrm-20-nimbus"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.lrm.s3.r20","face":"front","origin":[24.18,8.352,42.94],"shapes":["lrm-lrm-20-nimbus"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-9.587,8.688,40.65],"shapes":["additions-iris-swept-cheek-collar","laser-split-gauntlet"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[9.713,8.688,40.65],"shapes":["additions-iris-swept-cheek-collar","laser-chin-collar"]},
+{"id":"head-1","location":"Head","style":"laser.s1","face":"front","origin":[0,8.219,45.29],"shapes":["laser-inset-shield"]}
+]},
+{"id":"mad-cat-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.er.s3","face":"front","origin":[-16.61,10.172079086303711,31.12],"shapes":["additions-sidelight-offset-mantle"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.er.s2","face":"front","origin":[-16.86,10.172079086303711,29.18],"shapes":["additions-sidelight-low-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.er.s3","face":"front","origin":[17.11,10.172079086303711,31.12],"shapes":["additions-sidelight-offset-mantle"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.er.s2","face":"front","origin":[16.86,10.172079086303711,29.18],"shapes":["additions-sidelight-low-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s3.r20","face":"top","origin":[-9.95,-3.14,51.5],"shapes":["additions-skylark-swept-tower"]},
+{"id":"left-torso-2","location":"Left Torso","style":"pulse.s2","face":"front","origin":[-9.62,6.590362071990967,41.1],"shapes":["additions-arclight-tidal-crescent","pulse-swept-sleeve"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s3.r20","face":"top","origin":[9.95,-3.14,51.5],"shapes":["additions-skylark-swept-tower"]},
+{"id":"right-torso-2","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[9.62,6.590362071990967,41.1],"shapes":["mg-ruff-drum","mg-kestrel-arm"]},
+{"id":"center-torso-1","location":"Center Torso","style":"machine-gun.s1","face":"front","origin":[0,7.794052914068768,34.15],"normal":[0,0.9481345883834981,-0.31786915910615604],"shapes":["mg-shingle-socket"]}
+]},
+{"id":"marauder-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"ppc.s2","face":"front","origin":[-17.51,21.63,28.325],"shapes":["ppc-torso-collar","ppc-fluted-gauntlet"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"front","origin":[-17.51,21.4755,24.60155],"shapes":["laser-chin-collar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[17.51,21.63,28.325],"shapes":["ppc-torso-collar","ppc-fluted-gauntlet"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[17.51,21.4755,24.60155],"shapes":["laser-chin-collar","laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s1.r5","face":"top","origin":[7.96,-8.65,50.8918],"normal":[-0.03927090082,-0.01289958664,0.99914533328],"shapes":["additions-ridgeback-longspur"]}
+]},
+{"id":"marauder-ii-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"ppc.s2","face":"front","origin":[-20.7792,17.489833471,31.510305064],"normal":[0,0.998806137341,0.048849769796],"shapes":["ppc-torso-collar"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"front","origin":[-20.7792,17.612192888,28.446766879],"normal":[0,0.999934366336,0.011457007459],"shapes":["laser-short-sling","additions-iris-swept-cheek-collar"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[20.601,19.116488269,27.56187239],"normal":[0,0.995396198367,-0.09584575252],"shapes":["ppc-torso-collar"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[20.601,18.803888938,24.50879317],"normal":[0.005911097697,0.991271722845,-0.131702051662],"shapes":["laser-short-sling","additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s3","face":"top","origin":[7.53,-6.48,53.749198336],"normal":[0,0.06973302622,0.997565689594],"shapes":["additions-towerline-merlon"]}
+]},
+{"id":"merlin-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-14.057172418,5.921360004,23.5004673],"normal":[0.041807626802386186,0.729336162488413,-0.6828769174806159],"shapes":["laser-chin-collar","additions-iris-hooked-carry"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[13.28731668,10.328783317,27.528006792],"normal":[-0.12854337002720037,0.9419154372171579,-0.31027715216248286],"shapes":["laser-chin-collar","additions-iris-hooked-carry"]},
+{"id":"left-torso-1","location":"Left Torso","style":"flamer.s1","face":"front","origin":[-5.25,7,38.75],"shapes":["additions-plume-ember-wheel","flamer-chin-visor"]},
+{"id":"left-torso-2","location":"Left Torso","style":"machine-gun.s1","face":"front","origin":[-6.35,7,36.99],"shapes":["mg-shingle-socket"]},
+{"id":"right-torso-1","location":"Right Torso","style":"ppc.s2","face":"front","origin":[4.985,7,36.735],"shapes":["ppc-torso-collar"]},
+{"id":"right-torso-2","location":"Right Torso","style":"missile.lrm.s1.r5","face":"front","origin":[6.6,7,38.965],"shapes":["lrm-lrm-5-fan"]}
+]},
+{"id":"orion-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-16,6.102815,23.925],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[14.2,11.000680696625578,30.28],"shapes":["laser-short-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r15","face":"front","origin":[-8.15,5.661281585693359,44.8],"shapes":["lrm-lrm-15-gauntlet"]},
+{"id":"left-torso-2","location":"Left Torso","style":"missile.srm.s1.r4","face":"front","origin":[-7.18,5.661281585693359,39.76],"shapes":["srm-cuff","additions-tuck-srm-swept-square"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s2.r10","face":"front","origin":[6.7,6.320182800292969,33.17],"shapes":["ac-ac10-ledge","additions-palisade-ac10-escarpment"]}
+]},
+{"id":"ostroc-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s3","face":"front","origin":[-6.72,7.38131,41.27],"shapes":["laser-arm-spindle","additions-parapet-crown-socket"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.72,7.38131,38.95],"shapes":["laser-chin-collar","laser-short-sling"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s3","face":"front","origin":[6.72,7.38131,41.27],"shapes":["laser-arm-spindle","additions-parapet-crown-socket"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[6.72,7.38131,38.95],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-3","location":"Right Torso","style":"missile.srm.s1.r4","face":"front","origin":[6.16,6.64801776,43.9],"normal":[0.03718914011361946,0.8686615928622688,0.4940081021031894],"shapes":["srm-cuff"]}
+]},
+{"id":"ostscout-original","seats":[
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[0,5.830995559692383,34.5],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]}
+]},
+{"id":"ostsol-original","seats":[
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s3","face":"front","origin":[-5.23,6.3605,40.117],"normal":[-0.4383711467890774,0.898794046299167,0],"shapes":["laser-arm-spindle","additions-parapet-crown-socket"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-5.23,6.3605,37.883],"normal":[-0.4383711467890774,0.898794046299167,0],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s3","face":"front","origin":[5.23,6.3605,40.117],"normal":[0.4383711467890774,0.898794046299167,0],"shapes":["laser-arm-spindle","additions-parapet-crown-socket"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[5.23,6.3605,37.883],"normal":[0.4383711467890774,0.898794046299167,0],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[-1.132,-5.7294,34.3],"normal":[0,-0.9142168619265272,-0.405225282243363],"shapes":["laser-chin-collar"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[1.132,-5.7294,34.3],"normal":[0,-0.9142168619265272,-0.405225282243363],"shapes":["laser-chin-collar","laser-short-sling"]}
+]},
+{"id":"ostwar-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.srm.s1.r4","face":"front","origin":[-17.413658,11.004447,32.417955],"normal":[-0.12678691353948043,0.9905222552844628,-0.05282745821363849],"shapes":["srm-cuff"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.srm.s1.r4","face":"front","origin":[19.304412,11.300035,34.532415],"normal":[0.08829021230171198,0.9636240607623308,-0.25225682930623405],"shapes":["srm-cuff"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.48,8.207,39.26],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.48,8.207,37.14],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s3.r20","face":"front","origin":[6.48,8.18,38.0265],"shapes":["additions-gatepost-splayed-collar","additions-fascia-folded-sill"]}
+]},
+{"id":"panther-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"right","origin":[12.444213257,2.707622976,27.102871704],"normal":[0.938267731,-0.025447402,-0.344972599],"forward":[-0.146748284,0.873813511,-0.463589137],"shapes":["additions-firn-kestrel-mantle","ppc-stepped-arm"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.srm.s1.r4","face":"front","origin":[0,5.818749904632568,33.801],"shapes":["srm-cuff","additions-tuck-srm-swept-square"]}
+]},
+{"id":"phoenix-hawk-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-13.2,2.866,28.39],"normal":[0.2200456642134781,0.7281511070336911,0.6491347094297604],"shapes":["laser-chin-collar"]},
+{"id":"left-arm-2","location":"Left Arm","style":"machine-gun.s1","face":"left","origin":[-16.035,2,26.8],"shapes":["mg-ruff-drum","mg-shingle-socket"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"top","origin":[13.9,12.91,30.435],"shapes":["additions-crook-swept-palm","additions-raptor-kestrel-saddle"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[13.01,11.344,32.54],"shapes":["laser-short-sling"]},
+{"id":"right-arm-3","location":"Right Arm","style":"machine-gun.s1","face":"right","origin":[15.883,8.5,29.9],"shapes":["mg-ruff-drum","mg-shingle-socket"]}
+]},
+{"id":"puma-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"ppc.er.s2","face":"front","origin":[-16.435,3.552999973297119,31.96],"shapes":["ppc-er-split-visor","ppc-er-needle"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.er.s2","face":"front","origin":[16.435,3.552999973297119,31.96],"shapes":["ppc-er-split-visor","ppc-er-needle"]},
+{"id":"center-torso-1","location":"Center Torso","style":"flamer.s1","face":"front","origin":[4.15,8.170000076293945,45.09],"shapes":["flamer-chin-visor","additions-plume-ember-wheel"]}
+]},
+{"id":"quickdraw-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-20.875,14.114999771118164,36.78],"shapes":["laser-split-gauntlet"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[19.82,8.02299976348877,34.43],"shapes":["laser-split-gauntlet"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r10","face":"front","origin":[-6.795,6.340000152587891,38.415],"shapes":["lrm-lrm-10-upright"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","rear":true,"face":"front","origin":[6.65,-6.980000019073486,33.7],"shapes":["laser-chin-collar","laser-short-sling"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","rear":true,"face":"front","origin":[6.65,-6.980000019073486,36.64],"shapes":["laser-chin-collar","laser-short-sling"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.srm.s1.r4","face":"front","origin":[0.59,6.65500020980835,31.805],"shapes":["srm-cuff"]}
+]},
+{"id":"rifleman-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s3","face":"front","origin":[-14.7,12.459127566729489,39.68],"shapes":["laser-arm-spindle"]},
+{"id":"left-arm-2","location":"Left Arm","style":"autocannon.s1.r5","face":"front","origin":[-14.7,12.467764698727263,36.12],"shapes":["ac-ac5-lower","ac-ac5-octave"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"front","origin":[14.7,12.491536560492442,39.68],"shapes":["laser-arm-spindle"]},
+{"id":"right-arm-2","location":"Right Arm","style":"autocannon.s1.r5","face":"front","origin":[14.7,12.467764698727263,36.12],"shapes":["ac-ac5-lower","ac-ac5-octave"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-5.15,7.926503104705617,38.5],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[5.15,7.949372503489654,38.5],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]}
+]},
+{"id":"ryoken-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"laser.er.s3","face":"right","origin":[16.7751690908,3.5564560562,33.1577918212],"normal":[0.9609684892664813,0.00545980012725284,0.2766039645765529],"forward":[0.0163667875432861,0.9969322418211031,-0.0765390977413671],"shapes":["additions-crozier-hooked-keel","laser-long-sail"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.er.s2","face":"right","origin":[16.3011807654,2.6372047364,34.8226514486],"normal":[0.9609684892664813,0.00545980012725284,0.2766039645765529],"forward":[0.0163667875432861,0.9969322418211031,-0.0765390977413671],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"left-arm-1","location":"Left Arm","style":"laser.er.s3","face":"left","origin":[-17.2485099829,2.2160977519,29.468053376],"normal":[-0.996072304892041,-0.04955089293864546,0.07338032730943468],"forward":[-0.07824522687365564,0.8805021755027896,-0.4675399484603907],"shapes":["additions-crozier-hooked-keel","laser-long-sail"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.er.s2","face":"left","origin":[-17.0976789202,2.0698945048,31.4167247442],"normal":[-0.996072304892041,-0.04955089293864546,0.07338032730943468],"forward":[-0.07824522687365564,0.8805021755027896,-0.4675399484603907],"shapes":["additions-ferrule-swift-sleeve"]},
+{"id":"head-1","location":"Head","style":"laser.er.s2","face":"front","origin":[0,11.68389,37.43],"shapes":["additions-browline-horizon"]}
+]},
+{"id":"scorpion-original","seats":[
+{"id":"right-torso-1","location":"Right Torso","style":"ppc.s2","face":"top","origin":[4.47,9.1,17.365],"normal":[0,0.44721435765975504,0.8944268099196114],"shapes":["additions-firn-kestrel-mantle","ppc-stepped-arm"]},
+{"id":"right-torso-2","location":"Right Torso","style":"missile.srm.s1.r6","face":"top","origin":[4.585,-2.53,21.846],"shapes":["additions-rosette-sunwheel","additions-spur-kestrel"]}
+]},
+{"id":"sentinel-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"autocannon.s1.r2","face":"front","origin":[-14.2416,4.751999855041504,33.45],"shapes":["ac-ac2-long-spar","ac-ac2-upper"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r4","face":"front","origin":[9.2256,6.528000354766846,37.76],"shapes":["srm-cuff","additions-bezel-split-crown"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s1","face":"front","origin":[9.2256,6.528000354766846,35.33],"shapes":["additions-minnow-small-laser"]}
+]},
+{"id":"shadow-cat-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.er.s2","face":"front","origin":[-17.169,3.744195,36.31],"shapes":["laser-underhand-cuff","additions-sidelight-low-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"gauss.s2","face":"front","origin":[17.6055,5.587195,35.41],"shapes":["gauss-long-gauntlet","additions-north-gauss-deep-keel"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.er.s2","face":"front","origin":[5.79,8.53599,31.93],"shapes":["laser-hull-comet"]}
+]},
+{"id":"shadow-hawk-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[14.88,6.51275118,33.88],"normal":[-0.217717323,0.91005629,0.352699187],"shapes":["additions-iris-hooked-carry"]},
+{"id":"left-torso-1","location":"Left Torso","style":"autocannon.s1.r5","face":"top","origin":[-6.35,-1.82,45.19134521],"shapes":["ac-ac5-saddle","additions-ridgeback-longspur"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s1.r5","face":"front","origin":[5.331,5.21346413,40.05],"normal":[0.205321202,0.889341279,0.408552681],"shapes":["lrm-lrm-5-keel","lrm-lrm-5-fan"]},
+{"id":"head-1","location":"Head","style":"missile.srm.s1.r2","face":"front","origin":[0.60516226,4.99435061,43.6999953],"normal":[0.13917310096,0.990268068742,0],"shapes":["srm-crossbar"]}
+]},
+{"id":"spider-original","seats":[
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[0.0798,9.91196,32.34],"normal":[0,0.9876883405951378,-0.15643446504023087],"shapes":["additions-iris-swept-cheek-collar","additions-oculus-fluted-diadem"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","face":"front","origin":[0.0798,9.82697,30.96],"normal":[0,0.9876883405951378,-0.15643446504023087],"shapes":["additions-iris-swept-cheek-collar","laser-chin-collar"]}
+]},
+{"id":"stalker-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.lrm.s2.r10","face":"top","origin":[-11.93325,1.75,41.70600128173828],"shapes":["lrm-lrm-10-prow"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"top","origin":[-13.209,1.55,36.75787353515625],"shapes":["laser-short-sling","additions-killick-sunfish"]},
+{"id":"left-arm-3","location":"Left Arm","style":"laser.s2","face":"top","origin":[-11.15625,1.55,33.54487609863281],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.lrm.s2.r10","face":"top","origin":[11.93325,1.75,41.70600128173828],"shapes":["lrm-lrm-10-prow"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"top","origin":[13.209,1.55,36.75787353515625],"shapes":["laser-short-sling","additions-killick-sunfish"]},
+{"id":"right-arm-3","location":"Right Arm","style":"laser.s2","face":"top","origin":[11.15625,1.55,33.54487609863281],"shapes":["laser-short-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s3","face":"front","origin":[-6.32625,6.525750160217285,39.81075],"shapes":["laser-arm-spindle"]},
+{"id":"left-torso-2","location":"Left Torso","style":"missile.srm.s1.r6","face":"top","origin":[-6.01,7.24,33.303375244140625],"shapes":["srm-cheek"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s3","face":"front","origin":[6.32625,6.525750160217285,39.81075],"shapes":["laser-arm-spindle"]},
+{"id":"right-torso-2","location":"Right Torso","style":"missile.srm.s1.r6","face":"top","origin":[6.01,7.24,33.303375244140625],"shapes":["srm-cheek","srm-shoulder"]}
+]},
+{"id":"stinger-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"machine-gun.s1","face":"front","origin":[-11.4,1.1694991489266489,27.7],"normal":[-0.03441703591742698,0.8955399113064587,0.443648210743466],"shapes":["mg-ruff-drum","mg-shingle-socket"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"top","origin":[8.1,9.05,26.83225790637935],"normal":[0.02993291747588438,0.4088428655122507,0.9121137712868465],"forward":[-0.36239,0.85488,-0.3713],"shapes":["laser-short-sling"]},
+{"id":"right-arm-2","location":"Right Arm","style":"machine-gun.s1","face":"right","origin":[11.564656585624604,4.4,26.35],"normal":[0.8002392662141988,0.08116299177734257,-0.5941630126276051],"forward":[-0.36239,0.85488,-0.3713],"shapes":["mg-ruff-drum","mg-shingle-socket"]}
+]},
+{"id":"striker-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"autocannon.s1.r5","face":"front","origin":[-17.84,12.175,32.49],"normal":[0.171606734319,0.982954808412,-0.065961908379],"shapes":["ac-ac5-saddle"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s3","face":"front","origin":[-7.644,6.535,39.65],"shapes":["laser-arm-spindle","additions-parapet-crown-socket"]},
+{"id":"right-torso-1","location":"Right Torso","style":"ppc.s2","face":"front","origin":[7.644,6.535,38.72],"shapes":["ppc-torso-collar","ppc-fluted-gauntlet"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[-1.21,7.171,35.57],"normal":[0,0.997321900094,-0.073137046646],"shapes":["laser-chin-collar"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","face":"front","origin":[1.21,7.171,35.57],"normal":[0,0.997321900094,-0.073137046646],"shapes":["laser-chin-collar"]},
+{"id":"head-1","location":"Head","style":"laser.s2","face":"front","origin":[0.0641,9.56,45.06],"normal":[0,0.962677481828,-0.270651188768],"shapes":["additions-iris-swept-cheek-collar"]}
+]},
+{"id":"suburbanmech-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s1","face":"front","origin":[-14.429,4.8685,36.41],"shapes":["additions-minnow-small-laser","laser-inset-shield"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[15.369,5.6675,34.31],"shapes":["ppc-stepped-arm"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-5.955,9.1875,33.61],"shapes":["additions-iris-swept-cheek-collar","laser-chin-collar"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-5.955,9.1528,36.816],"shapes":["additions-iris-swept-cheek-collar"]}
+]},
+{"id":"thor-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"autocannon.lb-x.s2.r10","face":"front","origin":[-16.55,4.965,32.825],"shapes":["ac-lb10-lantern","ac-lb10-button"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.er.s2","face":"front","origin":[17.34,3.5,35.02],"shapes":["ppc-er-split-visor","ppc-er-needle"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r15","face":"top","origin":[-7.35,2.7,46.03255],"shapes":["additions-drumline-tidewheel"]}
+]},
+{"id":"thorn-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"top","origin":[-11.86,6.075,31.869157791137695],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.lrm.s1.r5","face":"front","origin":[11.25,4.32776104,32.77],"normal":[0.109566856503,0.977500542647,0.18024370469],"shapes":["lrm-lrm-5-keel","lrm-lrm-5-fan"]},
+{"id":"head-1","location":"Head","style":"laser.s2","face":"front","origin":[0,7.394,39.854],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]}
+]},
+{"id":"thug-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"ppc.s2","face":"top","origin":[-16.58,5.82,35.291681474],"normal":[-0.42621637311,0.30651368865,0.85111042877],"forward":[0.167432356,0.951320207,-0.258759096],"shapes":["additions-firn-kestrel-mantle","additions-anvil-bell-guard"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"top","origin":[16.05,4.99,31.964565423],"normal":[0.00358079613,0.68501895063,0.72851644812],"forward":[-0.102175568,0.724959979,-0.68117045],"shapes":["additions-firn-kestrel-mantle","additions-anvil-bell-guard"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-7.2911033,7.567414283752441,36.298925],"shapes":["srm-cheek"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r6","face":"front","origin":[7.2408307,7.567414283752441,36.298925],"shapes":["srm-cheek","srm-tower"]}
+]},
+{"id":"thunderbolt-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"machine-gun.s1","face":"front","origin":[-17.58,3.416,27.1],"normal":[-0.0670298590001,0.9081855250011,0.4131658870005],"shapes":["mg-ruff-drum"]},
+{"id":"left-arm-2","location":"Left Arm","style":"machine-gun.s1","face":"front","origin":[-15.62,3.53,27.1],"normal":[-0.0670298590001,0.9081855250011,0.4131658870005],"shapes":["mg-ruff-drum"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"front","origin":[18.89,6.65868,27.5],"normal":[0.152919330045,0.98474455229,-0.0830291830245],"shapes":["laser-handheld-crest"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.14,6.536,38.78],"normal":[0,0.9954564270706,-0.0952181800068],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","face":"front","origin":[-8.44,6.324,37.24],"normal":[0,0.9954564270706,-0.0952181800068],"shapes":["laser-chin-collar"]},
+{"id":"left-torso-3","location":"Left Torso","style":"laser.s2","face":"front","origin":[-6.14,6.173,35.7],"normal":[0,0.9954564270706,-0.0952181800068],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s2.r15","face":"front","origin":[10.12,5.3818,43.15],"normal":[-9.01e-7,0.7901556192887,0.612906271224],"shapes":["lrm-lrm-15-gauntlet"]},
+{"id":"right-torso-2","location":"Right Torso","style":"missile.srm.s1.r2","face":"front","origin":[7.08,5.172,33.32],"normal":[0.000001172,0.7790848529901,-0.626918488992],"shapes":["srm-crossbar","additions-reeds-gullwing"]}
+]},
+{"id":"trebuchet-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"missile.lrm.s2.r15","face":"left","origin":[-15.019342350072376,3.2066727,29.01699885],"normal":[-0.951056516295,0.309016994375,0],"shapes":["additions-keelwing-talon"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"top","origin":[-11.15033024,5.79051271,31.15117824],"normal":[0.155168408352,0.477559255874,0.86478894661],"forward":[0.26723448105,0.822463162894,-0.502135517387],"shapes":["laser-short-sling","additions-killick-sunfish"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[10.87542557,6.53067668,23.22097775],"normal":[-0.10530860216,0.664892346396,-0.739478374271],"shapes":["additions-iris-hooked-carry"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[12.77178718,6.83103086,23.22097775],"normal":[-0.10530860216,0.664892346396,-0.739478374271],"shapes":["additions-iris-hooked-carry","laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s2.r15","face":"front","origin":[6.1593,6.92369986,37.8672],"shapes":["lrm-lrm-15-gauntlet"]}
+]},
+{"id":"urbanmech-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s1","face":"front","origin":[-14.8473,4.371000289916992,37.4355],"shapes":["laser-inset-shield","additions-minnow-small-laser"]},
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s2.r10","face":"front","origin":[15.2515,5.146500110626221,35.7811],"shapes":["ac-ac10-crown","ac-ac10-step"]}
+]},
+{"id":"valkyrie-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[13.65,12.288,31.18],"shapes":["laser-split-gauntlet","laser-short-sling"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s2.r10","face":"front","origin":[-4.88,4.475,39.065],"normal":[0,0.8949367230707117,0.44619307670498015],"shapes":["lrm-lrm-10-upright","additions-loft-lrm-10-mantle"]}
+]},
+{"id":"victor-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"top","origin":[-14.07718842,4.40069821,33.47765401],"normal":[0.092343252752,0.418342530899,0.903583006985],"forward":[0.194764465622,0.882342999585,-0.428412924658],"shapes":["laser-short-sling","additions-killick-sunfish"]},
+{"id":"left-arm-2","location":"Left Arm","style":"laser.s2","face":"top","origin":[-11.85078344,3.9092505,33.47765401],"normal":[0.092343252752,0.418342530899,0.903583006985],"forward":[0.194764465622,0.882342999585,-0.428412924658],"shapes":["laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s3.r20","face":"front","origin":[14.1920782,4.27362012,33.3698331],"normal":[0.173584926901,0.904212106554,-0.390216272742],"shapes":["ac-ac20-gauntlet"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r4","face":"front","origin":[-7.1032,6.999199867248535,40.965],"shapes":["srm-cuff","additions-tuck-srm-swept-square"]}
+]},
+{"id":"vindicator-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s1","face":"front","origin":[-16.43,-0.61,28.55],"shapes":["additions-minnow-small-laser"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[12.573,3.0886,29.186],"shapes":["ppc-fluted-gauntlet","additions-firn-kestrel-mantle"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s1.r5","face":"front","origin":[-5.27,3.761,36.9],"normal":[-0.401050950975,0.909690888798,0.107798986822],"shapes":["lrm-lrm-5-keel","lrm-lrm-5-fan"]},
+{"id":"head-1","location":"Head","style":"laser.s2","face":"front","origin":[-4.511,2.355,46.632],"shapes":["laser-chin-collar"]}
+]},
+{"id":"vulcan-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"machine-gun.s1","face":"front","origin":[-11.228,1.436850620008121,26.56],"normal":[-0.0537752386,0.4679451912,-0.8821199021],"shapes":["mg-ruff-drum","mg-kestrel-arm"]},
+{"id":"right-arm-1","location":"Right Arm","style":"flamer.s1","face":"front","origin":[10.764,5.618161146357589,30.26],"normal":[-0.053548254,0.8660641383,-0.4970568306],"shapes":["flamer-flare-bell","flamer-lace-sleeve"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-5,2.9423999786376953,40.9],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"autocannon.s1.r2","face":"front","origin":[5,2.9423999786376953,40.9],"shapes":["ac-ac2-chest"]}
+]},
+{"id":"vulture-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"pulse.s3","face":"front","origin":[-17.6,10.6183,29.179959],"normal":[0,0.9563047559630354,-0.29237170472273677],"shapes":["additions-bannerman-pennant"]},
+{"id":"left-arm-2","location":"Left Arm","style":"pulse.s2","face":"front","origin":[-15.5,10.6183,29.179959],"normal":[0,0.9563047559630354,-0.29237170472273677],"shapes":["additions-tandem-kingfisher"]},
+{"id":"right-arm-1","location":"Right Arm","style":"pulse.s3","face":"front","origin":[17.6,6.645594,26.864992],"normal":[0,0.8571673007021123,-0.5150380749100542],"shapes":["additions-bannerman-pennant"]},
+{"id":"right-arm-2","location":"Right Arm","style":"pulse.s2","face":"front","origin":[15.5,6.645594,26.864992],"normal":[0,0.8571673007021123,-0.5150380749100542],"shapes":["additions-tandem-kingfisher"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.lrm.s3.r20","face":"front","origin":[-8.2,6.44315,41.468487],"normal":[0,0.8746197071393957,0.48480962024633706],"shapes":["lrm-lrm-20-portal","additions-quay-fluted-mantle"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.lrm.s3.r20","face":"front","origin":[8.2,6.44315,41.468487],"normal":[0,0.8746197071393957,0.48480962024633706],"shapes":["lrm-lrm-20-portal","additions-quay-fluted-mantle"]}
+]},
+{"id":"warhammer-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"ppc.s2","face":"front","origin":[-17.03961,5.243364,23.778211],"normal":[0.122372409519,0.577241792201,-0.807351786228],"shapes":["ppc-stepped-arm","additions-firn-kestrel-mantle"]},
+{"id":"right-arm-1","location":"Right Arm","style":"ppc.s2","face":"front","origin":[16.696358,8.012623,26.922888],"normal":[-0.15539900223,0.838879366772,-0.521663261223],"shapes":["ppc-stepped-arm","additions-firn-kestrel-mantle"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-7.6824,7.5633,36.15],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s1","face":"front","origin":[-5.59,7.5633,35.7],"shapes":["laser-inset-shield","additions-minnow-small-laser"]},
+{"id":"left-torso-3","location":"Left Torso","style":"machine-gun.s1","face":"front","origin":[-7.5,7.5633,35.19],"shapes":["mg-shingle-socket"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r6","face":"top","origin":[7.242,2.4,48.093],"shapes":["additions-spur-kestrel"]},
+{"id":"right-torso-2","location":"Right Torso","style":"laser.s2","face":"front","origin":[7.7976,7.5633,36.15],"shapes":["additions-iris-swept-cheek-collar"]},
+{"id":"right-torso-3","location":"Right Torso","style":"laser.s1","face":"front","origin":[5.59,7.5633,35.7],"shapes":["laser-inset-shield"]},
+{"id":"right-torso-4","location":"Right Torso","style":"machine-gun.s1","face":"front","origin":[7.5,7.5633,35.19],"shapes":["mg-shingle-socket"]}
+]},
+{"id":"wasp-original","seats":[
+{"id":"left-leg-1","location":"Left Leg","style":"missile.srm.s1.r2","face":"front","origin":[-5.56,7.070892705966637,8.05],"normal":[-0.004987922764061175,0.9813381321399515,-0.19222536522158298],"shapes":["srm-crossbar","additions-reeds-gullwing"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[10.85,2.2070946297975897,28.3],"normal":[-0.014631012096668722,0.8764925002697433,0.4811931321786721],"shapes":["laser-split-gauntlet","laser-short-sling"]}
+]},
+{"id":"watchman-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s3","face":"top","origin":[-10.32,10.62,28.538729684114895],"normal":[0.3915590949654524,0.07707355324331615,0.9169193762486894],"forward":[0.2614,0.9025,-0.3423],"shapes":["laser-handheld-crest"]},
+{"id":"left-arm-2","location":"Left Arm","style":"machine-gun.s1","face":"left","origin":[-14.534163447697388,3.62,26.22],"normal":[-0.7947568832059928,-2.8868874804326923e-7,-0.6069279171339975],"forward":[0.2614,0.9025,-0.3423],"shapes":["mg-ruff-drum"]},
+{"id":"left-arm-3","location":"Left Arm","style":"machine-gun.s1","face":"left","origin":[-15.588021282517019,4.46,27.6],"normal":[-0.7947568832059928,-2.8868874804326923e-7,-0.6069279171339975],"forward":[0.2614,0.9025,-0.3423],"shapes":["mg-ruff-drum"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[12.57,4.211108243453102,26.37],"normal":[0.04281187868380827,0.9583727612564081,0.2822920358871834],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s2","face":"front","origin":[12.85,3.6625132097225617,28.19],"normal":[0.04281225535610888,0.9583728443782986,0.28229169656504743],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]}
+]},
+{"id":"whitworth-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"laser.s2","face":"front","origin":[-11.473921321,6.344667082,24.175391122],"normal":[0.1518010467,0.8309106721,-0.5352979518],"shapes":["laser-split-gauntlet","laser-short-sling"]},
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s2","face":"front","origin":[11.722891195,2.600087651,21.361350366],"normal":[-0.1429878094,0.4934698343,-0.8579289068],"shapes":["laser-split-gauntlet","additions-iris-hooked-carry"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-6.8016,6.484800338745117,36.2264],"shapes":["srm-tower"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r6","face":"front","origin":[6.8016,6.484800338745117,36.2264],"shapes":["srm-tower"]},
+{"id":"head-1","location":"Head","style":"laser.s2","face":"front","origin":[0.498838548,5.562836898,41.17],"normal":[0.1045284633,0.9945218954,0],"shapes":["additions-iris-swept-cheek-collar"]}
+]},
+{"id":"wolfhound-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"front","origin":[10.045589447021484,7.915521144866943,23.36760425567627],"normal":[-0.06138600341,0.802565034208,-0.593397947798],"shapes":["laser-arm-spindle","additions-bellows-reed-crown"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s2","face":"front","origin":[-3.8,5.045963287353515,32.54],"shapes":["laser-chin-collar"]},
+{"id":"right-torso-1","location":"Right Torso","style":"laser.s2","face":"front","origin":[3.8,5.045963287353515,32.54],"shapes":["laser-chin-collar"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[0,5.701653003692627,32.54],"shapes":["laser-chin-collar","additions-iris-swept-cheek-collar"]},
+{"id":"center-torso-2","location":"Center Torso","style":"laser.s2","rear":true,"face":"front","origin":[0,-4.703863143920898,30.79],"shapes":["laser-chin-collar"]}
+]},
+{"id":"wolverine-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"autocannon.s1.r5","face":"front","origin":[12.58,7.398181489419136,27.86],"normal":[0.036900965900234756,0.9903131713180892,0.1338586621386112],"shapes":["ac-ac5-octave","additions-domino-ac5-pennant"]},
+{"id":"left-torso-1","location":"Left Torso","style":"missile.srm.s1.r6","face":"front","origin":[-5.9,5.39055,43.75],"shapes":["srm-cheek","srm-shoulder"]},
+{"id":"head-1","location":"Head","style":"laser.s2","face":"front","origin":[0,7.635634649634136,43],"shapes":["laser-chin-collar"]}
+]},
+{"id":"wyvern-original","seats":[
+{"id":"right-arm-1","location":"Right Arm","style":"laser.s3","face":"top","origin":[11.071869695,9.319729242,26.110376393],"normal":[-0.040771539,0.642297231,0.765370465],"forward":[-0.133168151,0.781953405,-0.608945906],"shapes":["laser-handheld-crest"]},
+{"id":"right-arm-2","location":"Right Arm","style":"laser.s1","face":"front","origin":[11.08,2.368,35.08],"shapes":["additions-minnow-small-laser"]},
+{"id":"right-arm-3","location":"Right Arm","style":"laser.s1","face":"front","origin":[11.54,2.372,33.38],"shapes":["additions-minnow-small-laser"]},
+{"id":"right-torso-1","location":"Right Torso","style":"missile.srm.s1.r6","face":"front","origin":[5.745,5.228300095,36.965],"shapes":["srm-tower","additions-alcove-reeffold"]},
+{"id":"center-torso-1","location":"Center Torso","style":"missile.lrm.s2.r10","face":"front","origin":[0,6.246799946,35.12],"shapes":["lrm-lrm-10-upright","additions-split-rail"]}
+]},
+{"id":"zeus-original","seats":[
+{"id":"left-arm-1","location":"Left Arm","style":"autocannon.s1.r5","face":"front","origin":[-14.416844,9.476116180419922,30.591132],"shapes":["ac-ac5-octave","additions-domino-ac5-pennant"]},
+{"id":"right-arm-1","location":"Right Arm","style":"missile.lrm.s2.r15","face":"front","origin":[14.572324,3.777643918991089,31.559164],"shapes":["lrm-lrm-15-twins","additions-escutcheon-oval-cuff"]},
+{"id":"left-torso-1","location":"Left Torso","style":"laser.s3","face":"front","origin":[-5.8968,0.28600001335144043,32.703528],"shapes":["laser-arm-spindle"]},
+{"id":"left-torso-2","location":"Left Torso","style":"laser.s2","rear":true,"face":"front","origin":[-4.852604,-0.28600001335144043,35.21704],"shapes":["additions-iris-hooked-carry"]},
+{"id":"center-torso-1","location":"Center Torso","style":"laser.s2","face":"front","origin":[-1.05508,3.119999885559082,31.585112],"shapes":["laser-split-gauntlet"]}
+]}
+]

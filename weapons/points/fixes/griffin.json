@@ -1,0 +1,36 @@
+{
+  "reject": [
+    [
+      -15.3,
+      2.55,
+      23.1
+    ],
+    [
+      -8.48,
+      1.99,
+      35.2
+    ]
+  ],
+  "prefer": {
+    "left-torso-x2": [
+      "additions-bustle-crown-casket"
+    ],
+    "left-torso-x3": [
+      "additions-browline-horizon"
+    ],
+    "center-torso-x1": [
+      "additions-browline-horizon"
+    ]
+  },
+  "add": [
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -14.4,
+        0.6,
+        28.4
+      ]
+    }
+  ]
+}

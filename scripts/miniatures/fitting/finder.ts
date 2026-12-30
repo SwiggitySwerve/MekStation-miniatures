@@ -1,0 +1,287 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Finds the connection points of one body. The approved points stay. It adds
+// the fewest points that place the weapons of a list of designs, and lists
+// every weapon shape that stands well on each point.
+import type { ModuleStyle } from '@/components/gameplay/miniatureAssets/weapons';
+import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings';
+import type { IMiniatureMount } from '@/components/gameplay/miniatureWorkshop/loadout/types';
+import type { MechLocation } from '@/types/construction/CriticalSlotAllocation';
+
+import { weaponModuleStyle } from '@/components/gameplay/miniatureAssets/weaponStyle';
+import { modelledStyle } from '@/components/gameplay/miniatureSwaps/fitWeapons';
+
+import type { IBody } from './models';
+
+import { shapeIndex, type IApprovedSeat, type IFixes } from './data';
+import { fitted, type Design, type Loadout } from './designs';
+import { badness, type IPlace } from './measure';
+import { shapes } from './models';
+import { faceCost, isFlatOnDeck, Ranking, styles } from './ranking';
+import { sectionOf } from './sections';
+import { apart, mirrored, spots, unit } from './spots';
+
+export const styleOf = (m: IMiniatureMount): ModuleStyle | undefined => {
+  const style = weaponModuleStyle(m);
+  return style && modelledStyle(style, styles);
+};
+const across = (location: string): string =>
+  location.startsWith('Left')
+    ? location.replace('Left', 'Right')
+    : location.replace('Right', 'Left');
+
+/** Where a weapon must go: its location, and forward or to the rear. */
+interface IWhere {
+  readonly location: MechLocation;
+  readonly rear: boolean;
+}
+const isAt = (m: IMiniatureMount, { location, rear }: IWhere): boolean =>
+  m.location === location && !!m.isRearMounted === rear;
+const seatIsAt = (s: IWeaponSeat, { location, rear }: IWhere): boolean =>
+  s.location === location && !!s.rear === rear;
+
+interface ICandidate {
+  readonly seat: IPlace;
+  readonly fits: readonly number[];
+  /** Lower is better. */
+  readonly mark: number;
+  used?: boolean;
+}
+
+export class Finder {
+  readonly seats: IWeaponSeat[];
+  private readonly ranking: Ranking;
+  private readonly byHand: NonNullable<IFixes['add']>;
+
+  constructor(
+    private readonly body: IBody,
+    approved: readonly IApprovedSeat[],
+    private readonly fixes: IFixes,
+  ) {
+    this.ranking = new Ranking(body);
+    // A direction written by hand is seldom of length one.
+    this.byHand = (fixes.add ?? []).map((seat) => ({
+      ...seat,
+      ...(seat.normal ? { normal: unit(seat.normal) } : {}),
+      ...(seat.forward ? { forward: unit(seat.forward) } : {}),
+    }));
+    this.seats = approved.map(({ shapes: names, ...seat }) => {
+      const fits = this.ranking.fits(seat, styles, names.map(shapeIndex));
+      return this.allowed({ ...seat, fits });
+    });
+  }
+
+  private allowed(seat: IWeaponSeat): IWeaponSeat {
+    const no = this.fixes.forbid?.[seat.id] ?? [];
+    return {
+      ...seat,
+      fits: seat.fits.filter((i) => !no.includes(shapes[i].id)),
+    };
+  }
+
+  /** Takes over the added points of an earlier run. Its shapes keep their
+   * order and new ones follow. */
+  keep(old: readonly IWeaponSeat[]): void {
+    for (const seat of old)
+      if (!seat.style)
+        this.seats.push({ ...seat, fits: this.ranking.fits(seat, styles) });
+    this.seats.forEach((seat, at) => {
+      const before = old.find(
+        (s) => s.id === seat.id && apart(s.origin, seat.origin) < 1e-6,
+      );
+      if (!before) return;
+      const order = [...new Set([...before.fits, ...seat.fits])];
+      // Only a flat port on a deck gives way to a barrel.
+      const late = (i: number) =>
+        +(shapes[i].style !== seat.style && isFlatOnDeck(seat.face, i));
+      const fits = order.sort((a, b) => late(a) - late(b));
+      this.seats[at] = { ...seat, fits };
+    });
+  }
+
+  leftOff(
+    designs: readonly Design[],
+    seats: readonly IWeaponSeat[] = this.seats,
+  ): readonly IMiniatureMount[] {
+    return designs.flatMap(([, loadout]) => this.miss(seats, loadout));
+  }
+  private miss(seats: readonly IWeaponSeat[], loadout: Loadout) {
+    return fitted(seats, loadout, this.body.tonnage).leftOff;
+  }
+
+  /** Adds at most `most` points to each place that lacks some. */
+  add(designs: readonly Design[], most: number): void {
+    const count = new Map<string, IWhere & { n: number }>();
+    for (const { location, isRearMounted } of this.leftOff(designs)) {
+      if (!location) continue;
+      const key = location + (isRearMounted ? ' rear' : '');
+      const at = count.get(key) ?? { location, rear: !!isRearMounted, n: 0 };
+      count.set(key, { ...at, n: at.n + 1 });
+    }
+    const added: IWeaponSeat[] = [];
+    for (const where of [...count.values()].sort((a, b) => b.n - a.n))
+      added.push(...this.addAt(where, designs, most));
+    // A point which the later ones made needless goes again.
+    for (const seat of added.reverse()) {
+      const without = this.seats.filter((s) => s !== seat);
+      const lost = this.leftOff(designs, without).length;
+      if (lost <= this.leftOff(designs).length)
+        this.seats.splice(this.seats.indexOf(seat), 1);
+    }
+  }
+
+  private addAt(
+    where: IWhere,
+    designs: readonly Design[],
+    most: number,
+  ): IWeaponSeat[] {
+    const here = designs.filter(([, l]) => l.some((m) => isAt(m, where)));
+    const guns = here.flatMap(([, l]) => l.filter((m) => isAt(m, where)));
+    const needs = new Set(guns.flatMap((m) => styleOf(m) ?? []));
+    const pool = this.candidates(where, [...needs]);
+    const lost = (seats: readonly IWeaponSeat[]) =>
+      here.reduce(
+        (n, [, l]) =>
+          n + this.miss(seats, l).filter((m) => isAt(m, where)).length,
+        0,
+      );
+    const added: IWeaponSeat[] = [];
+    let now = lost(this.seats);
+    for (let k = 0; k < most && now; k++) {
+      let best: { c: ICandidate; left: number; score: number } | undefined;
+      for (const c of pool) {
+        if (c.used) continue;
+        const { location } = where;
+        const seat: IWeaponSeat = {
+          id: '?',
+          location,
+          ...c.seat,
+          fits: c.fits,
+        };
+        const left = lost([...this.seats, seat]);
+        const price = Math.min(0.9, 0.5 + c.mark / 3) * Math.max(1, 0.12 * now);
+        const score = now - left - price;
+        if (left < now && (!best || score > best.score))
+          best = { c, left, score };
+      }
+      if (!best) break;
+      best.c.used = true;
+      now = best.left;
+      const seat: IWeaponSeat = {
+        id: this.freeId(where),
+        location: where.location,
+        ...best.c.seat,
+        fits: this.ranking.fits(best.c.seat, styles),
+      };
+      this.seats.push(seat);
+      added.push(seat);
+    }
+    return added;
+  }
+
+  private freeId({ location, rear }: IWhere): string {
+    const place = location.toLowerCase().replace(/ /g, '-');
+    const start = place + (rear ? '-rear' : '') + '-x';
+    let n = 1 + this.seats.filter((s) => s.id.startsWith(start)).length;
+    while (this.seats.some((s) => s.id === start + n)) n++;
+    return start + n;
+  }
+
+  /** Places by hand first, then those of the other side, then the flat ones. */
+  private candidates(
+    where: IWhere,
+    needs: readonly ModuleStyle[],
+  ): ICandidate[] {
+    const section = sectionOf(this.body, where.location);
+    if (!section.length) return [];
+    const hand = this.byHand
+      .filter((s) => s.location === where.location && !!s.rear === where.rear)
+      .map(({ location: _, ...seat }) => ({ seat, flat: 3, bonus: 1 }));
+    const twin = { ...where, location: across(where.location) as MechLocation };
+    const twins = this.seats
+      .filter((s) => twin.location !== where.location && seatIsAt(s, twin))
+      .map((s) => ({ seat: mirrored(s), flat: 3, bonus: 0.25 }));
+    const found = spots(
+      this.ranking.cells,
+      section,
+      where.location,
+      where.rear,
+    ).map((s) => ({ ...s, bonus: 0 }));
+    const free = [...twins, ...found].filter(({ seat }) =>
+      (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
+    );
+    return [...hand, ...free].flatMap(({ seat, flat, bonus }) => {
+      const fits = this.ranking.fits(seat, needs);
+      if (!fits.length) return [];
+      const marks = needs.flatMap((style) => {
+        const i = fits.find((f) => shapes[f].style === style);
+        if (i === undefined) return [];
+        const how = badness(this.ranking.tried(seat, i)!);
+        return [how + faceCost(style, seat.face)];
+      });
+      const mean = marks.reduce((n, v) => n + v, 0) / marks.length;
+      return [{ seat, fits, mark: mean - bonus - 0.04 * Math.min(2.4, flat) }];
+    });
+  }
+
+  /** The reviewer's choices, then one look for both sides. Returns preferred
+   * shapes that do not fit. */
+  finish(): string[] {
+    const refused: string[] = [];
+    this.seats.forEach((seat, at) => {
+      const { fits } = this.allowed(seat);
+      const wanted = this.fixes.prefer?.[seat.id] ?? [];
+      const first = wanted.map(shapeIndex).filter((i) => {
+        if (fits.includes(i)) return true;
+        refused.push(seat.id + ' ' + shapes[i].id);
+        return false;
+      });
+      this.seats[at] = { ...seat, fits: [...new Set([...first, ...fits])] };
+    });
+    this.matchPairs();
+    return refused;
+  }
+
+  /** Two mirrored points show the same shape of the same weapon: a reviewer's
+   * choice for either side, or else the one ranked best on both together. */
+  private matchPairs(): void {
+    const { seats } = this;
+    const nearest = (location: string, rear: boolean, to: IPlace) =>
+      seats
+        .map((seat, at) => ({ seat, at, off: apart(seat.origin, to.origin) }))
+        .filter(
+          ({ seat, off }) =>
+            seat.location === location && !!seat.rear === rear && off < 1.5,
+        )
+        .sort((a, b) => a.off - b.off)[0];
+    const liked = ({ id }: IWeaponSeat, i: number) =>
+      this.fixes.prefer?.[id]?.includes(shapes[i].id);
+    for (let at = 0; at < seats.length; at++) {
+      const left = seats[at];
+      if (!left.location.startsWith('Left')) continue;
+      const twin = nearest(across(left.location), !!left.rear, mirrored(left));
+      // Two points of one side can lie near the same one: its nearest counts.
+      if (!twin) continue;
+      const back = nearest(left.location, !!left.rear, mirrored(twin.seat));
+      if (back?.at !== at) continue;
+      for (const style of styles) {
+        const pair = [seats[at], seats[twin.at]];
+        if (pair.some((s) => s.style === style)) continue;
+        const [l, r] = pair.map((s) =>
+          s.fits.filter((i) => shapes[i].style === style),
+        );
+        if (!l.length || !r.length || l[0] === r[0]) continue;
+        const rank = (i: number) =>
+          l.indexOf(i) +
+          r.indexOf(i) -
+          (pair.some((s) => liked(s, i)) ? 100 : 0);
+        const both = l.filter((i) => r.includes(i));
+        if (!both.length) continue;
+        const [best] = both.sort((a, b) => rank(a) - rank(b));
+        for (const k of [at, twin.at]) {
+          const fits = [...new Set([best, ...seats[k].fits])];
+          seats[k] = { ...seats[k], fits };
+        }
+      }
+    }
+  }
+}

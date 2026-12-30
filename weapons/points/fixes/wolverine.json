@@ -1,0 +1,11 @@
+{
+  "prefer": {
+    "right-arm-1": [
+      "ppc-er-needle"
+    ],
+    "right-torso-x1": [
+      "srm-cheek",
+      "streak-srm4-roundel"
+    ]
+  }
+}

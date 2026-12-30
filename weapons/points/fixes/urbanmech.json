@@ -1,0 +1,69 @@
+{
+  "reject": [
+    [
+      -10.6,
+      3.4,
+      36
+    ],
+    [
+      10.6,
+      3.4,
+      36
+    ],
+    [
+      14.7,
+      5.1,
+      38.1
+    ]
+  ],
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -4.6,
+        9.85,
+        35
+      ],
+      "normal": [
+        -0.2873478855663454,
+        0.9578262852211513,
+        0
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        4.6,
+        9.85,
+        35
+      ],
+      "normal": [
+        0.2873478855663454,
+        0.9578262852211513,
+        0
+      ]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        15.2,
+        5.05,
+        38.4
+      ]
+    }
+  ],
+  "prefer": {
+    "right-arm-x1": [
+      "srm-cheek"
+    ],
+    "right-arm-1": [
+      "srm-cheek"
+    ],
+    "left-arm-1": [
+      "srm-cheek"
+    ]
+  }
+}

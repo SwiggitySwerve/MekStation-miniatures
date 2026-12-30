@@ -1,0 +1,22 @@
+{
+  "forbid": {
+    "left-torso-1": [
+      "additions-tandem-kingfisher",
+      "additions-cufflink-lodestar",
+      "pulse-swept-sleeve",
+      "additions-arclight-tidal-crescent"
+    ],
+    "right-torso-x1": [
+      "additions-browline-horizon",
+      "additions-shuttle-prism-mantle",
+      "laser-underhand-cuff",
+      "laser-hull-comet",
+      "additions-sidelight-low-sling"
+    ]
+  },
+  "prefer": {
+    "center-torso-rear-x1": [
+      "additions-browline-horizon"
+    ]
+  }
+}

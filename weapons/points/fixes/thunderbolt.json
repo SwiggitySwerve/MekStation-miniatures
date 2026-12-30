@@ -1,0 +1,170 @@
+{
+  "reject": [
+    [
+      -10.8,
+      10.2,
+      1.5
+    ],
+    [
+      7.1,
+      7,
+      38.2
+    ],
+    [
+      7.8,
+      7,
+      36.4
+    ]
+  ],
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        6.2,
+        6.9,
+        39
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        8.7,
+        7.3,
+        36
+      ]
+    },
+    {
+      "location": "Left Leg",
+      "face": "front",
+      "origin": [
+        -6.5,
+        5.3,
+        20.5
+      ],
+      "normal": [
+        0,
+        0.9291641282577402,
+        0.36966744887673536
+      ]
+    }
+  ],
+  "forbid": {
+    "right-torso-1": [
+      "ac-ac5-octave",
+      "ac-ac5-lower",
+      "additions-dovetail-ac5-broadmantle",
+      "ac-ac5-saddle",
+      "additions-domino-ac5-pennant",
+      "additions-ridgeback-longspur",
+      "additions-lintel-ac10-belfry",
+      "ac-ac10-crown",
+      "ac-ac10-step",
+      "additions-palisade-ac10-escarpment",
+      "additions-oxbow-ac10-bellwater",
+      "ac-ac10-ledge",
+      "additions-domino-ac10-parting",
+      "additions-domino-ac20-compass",
+      "ac-ac20-inset",
+      "additions-bulwark-ac20-breakwater",
+      "ac-ac20-gauntlet",
+      "mg-shingle-socket",
+      "additions-gorget-open-torc",
+      "mg-kestrel-arm",
+      "mg-ruff-drum",
+      "ppc-torso-collar",
+      "ppc-coil-rifle",
+      "ppc-fluted-gauntlet",
+      "ppc-stepped-arm",
+      "additions-firn-kestrel-mantle",
+      "additions-bridle-skylark",
+      "additions-anvil-bell-guard",
+      "additions-kettle-drum-grip",
+      "additions-plume-ember-wheel",
+      "flamer-chin-visor",
+      "flamer-flare-bell",
+      "flamer-split-gauntlet",
+      "flamer-lace-sleeve",
+      "ac-ac2-long-spar",
+      "ac-ac2-upper",
+      "additions-locket-ac2-low-chest",
+      "ac-ac2-chest",
+      "ac-lb10-lantern",
+      "ac-lb10-button",
+      "gauss-long-gauntlet",
+      "additions-north-gauss-deep-keel",
+      "gauss-stepped-mantle",
+      "additions-lanternfish-prism-mantle",
+      "ppc-er-split-visor",
+      "ppc-er-needle",
+      "additions-chancel-high-arc",
+      "ppc-er-hull-recess",
+      "additions-meridian-nightjar",
+      "mg-kite-ams",
+      "mg-lantern-ams",
+      "additions-caisson-sunken-halo",
+      "ac-ultra20-mantle",
+      "additions-foil-night-mask",
+      "additions-bastion-tidewall"
+    ],
+    "right-torso-2": [
+      "ac-ac5-octave",
+      "ac-ac5-lower",
+      "additions-dovetail-ac5-broadmantle",
+      "ac-ac5-saddle",
+      "additions-domino-ac5-pennant",
+      "additions-ridgeback-longspur",
+      "additions-lintel-ac10-belfry",
+      "ac-ac10-crown",
+      "ac-ac10-step",
+      "additions-palisade-ac10-escarpment",
+      "additions-oxbow-ac10-bellwater",
+      "ac-ac10-ledge",
+      "additions-domino-ac10-parting",
+      "additions-domino-ac20-compass",
+      "ac-ac20-inset",
+      "additions-bulwark-ac20-breakwater",
+      "ac-ac20-gauntlet",
+      "ppc-torso-collar",
+      "ppc-coil-rifle",
+      "ppc-fluted-gauntlet",
+      "ppc-stepped-arm",
+      "additions-firn-kestrel-mantle",
+      "additions-bridle-skylark",
+      "additions-anvil-bell-guard",
+      "additions-kettle-drum-grip",
+      "additions-plume-ember-wheel",
+      "flamer-chin-visor",
+      "flamer-flare-bell",
+      "flamer-split-gauntlet",
+      "flamer-lace-sleeve",
+      "ac-ac2-long-spar",
+      "ac-ac2-upper",
+      "additions-locket-ac2-low-chest",
+      "ac-ac2-chest",
+      "ac-lb10-lantern",
+      "ac-lb10-button",
+      "gauss-long-gauntlet",
+      "additions-north-gauss-deep-keel",
+      "gauss-stepped-mantle",
+      "additions-lanternfish-prism-mantle",
+      "ppc-er-split-visor",
+      "ppc-er-needle",
+      "additions-chancel-high-arc",
+      "ppc-er-hull-recess",
+      "additions-caisson-sunken-halo",
+      "ac-ultra20-mantle",
+      "additions-foil-night-mask",
+      "additions-bastion-tidewall"
+    ]
+  },
+  "prefer": {
+    "right-torso-x1": [
+      "flamer-flare-bell"
+    ],
+    "right-torso-x2": [
+      "flamer-flare-bell"
+    ]
+  }
+}
