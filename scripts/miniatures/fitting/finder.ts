@@ -25,7 +25,7 @@ export const styleOf = (m: IMiniatureMount): ModuleStyle | undefined => {
   return style && modelledStyle(style, styles);
 };
 const across = (location: string): string =>
-  location.startsWith('Left')
+  location.includes('Left')
     ? location.replace('Left', 'Right')
     : location.replace('Right', 'Left');
 
@@ -138,44 +138,69 @@ export class Finder {
     const guns = here.flatMap(([, l]) => l.filter((m) => isAt(m, where)));
     const needs = new Set(guns.flatMap((m) => styleOf(m) ?? []));
     const pool = this.candidates(where, [...needs]);
-    const lost = (seats: readonly IWeaponSeat[]) =>
-      here.reduce(
+    const lost = (list: readonly Design[], seats: readonly IWeaponSeat[]) =>
+      list.reduce(
         (n, [, l]) =>
           n + this.miss(seats, l).filter((m) => isAt(m, where)).length,
         0,
       );
     const added: IWeaponSeat[] = [];
-    let now = lost(this.seats);
-    for (let k = 0; k < most && now; k++) {
-      let best: { c: ICandidate; left: number; score: number } | undefined;
-      for (const c of pool) {
-        if (c.used) continue;
+    for (let k = 0; k < most; k++) {
+      const short = here.filter((d) => lost([d], this.seats));
+      const whole = here.filter((d) => !short.includes(d));
+      const now = lost(short, this.seats);
+      const best = this.bestOf(pool, now, (c) => {
         const { location } = where;
-        const seat: IWeaponSeat = {
-          id: '?',
-          location,
-          ...c.seat,
-          fits: c.fits,
-        };
-        const left = lost([...this.seats, seat]);
-        const price = Math.min(0.9, 0.5 + c.mark / 3) * Math.max(1, 0.12 * now);
-        const score = now - left - price;
-        if (left < now && (!best || score > best.score))
-          best = { c, left, score };
-      }
+        const seat = { id: '?', location, ...c.seat, fits: c.fits };
+        const seats = [...this.seats, seat];
+        return [lost(short, seats), () => lost(whole, seats)];
+      });
       if (!best) break;
-      best.c.used = true;
-      now = best.left;
+      best.used = true;
       const seat: IWeaponSeat = {
         id: this.freeId(where),
         location: where.location,
-        ...best.c.seat,
-        fits: this.ranking.fits(best.c.seat, styles),
+        ...best.seat,
+        fits: this.ranking.fits(best.seat, styles),
       };
       this.seats.push(seat);
       added.push(seat);
     }
     return added;
+  }
+
+  /** The candidate that is most worth its price, the first of equals. Only a
+   * design that misses a weapon can gain, so those are tried first: with the
+   * others, which can only lose, a candidate gets no better. Most need no look
+   * at them, and there can be hundreds. */
+  private bestOf(
+    pool: readonly ICandidate[],
+    now: number,
+    lostWith: (c: ICandidate) => readonly [number, () => number],
+  ): ICandidate | undefined {
+    if (!now) return undefined;
+    const tried = pool.flatMap((c, order) => {
+      if (c.used) return [];
+      const [left, more] = lostWith(c);
+      if (left >= now) return [];
+      const price = Math.min(0.9, 0.5 + c.mark / 3) * Math.max(1, 0.12 * now);
+      return [{ c, order, left, more, price, most: now - left - price }];
+    });
+    tried.sort((a, b) => b.most - a.most || a.order - b.order);
+    let best: { c: ICandidate; order: number; score: number } | undefined;
+    for (const { c, order, left, more, price, most } of tried) {
+      if (best && most < best.score) break;
+      const all = left + more();
+      const score = now - all - price;
+      if (all >= now) continue;
+      if (
+        !best ||
+        score > best.score ||
+        (score === best.score && order < best.order)
+      )
+        best = { c, order, score };
+    }
+    return best?.c;
   }
 
   private freeId({ location, rear }: IWhere): string {
@@ -257,7 +282,7 @@ export class Finder {
       this.fixes.prefer?.[id]?.includes(shapes[i].id);
     for (let at = 0; at < seats.length; at++) {
       const left = seats[at];
-      if (!left.location.startsWith('Left')) continue;
+      if (!left.location.includes('Left')) continue;
       const twin = nearest(across(left.location), !!left.rear, mirrored(left));
       // Two points of one side can lie near the same one: its nearest counts.
       if (!twin) continue;

@@ -107,8 +107,8 @@ export function spots(
     ['front', [0, rear ? -1 : 1, 0], 0.8],
     ['top', [0, 0, 1], 0.82],
   ];
-  if (location.startsWith('Left')) faces.push(['left', [-1, 0, 0], 0.82]);
-  if (location.startsWith('Right')) faces.push(['right', [1, 0, 0], 0.82]);
+  if (location.includes('Left')) faces.push(['left', [-1, 0, 0], 0.82]);
+  if (location.includes('Right')) faces.push(['right', [1, 0, 0], 0.82]);
   const all = facing(section);
   return faces.flatMap(([face, axis, least]) => {
     const found: ISpot[] = [];
