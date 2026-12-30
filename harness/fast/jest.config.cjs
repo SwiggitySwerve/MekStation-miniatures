@@ -33,6 +33,8 @@ const SETUPS = [
   // Empties the selector cache of the browser stand-in before each test, which no
   // test in the fast project has.
   'd8366eda05a0b99da92aa0b776439dbb053a82c4a2552a1ea5598714c3f52f5a',
+  // Only drops comments.
+  '94bb39c2dbcb8c2be12521b5e39e3d875b9f848c74e457f0f01fac25a208d0d1',
 ];
 
 module.exports = async () => {
