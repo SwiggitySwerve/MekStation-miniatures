@@ -1,0 +1,39 @@
+{
+  "reject": [
+    [
+      -7.4921,
+      7.3001,
+      42.7748
+    ],
+    [
+      -1.6489,
+      7.4148,
+      44.8522
+    ]
+  ],
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -8.9,
+        7.9458,
+        41.4833
+      ]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        0,
+        7.25,
+        44.3
+      ]
+    }
+  ],
+  "prefer": {
+    "head-x1": [
+      "additions-tandem-kingfisher"
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+/**
+ * @jest-environment ./harness/fast/environment.cjs
+ */
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The fitting tools on made-up boxes and on the committed data. No model files.
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
+
+import { checkPoints } from '../fitting/check';
+import { approved, fixesOf, shapeIndex } from '../fitting/data';
+import { stockDesigns, swapsOf } from '../fitting/designs';
+import { good, measure, sampled, type IPlace } from '../fitting/measure';
+import { manifestWith } from '../fitting/merge';
+import { game, galleryEntry, modelId } from '../fitting/models';
+import { withoutJoints } from '../fitting/sections';
+import { samples, solid, type Point } from '../fitting/solid';
+import { mirrored, spots } from '../fitting/spots';
+import { box } from './fittingBox.test-support';
+
+const torso = box([-6, -5, 0], [6, 5, 12]);
+const body = solid([torso]);
+const barrel = sampled(samples([box([-0.8, 0, -0.8], [0.8, 4, 0.8])]));
+const laser = {
+  style: 'laser.s2',
+  contacts: [{ face: 'back', point: [0, 0, 0] }],
+} as const;
+const onFront = (x: number, y: number): IPlace => ({
+  face: 'front',
+  origin: [x, y, 6],
+});
+const tryAt = (seat: IPlace, on = body) =>
+  measure(on, seat, laser, 50, barrel)!;
+
+describe('solid', () => {
+  it('knows the inside of overlapping boxes from the outside', () => {
+    const two = solid([torso, box([4, -5, 0], [10, 5, 12])]);
+    expect([two.at(0, 0, 6), two.at(5, 0, 6), two.at(9, 0, 6)]).toEqual([
+      true,
+      true,
+      true,
+    ]);
+    expect([two.at(11, 0, 6), two.at(0, 6, 6), two.at(0, 0, 13)]).toEqual([
+      false,
+      false,
+      false,
+    ]);
+  });
+});
+
+describe('measure', () => {
+  it('accepts a gun which stands on flat armor and looks ahead', () => {
+    const m = tryAt(onFront(0, 5));
+    expect(m.held).toBe(1);
+    expect(m.blocked).toBe(0);
+    expect(good(m)).toBe(true);
+  });
+
+  it.each([
+    ['floats before the armor', onFront(0, 6.5), 'held'],
+    ['hangs over an edge', onFront(6, 5), 'held'],
+    ['sits deep in the body', onFront(0, 3), 'buried'],
+  ] as const)('refuses a gun which %s', (_, seat, why) => {
+    const m = tryAt(seat);
+    expect(good(m)).toBe(false);
+    expect(good({ ...m, [why]: why === 'held' ? 1 : 0 })).toBe(true);
+  });
+
+  it('refuses a gun which follows a steep slope and aims up', () => {
+    // The front leans back by one in one.
+    const positions = torso.positions.map((v, i, all) =>
+      i % 3 === 1 && v > 0 ? v + 6 - all[i + 1] : v,
+    );
+    const normal: Point = [0, Math.SQRT1_2, Math.SQRT1_2];
+    const seat = { ...onFront(0, 5), normal };
+    const m = tryAt(seat, solid([{ ...torso, positions }]));
+    expect([m.held, m.blocked]).toEqual([1, 0]);
+    expect(good(m)).toBe(false);
+    // Where the approved gun aims up as well, it may.
+    expect(good(m, { level: m.level, long: 4 })).toBe(true);
+  });
+
+  it('refuses a gun which looks into the armor before it', () => {
+    const wall = solid([torso, box([-6, 11, 0], [6, 13, 12])]);
+    const m = tryAt(onFront(0, 5), wall);
+    expect(m.blocked).toBe(1);
+    expect(good(m)).toBe(false);
+  });
+
+  it('has no measure where no side of the gun suits the point', () => {
+    const seat: IPlace = { face: 'top', origin: [0, 0, 12] };
+    expect(measure(body, seat, laser, 50, barrel)).toBeUndefined();
+  });
+});
+
+describe('sections', () => {
+  it('leave the thin joint between a torso and its arm out of the torso', () => {
+    const joint = box([6, -1, 8], [8, 1, 10]);
+    const pod = box([-2, -1, 12.5], [0, 1, 14]);
+    const arm = box([8, -2, 2], [12, 2, 11]);
+    const kept = withoutJoints([torso, joint, pod], [arm]);
+    expect(kept.map((s) => s.positions)).toEqual([
+      torso.positions,
+      pod.positions,
+    ]);
+  });
+});
+
+describe('spots', () => {
+  const at = (location: string, rear = false) =>
+    spots(body, [torso], location, rear).map((s) => s.seat);
+
+  it('finds flat places on the front, the top and the outer side', () => {
+    const left = at('Left Torso');
+    expect(new Set(left.map((s) => s.face))).toEqual(
+      new Set(['front', 'top', 'left']),
+    );
+    expect(left.filter((s) => s.face === 'front')[0].origin[1]).toBe(5);
+    expect(new Set(at('Center Torso').map((s) => s.face))).toEqual(
+      new Set(['front', 'top']),
+    );
+  });
+
+  it('looks for rear guns on the back', () => {
+    const [seat] = at('Center Torso', true);
+    expect(seat).toMatchObject({ face: 'front', rear: true });
+    expect(seat.origin[1]).toBe(-5);
+  });
+
+  it('mirrors a place and its directions', () => {
+    const seat: IPlace = {
+      face: 'left',
+      origin: [-4, 1, 2],
+      normal: [-1, 0, 0],
+    };
+    expect(mirrored(seat)).toEqual({
+      face: 'right',
+      origin: [4, 1, 2],
+      normal: [1, 0, 0],
+    });
+    expect(mirrored(mirrored(seat))).toEqual(seat);
+  });
+});
+
+describe('the committed points', () => {
+  it('name shapes and bodies of the game', () => {
+    for (const { id, seats } of approved) {
+      expect(galleryEntry(id).defaultModel).toBe(id);
+      for (const seat of seats)
+        for (const shape of seat.shapes)
+          expect(game.shapes[shapeIndex(shape)].style).toBe(seat.style);
+    }
+  });
+
+  it('are the stock points of every body in the game', () => {
+    for (const { id, seats } of game.bodies) {
+      const stock = seats
+        .filter((s) => s.style)
+        .map(({ fits: _, ...seat }) => seat);
+      const made = approved.find((b) => b.id === id)?.seats;
+      expect(stock).toEqual(made?.map(({ shapes: _, ...seat }) => seat));
+    }
+  });
+
+  it('have fixes only for approved bodies and known shapes', () => {
+    const dir = resolve(__dirname, '../../../weapons/points/fixes');
+    const files = readdirSync(dir);
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of files) {
+      const slug = file.replace(/\.json$/, '');
+      expect(approved.map((b) => b.id)).toContain(modelId(slug));
+      const { forbid = {}, prefer = {}, ...rest } = fixesOf(slug);
+      expect(
+        Object.keys(rest).filter((k) => !/^(add|reject)$/.test(k)),
+      ).toEqual([]);
+      for (const names of [forbid, prefer].flatMap((f) => Object.values(f)))
+        names.forEach(shapeIndex);
+    }
+  });
+});
+
+describe('swaps', () => {
+  const id = modelId('hunchback');
+  const { seats } = game.bodies.find((b) => b.id === id)!;
+
+  it('put no large gun in a head or a center torso', async () => {
+    const swaps = swapsOf(await stockDesigns(id), seats, 50);
+    const at = (location: MechLocation) =>
+      swaps.filter((s) => s.seat.location === location).map((s) => s.gun.name);
+    expect(at(MechLocation.HEAD)).toContain('Medium Laser');
+    expect(at(MechLocation.HEAD)).not.toContain('LRM 10');
+    expect(at(MechLocation.RIGHT_TORSO)).toContain('Gauss Rifle');
+  });
+
+  it('replace one weapon and keep the others', async () => {
+    const [{ loadout, gun }] = swapsOf(await stockDesigns(id), seats, 50);
+    expect(loadout.filter((m) => m.instanceId === 'swap')).toEqual([gun]);
+    expect(loadout.length).toBeGreaterThan(1);
+  });
+});
+
+describe('check', () => {
+  const id = modelId('hunchback');
+  const points = game.bodies.find((b) => b.id === id)!;
+
+  it('finds no fault in the points of the game', async () => {
+    const result = checkPoints(points, await stockDesigns(id));
+    expect(result.designs).toBeGreaterThan(10);
+    expect(result.choices).toBeGreaterThan(result.weapons);
+    expect([...result.faults]).toEqual([]);
+  });
+
+  it('says which weapons lose their place without a point', async () => {
+    const seats = points.seats.filter((s) => s.location !== MechLocation.HEAD);
+    const designs = await stockDesigns(id);
+    const result = checkPoints({ id, seats }, designs);
+    expect(result.complete).toBeLessThan(checkPoints(points, designs).complete);
+    expect([...result.notes.keys()].join()).toMatch(/not shown: .+, Head/);
+  });
+});
+
+describe('merge', () => {
+  it('gives the manifest of the game back when nothing is new', () => {
+    expect(JSON.stringify(manifestWith([]))).toBe(JSON.stringify(game));
+  });
+
+  it('adds a body in its place and keeps the others', () => {
+    const { seats } = game.bodies[0];
+    const { bodies, shapes } = manifestWith([
+      { id: 'assassin-original', seats },
+    ]);
+    expect(shapes).toBe(game.shapes);
+    const ids = bodies.map((b) => b.id);
+    expect(ids).toEqual([...ids].sort());
+    expect(bodies.filter((b) => b.id !== 'assassin-original')).toEqual(
+      game.bodies,
+    );
+  });
+});

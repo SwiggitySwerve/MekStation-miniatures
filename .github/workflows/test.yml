@@ -52,12 +52,13 @@ jobs:
       - run: node --test "harness/*.test.mjs"
       - run: node harness/run.mjs check
       - run: node node_modules/typescript7/bin/tsc -p tsconfig.json
-      - name: Self-test
-        run: |
-          node harness/run.mjs test
-          node harness/run.mjs tool harness/selftest/packSummary.ts
       - name: Fetch the released model pack
         run: node harness/run.mjs fetch
+      - name: Test the tools
+        run: |
+          node harness/run.mjs test --require-models
+          node harness/run.mjs tool harness/selftest/packSummary.ts
+          node harness/run.mjs tool scripts/miniatures/fitting/check.ts
       # Until the tools move here, prove the harness on the old ones in app/.
       - name: Proof with the tools still in app/
         run: |

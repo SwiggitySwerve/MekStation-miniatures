@@ -1,0 +1,98 @@
+{
+  "reject": [
+    [
+      8.0898,
+      0.2859,
+      40.5429
+    ],
+    [
+      7.9121,
+      -4.7405,
+      40.0719
+    ],
+    [
+      -14.7661,
+      10.8333,
+      34.0723
+    ],
+    [
+      -6.417,
+      4.6179,
+      44.5524
+    ],
+    [
+      13.622,
+      -1.6291,
+      37.0375
+    ],
+    [
+      -4.4589,
+      5.9188,
+      43.4699
+    ]
+  ],
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        6.5,
+        -1,
+        47.85
+      ]
+    },
+    {
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -13.6,
+        1.8,
+        38.05
+      ]
+    },
+    {
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -16.1,
+        3,
+        36
+      ]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        13.5342,
+        4.1761,
+        31.3451
+      ]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -5.5625,
+        3.2523,
+        40.3865
+      ],
+      "normal": [
+        0,
+        0.9881086727366114,
+        -0.15375711646194465
+      ]
+    }
+  ],
+  "forbid": {
+    "left-arm-x1": [
+      "ppc-torso-collar",
+      "ppc-coil-rifle",
+      "ppc-fluted-gauntlet",
+      "ppc-stepped-arm",
+      "additions-firn-kestrel-mantle",
+      "additions-bridle-skylark",
+      "additions-anvil-bell-guard",
+      "additions-kettle-drum-grip"
+    ]
+  }
+}

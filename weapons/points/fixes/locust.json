@@ -1,0 +1,36 @@
+{
+  "reject": [
+    [
+      2.7328,
+      10.2116,
+      36.5225
+    ]
+  ],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0,
+        12.1641,
+        37.9
+      ]
+    }
+  ],
+  "forbid": {
+    "center-torso-1": [
+      "ppc-coil-rifle",
+      "ppc-fluted-gauntlet",
+      "ppc-stepped-arm",
+      "additions-firn-kestrel-mantle",
+      "additions-bridle-skylark",
+      "additions-anvil-bell-guard",
+      "additions-kettle-drum-grip"
+    ]
+  },
+  "prefer": {
+    "center-torso-1": [
+      "additions-rampart-twist-fin"
+    ]
+  }
+}

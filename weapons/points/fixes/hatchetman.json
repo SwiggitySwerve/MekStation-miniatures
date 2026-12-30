@@ -1,0 +1,125 @@
+{
+  "reject": [
+    [
+      13.4,
+      17.9,
+      29.6
+    ],
+    [
+      13.3,
+      9.9,
+      22.5
+    ],
+    [
+      4.1,
+      4.9,
+      34.1
+    ],
+    [
+      -5,
+      4.5,
+      42
+    ]
+  ],
+  "add": [
+    {
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        0,
+        6.5,
+        41.65
+      ],
+      "normal": [
+        0,
+        0.2707455769182841,
+        0.962650940153899
+      ]
+    },
+    {
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        15.55,
+        -1,
+        33
+      ],
+      "normal": [
+        0.9829906616330715,
+        -0.048999534506633274,
+        -0.17699831852396097
+      ]
+    },
+    {
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        12.75,
+        -1,
+        41
+      ],
+      "normal": [
+        0.9765874948771914,
+        0.009799874513410276,
+        0.21489724825835393
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        5,
+        5.4,
+        35.7
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        3.6,
+        4.7,
+        32.6
+      ],
+      "normal": [
+        0.6451064513474332,
+        0.6771117326545927,
+        -0.35405842446045166
+      ]
+    }
+  ],
+  "forbid": {
+    "right-torso-x1": [
+      "additions-ribbon-lrm-5-scalloped-seam",
+      "lrm-lrm-5-keel",
+      "lrm-lrm-5-fan",
+      "additions-split-rail",
+      "lrm-lrm-10-upright",
+      "lrm-lrm-10-prow",
+      "additions-loft-lrm-10-mantle",
+      "lrm-lrm-10-drum",
+      "additions-ribbon-lrm-10-offset-sail",
+      "additions-kestrelpod-saddle-drum",
+      "additions-fairlead-lrm-10-breakwater",
+      "lrm-lrm-15-mantle",
+      "lrm-lrm-15-twins",
+      "additions-escutcheon-oval-cuff",
+      "lrm-lrm-15-catapult",
+      "lrm-lrm-15-gauntlet",
+      "additions-ribbon-lrm-15-open-fan",
+      "additions-archcap-lrm-15-vault",
+      "additions-keelwing-talon",
+      "lrm-lrm-15-roundel",
+      "additions-drumline-tidewheel",
+      "additions-trestle-sunward",
+      "lrm-lrm-20-portal",
+      "additions-fascia-folded-sill",
+      "additions-gatepost-splayed-collar",
+      "additions-quay-fluted-mantle",
+      "additions-awning-ribbed-hatch",
+      "lrm-lrm-20-nimbus",
+      "lrm-lrm-20-bay",
+      "additions-skylark-swept-tower"
+    ]
+  }
+}

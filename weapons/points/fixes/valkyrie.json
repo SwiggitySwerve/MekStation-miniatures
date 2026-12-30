@@ -1,0 +1,73 @@
+{
+  "reject": [
+    [
+      5.95,
+      0.77,
+      32.33
+    ],
+    [
+      5.4,
+      -0.5,
+      31.8
+    ],
+    [
+      5,
+      0.8,
+      30.8
+    ],
+    [
+      5.5,
+      -2,
+      32
+    ],
+    [
+      6.8,
+      -0.4,
+      33.3
+    ],
+    [
+      5.5,
+      3.9,
+      33.6
+    ],
+    [
+      5.5,
+      4.2,
+      35.1
+    ]
+  ],
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        3.8,
+        6,
+        34
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        3,
+        6.2,
+        34.9
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        2.2,
+        6.8,
+        36.4
+      ]
+    }
+  ],
+  "prefer": {
+    "left-arm-x1": [
+      "additions-browline-horizon"
+    ]
+  }
+}

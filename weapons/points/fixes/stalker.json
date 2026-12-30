@@ -1,0 +1,66 @@
+{
+  "reject": [
+    [
+      2.7478,
+      3.9259,
+      47.0189
+    ],
+    [
+      -2.4638,
+      3.9259,
+      47.0189
+    ],
+    [
+      0.7105,
+      23.6985,
+      38.374
+    ]
+  ],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [
+        1.5,
+        4.5,
+        47.25
+      ]
+    },
+    {
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [
+        -1.5,
+        4.5,
+        47.25
+      ]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        0,
+        23.6,
+        38.3
+      ]
+    },
+    {
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6,
+        -3,
+        47.85
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        6,
+        -3,
+        47.85
+      ]
+    }
+  ]
+}

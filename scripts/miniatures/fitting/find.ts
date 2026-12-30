@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Finds the connection points of bodies.
+//   node harness/run.mjs tool scripts/miniatures/fitting/find.ts --out DIR
+//     [--keep game|DIR|none] [--jobs 4] [slug ...]
+// A body with points in --keep (by default the game's) keeps them, and only
+// gets more for weapons a player swaps in. Another one first gets the points
+// for its stock designs. Without names it takes every approved body.
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings';
+
+import { approved, fixesOf, readPoints, writePoints } from './data';
+import { stockDesigns, swapsOf, type Design } from './designs';
+import { Finder } from './finder';
+import { perBody, readArgs, runTool } from './jobs';
+import { loadBody, modelId, slugOf } from './models';
+
+/** Points added per place: for the stock designs, and then for swaps. */
+const STOCK = 7;
+const SWAPS = 2;
+
+/** The points of one body, and what a person should know about them. */
+export function findPoints(
+  slug: string,
+  designs: readonly Design[],
+  old?: readonly IWeaponSeat[],
+): { readonly seats: readonly IWeaponSeat[]; readonly refused: string[] } {
+  const id = modelId(slug);
+  const body = loadBody(id);
+  const made = approved.find((b) => b.id === id);
+  if (!made) throw Error('No approved points for ' + slug);
+  const fixes = fixesOf(slug);
+  const stage = (
+    list: (seats: readonly IWeaponSeat[]) => readonly Design[],
+    most: number,
+    kept: readonly IWeaponSeat[] = [],
+  ) => {
+    const finder = new Finder(body, made.seats, fixes);
+    finder.keep(kept);
+    finder.add(list(finder.seats), most);
+    const refused = finder.finish();
+    return { seats: finder.seats, refused };
+  };
+  const before = old ?? stage(() => designs, STOCK).seats;
+  const swaps = (seats: readonly IWeaponSeat[]) =>
+    swapsOf(designs, seats, body.tonnage).map(
+      ({ gun, loadout }): Design => [gun.name, loadout],
+    );
+  return stage(swaps, SWAPS, before);
+}
+
+async function main(): Promise<void> {
+  const { slugs, flag } = readArgs(process.argv.slice(2), [
+    'out',
+    'keep',
+    'jobs',
+  ]);
+  if (!flag.out) throw Error('Name a folder for the points with --out');
+  const out = resolve(flag.out);
+  mkdirSync(out, { recursive: true });
+  const all = slugs.length ? slugs : approved.map((b) => slugOf(b.id));
+  const keep = flag.keep ?? 'game';
+  const jobs = Number(flag.jobs ?? 4);
+  if (jobs > 1 && all.length > 1)
+    return perBody(__filename, all, ['--out', out, '--keep', keep], jobs);
+  const kept = keep === 'none' ? [] : readPoints(keep);
+  for (const slug of all) {
+    const id = modelId(slug);
+    const start = Date.now();
+    const old = kept.find((b) => b.id === id)?.seats;
+    const { seats, refused } = findPoints(slug, await stockDesigns(id), old);
+    writePoints(out, { id, seats });
+    const extra = seats.filter((s) => !s.style).length;
+    const seconds = ((Date.now() - start) / 1000).toFixed(1);
+    console.log(
+      `${slug}: ${seats.length} points, ${extra} added, ${seconds} s`,
+    );
+    for (const line of refused) console.log(`${slug}: does not fit: ${line}`);
+  }
+}
+
+if (require.main === module) runTool(main);

@@ -1,0 +1,172 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Tries points the way the game uses them, on every stock design and swap.
+//   node harness/run.mjs tool scripts/miniatures/fitting/check.ts
+//     [--from game|DIR] [--jobs 4] [slug ...]
+// It fails on what the game must never do: draw another weapon type's shape,
+// change a second weapon when a player picks a shape, or let a pick run
+// further into a neighbor. It also lists what a person should judge: weapons
+// that are not shown, and pairs that do not match.
+import type { IFittedWeapon } from '@/components/gameplay/miniatureSwaps/fitWeapons';
+
+import { applyFrame } from '@/components/gameplay/miniatureHierarchy/frames';
+
+import type { Point } from './solid';
+
+import { pick, readPoints, type IBodyPoints } from './data';
+import { fitted, stockDesigns, swapsOf, type Design } from './designs';
+import { styleOf } from './finder';
+import { perBody, readArgs, runTool } from './jobs';
+import { galleryEntry, slugOf } from './models';
+import { apart, mirrored } from './spots';
+
+export interface ICheck {
+  readonly designs: number;
+  readonly complete: number;
+  readonly weapons: number;
+  readonly swaps: number;
+  readonly swapsShown: number;
+  readonly choices: number;
+  readonly pairs: number;
+  /** What a person should judge, with how often it happens. */
+  readonly notes: ReadonlyMap<string, number>;
+  /** What must not happen at all. */
+  readonly faults: ReadonlyMap<string, number>;
+}
+
+type Box = readonly [Point, Point];
+function boxOf({ shape, frame }: IFittedWeapon): Box {
+  const [lo, hi] = shape.box;
+  const corners = Array.from({ length: 8 }, (_, i) =>
+    applyFrame(frame, [
+      (i & 1 ? hi : lo)[0],
+      (i & 2 ? hi : lo)[1],
+      (i & 4 ? hi : lo)[2],
+    ]),
+  );
+  const side = (choose: typeof Math.min) =>
+    [0, 1, 2].map((d) => choose(...corners.map((c) => c[d]))) as Point;
+  return [side(Math.min), side(Math.max)];
+}
+const depth = (a: Box, b: Box): number =>
+  Math.min(
+    ...[0, 1, 2].map(
+      (d) => Math.min(a[1][d], b[1][d]) - Math.max(a[0][d], b[0][d]),
+    ),
+  );
+/** Neighbors may touch by this much, as in the game. */
+const TOUCH = 0.3;
+
+const tally = () => {
+  const count = new Map<string, number>();
+  const add = (what: string) => count.set(what, (count.get(what) ?? 0) + 1);
+  return { count, add };
+};
+
+export function checkPoints(
+  { id, seats }: IBodyPoints,
+  designs: readonly Design[],
+): ICheck {
+  const { tonnage } = galleryEntry(id);
+  const notes = tally();
+  const faults = tally();
+  let [complete, weapons, choices, pairs] = [0, 0, 0, 0];
+
+  const tryChoices = (
+    [design, loadout]: Design,
+    base: readonly IFittedWeapon[],
+  ) => {
+    const boxes = base.map(boxOf);
+    for (const [i, { mount, seat, shape, options }] of base.entries()) {
+      if (options[0] !== shape) faults.add(`${design}: usual shape not first`);
+      for (const option of options) {
+        choices++;
+        const at = `${design}: ${seat.id} ${option.id}`;
+        if (option.style !== styleOf(mount)) faults.add(at + ': wrong type');
+        const got = fitted(seats, loadout, tonnage, {
+          [seat.id]: option.id,
+        }).weapons;
+        if (got[i]?.shape !== option) {
+          faults.add(at + ': not drawn');
+          continue;
+        }
+        const same = base.every(
+          (w, k) =>
+            k === i || (got[k]?.shape === w.shape && got[k].seat === w.seat),
+        );
+        if (!same || got.length !== base.length)
+          faults.add(at + ': changes another weapon');
+        const mine = boxOf(got[i]);
+        const deeper = boxes.some(
+          (box, k) =>
+            k !== i &&
+            depth(mine, box) > Math.max(TOUCH, depth(boxes[i], box)) + 1e-9,
+        );
+        if (deeper) faults.add(at + ': runs into a neighbor');
+      }
+    }
+  };
+  const comparePairs = (base: readonly IFittedWeapon[]) => {
+    for (const a of base)
+      for (const b of base) {
+        if (a.seat.origin[0] >= b.seat.origin[0]) continue;
+        if (a.mount.name !== b.mount.name) continue;
+        const { origin } = mirrored(a.seat);
+        if (apart(origin, b.seat.origin) > 0.6) continue;
+        if (a.shape === b.shape) pairs++;
+        else notes.add(`${a.seat.id} and ${b.seat.id} differ: ${a.mount.name}`);
+      }
+  };
+
+  for (const design of designs) {
+    const fit = fitted(seats, design[1], tonnage);
+    weapons += fit.weapons.length + fit.leftOff.length;
+    if (!fit.leftOff.length) complete++;
+    for (const { name, location } of fit.leftOff)
+      notes.add(`not shown: ${name}, ${location ?? 'no location'}`);
+    comparePairs(fit.weapons);
+    tryChoices(design, fit.weapons);
+  }
+  const swaps = swapsOf(designs, seats, tonnage);
+  let swapsShown = 0;
+  for (const { gun, loadout, seat } of swaps) {
+    const { weapons: drawn } = fitted(seats, loadout, tonnage);
+    if (drawn.some((w) => w.mount === gun)) swapsShown++;
+    else notes.add(`swap not shown: ${gun.name}, ${seat.id} (${seat.face})`);
+  }
+  return {
+    designs: designs.length,
+    complete,
+    weapons,
+    swaps: swaps.length,
+    swapsShown,
+    choices,
+    pairs,
+    notes: notes.count,
+    faults: faults.count,
+  };
+}
+
+async function main(): Promise<void> {
+  const { slugs, flag } = readArgs(process.argv.slice(2), ['from', 'jobs']);
+  const from = flag.from ?? 'game';
+  const bodies = pick(readPoints(from), slugs);
+  const jobs = Number(flag.jobs ?? 4);
+  if (jobs > 1 && bodies.length > 1) {
+    const all = bodies.map((b) => slugOf(b.id));
+    return perBody(__filename, all, ['--from', from], jobs);
+  }
+  for (const body of bodies) {
+    const r = checkPoints(body, await stockDesigns(body.id));
+    const lines = [
+      `${slugOf(body.id)}: ${r.complete} of ${r.designs} designs complete, ` +
+        `${r.weapons} weapons, ${r.swapsShown} of ${r.swaps} swaps shown, ` +
+        `${r.choices} choices, ${r.pairs} pairs, ${r.faults.size} faults`,
+      ...[...r.notes].map(([what, n]) => `  ${n} x ${what}`),
+      ...[...r.faults].map(([what, n]) => `  FAULT ${n} x ${what}`),
+    ];
+    console.log(lines.join('\n'));
+    if (r.faults.size) process.exitCode = 1;
+  }
+}
+
+if (require.main === module) runTool(main);

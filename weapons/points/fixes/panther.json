@@ -1,0 +1,25 @@
+{
+  "reject": [
+    [
+      10.5614,
+      4.2322,
+      38.4974
+    ]
+  ],
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        9.5,
+        8.5844,
+        26
+      ]
+    }
+  ],
+  "prefer": {
+    "right-arm-x1": [
+      "ppc-er-needle"
+    ]
+  }
+}

@@ -7,6 +7,6 @@ MekStation draws a design's weapons on its unarmed bodies. Each weapon is a mode
 
 `sourceHash` in a pack's `weapons-manifest.json` is the SHA-256 of the source file. A test compares the two, so a changed source needs a new pack. The hash does not cover the shared definitions: a change there can alter a shape as well. For a boxed launcher it is the hash of its finished parts.
 
-The tools that turn a source into the two GLB files, and those that find where a weapon fits on a body, are not in this repository yet.
+[`points/`](points/README.md) holds the places on each body where weapons stand, and says how to give a body its weapons. The tools that turn a source into the two GLB files are not in this repository yet.
 
 The shapes are MekStation's own work under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [LICENSE.md](../LICENSE.md#weapon-shapes).

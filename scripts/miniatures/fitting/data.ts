@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The points a person approved or corrected, and files of found points.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+import type { FrameVec3 } from '@/components/gameplay/miniatureHierarchy/frames';
+import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings';
+
+import type { IPlace } from './measure';
+
+import { game, modelId, shapes, slugOf } from './models';
+
+const POINTS = resolve(__dirname, '../../../weapons/points');
+
+const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
+
+/** A point made for a stock weapon, with the shapes a reviewer approved. */
+export type IApprovedSeat = Omit<IWeaponSeat, 'fits'> & {
+  readonly shapes: readonly string[];
+};
+export interface IApprovedBody {
+  readonly id: string;
+  readonly seats: readonly IApprovedSeat[];
+}
+export const approved = json(
+  join(POINTS, 'approved.json'),
+) as readonly IApprovedBody[];
+
+/** A reviewer's corrections of one body. See weapons/points/README.md. */
+export interface IFixes {
+  readonly reject?: readonly FrameVec3[];
+  readonly add?: readonly (IPlace & Pick<IWeaponSeat, 'location'>)[];
+  readonly forbid?: Readonly<Record<string, readonly string[]>>;
+  readonly prefer?: Readonly<Record<string, readonly string[]>>;
+}
+export function fixesOf(slug: string): IFixes {
+  const file = join(POINTS, 'fixes', slug + '.json');
+  return existsSync(file) ? (json(file) as IFixes) : {};
+}
+
+const places = new Map(shapes.map((s, i) => [s.id, i]));
+export function shapeIndex(id: string): number {
+  const i = places.get(id);
+  if (i === undefined) throw Error('No weapon shape ' + id);
+  return i;
+}
+
+export interface IBodyPoints {
+  readonly id: string;
+  readonly seats: readonly IWeaponSeat[];
+}
+
+/** A point with its fields in the order of the game's file. */
+export const plain = (s: IWeaponSeat): IWeaponSeat => ({
+  id: s.id,
+  location: s.location,
+  style: s.style,
+  rear: s.rear,
+  face: s.face,
+  origin: s.origin,
+  normal: s.normal,
+  forward: s.forward,
+  fits: s.fits,
+});
+
+/** The points of the game, or of a folder which `find` wrote. */
+export function readPoints(from: string): readonly IBodyPoints[] {
+  if (from === 'game') return game.bodies;
+  const files = readdirSync(resolve(from)).filter((f) => f.endsWith('.json'));
+  return files.sort().map((f) => json(resolve(from, f)) as IBodyPoints);
+}
+export function writePoints(dir: string, { id, seats }: IBodyPoints): void {
+  const file = resolve(dir, slugOf(id) + '.json');
+  writeFileSync(file, JSON.stringify({ id, seats: seats.map(plain) }) + '\n');
+}
+
+/** The named bodies of a set of points, or all of them. */
+export function pick(
+  bodies: readonly IBodyPoints[],
+  slugs: readonly string[],
+): readonly IBodyPoints[] {
+  if (!slugs.length) return bodies;
+  return slugs.map((slug) => {
+    const body = bodies.find((b) => b.id === modelId(slug));
+    if (!body) throw Error('No points for ' + slug);
+    return body;
+  });
+}

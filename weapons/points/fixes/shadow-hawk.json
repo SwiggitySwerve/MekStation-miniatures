@@ -1,0 +1,16 @@
+{
+  "forbid": {
+    "right-torso-1": [
+      "ac-ac5-saddle",
+      "ac-ac5-octave",
+      "ac-ac5-lower",
+      "additions-dovetail-ac5-broadmantle",
+      "additions-domino-ac5-pennant"
+    ]
+  },
+  "prefer": {
+    "left-leg-x1": [
+      "additions-tuck-srm-swept-square"
+    ]
+  }
+}

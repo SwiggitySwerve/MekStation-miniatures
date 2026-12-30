@@ -1,0 +1,45 @@
+{
+  "add": [
+    {
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -24,
+        6,
+        50
+      ]
+    },
+    {
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -24,
+        -7,
+        49.5
+      ]
+    },
+    {
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        24,
+        6,
+        50
+      ]
+    },
+    {
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        24,
+        -7,
+        49.5
+      ]
+    }
+  ],
+  "prefer": {
+    "right-leg-x2": [
+      "additions-browline-horizon"
+    ]
+  }
+}

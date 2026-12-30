@@ -1,0 +1,90 @@
+{
+  "reject": [
+    [
+      -4.9638,
+      2.961,
+      43.6178
+    ],
+    [
+      4.9638,
+      2.961,
+      43.6178
+    ],
+    [
+      1.1407,
+      8.3836,
+      33.9017
+    ],
+    [
+      -3.3397,
+      7.6249,
+      33.7379
+    ],
+    [
+      -15.7309,
+      2.8014,
+      46.5951
+    ]
+  ],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        2.2,
+        8.45,
+        34.3
+      ]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -2.2,
+        8.25,
+        34.3
+      ]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -8.5,
+        3.65,
+        44
+      ]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        8.5,
+        3.65,
+        44
+      ]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -15.5,
+        3.05,
+        41
+      ]
+    },
+    {
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -15.8,
+        5,
+        32.85
+      ]
+    }
+  ],
+  "prefer": {
+    "center-torso-x1": [
+      "additions-bridle-skylark"
+    ]
+  }
+}
