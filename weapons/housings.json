@@ -1,10 +1,10 @@
 {
-  "rack-lrm-5": "lrm-lrm-5-fan",
-  "rack-lrm-10": "lrm-lrm-10-prow",
-  "rack-lrm-15": "lrm-lrm-15-twins",
-  "rack-lrm-20": "additions-fascia-folded-sill",
-  "rack-srm-2": "srm-crossbar",
-  "rack-srm-4": "srm-cuff",
-  "rack-streak-2": "additions-keystone-split-crown",
-  "rack-streak-4": "streak-srm4-roundel"
+  "rack-lrm-5": { "face": "lrm-lrm-5-fan", "depth": 2.4 },
+  "rack-lrm-10": { "face": "lrm-lrm-10-prow", "depth": 2.8 },
+  "rack-lrm-15": { "face": "lrm-lrm-15-twins", "depth": 2.8 },
+  "rack-lrm-20": { "face": "additions-fascia-folded-sill", "depth": 3.2 },
+  "rack-srm-2": { "face": "srm-crossbar", "depth": 2 },
+  "rack-srm-4": { "face": "srm-cuff", "depth": 2.2 },
+  "rack-streak-2": { "face": "additions-keystone-split-crown", "depth": 2 },
+  "rack-streak-4": { "face": "streak-srm4-roundel", "depth": 2.2 }
 }
