@@ -1,0 +1,6 @@
+{
+  "prefer": {
+    "left-arm-x1": ["ppc-torso-collar", "additions-crozier-hooked-keel"],
+    "right-arm-x1": ["ppc-torso-collar", "additions-crozier-hooked-keel"]
+  }
+}

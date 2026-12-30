@@ -1,0 +1,10 @@
+{
+  "reject": [[1.79, 8.85, 44.69]],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 12.6, 38.9]
+    }
+  ]
+}
