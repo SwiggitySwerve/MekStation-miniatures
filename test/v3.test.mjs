@@ -52,7 +52,7 @@ test('buildPack writes format 3 by default, with the weapons, their manifest cop
   const raw = zlib.brotliDecompressSync(readFileSync(join(out, 'weapons.bin.br')));
   assert.ok(raw.equals(Buffer.concat(index.weapons.files.map((f) => readFileSync(join(src, f.path))))));
   assert.ok(readFileSync(join(out, 'weapons-manifest.json')).equals(readFileSync(join(src, 'miniature-weapons/manifest.json'))));
-  assert.match(readFileSync(join(out, 'CREDITS.md'), 'utf8'), /## Weapon shapes made by MekStation\n\n2 weapon shapes[^]*CC BY-NC-SA 4\.0[^]*`zap-long`, `boom-short`/);
+  assert.match(readFileSync(join(out, 'CREDITS.md'), 'utf8'), /\n## Weapons made by MekStation\n\n1 source, 2 weapon shapes.*\n\n### .*\n\n- Author: MekStation\n[^]*CC BY-NC-SA 4\.0[^]*\n- Models: `zap-long`, `boom-short`\n/);
 });
 
 test('buildPack refuses a weapon file that differs from its manifest or that none names', async () => {

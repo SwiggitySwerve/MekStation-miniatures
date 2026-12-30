@@ -23,14 +23,16 @@ const oneLine = (text) => String(text).replace(/\s+/g, ' ').trim();
 function weaponLines(shapes) {
   const licence = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
   return [
-    '## Weapon shapes made by MekStation',
+    '## Weapons made by MekStation',
     '',
-    `${shapes.length} weapon shapes for the unarmed bodies.`,
+    `1 source, ${shapes.length} weapon shapes for the unarmed bodies.`,
+    '',
+    '### MekStation weapon shapes (original 3D models)',
     '',
     '- Author: MekStation',
     '- Listing: <https://github.com/SwiggitySwerve/MekStation-miniatures>',
     `- Licence: [${licenceName(licence)}](${licence})`,
-    `- Shapes: ${shapes.map((s) => '`' + s.id + '`').join(', ')}`,
+    `- Models: ${shapes.map((s) => '`' + s.id + '`').join(', ')}`,
     '- Note: MekStation made the 3D geometry. The licence applies only to these models. The underlying BattleTech designs and published artwork remain with their respective rights holders.',
     '',
   ];
