@@ -7,7 +7,7 @@
 import { itWithModels } from '@/components/gameplay/miniatureAssets/__tests__/modelFiles.test-support';
 
 import { loadShape, shapes } from '../fitting/models';
-import { housings, newShapes } from '../weapons/build';
+import { housings, newShapes, weaponFaults } from '../weapons/build';
 import { touches } from '../weapons/contacts';
 import { buildHousing } from '../weapons/housing';
 import { buildWeapon } from '../weapons/modelFiles';
@@ -87,6 +87,28 @@ describe('readScene', () => {
 
 describe('buildWeapon', () => {
   const { shape, files, surfaces } = buildWeapon(facts, 'a'.repeat(64), gun);
+
+  it('checks the contacts of a pending shape without a game row', () => {
+    expect(weaponFaults({ shape, surfaces })).toEqual([]);
+    const loose = {
+      ...shape,
+      contacts: [{ face: 'back', point: [0, -2, 0] }] as const,
+    };
+    expect(weaponFaults({ shape: loose, surfaces })).toEqual([
+      'its back contact is not on it',
+    ]);
+  });
+
+  it('compares a released shape even when only the board file changed', () => {
+    expect(weaponFaults({ shape, surfaces }, shape)).toEqual([]);
+    const changed = {
+      ...shape,
+      board: { ...shape.board, sha256: 'b'.repeat(64) },
+    };
+    expect(weaponFaults({ shape, surfaces }, changed)).toEqual([
+      'differs from the game',
+    ]);
+  });
 
   it('describes the files it made', () => {
     expect(shape).toMatchObject(facts);

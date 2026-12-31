@@ -3,8 +3,8 @@
 //   node harness/run.mjs tool scripts/miniatures/weapons/build.ts
 //     --sculta FILE [--out DIR] [--check] [id ...]
 // Without ids it builds every shape. --out writes the models and shapes.json,
-// their rows for the game's weapons manifest. --check compares each shape in the
-// game with the one there, and fails on any difference.
+// their rows for the game's weapons manifest. --check also compares released
+// shapes with the game. Every build checks contacts, including new shapes.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -43,6 +43,17 @@ async function fromSource(sculta: string, id: string): Promise<IBuiltWeapon> {
   );
 }
 
+export function weaponFaults(
+  { shape, surfaces }: Pick<IBuiltWeapon, 'shape' | 'surfaces'>,
+  expected?: IWeaponShape,
+): string[] {
+  const loose = shape.contacts.filter((c) => !touches(surfaces, c));
+  const wrong = loose.map((c) => `its ${c.face} contact is not on it`);
+  if (expected && !isDeepStrictEqual(shape, expected))
+    wrong.push('differs from the game');
+  return wrong;
+}
+
 async function main(): Promise<void> {
   const { slugs, flag } = readArgs(
     process.argv.slice(2),
@@ -63,13 +74,10 @@ async function main(): Promise<void> {
     const built = housing
       ? buildHousing(id, housing, await fromSource(sculta, housing.face))
       : await fromSource(sculta, id);
-    const { shape, files, surfaces } = built;
+    const { shape, files } = built;
     rows.push(shape);
-    const loose = shape.contacts.filter((c) => !touches(surfaces, c));
-    const wrong = loose.map((c) => `its ${c.face} contact is not on it`);
-    const inGame = shapes.find((s) => s.id === id);
-    if (check && inGame && !isDeepStrictEqual(shape, inGame))
-      wrong.push('differs from the game');
+    const expected = check ? shapes.find((s) => s.id === id) : undefined;
+    const wrong = weaponFaults(built, expected);
     if (wrong.length) process.exitCode = 1;
     for (const what of wrong) console.log(`FAULT ${id}: ${what}`);
     if (!out) continue;
