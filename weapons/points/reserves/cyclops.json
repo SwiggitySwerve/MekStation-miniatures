@@ -104,6 +104,105 @@
       "shapes": [
         "additions-iris-swept-cheek-collar", "laser-short-sling", "additions-iris-hooked-carry", "laser-split-gauntlet", "laser-chin-collar", "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem"
       ]
+    },
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -12.6387,
+        3.1975,
+        41.5328
+      ],
+      "normal": [
+        0,
+        0.9914454158881258,
+        0.13052198019652184
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle",
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -12.6387,
+        -3.0059,
+        44.4856
+      ],
+      "normal": [
+        0,
+        -0.38268169525879964,
+        0.9238802520423581
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        19.4015,
+        2.4651,
+        29.1856
+      ],
+      "normal": [
+        0.9934090778552508,
+        0.043763367871820086,
+        -0.1059394717152002
+      ],
+      "shapes": [
+        "additions-trestle-sunward"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        12.6387,
+        3.3769,
+        40.7829
+      ],
+      "normal": [
+        0,
+        0.9914454158881258,
+        0.13052198019652184
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -14.5322,
+        8.7464,
+        28.5911
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        12.697,
+        2.2225,
+        42.2642
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

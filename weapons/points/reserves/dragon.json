@@ -127,6 +127,24 @@
       "shapes": [
         "additions-alcove-reeffold"
       ]
+    },
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        2.7962,
+        1.9542,
+        46.3979
+      ],
+      "normal": [
+        0.5382626841701807,
+        0,
+        0.842777125241254
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
     }
   ]
 }

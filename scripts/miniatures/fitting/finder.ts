@@ -32,7 +32,13 @@ import {
 import { fitted, type Design, type Loadout } from './designs';
 import { badness, type IPlace } from './measure';
 import { shapes } from './models';
-import { faceCost, isFlatOnDeck, Ranking, styles } from './ranking';
+import {
+  faceCost,
+  housingAllowed,
+  isFlatOnDeck,
+  Ranking,
+  styles,
+} from './ranking';
 import { sectionOf } from './sections';
 import { apart, mirrored, mirrorPairs, reachOf, spots, unit } from './spots';
 
@@ -138,7 +144,10 @@ export class Finder {
     return {
       ...seat,
       fits: seat.fits.filter(
-        (i) => mortarAllowed(seat, shapes[i]) && !no.includes(shapes[i].id),
+        (i) =>
+          housingAllowed(seat, shapes[i].id) &&
+          mortarAllowed(seat, shapes[i]) &&
+          !no.includes(shapes[i].id),
       ),
     };
   }

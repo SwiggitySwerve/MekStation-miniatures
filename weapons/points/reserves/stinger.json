@@ -136,6 +136,19 @@
         "arrow-cuff", "arrow-gate", "arrow-single", "arrow-battery",
         "artillery-light-cradle", "artillery-light-brake"
       ]
+    },
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0,
+        5.48,
+        32.45
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
     }
   ]
 }

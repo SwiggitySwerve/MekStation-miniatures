@@ -80,6 +80,19 @@
         "artillery-light-cradle", "artillery-light-brake",
         "artillery-mortar-box"
       ]
+    },
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -14.9512,
+        -1.4593,
+        40.7223
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

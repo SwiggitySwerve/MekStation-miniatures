@@ -35,6 +35,25 @@
         "artillery-short-cradle", "artillery-heavy-brake",
         "artillery-light-cradle", "artillery-light-brake"
       ]
+    },
+    {
+      "id": "right-arm-x8",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        15.1354,
+        0.8103,
+        46.3202
+      ],
+      "normal": [
+        -0.15515003978424188,
+        0.025886164988906907,
+        0.987551705794241
+      ],
+      "shapes": [
+        "additions-monocle-dipping-visor",
+        "additions-shuttle-prism-mantle"
+      ]
     }
   ]
 }

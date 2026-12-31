@@ -34,6 +34,12 @@ const span = (i: number): readonly number[] => {
 };
 const usual = usualWeaponFaces(shapes);
 
+// These tall housings clear the Archer's rear deck. Measure them on named
+// reserves, but don't offer them on ordinary points during discovery.
+const reserveOnly = new Set(['ac-ac2-pintle', 'pulse-watchlight']);
+export const housingAllowed = (seat: IPlace, id: string): boolean =>
+  !!seat.reserve || !reserveOnly.has(id);
+
 /** What a face costs a weapon family, in the way the classic art carries it. */
 const SMALL = { front: 0, side: 0.3, top: 0.5 };
 const BEAM = { front: 0, side: 0.35, top: 0.5 };
@@ -162,6 +168,7 @@ export class Ranking {
     return wanted.flatMap((style) => {
       const costs = shapes.flatMap((s, i): [number, number][] => {
         if (s.style !== style || stock.includes(i)) return [];
+        if (!housingAllowed(seat, s.id)) return [];
         const m = this.tried(seat, i);
         if (!m || !good(m, own) || m.hides > hidden) return [];
         const cost = this.cost(seat, i, own?.level ?? 0) + unlike(i, stock[0]);

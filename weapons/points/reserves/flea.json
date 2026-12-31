@@ -56,6 +56,37 @@
       "shapes": [
         "additions-trestle-sunward"
       ]
+    },
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        10.9868,
+        1.6607,
+        42.4196
+      ],
+      "normal": [
+        0,
+        0.44070367691010687,
+        0.8976526439318898
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -5.5721,
+        -4.3831,
+        44.6108
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

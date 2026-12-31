@@ -17,7 +17,15 @@ import { stockDesigns } from '../fitting/designs';
 import { addedPoints, findPoints } from '../fitting/find';
 import { Finder } from '../fitting/finder';
 import { gameFiles } from '../fitting/merge';
-import { armed, GAME_POINTS, loadBody, modelId } from '../fitting/models';
+import {
+  armed,
+  GAME_POINTS,
+  loadBody,
+  modelId,
+  shapes,
+  slugOf,
+} from '../fitting/models';
+import { Ranking } from '../fitting/ranking';
 
 const id = modelId('iron-cheetah');
 const point = {
@@ -29,6 +37,47 @@ const point = {
   shapes: ['ac-ac5-saddle', 'ac-ac5-lower'],
 } as const;
 const read = () => decodeReserves(id, { id, seats: [point] });
+
+it('rebuilds the game reserve suffix from the named housings on every body', () => {
+  expect(armed.length).toBeGreaterThan(0);
+  for (const body of armed) {
+    const ordinary = body.seats.filter((seat) => !seat.reserve);
+    const reserves = reservesOf(slugOf(body.id));
+    expect({
+      id: body.id,
+      seats: appendReserves(ordinary, reserves),
+    }).toEqual(body);
+  }
+});
+
+itWithModels(
+  'checks the raised Archer housings only on explicitly named reserves',
+  () => {
+    const body = loadBody(modelId('archer'));
+    const ranking = new Ranking(body);
+    const finder = new Finder(body, [], {});
+    const seats = reservesOf('archer');
+    for (const [name, housing] of [
+      ['head-rear-x6', 'ac-ac2-pintle'],
+      ['head-rear-x7', 'pulse-watchlight'],
+    ]) {
+      const seat = seats.find((s) => s.id === name)!;
+      const i = shapeIndex(housing);
+      expect(seat.fits).toEqual([i]);
+      finder.checkReserves([seat]);
+      expect(() =>
+        finder.checkReserves([{ ...seat, origin: [0, 1000, 0] }]),
+      ).toThrow(/does not fit reserve/);
+      const ordinary = { ...seat, reserve: undefined };
+      expect(ranking.fits(ordinary, [shapes[i].style])).not.toContain(i);
+      // An older finder output may already offer it on an ordinary point.
+      const retained = new Finder(body, [], {});
+      retained.keep([ordinary]);
+      expect(retained.seats[0].fits).not.toContain(i);
+    }
+  },
+  60_000,
+);
 
 it('counts only new points when ordinary points were retained', () => {
   const [seat] = read();

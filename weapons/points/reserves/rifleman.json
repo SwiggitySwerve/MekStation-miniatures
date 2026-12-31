@@ -63,6 +63,130 @@
         "artillery-light-cradle",
         "artillery-mortar-box"
       ]
+    },
+    {
+      "id": "left-arm-x2",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -17.1725,
+        9.9277,
+        38.7566
+      ],
+      "shapes": [
+        "additions-ridgeback-longspur",
+        "ac-ac10-ledge",
+        "additions-trefoil-mantle",
+        "flamer-split-gauntlet",
+        "rack-srm-4",
+        "additions-spur-kestrel",
+        "additions-tandem-kingfisher",
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        17.1725,
+        9.9277,
+        38.7566
+      ],
+      "shapes": [
+        "additions-ridgeback-longspur",
+        "ac-ac10-ledge",
+        "additions-trefoil-mantle",
+        "flamer-split-gauntlet",
+        "rack-srm-4",
+        "additions-spur-kestrel",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -17.48,
+        6.46,
+        39.1668
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        17.58,
+        6.46,
+        39.1668
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -14.8399,
+        11.3593,
+        41.3491
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -14.75,
+        5.0505,
+        42.5089
+      ],
+      "normal": [
+        0,
+        0.018,
+        0.9998379868758738
+      ],
+      "forward": [
+        -0.04997916927067833,
+        0.9987502603949663,
+        0
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        14.575,
+        5.0367,
+        42.5173
+      ],
+      "normal": [
+        0,
+        0.019,
+        0.999819483706934
+      ],
+      "forward": [
+        0.08987854919801104,
+        0.9959527330119943,
+        0
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
     }
   ]
 }

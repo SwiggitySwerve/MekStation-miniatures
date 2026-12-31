@@ -21,6 +21,24 @@
         "mg-lantern-ams",
         "additions-monocle-dipping-visor"
       ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        16.4142,
+        2.2013,
+        33.1763
+      ],
+      "normal": [
+        0.9983932434085038,
+        -0.05666508198395201,
+        0
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
     }
   ]
 }

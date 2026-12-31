@@ -117,6 +117,19 @@
         "artillery-light-brake",
         "artillery-mortar-plate", "artillery-mortar-box"
       ]
+    },
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -7.0744,
+        6.319,
+        35.6735
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill"
+      ]
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "arctic-fox-original",
+  "seats": [
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -6.0382,
+        6.6627,
+        38.3222
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill"
+      ]
+    }
+  ]
+}

@@ -260,7 +260,9 @@ itWithModels(
     const id = modelId('battlemaster');
     const designs = await stockDesigns(id);
     const all = armed.find((b) => b.id === id)!.seats;
-    const old = all.filter((s) => s.location !== 'Head');
+    // Rebuild from ordinary points. Removing only the head reserve would
+    // leave a gap in the ordered list of declared reserves.
+    const old = all.filter((s) => !s.reserve && s.location !== 'Head');
     const complete = (seats: typeof all) =>
       checkPoints({ id, seats }, designs).complete;
     expect(complete(old)).toBeLessThan(designs.length);

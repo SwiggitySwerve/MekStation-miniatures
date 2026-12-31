@@ -173,6 +173,122 @@
       "shapes": [
         "additions-greave-ridged-case", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-wick-split-quill", "additions-minnow-small-laser"
       ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -6.7946,
+        2.794,
+        34.1364
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "right-torso-x7",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [
+        6.3509,
+        0.8804,
+        30.8109
+      ],
+      "normal": [
+        0.9840427087619689,
+        0.055025711496273375,
+        -0.1692102786675085
+      ],
+      "forward": [
+        0,
+        0.9903417466743302,
+        -0.13864784453440623
+      ],
+      "shapes": [
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "id": "right-torso-x8",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        4.3354,
+        6.3727,
+        29.3968
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
+    },
+    {
+      "id": "right-torso-x9",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        4.0508,
+        6.4718,
+        29.8022
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "id": "right-torso-x10",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        4.4623,
+        6.6758,
+        30.0068
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "right-torso-x11",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        4.8451,
+        2.7025,
+        36.6583
+      ],
+      "normal": [
+        0,
+        -0.15799050110667284,
+        0.9874406319167053
+      ],
+      "forward": [
+        -0.034978582175618625,
+        0.999388062160532,
+        0
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -6.1,
+        1.4,
+        31.5
+      ],
+      "normal": [
+        -0.982191427370449,
+        -0.08,
+        -0.17
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

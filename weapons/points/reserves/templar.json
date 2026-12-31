@@ -129,6 +129,24 @@
         "ac-lb10-lantern",
         "additions-bannerman-pennant", "additions-trefoil-mantle", "pulse-notched-ridge"
       ]
+    },
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        17.3079,
+        5.5785,
+        32.5
+      ],
+      "normal": [
+        -0.23337295247532416,
+        0.9723873019805175,
+        0
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
     }
   ]
 }
