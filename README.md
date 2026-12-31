@@ -35,7 +35,7 @@ The GLB and WebP files are release assets. Git contains the model sources and bu
 
 `pack-9` adds a raised AC/2 and a Medium Pulse Laser turret for the rear head mount on the Archer ARC-6S and ARC-7S. The barrels clear the rear deck. All 179 earlier shapes keep their indices. A complete `pack-8` installation needs only the updated weapons bundle (7.32 MB).
 
-[Pack 10](packs/pack-10/BUILD.md) adds swappable bodies for the 74 remaining gallery profiles with fixed prints. It covers 243 stock designs. Each profile gets a shared body, and 50 designs use one of 29 alternate arm or cockpit layouts. The original prints remain available by name. The 309 new files replace no earlier files. A complete Pack 9 installation needs 75 bundles (359.8 MB).
+[Pack 10](packs/pack-10/BUILD.md) adds swappable bodies for the 74 remaining gallery profiles with fixed prints. It covers 243 stock designs. Each profile gets a shared body, and 50 designs use one of 29 alternate arm or cockpit layouts. Existing adapted models remain selectable by name. The 309 new files replace no earlier files. A complete Pack 9 installation needs 75 bundles (359.8 MB).
 
 GitHub release assets cannot be put in folders, so each asset name starts with its kind and the release page lists them as one flat list:
 
