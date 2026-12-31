@@ -1,0 +1,78 @@
+{
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -6, 46.6]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -6, 47]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -6, 47.4]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -6, 47.8]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -6, 48.2]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -3, 46.6]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -3, 47]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -3, 47.4]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -3, 47.8]
+    },
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.5, -3, 48.2]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [7.4, 0.34, 43.6]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [7.4, 0.34, 44.4]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [8.2, 0.34, 43.6]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [8.2, 0.34, 44.4]
+    }
+  ],
+  "prefer": {
+    "left-arm-x1": ["additions-bannerman-pennant", "rack-lrm-5"],
+    "right-arm-x1": ["additions-bannerman-pennant", "rack-lrm-5"]
+  }
+}

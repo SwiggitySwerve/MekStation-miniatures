@@ -1,0 +1,94 @@
+{
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 4.4, 33.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 4.8, 33.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 5.2, 33.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 4.4, 34.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 4.8, 34.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 5.2, 34.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 4.4, 35.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 4.8, 35.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.2, 5.2, 35.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 4.4, 33.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 4.8, 33.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 5.2, 33.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 4.4, 34.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 4.8, 34.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 5.2, 34.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 4.4, 35.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 4.8, 35.6]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16, 5.2, 35.6]
+    }
+  ]
+}

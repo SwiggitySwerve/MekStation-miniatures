@@ -1,0 +1,69 @@
+{
+  "reject": [[20.698, 7.2347, 33.9838]],
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [20.2, 6.8, 34]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [20.2, 7.2, 34]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [20.2, 7.6, 34]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [20.2, 6.8, 35]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [20.2, 7.2, 35]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [20.2, 7.6, 35]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [21, 6.8, 34]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [21, 7.2, 34]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [21, 7.6, 34]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [21, 6.8, 35]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [21, 7.2, 35]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [21, 7.6, 35]
+    }
+  ],
+  "prefer": {
+    "left-arm-x1": ["additions-bannerman-pennant", "ac-ac5-saddle"],
+    "right-arm-x1": ["additions-bannerman-pennant", "ac-ac5-saddle"]
+  }
+}

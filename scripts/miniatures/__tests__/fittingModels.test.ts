@@ -13,7 +13,8 @@ import { Finder } from '../fitting/finder';
 import { good } from '../fitting/measure';
 import { game, loadBody, modelId, shapes } from '../fitting/models';
 import { isFlatOnDeck, Ranking, styles } from '../fitting/ranking';
-import { apart, mirrored } from '../fitting/spots';
+import { sectionOf } from '../fitting/sections';
+import { apart, mirrored, reachOf } from '../fitting/spots';
 import { box } from './fittingBox.test-support';
 
 const plainJson = (value: unknown): unknown =>
@@ -43,6 +44,40 @@ itWithModels(
     const { complete, faults } = checkPoints({ id, seats }, designs);
     expect(complete).toBe(designs.length);
     expect([...faults]).toEqual([]);
+  },
+  60_000,
+);
+
+itWithModels(
+  'finds every point of a body nobody made points for',
+  async () => {
+    const id = modelId('hussar');
+    expect(approved.some((b) => b.id === id)).toBe(false);
+    const designs = await stockDesigns(id);
+    const { seats } = findPoints('hussar', designs);
+    expect(seats.every((s) => !s.style)).toBe(true);
+    const { complete, faults } = checkPoints({ id, seats }, designs);
+    expect(complete).toBe(designs.length);
+    expect([...faults]).toEqual([]);
+  },
+  60_000,
+);
+
+itWithModels(
+  'puts the arm guns of a stock design near the hand',
+  async () => {
+    const id = modelId('valkyrie');
+    const body = loadBody(id);
+    const finder = new Finder(body, [], {});
+    finder.add(await stockDesigns(id), 7);
+    const arms = finder.seats.filter((s) => s.location.endsWith('Arm'));
+    expect(arms.length).toBeGreaterThan(1);
+    for (const location of new Set(arms.map((s) => s.location))) {
+      const toHand = reachOf(sectionOf(body, location));
+      // The first point of an arm is the one its guns take first.
+      const first = arms.find((s) => s.location === location)!;
+      expect(toHand(first.origin)).toBeGreaterThan(0.5);
+    }
   },
   60_000,
 );

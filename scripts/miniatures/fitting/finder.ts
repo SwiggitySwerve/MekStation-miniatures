@@ -18,7 +18,7 @@ import { badness, type IPlace } from './measure';
 import { shapes } from './models';
 import { faceCost, isFlatOnDeck, Ranking, styles } from './ranking';
 import { sectionOf } from './sections';
-import { apart, mirrored, spots, unit } from './spots';
+import { apart, mirrored, reachOf, spots, unit } from './spots';
 
 export const styleOf = (m: IMiniatureMount): ModuleStyle | undefined => {
   const style = weaponModuleStyle(m);
@@ -38,6 +38,9 @@ const isAt = (m: IMiniatureMount, { location, rear }: IWhere): boolean =>
   m.location === location && !!m.isRearMounted === rear;
 const seatIsAt = (s: IWeaponSeat, { location, rear }: IWhere): boolean =>
   s.location === location && !!s.rear === rear;
+
+/** People put two in three arm guns beyond this share of the arm. */
+const NEAR_HAND = 0.7;
 
 interface ICandidate {
   readonly seat: IPlace;
@@ -234,6 +237,7 @@ export class Finder {
     const free = [...twins, ...found].filter(({ seat }) =>
       (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
     );
+    const toHand = where.location.includes('Arm') ? reachOf(section) : () => 1;
     return [...hand, ...free].flatMap(({ seat, flat, bonus }) => {
       const fits = this.ranking.fits(seat, needs);
       if (!fits.length) return [];
@@ -244,7 +248,9 @@ export class Finder {
         return [how + faceCost(style, seat.face)];
       });
       const mean = marks.reduce((n, v) => n + v, 0) / marks.length;
-      return [{ seat, fits, mark: mean - bonus - 0.04 * Math.min(2.4, flat) }];
+      const shoulder = 2 * Math.max(0, NEAR_HAND - toHand(seat.origin));
+      const mark = mean + shoulder - bonus - 0.04 * Math.min(2.4, flat);
+      return [{ seat, fits, mark }];
     });
   }
 

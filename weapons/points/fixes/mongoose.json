@@ -1,0 +1,18 @@
+{
+  "reject": [
+    [-0.899, 5.8032, 34.2433],
+    [1.3367, 6.9185, 39.0903]
+  ],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 5.8, 34.2]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 6.9, 39]
+    }
+  ]
+}

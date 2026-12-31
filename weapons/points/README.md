@@ -2,7 +2,7 @@
 
 A connection point is a place on an unarmed body where a weapon can stand, with the weapon shapes that were measured to stand well there. MekStation keeps the finished points in `public/miniature-weapons/manifest.json`. This folder holds what people decided, and [`scripts/miniatures/fitting/`](../../scripts/miniatures/fitting/) works out the rest from the models.
 
-- `approved.json`: the points made for the stock weapons of 101 bodies, with the shapes a reviewer approved for each. They always stay.
+- `approved.json`: the points made for the stock weapons of 101 bodies, with the shapes a reviewer approved for each. They always stay. The other bodies have none: `find` then measures all their points, and prefers the places people chose on those 101, such as arm guns near the hand.
 - `fixes/<mech>.json`: a reviewer's corrections, all optional.
 
 ```json
@@ -29,7 +29,7 @@ Lengths are body units: x is the mech's own right, y is forward and z is up. Nam
 
 ## Give a body its weapons
 
-Set up the [harness](../../README.md#model-tools-harness) and fetch the models. Every tool takes mech names such as `marauder`; without a name it takes all bodies. They work on four bodies at a time, or `--jobs`.
+Set up the [harness](../../README.md#model-tools-harness) and fetch the models. Every tool takes mech names such as `marauder`. Without a name `find` takes the 101 approved bodies, and the others all bodies with points. They work on four bodies at a time, or `--jobs`.
 
 ```sh
 T=scripts/miniatures/fitting

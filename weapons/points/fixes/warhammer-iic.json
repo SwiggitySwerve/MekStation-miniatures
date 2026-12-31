@@ -1,0 +1,20 @@
+{
+  "prefer": {
+    "left-arm-x1": [
+      "ppc-er-needle",
+      "laser-arm-spindle",
+      "additions-north-gauss-deep-keel",
+      "additions-dovetail-ac5-broadmantle",
+      "additions-crozier-hooked-keel",
+      "additions-bannerman-pennant"
+    ],
+    "right-arm-x1": [
+      "ppc-er-needle",
+      "laser-arm-spindle",
+      "additions-north-gauss-deep-keel",
+      "additions-dovetail-ac5-broadmantle",
+      "additions-crozier-hooked-keel",
+      "additions-bannerman-pennant"
+    ]
+  }
+}

@@ -81,15 +81,16 @@ export interface ISwap {
 }
 
 /** Every weapon type in turn in place of each weapon of one design: the one
- * that uses the most approved points. */
+ * that uses the most approved points, or the most points if none is. */
 export function swapsOf(
   designs: readonly Design[],
   seats: readonly IWeaponSeat[],
   tonnage: number,
 ): ISwap[] {
+  const approved = seats.some((s) => s.style);
   const rows = designs.map(([design, loadout]) => {
     const { weapons } = fitted(seats, loadout, tonnage);
-    const own = weapons.filter((w) => w.seat.style).length;
+    const own = weapons.filter((w) => !approved || w.seat.style).length;
     return { design, loadout, weapons, own };
   });
   const most = rows.reduce((a, b) => (b.own > a.own ? b : a));

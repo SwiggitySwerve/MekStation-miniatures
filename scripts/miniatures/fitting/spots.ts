@@ -137,3 +137,17 @@ export function spots(
     return kept;
   });
 }
+
+/** How far down an arm a place lies: 0 at the shoulder, 1 at the far end. An arm
+ * may hang down or point ahead. */
+export function reachOf(arm: readonly IShell[]): (p: FrameVec3) => number {
+  const all = arm.flatMap((s) => samples([s], 0.6).map(({ p }) => p));
+  const heights = all.map((p) => p[2]);
+  const [lo, hi] = [Math.min(...heights), Math.max(...heights)];
+  const top = all.filter((p) => p[2] > hi - 0.15 * (hi - lo));
+  const shoulder = [0, 1, 2].map(
+    (d) => top.reduce((n, p) => n + p[d], 0) / top.length,
+  ) as Point;
+  const end = Math.max(...all.map((p) => apart(p, shoulder)));
+  return (p) => apart(p, shoulder) / end;
+}

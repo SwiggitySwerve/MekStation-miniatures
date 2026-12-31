@@ -1,0 +1,114 @@
+{
+  "reject": [[-1.4042, 10.9194, 39.574]],
+  "add": [
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 9.6, 36.4]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10, 36.4]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10.4, 36.4]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10.8, 36.4]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 11.2, 36.4]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 11.6, 36.4]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 12, 36.4]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 9.6, 37]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10, 37]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10.4, 37]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10.8, 37]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 11.2, 37]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 11.6, 37]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 12, 37]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 9.6, 37.6]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10, 37.6]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10.4, 37.6]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10.8, 37.6]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 11.2, 37.6]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 11.6, 37.6]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 12, 37.6]
+    }
+  ],
+  "prefer": {
+    "left-arm-x1": ["ppc-coil-rifle"],
+    "right-arm-x1": ["ppc-coil-rifle"]
+  }
+}

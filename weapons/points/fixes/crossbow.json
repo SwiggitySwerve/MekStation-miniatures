@@ -1,0 +1,129 @@
+{
+  "add": [
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 7.7, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.1, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.5, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.9, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 7.7, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.1, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.5, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.9, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 7.7, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.1, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.5, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-11.2, 8.9, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 7.7, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.1, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.5, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.9, 30.8]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 7.7, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.1, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.5, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.9, 31.6]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 7.7, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.1, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.5, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12, 8.9, 32.4]
+    },
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-12.1799, 4.1255, 36.9088]
+    }
+  ]
+}

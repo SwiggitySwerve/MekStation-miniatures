@@ -28,15 +28,15 @@ export function findPoints(
 ): { readonly seats: readonly IWeaponSeat[]; readonly refused: string[] } {
   const id = modelId(slug);
   const body = loadBody(id);
-  const made = approved.find((b) => b.id === id);
-  if (!made) throw Error('No approved points for ' + slug);
+  // Most bodies have none. Then every point is a measured one.
+  const made = approved.find((b) => b.id === id)?.seats ?? [];
   const fixes = fixesOf(slug);
   const stage = (
     list: (seats: readonly IWeaponSeat[]) => readonly Design[],
     most: number,
     kept: readonly IWeaponSeat[] = [],
   ) => {
-    const finder = new Finder(body, made.seats, fixes);
+    const finder = new Finder(body, made, fixes);
     finder.keep(kept);
     finder.add(list(finder.seats), most);
     const refused = finder.finish();
