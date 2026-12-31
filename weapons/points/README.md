@@ -1,6 +1,6 @@
 # Connection points
 
-A connection point is a place on an unarmed body where a weapon can stand, with the weapon shapes that were measured to stand well there. MekStation keeps the finished points in `public/miniature-weapons/manifest.json`. This folder holds what people decided, and [`scripts/miniatures/fitting/`](../../scripts/miniatures/fitting/) works out the rest from the models.
+A connection point is a place on an unarmed body where a weapon can stand, with the weapon shapes that were measured to stand well there. MekStation keeps the finished points in `src/components/gameplay/miniatureSwaps/points/`, one file per body. This folder holds what people decided, and [`scripts/miniatures/fitting/`](../../scripts/miniatures/fitting/) works out the rest from the models.
 
 - `approved.json`: the points made for the stock weapons of 101 bodies, with the shapes a reviewer approved for each. They always stay. The other bodies have none: `find` then measures all their points, and prefers the places people chose on those 101, such as arm guns near the hand.
 - `fixes/<mech>.json`: a reviewer's corrections, all optional.
@@ -37,7 +37,7 @@ node harness/run.mjs tool $T/find.ts  --out ../found crusader zeus
 node harness/run.mjs tool $T/check.ts --from ../found
 node harness/run.mjs tool $T/draw.ts  --from ../found --out ../pictures
 node harness/run.mjs tool $T/draw.ts  --from ../found --out ../pictures-swaps --show swaps
-node harness/run.mjs tool $T/merge.ts --from ../found --out ../manifest.json --list ../armedBodies.json
+node harness/run.mjs tool $T/merge.ts --from ../found --out ../for-the-game
 ```
 
 Paths are relative to `app/`, which must stay clean, so keep the output outside it.
@@ -46,6 +46,6 @@ Paths are relative to `app/`, which must stay clean, so keep the output outside 
 2. `check` tries every stock design, every shape a player can pick, and 28 weapon types in place of each weapon of one design. It fails when a pick changes another weapon or runs into one. It lists weapons that are not shown.
 3. `draw` makes pictures. Orange weapons stand on approved points and pink ones on added points. Look at every page. A gun must sit on armor or in a hand, belong to its location, look ahead, and leave the cockpit clear. Never shrink a gun to make it fit: add a point instead.
 4. Correct what is wrong in `fixes/`, and repeat with `--keep none` for bodies that are in the game. That finds all their points anew, so look at every page again: the finder may have changed since.
-5. `merge` writes the game's manifest with the new points, and the list of bodies with points. In MekStation they are `public/miniature-weapons/manifest.json` and `src/components/gameplay/miniatureSwaps/armedBodies.json`. Copy both and run its formatter there. Points alone need no new model pack.
+5. `merge` writes the points of these bodies and the three lists that name all bodies with points. The files have the paths of MekStation's repository, so copy the folder over a checkout of it and run its formatter there. Points alone need no new model pack.
 
 A new shape goes at the end of the list of shapes, because each point names its shapes by their place in it.

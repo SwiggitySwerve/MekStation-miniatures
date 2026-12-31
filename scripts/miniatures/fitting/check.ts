@@ -1,3 +1,4 @@
+import type { IBodyPoints } from '@/components/gameplay/miniatureSwaps/fittings';
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Tries points the way the game uses them, on every stock design and swap.
 //   node harness/run.mjs tool scripts/miniatures/fitting/check.ts
@@ -12,10 +13,10 @@ import { applyFrame } from '@/components/gameplay/miniatureHierarchy/frames';
 
 import type { Point } from './solid';
 
-import { pick, readPoints, type IBodyPoints } from './data';
+import { pick, readPoints } from './data';
 import { fitted, stockDesigns, swapsOf, type Design } from './designs';
 import { styleOf } from './finder';
-import { perBody, readArgs, runTool } from './jobs';
+import { inShares, readArgs, runTool } from './jobs';
 import { galleryEntry, slugOf } from './models';
 import { apart, mirrored } from './spots';
 
@@ -153,7 +154,7 @@ async function main(): Promise<void> {
   const jobs = Number(flag.jobs ?? 4);
   if (jobs > 1 && bodies.length > 1) {
     const all = bodies.map((b) => slugOf(b.id));
-    return perBody(__filename, all, ['--from', from], jobs);
+    return inShares(__filename, all, ['--from', from], jobs);
   }
   for (const body of bodies) {
     const r = checkPoints(body, await stockDesigns(body.id));

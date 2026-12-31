@@ -14,6 +14,7 @@ import type {
 } from '@/components/gameplay/miniatureAssets/pack';
 import type { ISectionCut } from '@/components/gameplay/miniatureHierarchy/hardpointTypes';
 import type {
+  IBodyPoints,
   IWeaponFittings,
   IWeaponShape,
 } from '@/components/gameplay/miniatureSwaps/fittings';
@@ -23,12 +24,20 @@ import { unarmedBodyCuts } from '@/components/gameplay/miniatureHierarchy/unarme
 
 const json = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'));
 
-export const GAME_POINTS = 'public/miniature-weapons/manifest.json';
-/** The shapes, and the points of the bodies which are in the game already. */
-export const game = json(GAME_POINTS) as IWeaponFittings & {
+export const GAME_MANIFEST = 'public/miniature-weapons/manifest.json';
+const SWAPS = 'src/components/gameplay/miniatureSwaps';
+export const GAME_LIST = SWAPS + '/armedBodies.json';
+/** One file per body, and `index.ts`, which imports them. */
+export const GAME_POINTS = SWAPS + '/points';
+/** The shapes, and the names of the bodies with points. */
+export const manifest = json(GAME_MANIFEST) as IWeaponFittings & {
   readonly version: number;
 };
-export const { shapes } = game;
+export const { shapes } = manifest;
+/** The points of the bodies which are in the game already. */
+export const armed = manifest.bodies.map(
+  ({ id }) => json(`${GAME_POINTS}/${id}.json`) as IBodyPoints,
+);
 export const gallery = (
   json('public/miniatures/manifest.json') as IMiniaturePack
 ).bodies;
