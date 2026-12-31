@@ -1,39 +1,24 @@
 {
   "reject": [
-    [
-      1.7229,
-      7.8725,
-      36.6295
-    ],
-    [
-      -1.0066,
-      8.2334,
-      42.5751
-    ]
+    [1.7229, 7.8725, 36.6295],
+    [-1.0066, 8.2334, 42.5751]
   ],
   "add": [
     {
       "location": "Center Torso",
       "face": "front",
-      "origin": [
-        0,
-        8.9085,
-        35.4
-      ]
+      "origin": [0, 8.9085, 35.4]
     },
     {
       "location": "Head",
       "face": "front",
-      "origin": [
-        0,
-        8.6397,
-        42.7
-      ]
+      "origin": [0, 8.6397, 42.7]
     }
   ],
-  "prefer": {
-    "center-torso-x1": [
-      "additions-tandem-kingfisher"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [0, 8.9085, 35.4],
+      "shapes": ["additions-tandem-kingfisher"]
+    }
+  ]
 }

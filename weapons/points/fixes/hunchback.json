@@ -1,144 +1,81 @@
 {
   "reject": [
-    [
-      6.3,
-      9.8,
-      41.3
-    ],
-    [
-      8.5,
-      9.8,
-      40.1
-    ],
-    [
-      5.1,
-      9.7,
-      42.6
-    ],
-    [
-      8.8,
-      9.5,
-      43.9
-    ],
-    [
-      -7.5,
-      -3.8,
-      43.6
-    ],
-    [
-      -10.3,
-      1.6,
-      38.9
-    ]
+    [6.3, 9.8, 41.3],
+    [8.5, 9.8, 40.1],
+    [5.1, 9.7, 42.6],
+    [8.8, 9.5, 43.9],
+    [-7.5, -3.8, 43.6],
+    [-10.3, 1.6, 38.9]
   ],
   "add": [
     {
       "location": "Right Torso",
       "face": "front",
-      "origin": [
-        5.7,
-        9.9,
-        40.6
-      ]
+      "origin": [5.7, 9.9, 40.6]
     },
     {
       "location": "Right Torso",
       "face": "front",
-      "origin": [
-        9,
-        10,
-        40.6
-      ]
+      "origin": [9, 10, 40.6]
     },
     {
       "location": "Right Torso",
       "face": "front",
-      "origin": [
-        7.4,
-        9.9,
-        39.4
-      ]
+      "origin": [7.4, 9.9, 39.4]
     },
     {
       "location": "Right Torso",
       "face": "front",
-      "origin": [
-        5.9,
-        9.5,
-        46.4
-      ]
+      "origin": [5.9, 9.5, 46.4]
     },
     {
       "location": "Right Torso",
       "face": "front",
-      "origin": [
-        9.1,
-        9.5,
-        46.4
-      ]
+      "origin": [9.1, 9.5, 46.4]
     },
     {
       "location": "Center Torso",
       "face": "front",
-      "origin": [
-        7.5,
-        9.5,
-        44.7
-      ]
+      "origin": [7.5, 9.5, 44.7]
     },
     {
       "location": "Left Torso",
       "face": "front",
-      "origin": [
-        -5.3,
-        5.9,
-        30.5
-      ]
+      "origin": [-5.3, 5.9, 30.5]
     },
     {
       "location": "Left Torso",
       "face": "front",
-      "origin": [
-        -5.3,
-        5.7,
-        35
-      ]
+      "origin": [-5.3, 5.7, 35]
     },
     {
       "location": "Left Torso",
       "face": "front",
-      "origin": [
-        -8.4,
-        5.5,
-        39.3
-      ]
+      "origin": [-8.4, 5.5, 39.3]
     },
     {
       "location": "Head",
       "face": "front",
-      "origin": [
-        -4,
-        2.3,
-        47.3
-      ]
+      "origin": [-4, 2.3, 47.3]
     },
     {
       "location": "Left Arm",
       "face": "front",
-      "origin": [
-        -11.7,
-        2.3,
-        39.3
-      ]
+      "origin": [-11.7, 2.3, 39.3]
     }
   ],
-  "prefer": {
-    "right-torso-x4": [],
-    "right-torso-x1": [
-      "lrm-lrm-5-fan"
-    ],
-    "left-torso-x3": [
-      "ppc-torso-collar"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [4.9639, 5.8967, 30.92],
+      "shapes": []
+    },
+    {
+      "at": [9, 10, 40.6],
+      "shapes": ["lrm-lrm-5-fan"]
+    },
+    {
+      "at": [-5.3, 5.7, 35],
+      "shapes": ["ppc-torso-collar"]
+    }
+  ]
 }

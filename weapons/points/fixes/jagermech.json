@@ -1,12 +1,21 @@
 {
-  "forbid": {
-    "right-arm-1": ["additions-parapet-crown-socket"]
-  },
-  "prefer": {
-    "right-arm-1": [
-      "additions-bellows-reed-crown",
-      "additions-archcap-lrm-15-vault"
-    ],
-    "right-arm-x1": ["additions-bellows-reed-crown"]
-  }
+  "forbid": [
+    {
+      "at": [16.3519, 5.837800026, 43.23],
+      "shapes": ["additions-parapet-crown-socket"]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [16.3519, 5.837800026, 43.23],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [16.6392, 5.8973, 39.5118],
+      "shapes": ["additions-bellows-reed-crown"]
+    }
+  ]
 }

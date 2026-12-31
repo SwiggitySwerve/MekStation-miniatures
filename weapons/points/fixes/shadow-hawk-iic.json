@@ -7,8 +7,14 @@
       "origin": [15.4, 6.2, 30.8]
     }
   ],
-  "prefer": {
-    "right-arm-x1": ["additions-bridle-skylark"],
-    "right-arm-x2": ["additions-north-gauss-deep-keel"]
-  }
+  "prefer": [
+    {
+      "at": [15.4, 6.2, 30.8],
+      "shapes": ["additions-bridle-skylark"]
+    },
+    {
+      "at": [13.5703, 11.5962, 27.6239],
+      "shapes": ["additions-north-gauss-deep-keel"]
+    }
+  ]
 }

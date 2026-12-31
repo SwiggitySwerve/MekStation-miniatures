@@ -1,19 +1,23 @@
 {
-  "forbid": {
-    "left-arm-1": [
-      "gauss-long-gauntlet",
-      "additions-north-gauss-deep-keel",
-      "gauss-stepped-mantle",
-      "additions-bridle-skylark",
-      "additions-firn-kestrel-mantle",
-      "ppc-coil-rifle",
-      "ppc-fluted-gauntlet",
-      "ppc-stepped-arm"
-    ]
-  },
-  "prefer": {
-    "right-torso-x1": [
-      "laser-arm-spindle"
-    ]
-  }
+  "forbid": [
+    {
+      "at": [-13.2, 2.866, 28.39],
+      "shapes": [
+        "gauss-long-gauntlet",
+        "additions-north-gauss-deep-keel",
+        "gauss-stepped-mantle",
+        "additions-bridle-skylark",
+        "additions-firn-kestrel-mantle",
+        "ppc-coil-rifle",
+        "ppc-fluted-gauntlet",
+        "ppc-stepped-arm"
+      ]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [3.2464, 6.3119, 35.5804],
+      "shapes": ["laser-arm-spindle"]
+    }
+  ]
 }

@@ -1,42 +1,28 @@
 {
   "reject": [
-    [
-      -6.6886,
-      2.9153,
-      8.5192
-    ],
-    [
-      7.0453,
-      7.49,
-      14.534
-    ]
+    [-6.6886, 2.9153, 8.5192],
+    [7.0453, 7.49, 14.534]
   ],
   "add": [
     {
       "location": "Left Leg",
       "face": "front",
-      "origin": [
-        -7,
-        6.05,
-        16.5
-      ]
+      "origin": [-7, 6.05, 16.5]
     },
     {
       "location": "Right Leg",
       "face": "front",
-      "origin": [
-        7,
-        7.85,
-        16.5
-      ]
+      "origin": [7, 7.85, 16.5]
     }
   ],
-  "prefer": {
-    "left-arm-1": [
-      "additions-lanternfish-prism-mantle"
-    ],
-    "left-torso-x1": [
-      "laser-handheld-crest"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [-15.1, 7.022, 34],
+      "shapes": ["additions-lanternfish-prism-mantle"]
+    },
+    {
+      "at": [-7.2112, 6.9006, 45.9466],
+      "shapes": ["laser-handheld-crest"]
+    }
+  ]
 }

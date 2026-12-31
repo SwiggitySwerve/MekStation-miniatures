@@ -1,5 +1,8 @@
 {
-  "forbid": {
-    "right-arm-x2": ["additions-ridgeback-longspur"]
-  }
+  "forbid": [
+    {
+      "at": [19.1364, 1.7156, 34.1944],
+      "shapes": ["additions-ridgeback-longspur"]
+    }
+  ]
 }

@@ -12,7 +12,12 @@ import { modelledStyle } from '@/components/gameplay/miniatureSwaps/fitWeapons';
 
 import type { IBody } from './models';
 
-import { shapeIndex, type IApprovedSeat, type IFixes } from './data';
+import {
+  shapeIndex,
+  type IApprovedSeat,
+  type IChoice,
+  type IFixes,
+} from './data';
 import { fitted, type Design, type Loadout } from './designs';
 import { badness, type IPlace } from './measure';
 import { shapes } from './models';
@@ -41,6 +46,16 @@ const seatIsAt = (s: IWeaponSeat, { location, rear }: IWhere): boolean =>
 
 /** People put two in three arm guns beyond this share of the arm. */
 const NEAR_HAND = 0.7;
+const UPPER_ARM = 0.5;
+const SAME_PLACE = 0.5;
+/** The shapes a reviewer named for the point at this place. */
+const chosen = (
+  choices: readonly IChoice[] | undefined,
+  { origin }: IPlace,
+): readonly string[] =>
+  (choices ?? []).flatMap((c) =>
+    apart(c.at, origin) < SAME_PLACE ? c.shapes : [],
+  );
 const isOutside = (face: IPlace['face']): boolean =>
   face === 'left' || face === 'right';
 
@@ -58,6 +73,8 @@ export class Finder {
   private readonly byHand: NonNullable<IFixes['add']>;
   /** The points of an earlier run. */
   private readonly kept = new Set<string>();
+  /** Points whose order may still change. */
+  private readonly open = new Set<string>();
 
   constructor(
     private readonly body: IBody,
@@ -78,7 +95,7 @@ export class Finder {
   }
 
   private allowed(seat: IWeaponSeat): IWeaponSeat {
-    const no = this.fixes.forbid?.[seat.id] ?? [];
+    const no = chosen(this.fixes.forbid, seat);
     return {
       ...seat,
       fits: seat.fits.filter((i) => !no.includes(shapes[i].id)),
@@ -86,9 +103,12 @@ export class Finder {
   }
 
   /** Takes over the added points of an earlier run. Its shapes keep their
-   * order and new ones follow. */
-  keep(old: readonly IWeaponSeat[]): void {
-    for (const { id } of old) this.kept.add(id);
+   * order and new ones follow. The points of a finished body stay in order. */
+  keep(old: readonly IWeaponSeat[], finished = true): void {
+    for (const { id, style } of old) {
+      this.kept.add(id);
+      if (!finished && !style) this.open.add(id);
+    }
     for (const seat of old)
       if (!seat.style)
         this.seats.push({ ...seat, fits: this.ranking.fits(seat, styles) });
@@ -102,7 +122,7 @@ export class Finder {
       const late = (i: number) =>
         +(shapes[i].style !== seat.style && isFlatOnDeck(seat.face, i));
       const fits = order.sort((a, b) => late(a) - late(b));
-      this.seats[at] = { ...seat, fits };
+      this.seats[at] = this.allowed({ ...seat, fits });
     });
   }
 
@@ -135,23 +155,26 @@ export class Finder {
       if (lost <= this.leftOff(designs).length)
         this.seats.splice(this.seats.indexOf(seat), 1);
     }
-    this.handFirst(added);
-    this.twinsFirst(added);
+    for (const { id } of added) this.open.add(id);
+    this.twinsFirst('Torso');
+    this.twinsFirst('Arm');
+    this.handFirst();
   }
 
   /** The game gives a gun the first of equal points. A point high on the arm
    * often suits the most guns and so is found first, but the main gun belongs
-   * near the hand, and on the front rather than on the outer side. */
-  private handFirst(added: readonly IWeaponSeat[]): void {
+   * near the hand, and on the front rather than on the outer side. The upper
+   * arm comes last. */
+  private handFirst(): void {
     for (const arm of ['Left Arm', 'Right Arm'] as const) {
-      const at = [...this.seats.keys()].filter(
-        (k) => this.seats[k].location === arm && added.includes(this.seats[k]),
-      );
+      const at = this.openAt(arm);
       if (at.length < 2) continue;
       const toHand = reachOf(sectionOf(this.body, arm));
       const late = (k: number) => {
         const { origin, face } = this.seats[k];
-        return 2 * +(toHand(origin) < NEAR_HAND) + +isOutside(face);
+        const reach = toHand(origin);
+        if (reach < UPPER_ARM) return 2;
+        return +(reach < NEAR_HAND || isOutside(face));
       };
       const order = [...at].sort((a, b) => late(a) - late(b));
       const seats = order.map((k) => this.seats[k]);
@@ -159,15 +182,17 @@ export class Finder {
     }
   }
 
-  /** Equal guns of the left and right torso take mirrored points: those come
+  private openAt(location: string): number[] {
+    return [...this.seats.keys()].filter((k) => {
+      const seat = this.seats[k];
+      return seat.location === location && !seat.rear && this.open.has(seat.id);
+    });
+  }
+
+  /** Equal guns of the left and right take mirrored points: those come
    * first on both sides, in one order. Rear guns stay as they were found. */
-  private twinsFirst(added: readonly IWeaponSeat[]): void {
-    const at = (location: string) =>
-      [...this.seats.keys()].filter((k) => {
-        const seat = this.seats[k];
-        return seat.location === location && !seat.rear && added.includes(seat);
-      });
-    const sides = [at('Left Torso'), at('Right Torso')];
+  private twinsFirst(part: 'Torso' | 'Arm'): void {
+    const sides = [this.openAt('Left ' + part), this.openAt('Right ' + part)];
     const [left, right] = sides.map((side) => side.map((k) => this.seats[k]));
     const pairs = mirrorPairs(left, right);
     [left, right].forEach((seats, n) => {
@@ -194,23 +219,24 @@ export class Finder {
       );
     const added: IWeaponSeat[] = [];
     for (let k = 0; k < most; k++) {
+      const id = this.freeId(where);
       const short = here.filter((d) => lost([d], this.seats));
       const whole = here.filter((d) => !short.includes(d));
       const now = lost(short, this.seats);
       const best = this.bestOf(pool, now, (c) => {
         const { location } = where;
-        const seat = { id: '?', location, ...c.seat, fits: c.fits };
+        const seat = this.allowed({ id, location, ...c.seat, fits: c.fits });
         const seats = [...this.seats, seat];
         return [lost(short, seats), () => lost(whole, seats)];
       });
       if (!best) break;
       best.used = true;
-      const seat: IWeaponSeat = {
-        id: this.freeId(where),
+      const seat = this.allowed({
+        id,
         location: where.location,
         ...best.seat,
         fits: this.ranking.fits(best.seat, styles),
-      };
+      });
       this.seats.push(seat);
       added.push(seat);
     }
@@ -231,7 +257,10 @@ export class Finder {
       if (c.used) return [];
       const [left, more] = lostWith(c);
       if (left >= now) return [];
-      const price = Math.min(0.9, 0.5 + c.mark / 3) * Math.max(1, 0.12 * now);
+      // One more weapon is always worth it, but of two poor places the less
+      // poor one.
+      const cost = Math.min(0.9, 0.5 + c.mark / 3) + 0.001 * c.mark;
+      const price = cost * Math.max(1, 0.12 * now);
       return [{ c, order, left, more, price, most: now - left - price }];
     });
     tried.sort((a, b) => b.most - a.most || a.order - b.order);
@@ -278,7 +307,10 @@ export class Finder {
       section,
       where.location,
       where.rear,
-    ).map((s) => ({ ...s, bonus: 0 }));
+    ).map((s) => ({
+      ...s,
+      bonus: 0,
+    }));
     const free = [...twins, ...found].filter(({ seat }) =>
       (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
     );
@@ -311,10 +343,14 @@ export class Finder {
   /** The reviewer's choices, then one look for both sides. Returns preferred
    * shapes that do not fit. */
   finish(): string[] {
-    const refused: string[] = [];
+    const refused = (this.fixes.prefer ?? [])
+      .filter(
+        ({ at }) => !this.seats.some((s) => apart(at, s.origin) < SAME_PLACE),
+      )
+      .map(({ at, shapes: names }) => `no point at ${at}: ${names}`);
     this.seats.forEach((seat, at) => {
       const { fits } = this.allowed(seat);
-      const wanted = this.fixes.prefer?.[seat.id] ?? [];
+      const wanted = chosen(this.fixes.prefer, seat);
       const first = wanted.map(shapeIndex).filter((i) => {
         if (fits.includes(i)) return true;
         refused.push(seat.id + ' ' + shapes[i].id);
@@ -365,8 +401,8 @@ export class Finder {
    * either side, or else the one ranked best on both together. */
   private matchPairs(): void {
     const { seats } = this;
-    const liked = ({ id }: IWeaponSeat, i: number) =>
-      this.fixes.prefer?.[id]?.includes(shapes[i].id);
+    const liked = (seat: IWeaponSeat, i: number) =>
+      chosen(this.fixes.prefer, seat).includes(shapes[i].id);
     for (const [at, twin] of this.pairs())
       for (const style of styles) {
         const pair = [seats[at], seats[twin]];

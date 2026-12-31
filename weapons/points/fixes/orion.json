@@ -1,12 +1,14 @@
 {
-  "forbid": {
-    "left-arm-1": [
-      "additions-archcap-lrm-15-vault"
-    ]
-  },
-  "prefer": {
-    "right-arm-1": [
-      "additions-tandem-kingfisher"
-    ]
-  }
+  "forbid": [
+    {
+      "at": [-16, 6.102815, 23.925],
+      "shapes": ["additions-archcap-lrm-15-vault"]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [14.2, 11.000680696625578, 30.28],
+      "shapes": ["additions-tandem-kingfisher"]
+    }
+  ]
 }

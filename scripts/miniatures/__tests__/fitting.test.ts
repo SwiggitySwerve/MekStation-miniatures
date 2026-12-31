@@ -196,12 +196,14 @@ describe('the committed points', () => {
       const slug = file.replace(/\.json$/, '');
       const { defaultModel } = galleryEntry(modelId(slug));
       expect(defaultModel).toBe(modelId(slug));
-      const { forbid = {}, prefer = {}, ...rest } = fixesOf(slug);
+      const { forbid = [], prefer = [], ...rest } = fixesOf(slug);
       expect(
         Object.keys(rest).filter((k) => !/^(add|reject)$/.test(k)),
       ).toEqual([]);
-      for (const names of [forbid, prefer].flatMap((f) => Object.values(f)))
+      for (const { at, shapes: names } of [...forbid, ...prefer]) {
+        expect(at).toHaveLength(3);
         names.forEach(shapeIndex);
+      }
     }
   });
 });

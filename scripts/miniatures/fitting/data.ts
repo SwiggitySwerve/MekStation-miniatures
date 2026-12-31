@@ -33,8 +33,14 @@ export const approved = json(
 export interface IFixes {
   readonly reject?: readonly FrameVec3[];
   readonly add?: readonly (IPlace & Pick<IWeaponSeat, 'location'>)[];
-  readonly forbid?: Readonly<Record<string, readonly string[]>>;
-  readonly prefer?: Readonly<Record<string, readonly string[]>>;
+  readonly forbid?: readonly IChoice[];
+  readonly prefer?: readonly IChoice[];
+}
+/** Weapon shapes for the point at a place. Not for a name: a correction can
+ * give the name to another point. */
+export interface IChoice {
+  readonly at: FrameVec3;
+  readonly shapes: readonly string[];
 }
 export function fixesOf(slug: string): IFixes {
   const file = join(POINTS, 'fixes', slug + '.json');

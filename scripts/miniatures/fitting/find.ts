@@ -37,7 +37,7 @@ export function findPoints(
     kept: readonly IWeaponSeat[] = [],
   ) => {
     const finder = new Finder(body, made, fixes);
-    finder.keep(kept);
+    finder.keep(kept, !!old);
     finder.add(list(finder.seats), most);
     const refused = finder.finish();
     return { seats: finder.seats, refused };

@@ -7,12 +7,30 @@
       "origin": [27.05, 2.87, 39.1]
     }
   ],
-  "forbid": {
-    "left-arm-x2": ["additions-trestle-sunward"],
-    "left-arm-x4": ["additions-trestle-sunward"],
-    "right-arm-x2": ["additions-trestle-sunward"],
-    "right-arm-x3": ["additions-trestle-sunward"],
-    "right-arm-x4": ["additions-trestle-sunward"],
-    "right-arm-x5": ["additions-trestle-sunward"]
-  }
+  "forbid": [
+    {
+      "at": [-26.9838, -1.9011, 33.0532],
+      "shapes": ["additions-trestle-sunward"]
+    },
+    {
+      "at": [-25.11, 5.9554, 32.3349],
+      "shapes": ["additions-trestle-sunward"]
+    },
+    {
+      "at": [21.9305, 9.037, 37.1379],
+      "shapes": ["additions-trestle-sunward"]
+    },
+    {
+      "at": [27.059, 3.9117, 31.85],
+      "shapes": ["additions-trestle-sunward"]
+    },
+    {
+      "at": [25.11, 10.081, 32.6487],
+      "shapes": ["additions-trestle-sunward"]
+    },
+    {
+      "at": [22.6751, 11.32, 34.5713],
+      "shapes": ["additions-trestle-sunward"]
+    }
+  ]
 }

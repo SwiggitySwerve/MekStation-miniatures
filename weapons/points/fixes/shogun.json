@@ -1,5 +1,8 @@
 {
-  "prefer": {
-    "left-torso-x1": ["additions-hollow-srm-lantern"]
-  }
+  "prefer": [
+    {
+      "at": [-11.3989, 9.5707, 40.9615],
+      "shapes": ["additions-hollow-srm-lantern"]
+    }
+  ]
 }

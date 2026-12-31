@@ -16,16 +16,16 @@ A connection point is a place on an unarmed body where a weapon can stand, with 
       "normal": [0.04, -0.01, 1]
     }
   ],
-  "forbid": { "left-torso-1": ["shape-id"] },
-  "prefer": { "left-torso-1": ["shape-id"] }
+  "forbid": [{ "at": [-8, -8.6, 50.9], "shapes": ["shape-id"] }],
+  "prefer": [{ "at": [-8, -8.6, 50.9], "shapes": ["shape-id"] }]
 }
 ```
 
 - `reject`: no added point within 1.2 of this place.
 - `add`: a place to try first. `face` is `front`, `top`, `bottom`, `left` or `right`. `normal` is only needed on a slope. `"rear": true` is for a rear gun. Its weapons are measured like all others, so a bad place gets none.
-- `forbid`, `prefer`: shapes to leave out of a point, or to put first.
+- `forbid`, `prefer`: shapes to leave out of the point within 0.5 of this place, or to put first there. Copy the place from the point's `origin`.
 
-Lengths are body units: x is the mech's own right, y is forward and z is up. Names of added points (`left-torso-x1`) can change after a `reject`, so settle those first.
+Lengths are body units: x is the mech's own right, y is forward and z is up. All corrections name places, because the names of added points (`left-torso-x1`) can change with each correction. Look again after a `forbid`: another point can be chosen instead.
 
 ## Give a body its weapons
 

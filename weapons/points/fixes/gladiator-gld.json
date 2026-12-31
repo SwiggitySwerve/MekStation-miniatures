@@ -6,7 +6,10 @@
       "origin": [-6.9395, 7.42, 39.0858]
     }
   ],
-  "forbid": {
-    "left-arm-x2": ["additions-sidelight-low-sling"]
-  }
+  "forbid": [
+    {
+      "at": [-12.2279, 9.0979, 28.4199],
+      "shapes": ["additions-sidelight-low-sling"]
+    }
+  ]
 }

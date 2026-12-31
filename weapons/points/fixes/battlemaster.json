@@ -1,22 +1,29 @@
 {
-  "forbid": {
-    "left-torso-1": [
-      "additions-tandem-kingfisher",
-      "additions-cufflink-lodestar",
-      "pulse-swept-sleeve",
-      "additions-arclight-tidal-crescent"
-    ],
-    "right-torso-x1": [
-      "additions-browline-horizon",
-      "additions-shuttle-prism-mantle",
-      "laser-underhand-cuff",
-      "laser-hull-comet",
-      "additions-sidelight-low-sling"
-    ]
-  },
-  "prefer": {
-    "center-torso-rear-x1": [
-      "additions-browline-horizon"
-    ]
-  }
+  "forbid": [
+    {
+      "at": [-6.468, 1.942437, 46.06968],
+      "shapes": [
+        "additions-tandem-kingfisher",
+        "additions-cufflink-lodestar",
+        "pulse-swept-sleeve",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [4.5659, 2.9665, 41.7301],
+      "shapes": [
+        "additions-browline-horizon",
+        "additions-shuttle-prism-mantle",
+        "laser-underhand-cuff",
+        "laser-hull-comet",
+        "additions-sidelight-low-sling"
+      ]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [1.4071, -8.2483, 41.0747],
+      "shapes": ["additions-browline-horizon"]
+    }
+  ]
 }

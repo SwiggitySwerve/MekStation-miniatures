@@ -1,16 +1,20 @@
 {
-  "forbid": {
-    "right-torso-1": [
-      "ac-ac5-saddle",
-      "ac-ac5-octave",
-      "ac-ac5-lower",
-      "additions-dovetail-ac5-broadmantle",
-      "additions-domino-ac5-pennant"
-    ]
-  },
-  "prefer": {
-    "left-leg-x1": [
-      "additions-tuck-srm-swept-square"
-    ]
-  }
+  "forbid": [
+    {
+      "at": [5.331, 5.21346413, 40.05],
+      "shapes": [
+        "ac-ac5-saddle",
+        "ac-ac5-octave",
+        "ac-ac5-lower",
+        "additions-dovetail-ac5-broadmantle",
+        "additions-domino-ac5-pennant"
+      ]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [-7.3808, 6.9958, 6.0362],
+      "shapes": ["additions-tuck-srm-swept-square"]
+    }
+  ]
 }

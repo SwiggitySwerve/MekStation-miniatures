@@ -1,14 +1,20 @@
 {
-  "prefer": {
-    "left-arm-x1": [
-      "additions-firn-kestrel-mantle",
-      "additions-north-gauss-deep-keel",
-      "additions-lintel-ac10-belfry"
-    ],
-    "right-arm-x1": [
-      "additions-firn-kestrel-mantle",
-      "additions-north-gauss-deep-keel",
-      "additions-lintel-ac10-belfry"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [-15.2961, 7.5161, 33.446],
+      "shapes": [
+        "additions-firn-kestrel-mantle",
+        "additions-north-gauss-deep-keel",
+        "additions-lintel-ac10-belfry"
+      ]
+    },
+    {
+      "at": [12.054, 7.6825, 28.9161],
+      "shapes": [
+        "additions-firn-kestrel-mantle",
+        "additions-north-gauss-deep-keel",
+        "additions-lintel-ac10-belfry"
+      ]
+    }
+  ]
 }

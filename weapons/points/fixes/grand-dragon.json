@@ -1,5 +1,8 @@
 {
-  "prefer": {
-    "right-torso-rear-x1": ["additions-iris-swept-cheek-collar"]
-  }
+  "prefer": [
+    {
+      "at": [6.34, -6.4759212, 43.03],
+      "shapes": ["additions-iris-swept-cheek-collar"]
+    }
+  ]
 }

@@ -1,5 +1,8 @@
 {
-  "prefer": {
-    "left-arm-x1": ["ppc-er-needle"]
-  }
+  "prefer": [
+    {
+      "at": [-15.5812, 2.1968, 39.8552],
+      "shapes": ["ppc-er-needle"]
+    }
+  ]
 }

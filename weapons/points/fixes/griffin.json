@@ -1,36 +1,27 @@
 {
   "reject": [
-    [
-      -15.3,
-      2.55,
-      23.1
-    ],
-    [
-      -8.48,
-      1.99,
-      35.2
-    ]
+    [-15.3, 2.55, 23.1],
+    [-8.48, 1.99, 35.2]
   ],
-  "prefer": {
-    "left-torso-x2": [
-      "additions-bustle-crown-casket"
-    ],
-    "left-torso-x3": [
-      "additions-browline-horizon"
-    ],
-    "center-torso-x1": [
-      "additions-browline-horizon"
-    ]
-  },
+  "prefer": [
+    {
+      "at": [-4.7481, 6.5999, 34.7184],
+      "shapes": ["additions-bustle-crown-casket"]
+    },
+    {
+      "at": [-2.8984, 6.7109, 34.5929],
+      "shapes": ["additions-browline-horizon"]
+    },
+    {
+      "at": [-1.7794, 6.8865, 34.5975],
+      "shapes": ["additions-browline-horizon"]
+    }
+  ],
   "add": [
     {
       "location": "Left Arm",
       "face": "front",
-      "origin": [
-        -14.4,
-        0.6,
-        28.4
-      ]
+      "origin": [-14.4, 0.6, 28.4]
     }
   ]
 }
