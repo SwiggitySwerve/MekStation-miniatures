@@ -10,6 +10,17 @@ import { latestWeaponShapes } from '../tools/lib/weapon-shapes.cjs';
 const root = join(import.meta.dirname, '..');
 const json = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
 
+test('pack 9 keeps every pack 8 weapon index and adds the two raised housings', () => {
+  const previous = json('packs/pack-8/weapons-manifest.json');
+  const next = json('packs/pack-9/weapons-manifest.json');
+  const { shapes, ...bodies } = next;
+  assert.deepEqual({ ...bodies, shapes: shapes.slice(0, previous.shapes.length) }, previous);
+  assert.deepEqual(shapes.slice(previous.shapes.length).map(({ id, style }) => [id, style]), [
+    ['ac-ac2-pintle', 'autocannon.s1.r2'],
+    ['pulse-watchlight', 'pulse.s2'],
+  ]);
+});
+
 test('the newest weapons manifest and weapons/ describe the same shapes, byte for byte', () => {
   const shapes = latestWeaponShapes();
   assert.ok(shapes.length > 0);

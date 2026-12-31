@@ -1,6 +1,6 @@
 # Weapon shapes
 
-MekStation draws a design's weapons on its unarmed bodies. Each weapon is a model of its own, and a weapon type has several shapes, so that a gun on an arm can look different from one on a shoulder. `pack-8` holds 179 shapes. It keeps the 164 shapes from `pack-7` at their original indices and adds six Arrow IV launchers, five artillery guns, two Mech Mortars and two Small Pulse Lasers.
+MekStation draws a design's weapons on its unarmed bodies. Each weapon is a model of its own, and a weapon type has several shapes, so that a gun on an arm can look different from one on a shoulder. `pack-9` holds 181 shapes. It keeps the 179 shapes from `pack-8` at their original indices. The new AC/2 pintle and Medium Pulse Laser turret raise their barrels above the Archer’s rear deck.
 
 - `<id>.sculta` is the source of the shape `<id>`: a script for [Sculta](https://github.com/wrong-nebula/sculta) 0.5.0, read after the shared definitions in [`library/armor/`](../library/armor/) in filename order. +Y points to the viewer, Z is up, and the back of the weapon lies near Y 0. An output's name starts with its paint: `armor_`, `trim_`, `metal_`, `dark_`, `glass_` or `glow_`.
 - `housings.json` lists the eight boxed launchers. Such a shape has no source of its own: it is the launcher `face` with a plain housing `depth` units deep and a short neck behind it.
