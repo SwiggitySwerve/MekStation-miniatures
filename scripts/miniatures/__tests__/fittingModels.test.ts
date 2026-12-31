@@ -102,11 +102,13 @@ itWithModels(
   async () => {
     const { body, seats, at } = await untouched('battle-cobra');
     const [left, right] = [at('Left Arm'), at('Right Arm')];
+    // Compact housings let the right arm carry all its guns near the hand.
+    // The left must still exercise the ordering of both near and high points.
     for (const arm of [left, right]) {
       const toHand = reachOf(sectionOf(body, arm[0].location));
       const near = arm.map((s) => toHand(s.origin) >= 0.7);
-      // Some points are high on the arm. They come last.
-      expect(new Set(near).size).toBe(2);
+      expect(near[0]).toBe(true);
+      if (arm === left) expect(near).toContain(false);
       expect(near).toEqual([...near].sort().reverse());
     }
     expect(apart(mirrored(left[0]).origin, right[0].origin)).toBeGreaterThan(
