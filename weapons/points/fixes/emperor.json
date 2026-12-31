@@ -14,11 +14,17 @@
   "prefer": [
     {
       "at": [-16.966, 7.8083, 27.1349],
-      "shapes": ["additions-north-gauss-deep-keel", "additions-dovetail-ac5-broadmantle"]
+      "shapes": [
+        "additions-north-gauss-deep-keel",
+        "additions-dovetail-ac5-broadmantle"
+      ]
     },
     {
       "at": [16.8356, 10.5938, 29.7992],
-      "shapes": ["additions-north-gauss-deep-keel", "additions-dovetail-ac5-broadmantle"]
+      "shapes": [
+        "additions-north-gauss-deep-keel",
+        "additions-dovetail-ac5-broadmantle"
+      ]
     }
   ]
 }

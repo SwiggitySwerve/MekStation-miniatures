@@ -2,30 +2,37 @@
 // Finds the connection points of one body. The approved points stay. It adds
 // the fewest points that place the weapons of a list of designs, and lists
 // every weapon shape that stands well on each point.
-import type { ModuleStyle } from "@/components/gameplay/miniatureAssets/weapons";
-import type { IWeaponSeat } from "@/components/gameplay/miniatureSwaps/fittings";
-import type { IMiniatureMount } from "@/components/gameplay/miniatureWorkshop/loadout/types";
-import type { MechLocation } from "@/types/construction/CriticalSlotAllocation";
+import type { ModuleStyle } from '@/components/gameplay/miniatureAssets/weapons';
+import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings';
+import type { IMiniatureMount } from '@/components/gameplay/miniatureWorkshop/loadout/types';
+import type { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 
-import { weaponModuleStyle } from "@/components/gameplay/miniatureAssets/weaponStyle";
-import { modelledStyle } from "@/components/gameplay/miniatureSwaps/fitWeapons";
+import { weaponModuleStyle } from '@/components/gameplay/miniatureAssets/weaponStyle';
+import { modelledStyle } from '@/components/gameplay/miniatureSwaps/fitWeapons';
 
-import type { IBody } from "./models";
+import type { IBody } from './models';
 
-import { shapeIndex, type IApprovedSeat, type IChoice, type IFixes } from "./data";
-import { fitted, type Design, type Loadout } from "./designs";
-import { badness, type IPlace } from "./measure";
-import { shapes } from "./models";
-import { faceCost, isFlatOnDeck, Ranking, styles } from "./ranking";
-import { sectionOf } from "./sections";
-import { apart, mirrored, mirrorPairs, reachOf, spots, unit } from "./spots";
+import {
+  shapeIndex,
+  type IApprovedSeat,
+  type IChoice,
+  type IFixes,
+} from './data';
+import { fitted, type Design, type Loadout } from './designs';
+import { badness, type IPlace } from './measure';
+import { shapes } from './models';
+import { faceCost, isFlatOnDeck, Ranking, styles } from './ranking';
+import { sectionOf } from './sections';
+import { apart, mirrored, mirrorPairs, reachOf, spots, unit } from './spots';
 
 export const styleOf = (m: IMiniatureMount): ModuleStyle | undefined => {
   const style = weaponModuleStyle(m);
   return style && modelledStyle(style, styles);
 };
 const across = (location: string): string =>
-  location.includes("Left") ? location.replace("Left", "Right") : location.replace("Right", "Left");
+  location.includes('Left')
+    ? location.replace('Left', 'Right')
+    : location.replace('Right', 'Left');
 
 /** Where a weapon must go: its location, and forward or to the rear. */
 interface IWhere {
@@ -42,9 +49,15 @@ const NEAR_HAND = 0.7;
 const UPPER_ARM = 0.5;
 const SAME_PLACE = 0.5;
 /** The shapes a reviewer named for the point at this place. */
-const chosen = (choices: readonly IChoice[] | undefined, { origin }: IPlace): readonly string[] =>
-  (choices ?? []).flatMap((c) => (apart(c.at, origin) < SAME_PLACE ? c.shapes : []));
-const isOutside = (face: IPlace["face"]): boolean => face === "left" || face === "right";
+const chosen = (
+  choices: readonly IChoice[] | undefined,
+  { origin }: IPlace,
+): readonly string[] =>
+  (choices ?? []).flatMap((c) =>
+    apart(c.at, origin) < SAME_PLACE ? c.shapes : [],
+  );
+const isOutside = (face: IPlace['face']): boolean =>
+  face === 'left' || face === 'right';
 
 interface ICandidate {
   readonly seat: IPlace;
@@ -57,7 +70,7 @@ interface ICandidate {
 export class Finder {
   readonly seats: IWeaponSeat[];
   private readonly ranking: Ranking;
-  private readonly byHand: NonNullable<IFixes["add"]>;
+  private readonly byHand: NonNullable<IFixes['add']>;
   /** The points of an earlier run. */
   private readonly kept = new Set<string>();
   /** Points whose order may still change. */
@@ -97,13 +110,17 @@ export class Finder {
       if (!finished && !style) this.open.add(id);
     }
     for (const seat of old)
-      if (!seat.style) this.seats.push({ ...seat, fits: this.ranking.fits(seat, styles) });
+      if (!seat.style)
+        this.seats.push({ ...seat, fits: this.ranking.fits(seat, styles) });
     this.seats.forEach((seat, at) => {
-      const before = old.find((s) => s.id === seat.id && apart(s.origin, seat.origin) < 1e-6);
+      const before = old.find(
+        (s) => s.id === seat.id && apart(s.origin, seat.origin) < 1e-6,
+      );
       if (!before) return;
       const order = [...new Set([...before.fits, ...seat.fits])];
       // Only a flat port on a deck gives way to a barrel.
-      const late = (i: number) => +(shapes[i].style !== seat.style && isFlatOnDeck(seat.face, i));
+      const late = (i: number) =>
+        +(shapes[i].style !== seat.style && isFlatOnDeck(seat.face, i));
       const fits = order.sort((a, b) => late(a) - late(b));
       this.seats[at] = this.allowed({ ...seat, fits });
     });
@@ -124,7 +141,7 @@ export class Finder {
     const count = new Map<string, IWhere & { n: number }>();
     for (const { location, isRearMounted } of this.leftOff(designs)) {
       if (!location) continue;
-      const key = location + (isRearMounted ? " rear" : "");
+      const key = location + (isRearMounted ? ' rear' : '');
       const at = count.get(key) ?? { location, rear: !!isRearMounted, n: 0 };
       count.set(key, { ...at, n: at.n + 1 });
     }
@@ -135,11 +152,12 @@ export class Finder {
     for (const seat of added.reverse()) {
       const without = this.seats.filter((s) => s !== seat);
       const lost = this.leftOff(designs, without).length;
-      if (lost <= this.leftOff(designs).length) this.seats.splice(this.seats.indexOf(seat), 1);
+      if (lost <= this.leftOff(designs).length)
+        this.seats.splice(this.seats.indexOf(seat), 1);
     }
     for (const { id } of added) this.open.add(id);
-    this.twinsFirst("Torso");
-    this.twinsFirst("Arm");
+    this.twinsFirst('Torso');
+    this.twinsFirst('Arm');
     this.handFirst();
   }
 
@@ -148,7 +166,7 @@ export class Finder {
    * near the hand, and on the front rather than on the outer side. The upper
    * arm comes last. */
   private handFirst(): void {
-    for (const arm of ["Left Arm", "Right Arm"] as const) {
+    for (const arm of ['Left Arm', 'Right Arm'] as const) {
       const at = this.openAt(arm);
       if (at.length < 2) continue;
       const toHand = reachOf(sectionOf(this.body, arm));
@@ -173,8 +191,8 @@ export class Finder {
 
   /** Equal guns of the left and right take mirrored points: those come
    * first on both sides, in one order. Rear guns stay as they were found. */
-  private twinsFirst(part: "Torso" | "Arm"): void {
-    const sides = [this.openAt("Left " + part), this.openAt("Right " + part)];
+  private twinsFirst(part: 'Torso' | 'Arm'): void {
+    const sides = [this.openAt('Left ' + part), this.openAt('Right ' + part)];
     const [left, right] = sides.map((side) => side.map((k) => this.seats[k]));
     const pairs = mirrorPairs(left, right);
     [left, right].forEach((seats, n) => {
@@ -184,13 +202,21 @@ export class Finder {
     });
   }
 
-  private addAt(where: IWhere, designs: readonly Design[], most: number): IWeaponSeat[] {
+  private addAt(
+    where: IWhere,
+    designs: readonly Design[],
+    most: number,
+  ): IWeaponSeat[] {
     const here = designs.filter(([, l]) => l.some((m) => isAt(m, where)));
     const guns = here.flatMap(([, l]) => l.filter((m) => isAt(m, where)));
     const needs = new Set(guns.flatMap((m) => styleOf(m) ?? []));
     const pool = this.candidates(where, [...needs]);
     const lost = (list: readonly Design[], seats: readonly IWeaponSeat[]) =>
-      list.reduce((n, [, l]) => n + this.miss(seats, l).filter((m) => isAt(m, where)).length, 0);
+      list.reduce(
+        (n, [, l]) =>
+          n + this.miss(seats, l).filter((m) => isAt(m, where)).length,
+        0,
+      );
     const added: IWeaponSeat[] = [];
     for (let k = 0; k < most; k++) {
       const id = this.freeId(where);
@@ -244,22 +270,29 @@ export class Finder {
       const all = left + more();
       const score = now - all - price;
       if (all >= now) continue;
-      if (!best || score > best.score || (score === best.score && order < best.order))
+      if (
+        !best ||
+        score > best.score ||
+        (score === best.score && order < best.order)
+      )
         best = { c, order, score };
     }
     return best?.c;
   }
 
   private freeId({ location, rear }: IWhere): string {
-    const place = location.toLowerCase().replace(/ /g, "-");
-    const start = place + (rear ? "-rear" : "") + "-x";
+    const place = location.toLowerCase().replace(/ /g, '-');
+    const start = place + (rear ? '-rear' : '') + '-x';
     let n = 1 + this.seats.filter((s) => s.id.startsWith(start)).length;
     while (this.seats.some((s) => s.id === start + n)) n++;
     return start + n;
   }
 
   /** Places by hand first, then those of the other side, then the flat ones. */
-  private candidates(where: IWhere, needs: readonly ModuleStyle[]): ICandidate[] {
+  private candidates(
+    where: IWhere,
+    needs: readonly ModuleStyle[],
+  ): ICandidate[] {
     const section = sectionOf(this.body, where.location);
     if (!section.length) return [];
     const hand = this.byHand
@@ -269,7 +302,12 @@ export class Finder {
     const twins = this.seats
       .filter((s) => twin.location !== where.location && seatIsAt(s, twin))
       .map((s) => ({ seat: mirrored(s), flat: 3, bonus: 0.25 }));
-    const found = spots(this.ranking.cells, section, where.location, where.rear).map((s) => ({
+    const found = spots(
+      this.ranking.cells,
+      section,
+      where.location,
+      where.rear,
+    ).map((s) => ({
       ...s,
       bonus: 0,
     }));
@@ -277,7 +315,7 @@ export class Finder {
       (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
     );
     const central = across(where.location) === where.location;
-    const arm = where.location.includes("Arm");
+    const arm = where.location.includes('Arm');
     const toHand = arm ? reachOf(section) : () => 1;
     return [...hand, ...free].flatMap(({ seat, flat, bonus }) => {
       const fits = this.ranking.fits(seat, needs);
@@ -306,14 +344,16 @@ export class Finder {
    * shapes that do not fit. */
   finish(): string[] {
     const refused = (this.fixes.prefer ?? [])
-      .filter(({ at }) => !this.seats.some((s) => apart(at, s.origin) < SAME_PLACE))
+      .filter(
+        ({ at }) => !this.seats.some((s) => apart(at, s.origin) < SAME_PLACE),
+      )
       .map(({ at, shapes: names }) => `no point at ${at}: ${names}`);
     this.seats.forEach((seat, at) => {
       const { fits } = this.allowed(seat);
       const wanted = chosen(this.fixes.prefer, seat);
       const first = wanted.map(shapeIndex).filter((i) => {
         if (fits.includes(i)) return true;
-        refused.push(seat.id + " " + shapes[i].id);
+        refused.push(seat.id + ' ' + shapes[i].id);
         return false;
       });
       this.seats[at] = { ...seat, fits: [...new Set([...first, ...fits])] };
@@ -330,11 +370,14 @@ export class Finder {
     const nearest = (location: string, rear: boolean, to: IPlace) =>
       seats
         .map((seat, at) => ({ seat, at, off: apart(seat.origin, to.origin) }))
-        .filter(({ seat, off }) => seat.location === location && !!seat.rear === rear && off < 1.5)
+        .filter(
+          ({ seat, off }) =>
+            seat.location === location && !!seat.rear === rear && off < 1.5,
+        )
         .sort((a, b) => a.off - b.off)[0];
     const found: [number, number][] = [];
     seats.forEach((left, at) => {
-      if (!left.location.includes("Left")) return;
+      if (!left.location.includes('Left')) return;
       const twin = nearest(across(left.location), !!left.rear, mirrored(left));
       // Two points of one side can lie near the same one: its nearest counts.
       if (!twin) return;
@@ -349,8 +392,8 @@ export class Finder {
           !this.kept.has(seats[at].id) &&
           !found.some((pair) => pair.includes(at)),
       );
-    const right = single("Right Arm");
-    const arms = single("Left Arm").slice(0, right.length);
+    const right = single('Right Arm');
+    const arms = single('Left Arm').slice(0, right.length);
     return [...found, ...arms.map((at, k): [number, number] => [at, right[k]])];
   }
 
@@ -364,10 +407,14 @@ export class Finder {
       for (const style of styles) {
         const pair = [seats[at], seats[twin]];
         if (pair.some((s) => s.style === style)) continue;
-        const [l, r] = pair.map((s) => s.fits.filter((i) => shapes[i].style === style));
+        const [l, r] = pair.map((s) =>
+          s.fits.filter((i) => shapes[i].style === style),
+        );
         if (!l.length || !r.length || l[0] === r[0]) continue;
         const rank = (i: number) =>
-          l.indexOf(i) + r.indexOf(i) - (pair.some((s) => liked(s, i)) ? 100 : 0);
+          l.indexOf(i) +
+          r.indexOf(i) -
+          (pair.some((s) => liked(s, i)) ? 100 : 0);
         const both = l.filter((i) => r.includes(i));
         if (!both.length) continue;
         const [best] = both.sort((a, b) => rank(a) - rank(b));

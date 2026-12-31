@@ -125,11 +125,17 @@
   "prefer": [
     {
       "at": [-15.8863, 7.8941, 30.2847],
-      "shapes": ["additions-firn-kestrel-mantle", "additions-domino-ac10-parting"]
+      "shapes": [
+        "additions-firn-kestrel-mantle",
+        "additions-domino-ac10-parting"
+      ]
     },
     {
       "at": [14.612, 10.706, 29.5109],
-      "shapes": ["additions-firn-kestrel-mantle", "additions-domino-ac10-parting"]
+      "shapes": [
+        "additions-firn-kestrel-mantle",
+        "additions-domino-ac10-parting"
+      ]
     }
   ]
 }
