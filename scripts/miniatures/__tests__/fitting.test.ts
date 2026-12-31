@@ -16,7 +16,7 @@ import { manifestWith } from '../fitting/merge';
 import { game, galleryEntry, modelId } from '../fitting/models';
 import { withoutJoints } from '../fitting/sections';
 import { samples, solid, type Point } from '../fitting/solid';
-import { mirrored, spots } from '../fitting/spots';
+import { mirrored, reachOf, spots } from '../fitting/spots';
 import { box } from './fittingBox.test-support';
 
 const torso = box([-6, -5, 0], [6, 5, 12]);
@@ -143,6 +143,18 @@ describe('spots', () => {
   });
 });
 
+describe('reachOf', () => {
+  it('runs from the shoulder to the hand, down or ahead', () => {
+    const shoulder = box([-1, -1, 8], [1, 1, 10]);
+    const down = reachOf([shoulder, box([-1, -1, 0], [1, 1, 8])]);
+    const ahead = reachOf([shoulder, box([-1, 1, 8], [1, 9, 9])]);
+    expect(down([0, 1, 9])).toBeLessThan(0.2);
+    expect(down([0, 1, 1])).toBeGreaterThan(0.8);
+    expect(ahead([0, 0, 10])).toBeLessThan(0.5);
+    expect(ahead([0, 9, 8.5])).toBeGreaterThan(0.8);
+  });
+});
+
 describe('the committed points', () => {
   it('name shapes and bodies of the game', () => {
     for (const { id, seats } of approved) {
@@ -158,18 +170,19 @@ describe('the committed points', () => {
       const stock = seats
         .filter((s) => s.style)
         .map(({ fits: _, ...seat }) => seat);
-      const made = approved.find((b) => b.id === id)?.seats;
-      expect(stock).toEqual(made?.map(({ shapes: _, ...seat }) => seat));
+      const made = approved.find((b) => b.id === id)?.seats ?? [];
+      expect(stock).toEqual(made.map(({ shapes: _, ...seat }) => seat));
     }
   });
 
-  it('have fixes only for approved bodies and known shapes', () => {
+  it('have fixes only for unarmed bodies and known shapes', () => {
     const dir = resolve(__dirname, '../../../weapons/points/fixes');
     const files = readdirSync(dir);
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       const slug = file.replace(/\.json$/, '');
-      expect(approved.map((b) => b.id)).toContain(modelId(slug));
+      const { defaultModel } = galleryEntry(modelId(slug));
+      expect(defaultModel).toBe(modelId(slug));
       const { forbid = {}, prefer = {}, ...rest } = fixesOf(slug);
       expect(
         Object.keys(rest).filter((k) => !/^(add|reject)$/.test(k)),
