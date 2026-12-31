@@ -7,7 +7,12 @@
 import { itWithModels } from '@/components/gameplay/miniatureAssets/__tests__/modelFiles.test-support';
 
 import { loadShape, shapes } from '../fitting/models';
-import { housings, newShapes, weaponFaults } from '../weapons/build';
+import {
+  housings,
+  newShapes,
+  releasedShapes,
+  weaponFaults,
+} from '../weapons/build';
 import { touches } from '../weapons/contacts';
 import { buildHousing } from '../weapons/housing';
 import { buildWeapon } from '../weapons/modelFiles';
@@ -106,7 +111,7 @@ describe('buildWeapon', () => {
       board: { ...shape.board, sha256: 'b'.repeat(64) },
     };
     expect(weaponFaults({ shape, surfaces }, changed)).toEqual([
-      'differs from the game',
+      'differs from the recorded shape',
     ]);
   });
 
@@ -134,6 +139,14 @@ describe('buildWeapon', () => {
 });
 
 describe('the sources', () => {
+  it('includes a release ahead of the game pin without replacing a game row', () => {
+    const [game, added] = shapes;
+    const previous = { ...game, name: 'Old name' };
+    const released = releasedShapes([game], [previous, added]);
+    expect([...released.values()]).toEqual([game, added]);
+    expect(released.get(added.id)).toBe(added);
+  });
+
   it('give each shape of the game its hash', () => {
     const wrong = shapes.filter(
       ({ id, sourceHash }) =>

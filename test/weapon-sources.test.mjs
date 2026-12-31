@@ -1,20 +1,18 @@
 // Every released weapon shape comes from a source file in weapons/, or is one of the housings built around one.
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { sha256 } from '../tools/lib/hash.mjs';
+import { latestWeaponShapes } from '../tools/lib/weapon-shapes.cjs';
 
 const root = join(import.meta.dirname, '..');
 const json = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
-const packs = readdirSync(join(root, 'packs'))
-  .filter((tag) => existsSync(join(root, 'packs', tag, 'weapons-manifest.json')))
-  .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 
 test('the newest weapons manifest and weapons/ describe the same shapes, byte for byte', () => {
-  assert.ok(packs.length > 0);
-  const { shapes } = json(`packs/${packs.at(-1)}/weapons-manifest.json`);
+  const shapes = latestWeaponShapes();
+  assert.ok(shapes.length > 0);
   const housings = json('weapons/housings.json');
   const ids = new Set(shapes.map((s) => s.id));
   for (const { id, sourceHash } of shapes) {
