@@ -26,5 +26,51 @@
       "at": [12.7562, 9.9123, 13.31],
       "shapes": ["additions-browline-horizon"]
     }
+  ],
+  "forbid": [
+    {
+      "at": [-9.587, 8.688, 40.65],
+      "shapes": [
+        "arrow-battery",
+        "arrow-cuff",
+        "arrow-gate",
+        "arrow-stack",
+        "arrow-single",
+        "arrow-bay"
+      ]
+    },
+    {
+      "at": [9.713, 8.688, 40.65],
+      "shapes": [
+        "arrow-battery",
+        "arrow-cuff",
+        "arrow-gate",
+        "arrow-stack",
+        "arrow-single",
+        "arrow-bay"
+      ]
+    },
+    {
+      "at": [-9.1499, 7.6912, 46.76],
+      "shapes": [
+        "arrow-gate",
+        "arrow-stack",
+        "arrow-cuff",
+        "arrow-single",
+        "arrow-battery",
+        "arrow-bay"
+      ]
+    },
+    {
+      "at": [9.1499, 7.6912, 46.76],
+      "shapes": [
+        "arrow-gate",
+        "arrow-stack",
+        "arrow-cuff",
+        "arrow-single",
+        "arrow-battery",
+        "arrow-bay"
+      ]
+    }
   ]
 }

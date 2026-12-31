@@ -9,6 +9,24 @@
       "location": "Right Arm",
       "face": "front",
       "origin": [15.63, 11.83, 28.89]
+    },
+    {
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [-7.171, 0.5028, 49.6112]
+    }
+  ],
+  "forbid": [
+    {
+      "at": [-7.4235, 7.415, 41.31],
+      "shapes": [
+        "arrow-battery",
+        "arrow-cuff",
+        "arrow-stack",
+        "arrow-single",
+        "arrow-gate",
+        "arrow-bay"
+      ]
     }
   ]
 }

@@ -124,6 +124,17 @@
       "location": "Left Arm",
       "face": "front",
       "origin": [-12.1799, 4.1255, 36.9088]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [12.035, 4.889, 38.333]
+    }
+  ],
+  "forbid": [
+    {
+      "at": [12.035, 4.889, 38.333],
+      "shapes": ["additions-smile-stepped-jaw"]
     }
   ]
 }

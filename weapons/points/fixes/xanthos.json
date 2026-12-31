@@ -4,6 +4,28 @@
       "location": "Center Torso",
       "face": "top",
       "origin": [0, -1.5, 41.16]
+    },
+    {
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [-3.65, -1.5, 40.361],
+      "normal": [-0.458, 0, 0.889]
+    },
+    {
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [3.65, -1.5, 40.361],
+      "normal": [0.458, 0, 0.889]
+    }
+  ],
+  "forbid": [
+    {
+      "at": [0, -10.9921, 39.2789],
+      "shapes": ["pulse-cheek-plate", "pulse-deck-wing"]
+    },
+    {
+      "at": [-3.782, -9.7848, 38.9775],
+      "shapes": ["pulse-cheek-plate", "pulse-deck-wing"]
     }
   ]
 }

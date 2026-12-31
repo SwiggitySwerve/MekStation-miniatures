@@ -98,9 +98,16 @@ export class Finder {
 
   private allowed(seat: IWeaponSeat): IWeaponSeat {
     const no = chosen(this.fixes.forbid, seat);
+    // A mortar's tubes point up. Its deck pad rolls it onto its side on a
+    // flank and turns it upside down underneath. @spec docs/miniature-weapon-mounts.md
+    const upright = seat.face === 'front' || seat.face === 'top';
     return {
       ...seat,
-      fits: seat.fits.filter((i) => !no.includes(shapes[i].id)),
+      fits: seat.fits.filter(
+        (i) =>
+          (upright || shapes[i].style !== 'artillery.mortar.s2.r4') &&
+          !no.includes(shapes[i].id),
+      ),
     };
   }
 
@@ -362,7 +369,18 @@ export class Finder {
         refused.push(seat.id + ' ' + shapes[i].id);
         return false;
       });
-      this.seats[at] = { ...seat, fits: [...new Set([...first, ...fits])] };
+      // The game compares only shapes of the requested style. Reapplying a
+      // preference it already honors must not reorder other styles on a
+      // finished point when a new pack adds alternatives.
+      const satisfied =
+        this.settled.has(seat.id) &&
+        first.every(
+          (i) => fits.find((j) => shapes[j].style === shapes[i].style) === i,
+        );
+      this.seats[at] = {
+        ...seat,
+        fits: satisfied ? fits : [...new Set([...first, ...fits])],
+      };
     });
     this.matchPairs();
     return refused;

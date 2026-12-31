@@ -1,0 +1,16 @@
+{
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [7.45, -2.6, 41.35],
+      "normal": [0.18, 0, 1]
+    }
+  ],
+  "forbid": [
+    {
+      "at": [7.45, -2.6, 41.35],
+      "shapes": ["ppc-er-split-visor"]
+    }
+  ]
+}

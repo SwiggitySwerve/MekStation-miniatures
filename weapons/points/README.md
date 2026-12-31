@@ -2,6 +2,8 @@
 
 A connection point is a place on an unarmed body where a weapon can stand, with the weapon shapes that were measured to stand well there. MekStation keeps the finished points in `src/components/gameplay/miniatureSwaps/points/`, one file per body. This folder holds what people decided, and [`scripts/miniatures/fitting/`](../../scripts/miniatures/fitting/) works out the rest from the models.
 
+Mortars stand on a deck or face forward or aft. Their tubes must point up. The finder leaves them off side and underside points, where the deck pad would turn them sideways or upside down.
+
 - `approved.json`: the points made for the stock weapons of 101 bodies, with the shapes a reviewer approved for each. They always stay. The other bodies have none: `find` then measures all their points, and prefers the places people chose on those 101, such as arm guns near the hand.
 - `fixes/<mech>.json`: a reviewer's corrections, all optional.
 
@@ -23,7 +25,7 @@ A connection point is a place on an unarmed body where a weapon can stand, with 
 
 - `reject`: no added point within 1.2 of this place.
 - `add`: a place to try first. `face` is `front`, `top`, `bottom`, `left` or `right`. `normal` is only needed on a slope. `"rear": true` is for a rear gun. Its weapons are measured like all others, so a bad place gets none.
-- `forbid`, `prefer`: shapes to leave out of the point within 0.5 of this place, or to put first there. Copy the place from the point's `origin`.
+- `forbid`, `prefer`: shapes to leave out of the point within 0.5 of this place, or to put first for their weapon style. If a finished point already shows the preferred shape first for that style, its other shapes keep their order. Copy the place from the point's `origin`.
 
 Lengths are body units: x is the mech's own right, y is forward and z is up. All corrections name places, because the names of added points (`left-torso-x1`) can change with each correction. Look again after a `forbid`: another point can be chosen instead.
 

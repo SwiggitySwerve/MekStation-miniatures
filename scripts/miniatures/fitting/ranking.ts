@@ -2,9 +2,12 @@ import type { ModuleStyle } from '@/components/gameplay/miniatureAssets/weapons'
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Which weapon shapes stand well on a point of one body, best first.
 import type { FrameVec3 } from '@/components/gameplay/miniatureHierarchy/frames';
-import type { IWeaponShape } from '@/components/gameplay/miniatureSwaps/fittings';
 import type { SeatFace } from '@/components/gameplay/miniatureSwaps/seatFrame';
 
+import {
+  usualWeaponFaces,
+  weaponFace,
+} from '@/components/gameplay/miniatureSwaps/weaponFaces';
 import { MechPartMaterial } from '@/components/gameplay/tabletop/mechKitParts';
 
 import {
@@ -29,16 +32,7 @@ const span = (i: number): readonly number[] => {
   const [lo, hi] = shapes[i].box;
   return hi.map((v, d) => v - lo[d]);
 };
-const front = ({ box: [lo, hi] }: IWeaponShape): number =>
-  (hi[0] - lo[0]) * (hi[2] - lo[2]);
-/** The middle front of each weapon type. */
-const usual = new Map(
-  styles.map((style) => {
-    const fronts = shapes.filter((s) => s.style === style).map(front);
-    fronts.sort((a, b) => a - b);
-    return [style, fronts[Math.floor(fronts.length / 2)]];
-  }),
-);
+const usual = usualWeaponFaces(shapes);
 
 /** What a face costs a weapon family, in the way the classic art carries it. */
 const SMALL = { front: 0, side: 0.3, top: 0.5 };
@@ -69,7 +63,7 @@ export const isFlatOnDeck = (face: SeatFace, i: number): boolean =>
 /** A shape far larger than others of its kind only serves where they do not
  * fit. */
 const bulky = (i: number): number => {
-  const ratio = front(shapes[i]) / usual.get(shapes[i].style)!;
+  const ratio = weaponFace(shapes[i]) / usual.get(shapes[i].style)!;
   return 0.6 * Math.max(0, Math.log(ratio) - 0.7);
 };
 /** Of one family it keeps the build of the gun it replaces: a long barrel for a

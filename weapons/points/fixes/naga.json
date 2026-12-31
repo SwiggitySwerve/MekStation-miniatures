@@ -1,0 +1,45 @@
+{
+  "forbid": [
+    {
+      "at": [7.1121, 6.6225, 38.0158],
+      "shapes": [
+        "arrow-stack",
+        "arrow-bay",
+        "arrow-cuff",
+        "arrow-single",
+        "arrow-battery",
+        "arrow-gate"
+      ]
+    },
+    {
+      "at": [9.2468, 5.5212, 42.1776],
+      "shapes": [
+        "arrow-stack",
+        "arrow-bay",
+        "arrow-cuff",
+        "arrow-single",
+        "arrow-battery",
+        "arrow-gate"
+      ]
+    },
+    {
+      "at": [-7.1121, 6.6225, 38.0158],
+      "shapes": [
+        "arrow-stack",
+        "arrow-bay",
+        "arrow-cuff",
+        "arrow-single",
+        "arrow-battery",
+        "arrow-gate"
+      ]
+    }
+  ],
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [-11.9604, -3.4561, 47.6301],
+      "normal": [-0.8525889836211676, 0, 0.5225820749009904]
+    }
+  ]
+}

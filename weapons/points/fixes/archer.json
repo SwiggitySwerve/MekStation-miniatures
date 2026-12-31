@@ -30,6 +30,13 @@
       "location": "Left Torso",
       "face": "left",
       "origin": [-12.7, 2.9, 34.5]
+    },
+    {
+      "location": "Head",
+      "face": "top",
+      "rear": true,
+      "origin": [0, 10.52, 42.04],
+      "normal": [0, 0.64, 0.77]
     }
   ],
   "prefer": [
@@ -37,9 +44,7 @@
       "at": [-16.8, 5.76045, 29.2],
       "shapes": [
         "additions-keystone-split-crown",
-        "additions-cufflink-lodestar",
-        "ppc-torso-collar",
-        "ppc-er-hull-recess"
+        "ppc-torso-collar"
       ]
     },
     {
