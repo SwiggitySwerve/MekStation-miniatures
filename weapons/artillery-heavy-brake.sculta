@@ -1,0 +1,15 @@
+# Recessed heavy gun. Only the collar, baffles and face project past the armor.
+dark_heel = ms_panel(0,0.165,0,2.43,0.33,2.19,0.42,0.042)
+armor_collar = fg_shell([(0.12,0,2.84,2.45,0.55),(0.41,0,2.84,2.45,0.55),(0.56,0,2.33,2.13,0.57)],0.038)
+dark_seat = fg_drum(0.46,0.82,1.043,0.045,20)
+trim_band = fg_drum(0.57,0.69,1.085,0.022,20)
+metal_clasp = fg_drum(0.67,0.85,0.949,0.035,20)
+
+# The twin windows and muzzle share the same datum.
+def nose(m)=m | scale(1,0.84,1) | move(0,0.83,0)
+dark_throat = nose(fg_throat())
+armor_brake = nose(fg_brake())
+dark_mask = nose(fg_escutcheon())
+metal_lip = nose(fg_lip())
+trim_mark_r = nose(fg_stripe())
+trim_mark_l = ms_left(trim_mark_r)

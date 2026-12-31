@@ -1,0 +1,26 @@
+# Arrow IV / single canister. Low-profile mounting flats around a single cell.
+def single_turn(p)=revolve(p,segs=60) | rot(-90,0,0)
+dark_case = ms_front(ms_oct(0,0,2.087,2.121,0.418),0,2.636)
+armor_heel = ms_panel(0,0.459,0,2.247,0.612,2.332,0.49,0.052)
+metal_foot = extrude2d(ms_oct(0,1.45,1.25,1.977,0.198),-1.28,-0.935)
+# Forward swept trunnion plates leave the dark channels visible at the top and bottom.
+_side = ms_side([(0.491,-0.468),(1.138,-0.87),(1.904,-0.87),(3.029,-0.414),(3.029,0.414),(1.904,0.87),(1.138,0.87),(0.491,0.468)],0.787,1.18)
+armor_plate_r = _side
+armor_plate_l = ms_left(_side)
+_mark = ms_side([(0.94,-0.612),(1.522,-0.612),(2.32,0),(1.522,0.612),(0.94,0.612),(1.625,0)],0.892,1.28)
+trim_mark_r = _mark
+trim_mark_l = ms_left(_mark)
+armor_spine = ms_side([(0.67,0.784),(2.944,0.76),(3.387,0.827),(3.082,1.027),(1.426,1.107),(0.846,0.995)],-0.547,0.547) | bevel(sharp,0.039) | move(0,0,0.166)
+dark_groove = ms_side([(1.226,1.016),(2.894,0.964),(3.071,1.065),(1.418,1.159)],-0.302,0.302) | bevel(sharp,0.017) | move(0,0,0.166)
+trim_stripe = ms_side([(1.456,1.114),(2.731,1.039),(2.942,1.098),(1.609,1.184)],-0.17,0.17) | bevel(sharp,0.012) | move(0,0,0.166)
+# Narrow chin under the blast shield.
+armor_chin = ms_side([(1.904,-0.84),(2.218,-1.014),(2.861,-1.014),(3.329,-0.729),(2.319,-0.71)],-0.448,0.448) | bevel(sharp,0.032) | move(0,0,-0.168)
+armor_shield = ms_panel(0,2.888,0,2.283,0.991,2.292,0.487,0.043)
+  | cut(cyl(0.987,1.28,segs=60,axis="y",at=(0,2.9,0)))
+# A black launch tube continues forward of the shield, leaving a broad shadow
+# between the missile shoulder and the rolled rim.
+dark_cell = single_turn([(0,2.487),(1.006,2.487),(1.006,3.31),(1.126,3.46),(1.126,3.739),(1.015,3.739),(0.94,3.42),(0.94,3.191),(0,3.191)])
+metal_lip = single_turn([(1.037,3.54),(1.155,3.54),(1.242,3.697),(1.198,3.84),(1.065,3.84),(1.037,3.739),(1.037,3.54)])
+# A pale, faceted warhead projects 0.90 past the rim. No luminous lens.
+metal_round = single_turn([(0,3.063),(0.617,3.063),(0.617,3.598),(0.579,3.694),(0,3.694)])
+trim_nose = revolve([(0,3.55),(0.54,3.55),(0.704,3.67),(0.704,3.812),(0.581,4.035),(0,4.74)],segs=8) | rot(-90,0,0)

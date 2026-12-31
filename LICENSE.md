@@ -4,7 +4,7 @@
 
 The model files in this project's releases (binary glTF `.glb` files and `.webp` previews) are not covered by the GPL or any other licence that applies to MekStation. The GPL and MekStation's other terms do not apply to them.
 
-Each model keeps the licence of its source. The source licences for the released packs are listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models. Pack 3 covers 205 sources by 28 authors and 673 models: 631 gallery models and 42 weapon-mount models. Pack 4 covers 331 sources by 28 authors and 799 models, including 757 gallery models and the same 42 weapon mounts. Pack 5 covers 636 sources by 28 authors and 1,104 models, including 1,062 gallery models and the same 42 weapon mounts. Pack 6 covers 648 sources by 28 authors and 1,116 models, including 1,074 gallery models and the same 42 weapon mounts. Pack 7 holds the models of pack 6 and 164 weapon shapes by MekStation.
+Each model keeps the licence of its source. The source licences for the released packs are listed in [CREDITS.md](CREDITS.md), together with the title, author, listing link, model ids and any note. Packs 1 and 2 cover 184 sources by 26 authors and 652 models: 610 gallery models and 42 weapon-mount models. Pack 3 covers 205 sources by 28 authors and 673 models: 631 gallery models and 42 weapon-mount models. Pack 4 covers 331 sources by 28 authors and 799 models, including 757 gallery models and the same 42 weapon mounts. Pack 5 covers 636 sources by 28 authors and 1,104 models, including 1,062 gallery models and the same 42 weapon mounts. Pack 6 covers 648 sources by 28 authors and 1,116 models, including 1,074 gallery models and the same 42 weapon mounts. Pack 7 holds the models of pack 6 and 164 weapon shapes by MekStation. Pack 8 adds 15 more weapon shapes by MekStation.
 
 ### Body sources
 
@@ -18,7 +18,7 @@ A creator's license does not determine rights to an underlying design.
 
 ### Weapon shapes
 
-The 164 weapon shapes in the releases and their sources in `weapons/` are MekStation's own models, made without files of other artists. They are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit them as “MekStation” with a link to this repository.
+The 179 weapon shapes in the releases and their sources in `weapons/` are MekStation's own models, made without files of other artists. They are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit them as “MekStation” with a link to this repository.
 
 ## Changes made
 
@@ -38,7 +38,7 @@ Model counts include gallery and weapon-mount models. Pack-1 and pack-2 hold the
 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | 7 | 13 | 7 | 13 | 7 | 13 | 7 | 13 |
 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-The 21 sources that pack 3 adds are 20 bodies modelled by MekStation and the Cicada. For the Cicada, CC BY-NC-SA 4.0 covers MekStation's changes only. MekStation made the 126 additional unarmed models in pack 4, the 305 in pack 5 and the 12 in pack 6. The table leaves out the 164 weapon shapes of pack 7, which are all CC BY-NC-SA 4.0.
+The 21 sources that pack 3 adds are 20 bodies modelled by MekStation and the Cicada. For the Cicada, CC BY-NC-SA 4.0 covers MekStation's changes only. MekStation made the 126 additional unarmed models in pack 4, the 305 in pack 5 and the 12 in pack 6. The table leaves out the 164 weapon shapes introduced in pack 7 and the 15 added in pack 8. All 179 are CC BY-NC-SA 4.0.
 
 ### CC BY-NC-SA 4.0
 

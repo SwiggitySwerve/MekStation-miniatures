@@ -7,7 +7,12 @@
 import { itWithModels } from '@/components/gameplay/miniatureAssets/__tests__/modelFiles.test-support';
 
 import { loadShape, shapes } from '../fitting/models';
-import { housings, newShapes } from '../weapons/build';
+import {
+  housings,
+  newShapes,
+  releasedShapes,
+  weaponFaults,
+} from '../weapons/build';
 import { touches } from '../weapons/contacts';
 import { buildHousing } from '../weapons/housing';
 import { buildWeapon } from '../weapons/modelFiles';
@@ -88,6 +93,28 @@ describe('readScene', () => {
 describe('buildWeapon', () => {
   const { shape, files, surfaces } = buildWeapon(facts, 'a'.repeat(64), gun);
 
+  it('checks the contacts of a pending shape without a game row', () => {
+    expect(weaponFaults({ shape, surfaces })).toEqual([]);
+    const loose = {
+      ...shape,
+      contacts: [{ face: 'back', point: [0, -2, 0] }] as const,
+    };
+    expect(weaponFaults({ shape: loose, surfaces })).toEqual([
+      'its back contact is not on it',
+    ]);
+  });
+
+  it('compares a released shape even when only the board file changed', () => {
+    expect(weaponFaults({ shape, surfaces }, shape)).toEqual([]);
+    const changed = {
+      ...shape,
+      board: { ...shape.board, sha256: 'b'.repeat(64) },
+    };
+    expect(weaponFaults({ shape, surfaces }, changed)).toEqual([
+      'differs from the recorded shape',
+    ]);
+  });
+
   it('describes the files it made', () => {
     expect(shape).toMatchObject(facts);
     expect(shape.box).toEqual([
@@ -112,6 +139,14 @@ describe('buildWeapon', () => {
 });
 
 describe('the sources', () => {
+  it('includes a release ahead of the game pin without replacing a game row', () => {
+    const [game, added] = shapes;
+    const previous = { ...game, name: 'Old name' };
+    const released = releasedShapes([game], [previous, added]);
+    expect([...released.values()]).toEqual([game, added]);
+    expect(released.get(added.id)).toBe(added);
+  });
+
   it('give each shape of the game its hash', () => {
     const wrong = shapes.filter(
       ({ id, sourceHash }) =>

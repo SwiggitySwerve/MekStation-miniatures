@@ -1,0 +1,44 @@
+# Arrow IV / shoulder battery. The saddle flares from a narrow breech.
+def bat_case(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+def bat_turn(p)=revolve(p,segs=28) | rot(-90,0,0)
+_x = 1.253
+dark_breech = bat_case([(0,0,2.32,2.26,0.48),(0.428,0,2.32,2.26,0.48),(1.58,0,4.392,2.774,0.597),(4.914,0,4.883,2.868,0.584)],0.05)
+armor_saddle = bat_case([(0.461,0,2.716,2.572,0.528),(1.746,0,4.852,3.058,0.696),(3.76,0,4.986,3.096,0.702),(4.362,0,4.836,2.903,0.663)],0.072)
+metal_foot = ms_rail(0,3,-1.9,1.67,3.24,0.507,0.259,0.055)
+dark_keel = ms_side([(0.758,-1.201),(1.61,-1.628),(4.311,-1.628),(5.576,-1.259),(4.519,-1.125)],-1.115,1.115) | bevel(sharp,0.041)
+
+# Inset chevrons leave the middle of each side shoe flat against the arm.
+_plate = ms_side([(1.381,-0.417),(2.178,-1.035),(3.962,-1.035),(5.433,-0.401),(5.433,0.401),(3.962,1.035),(2.178,1.035),(1.381,0.417)],2.037,2.589) | bevel(sharp,0.055)
+dark_plate_r = _plate
+dark_plate_l = ms_left(_plate)
+_shoe = ms_side([(1.644,-0.322),(2.29,-0.84),(3.87,-0.84),(4.926,-0.32),(4.926,0.32),(3.87,0.84),(2.29,0.84),(1.644,0.322)],2.515,2.75) | bevel(sharp,0.049)
+  | cut(ms_side([(1.967,-0.392),(2.463,-0.557),(2.993,0),(2.463,0.557),(1.967,0.392),(2.372,0)],2.538,2.906))
+armor_shoe_r = _shoe
+armor_shoe_l = ms_left(_shoe)
+_mark = ms_side([(2.109,-0.36),(2.416,-0.464),(2.873,0),(2.416,0.464),(2.109,0.36),(2.463,0)],2.552,2.706) | bevel(sharp,0.019)
+trim_mark_r = _mark
+trim_mark_l = ms_left(_mark)
+
+# Split fairings rise over each cell. The central sight is visible from above.
+_hood = ms_side([(1.342,1.116),(1.983,1.674),(3.669,1.786),(5.794,1.561),(5.989,1.28),(3.693,1.138)],0.374,1.698) | bevel(sharp,0.071)
+armor_hood_r = _hood
+armor_hood_l = ms_left(_hood)
+dark_track = ms_side([(0.686,1.197),(1.961,1.692),(3.596,1.82),(5.228,1.53),(4.211,1.254)],-0.458,0.458) | bevel(sharp,0.038)
+trim_pointer = extrude2d([(-0.343,2.61),(0,2.997),(0.343,2.61),(0.343,3.254),(0,3.762),(-0.343,3.254)],1.655,1.9) | bevel(sharp,0.023)
+
+# Two dark tubes behind the beveled blast shield, with long exposed noses.
+_mask = [(-2.608,-0.812),(-1.914,-1.506),(-0.646,-1.506),(0,-1.214),(0.646,-1.506),(1.914,-1.506),(2.608,-0.812),(2.608,0.812),(1.914,1.506),(0.646,1.506),(0,1.214),(-0.646,1.506),(-1.914,1.506),(-2.608,0.812)]
+armor_mask = ms_front(_mask,4.512,6.035) | bevel(sharp,0.069)
+  | cut([cyl(1.169,1.982,segs=28,axis="y",at=(x,5.329,0)) for x in [-_x,_x]])
+_well = bat_turn([(0,4.736),(1.189,4.736),(1.189,6.125),(0.985,6.125),(0.985,5.126),(0,5.126)])
+dark_cell_r = _well | move(_x,0,0)
+dark_cell_l = _well | move(-_x,0,0)
+_lip = bat_turn([(1.019,5.867),(1.184,5.867),(1.227,6.138),(1.167,6.264),(1.075,6.264),(1.019,6.152),(1.019,5.867)])
+metal_lip_r = _lip | move(_x,0,0)
+metal_lip_l = _lip | move(-_x,0,0)
+_round = bat_turn([(0,5.032),(0.779,5.032),(0.779,5.734),(0.693,6.073),(0.581,6.331),(0.349,6.713),(0,6.792)])
+trim_round_r = _round | move(_x,0,0)
+trim_round_l = _round | move(-_x,0,0)
+_tip = bat_turn([(0,6.456),(0.483,6.456),(0.44,6.669),(0.332,6.851),(0.218,6.955),(0.121,7.011),(0,7.011)])
+trim_tip_r = _tip | move(_x,0,0)
+trim_tip_l = _tip | move(-_x,0,0)

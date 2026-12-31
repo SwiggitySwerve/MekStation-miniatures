@@ -1,0 +1,33 @@
+# Arrow IV / vertical armored gate. A compact boss carries the two doors.
+def gate_turn(p)=revolve(p,segs=28) | rot(-90,0,0)
+_z = 1.239
+metal_boss = ms_panel(0,0.278,0,1.916,0.556,2.524,0.357,0.044)
+dark_bed = loft([(0.352,ms_oct(0,0,2.079,3.015,0.392)),(0.621,ms_oct(0,0,2.758,5.126,0.758)),(1.079,ms_oct(0,0,2.758,5.126,0.758))],t=0) | rot(-90,0,0) | bevel(sharp,0.034)
+
+# The jambs split around a recessed waist with a bright arrow on each catch.
+_outline = [(-1.506,-1.922),(-0.739,-2.701),(0.739,-2.701),(1.506,-1.922),(1.506,-0.747),(1.229,0),(1.506,0.747),(1.506,1.922),(0.739,2.701),(-0.739,2.701),(-1.506,1.922),(-1.506,0.747),(-1.229,0),(-1.506,-0.747)]
+armor_doors = ms_front(_outline,0.706,1.381) | bevel(sharp,0.062)
+  | cut([cyl(1.158,1.014,segs=28,axis="y",at=(0,1.06,z)) for z in [-_z,_z]])
+_jamb = ms_front([(1.092,-2.217),(1.697,-1.805),(1.697,-0.765),(1.457,0),(1.697,0.765),(1.697,1.805),(1.092,2.217),(1.368,1.664),(1.368,0.964),(0.968,0),(1.368,-0.964),(1.368,-1.664)],0.567,1.543) | bevel(sharp,0.036)
+armor_jamb_r = _jamb
+armor_jamb_l = ms_left(_jamb)
+_catch = ms_front([(0.568,0),(1.232,-0.63),(1.593,-0.307),(1.593,0.307),(1.232,0.63)],0.738,1.587) | bevel(sharp,0.039)
+dark_catch_r = _catch
+dark_catch_l = ms_left(_catch)
+_mark = ms_front([(0.81,0),(1.221,-0.384),(1.44,-0.226),(1.164,0),(1.44,0.226),(1.221,0.384)],1.524,1.673) | bevel(sharp,0.016)
+trim_mark_r = _mark
+trim_mark_l = ms_left(_mark)
+
+# The rounds clear the metal rim even in this shallow installation.
+_well = gate_turn([(0,0.806),(1.171,0.806),(1.171,1.454),(0.972,1.454),(0.972,1.104),(0,1.104)])
+dark_cell_high = _well | move(0,0,_z)
+dark_cell_low = _well | move(0,0,-_z)
+_lip = gate_turn([(0.994,1.26),(1.173,1.26),(1.209,1.477),(1.161,1.576),(1.074,1.576),(0.994,1.476),(0.994,1.26)])
+metal_lip_high = _lip | move(0,0,_z)
+metal_lip_low = _lip | move(0,0,-_z)
+_round = gate_turn([(0,1.038),(0.756,1.038),(0.756,1.263),(0.677,1.458),(0.531,1.651),(0.32,1.841),(0,1.881)])
+trim_round_high = _round | move(0,0,_z)
+trim_round_low = _round | move(0,0,-_z)
+_tip = gate_turn([(0,1.672),(0.479,1.672),(0.437,1.824),(0.329,1.95),(0.217,2.012),(0.121,2.034),(0,2.034)])
+trim_tip_high = _tip | move(0,0,_z)
+trim_tip_low = _tip | move(0,0,-_z)
