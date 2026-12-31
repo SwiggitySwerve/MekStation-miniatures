@@ -1,0 +1,57 @@
+{
+  "reject": [
+    [0, 3.7076, 27.6549],
+    [0, -0.8391, 49.3557],
+    [-1.7459, 3.3101, 28.2791],
+    [1.7459, 3.3101, 28.2791],
+    [0, 3.5, 28.8]
+  ],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 10.4546, 35.0914],
+      "normal": [0, 0.9636, 0.2675]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 8, 33]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 9.5, 33.9]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 10, 36.5]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 7, 32]
+    },
+    {
+      "location": "Center Torso",
+      "face": "bottom",
+      "origin": [0, 9, 33.5]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [-3, 8, 35]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [3, 8, 35]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 6, 31.5]
+    }
+  ]
+}

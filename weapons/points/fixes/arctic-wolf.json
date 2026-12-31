@@ -1,0 +1,34 @@
+{
+  "reject": [
+    [17.7399, 5.8109, 24.8885],
+    [0, -6.9175, 47.3286],
+    [17.8227, 3.9437, 24.7056]
+  ],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 9.5, 37]
+    },
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 8, 35]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [14.6, 9, 29]
+    },
+    {
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [14.6, 8, 30]
+    },
+    {
+      "location": "Right Arm",
+      "face": "left",
+      "origin": [13, 8, 28.5]
+    }
+  ]
+}
