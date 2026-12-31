@@ -43,6 +43,20 @@ export const mirrored = (seat: IPlace): IPlace => ({
   ...(seat.rear ? { rear: true as const } : {}),
 });
 
+/** The places of two sides that lie mirrored, as pairs of their numbers. Each
+ * place is in one pair at most, also where two of one side lie close. */
+export function mirrorPairs(
+  left: readonly IPlace[],
+  right: readonly IPlace[],
+): [number, number][] {
+  const free = [...right.keys()];
+  return left.flatMap((seat, l): [number, number][] => {
+    const { origin } = mirrored(seat);
+    const at = free.findIndex((r) => apart(origin, right[r].origin) < 0.5);
+    return at < 0 ? [] : [[l, free.splice(at, 1)[0]]];
+  });
+}
+
 /** Even samples with the way each one faces. No gun stands on a window. */
 function facing(surfaces: readonly IShell[]): { p: Point; n: Point }[] {
   return surfaces

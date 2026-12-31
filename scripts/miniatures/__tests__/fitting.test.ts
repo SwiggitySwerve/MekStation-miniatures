@@ -18,7 +18,7 @@ import { gameFiles } from '../fitting/merge';
 import { armed, galleryEntry, modelId, shapes } from '../fitting/models';
 import { withoutJoints } from '../fitting/sections';
 import { samples, solid, type Point } from '../fitting/solid';
-import { mirrored, reachOf, spots } from '../fitting/spots';
+import { mirrored, mirrorPairs, reachOf, spots } from '../fitting/spots';
 import { box } from './fittingBox.test-support';
 
 const torso = box([-6, -5, 0], [6, 5, 12]);
@@ -142,6 +142,17 @@ describe('spots', () => {
       normal: [1, 0, 0],
     });
     expect(mirrored(mirrored(seat))).toEqual(seat);
+  });
+});
+
+describe('mirrorPairs', () => {
+  it('pair each place once, also where two of one side lie close', () => {
+    const places = (...xs: number[]) => xs.map((x) => onFront(x, 5));
+    expect(mirrorPairs(places(-3, -3.2, -6), places(6, 3, 9))).toEqual([
+      [0, 1],
+      [2, 0],
+    ]);
+    expect(mirrorPairs(places(-3), places(3, 3.2))).toEqual([[0, 0]]);
   });
 });
 

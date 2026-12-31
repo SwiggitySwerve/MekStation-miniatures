@@ -18,7 +18,7 @@ import { badness, type IPlace } from './measure';
 import { shapes } from './models';
 import { faceCost, isFlatOnDeck, Ranking, styles } from './ranking';
 import { sectionOf } from './sections';
-import { apart, mirrored, reachOf, spots, unit } from './spots';
+import { apart, mirrored, mirrorPairs, reachOf, spots, unit } from './spots';
 
 export const styleOf = (m: IMiniatureMount): ModuleStyle | undefined => {
   const style = weaponModuleStyle(m);
@@ -141,7 +141,7 @@ export class Finder {
 
   /** The game gives a gun the first of equal points. A point high on the arm
    * often suits the most guns and so is found first, but the main gun belongs
-   * near the hand, and there on the front rather than on the outer side. */
+   * near the hand, and on the front rather than on the outer side. */
   private handFirst(added: readonly IWeaponSeat[]): void {
     for (const arm of ['Left Arm', 'Right Arm'] as const) {
       const at = [...this.seats.keys()].filter(
@@ -160,25 +160,20 @@ export class Finder {
   }
 
   /** Equal guns of the left and right torso take mirrored points: those come
-   * first on both sides, in one order. */
+   * first on both sides, in one order. Rear guns stay as they were found. */
   private twinsFirst(added: readonly IWeaponSeat[]): void {
     const at = (location: string) =>
       [...this.seats.keys()].filter((k) => {
         const seat = this.seats[k];
         return seat.location === location && !seat.rear && added.includes(seat);
       });
-    const [left, right] = [at('Left Torso'), at('Right Torso')];
-    const isTwin = (l: number, r: number) =>
-      apart(mirrored(this.seats[l]).origin, this.seats[r].origin) < 0.5;
-    const pairs = left.flatMap((l) => {
-      const r = right.find((k) => isTwin(l, k));
-      return r === undefined ? [] : [[l, r]];
-    });
-    [left, right].forEach((side, n) => {
-      const twins = pairs.map((pair) => pair[n]);
-      const order = [...twins, ...side.filter((k) => !twins.includes(k))];
-      const seats = order.map((k) => this.seats[k]);
-      side.forEach((k, i) => (this.seats[k] = seats[i]));
+    const sides = [at('Left Torso'), at('Right Torso')];
+    const [left, right] = sides.map((side) => side.map((k) => this.seats[k]));
+    const pairs = mirrorPairs(left, right);
+    [left, right].forEach((seats, n) => {
+      const first = pairs.map((pair) => seats[pair[n]]);
+      const order = [...first, ...seats.filter((s) => !first.includes(s))];
+      order.forEach((seat, i) => (this.seats[sides[n][i]] = seat));
     });
   }
 
