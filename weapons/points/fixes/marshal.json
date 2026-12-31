@@ -1,0 +1,26 @@
+{
+  "reject": [[0, 6.9704, 43.4737]],
+  "add": [
+    { "location": "Head", "face": "top", "origin": [0, 2, 49.8] },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-5.6089, 5.7469, 35.4702]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-6.2792, 5.7469, 39.8889]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [5.6089, 5.7469, 35.4702]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [6.2792, 5.7469, 39.8889]
+    }
+  ]
+}

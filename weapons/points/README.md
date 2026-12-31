@@ -42,7 +42,7 @@ node harness/run.mjs tool $T/merge.ts --from ../found --out ../for-the-game
 
 Paths are relative to `app/`, which must stay clean, so keep the output outside it.
 
-1. `find` adds the fewest points that show the weapons of all stock designs. Then it adds up to two per place for weapons a player swaps in. A body that is in the game already keeps its points. `--keep none` starts again. New arm guns go near the hand, and chest and head guns in the middle and off the window frames.
+1. `find` adds the fewest points that show the weapons of all stock designs. Then it adds up to two per place for weapons a player swaps in. A body that is in the game already keeps its points, and only gets what they lack. `--keep none` starts again. New arm guns go near the hand, and chest and head guns in the middle and off the window frames.
 2. `check` tries every stock design, every shape a player can pick, and 28 weapon types in place of each weapon of one design. It fails when a pick changes another weapon or runs into one. It lists weapons that are not shown.
 3. `draw` makes pictures. Orange weapons stand on approved points and pink ones on added points. Look at every page. A gun must sit on armor or in a hand, belong to its location, look ahead, and leave the cockpit clear. Never shrink a gun to make it fit: add a point instead.
 4. Correct what is wrong in `fixes/`, and repeat with `--keep none` for bodies that are in the game. That finds all their points anew, so look at every page again: the finder may have changed since.

@@ -1,0 +1,12 @@
+{
+  "prefer": [
+    {
+      "at": [-11.5981, 15.9435, 36.2631],
+      "shapes": ["additions-crozier-hooked-keel"]
+    },
+    {
+      "at": [11.5981, 15.9435, 36.2631],
+      "shapes": ["additions-crozier-hooked-keel"]
+    }
+  ]
+}

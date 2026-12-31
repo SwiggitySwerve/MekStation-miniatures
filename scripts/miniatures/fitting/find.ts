@@ -2,9 +2,9 @@
 // Finds the connection points of bodies.
 //   node harness/run.mjs tool scripts/miniatures/fitting/find.ts --out DIR
 //     [--keep game|DIR|none] [--jobs 4] [slug ...]
-// A body with points in --keep (by default the game's) keeps them, and only
-// gets more for weapons a player swaps in. Another one first gets the points
-// for its stock designs. Without names it takes every approved body.
+// A body first gets the points for its stock designs, then those for weapons a
+// player swaps in. It keeps the points it has in --keep, by default the game's,
+// and only gets what they lack. Without names it takes every approved body.
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -42,7 +42,8 @@ export function findPoints(
     const refused = finder.finish();
     return { seats: finder.seats, refused };
   };
-  const before = old ?? stage(() => designs, STOCK).seats;
+  // Also a body in the game gets points for the stock weapons it lacks.
+  const before = stage(() => designs, STOCK, old).seats;
   const swaps = (seats: readonly IWeaponSeat[]) =>
     swapsOf(designs, seats, body.tonnage).map(
       ({ gun, loadout }): Design => [gun.name, loadout],

@@ -1,0 +1,15 @@
+{
+  "reject": [[-9.43, 2.87, 33.6]],
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [-7.8, -3.6, 43.8]
+    },
+    {
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [-7.3, -1.7, 43.8]
+    }
+  ]
+}

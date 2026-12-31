@@ -15,6 +15,11 @@
       "location": "Right Torso",
       "face": "front",
       "origin": [5.2257, 5.9514, 32.7621]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-5.97, 4.52, 33.01]
     }
   ]
 }

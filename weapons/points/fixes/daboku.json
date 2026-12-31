@@ -1,0 +1,38 @@
+{
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-9.1834, 6.2282, 46.8353]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-7.7255, 6.2282, 42.8331]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-7, 6.7, 35.3]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [9.1834, 6.2282, 46.8353]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [7.7255, 6.2282, 42.8331]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [7, 6.7, 35.3]
+    }
+  ],
+  "reject": [
+    [-10.8532, -1.0588, 32.2984],
+    [10.8532, -1.0588, 32.2984]
+  ]
+}

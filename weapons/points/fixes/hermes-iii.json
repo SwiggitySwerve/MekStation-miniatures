@@ -1,0 +1,12 @@
+{
+  "prefer": [
+    {
+      "at": [-4.7868, 6.1176, 36.6817],
+      "shapes": ["laser-handheld-crest"]
+    },
+    {
+      "at": [5.7073, 5.1329, 37.4029],
+      "shapes": ["laser-handheld-crest"]
+    }
+  ]
+}
