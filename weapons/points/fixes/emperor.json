@@ -1,0 +1,24 @@
+{
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-8.4888, 8.3316, 41.7293]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [8.4888, 8.3316, 41.7293]
+    }
+  ],
+  "prefer": {
+    "left-arm-x1": [
+      "additions-north-gauss-deep-keel",
+      "additions-dovetail-ac5-broadmantle"
+    ],
+    "right-arm-x1": [
+      "additions-north-gauss-deep-keel",
+      "additions-dovetail-ac5-broadmantle"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "prefer": {
+    "left-arm-x1": ["laser-handheld-crest"],
+    "right-arm-x1": ["laser-handheld-crest"]
+  }
+}

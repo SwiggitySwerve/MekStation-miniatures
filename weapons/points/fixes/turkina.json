@@ -1,0 +1,23 @@
+{
+  "reject": [
+    [-3.3921, 20.2167, 42.9026],
+    [3.6316, 22.1119, 37.1015],
+    [20.3767, 1.7044, 33.3323],
+    [-20.3767, 1.7044, 33.3323]
+  ],
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 20.0, 44]
+    },
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 23.1, 37]
+    }
+  ],
+  "forbid": {
+    "center-torso-x1": ["additions-sidelight-low-sling"]
+  }
+}

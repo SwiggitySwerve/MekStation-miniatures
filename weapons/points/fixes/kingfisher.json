@@ -1,0 +1,13 @@
+{
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [14.9247, 10.4675, 31.7104]
+    }
+  ],
+  "prefer": {
+    "left-arm-x1": ["ppc-er-needle"],
+    "right-arm-x1": ["ppc-er-needle"]
+  }
+}

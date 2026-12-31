@@ -1,0 +1,14 @@
+{
+  "prefer": {
+    "left-arm-x1": [
+      "additions-firn-kestrel-mantle",
+      "additions-north-gauss-deep-keel",
+      "additions-lintel-ac10-belfry"
+    ],
+    "right-arm-x1": [
+      "additions-firn-kestrel-mantle",
+      "additions-north-gauss-deep-keel",
+      "additions-lintel-ac10-belfry"
+    ]
+  }
+}

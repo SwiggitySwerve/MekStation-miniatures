@@ -1,0 +1,13 @@
+{
+  "add": [
+    {
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-18.1126, 3.3533, 29.0655]
+    }
+  ],
+  "prefer": {
+    "left-arm-x1": ["ppc-er-needle", "additions-bridle-skylark"],
+    "right-arm-x1": ["ppc-er-needle", "additions-bridle-skylark"]
+  }
+}
