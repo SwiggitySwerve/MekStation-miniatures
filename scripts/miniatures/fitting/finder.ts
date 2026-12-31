@@ -73,6 +73,8 @@ export class Finder {
   private readonly byHand: NonNullable<IFixes['add']>;
   /** The points of an earlier run. */
   private readonly kept = new Set<string>();
+  /** Points of a finished body: their usual shapes stay. */
+  private readonly settled = new Set<string>();
   /** Points whose order may still change. */
   private readonly open = new Set<string>();
 
@@ -107,6 +109,7 @@ export class Finder {
   keep(old: readonly IWeaponSeat[], finished = true): void {
     for (const { id, style } of old) {
       this.kept.add(id);
+      if (finished) this.settled.add(id);
       if (!finished && !style) this.open.add(id);
     }
     for (const seat of old)
@@ -415,10 +418,17 @@ export class Finder {
           l.indexOf(i) +
           r.indexOf(i) -
           (pair.some((s) => liked(s, i)) ? 100 : 0);
-        const both = l.filter((i) => r.includes(i));
+        // A new point follows its settled twin, which keeps its look.
+        const old = pair.map(({ id }) => this.settled.has(id));
+        if (old[0] && old[1]) continue;
+        const both = old[0]
+          ? l.slice(0, 1).filter((i) => r.includes(i))
+          : old[1]
+            ? r.slice(0, 1).filter((i) => l.includes(i))
+            : l.filter((i) => r.includes(i));
         if (!both.length) continue;
         const [best] = both.sort((a, b) => rank(a) - rank(b));
-        for (const k of [at, twin]) {
+        for (const k of [at, twin].filter((_, n) => !old[n])) {
           const fits = [...new Set([best, ...seats[k].fits])];
           seats[k] = { ...seats[k], fits };
         }

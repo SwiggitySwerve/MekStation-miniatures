@@ -20,6 +20,16 @@
       "location": "Head",
       "face": "front",
       "origin": [0, 15.1, 33.8742]
+    },
+    {
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [-5.2, -1.6, 49.6]
+    },
+    {
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [-12.7, 2.9, 34.5]
     }
   ],
   "prefer": [

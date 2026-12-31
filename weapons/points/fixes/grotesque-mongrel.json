@@ -1,0 +1,9 @@
+{
+  "add": [
+    {
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 11.1, 37]
+    }
+  ]
+}

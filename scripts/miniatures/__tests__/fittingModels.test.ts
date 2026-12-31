@@ -241,6 +241,26 @@ itWithModels(
 );
 
 itWithModels(
+  'gives a finished body points for the stock weapons it lacks',
+  async () => {
+    // The head lasers are on designs whose weapons no swap tries.
+    const id = modelId('battlemaster');
+    const designs = await stockDesigns(id);
+    const all = armed.find((b) => b.id === id)!.seats;
+    const old = all.filter((s) => s.location !== 'Head');
+    const complete = (seats: typeof all) =>
+      checkPoints({ id, seats }, designs).complete;
+    expect(complete(old)).toBeLessThan(designs.length);
+    const { seats } = findPoints('battlemaster', designs, old);
+    expect(complete(seats)).toBe(designs.length);
+    // The others stay where they are, and keep their usual shapes.
+    const kept = seats.filter((s) => old.some((o) => o.id === s.id));
+    expect(plainJson(kept)).toEqual(old);
+  },
+  60_000,
+);
+
+itWithModels(
   'puts the first chest and head guns in the middle',
   async () => {
     const { at } = await untouched('turkina');

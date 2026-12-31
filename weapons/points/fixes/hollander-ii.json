@@ -1,0 +1,21 @@
+{
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [6.1837, 0.9713, 44.0738],
+      "normal": [0, 0.191, 0.982]
+    }
+  ],
+  "reject": [[10.594, 1.7037, 36.0587]],
+  "forbid": [
+    {
+      "at": [6.8334, 5.8418, 35.718],
+      "shapes": [
+        "gauss-long-gauntlet",
+        "additions-north-gauss-deep-keel",
+        "gauss-stepped-mantle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "prefer": [
+    {
+      "at": [-21.2751, 9.4145, 31.2418],
+      "shapes": ["additions-bannerman-pennant"]
+    },
+    {
+      "at": [23.7662, 10.8822, 26.2558],
+      "shapes": ["additions-bannerman-pennant"]
+    }
+  ]
+}

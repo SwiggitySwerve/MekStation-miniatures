@@ -1,0 +1,15 @@
+{
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [17.4, 6.15, 24.2]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [17.4, 6.15, 24.2],
+      "shapes": ["ppc-er-needle", "ppc-er-split-visor"]
+    }
+  ]
+}
