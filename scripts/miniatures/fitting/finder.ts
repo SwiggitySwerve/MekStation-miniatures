@@ -54,6 +54,8 @@ export class Finder {
   readonly seats: IWeaponSeat[];
   private readonly ranking: Ranking;
   private readonly byHand: NonNullable<IFixes['add']>;
+  /** The points of an earlier run. */
+  private readonly kept = new Set<string>();
 
   constructor(
     private readonly body: IBody,
@@ -84,6 +86,7 @@ export class Finder {
   /** Takes over the added points of an earlier run. Its shapes keep their
    * order and new ones follow. */
   keep(old: readonly IWeaponSeat[]): void {
+    for (const { id } of old) this.kept.add(id);
     for (const seat of old)
       if (!seat.style)
         this.seats.push({ ...seat, fits: this.ranking.fits(seat, styles) });
@@ -129,6 +132,24 @@ export class Finder {
       const lost = this.leftOff(designs, without).length;
       if (lost <= this.leftOff(designs).length)
         this.seats.splice(this.seats.indexOf(seat), 1);
+    }
+    this.handFirst(added);
+  }
+
+  /** The game gives a gun the first of equal points. A point high on the arm
+   * often suits the most guns and so is found first, but the main gun belongs
+   * near the hand. */
+  private handFirst(added: readonly IWeaponSeat[]): void {
+    for (const arm of ['Left Arm', 'Right Arm'] as const) {
+      const at = [...this.seats.keys()].filter(
+        (k) => this.seats[k].location === arm && added.includes(this.seats[k]),
+      );
+      if (at.length < 2) continue;
+      const toHand = reachOf(sectionOf(this.body, arm));
+      const high = (k: number) => +(toHand(this.seats[k].origin) < NEAR_HAND);
+      const order = [...at].sort((a, b) => high(a) - high(b));
+      const seats = order.map((k) => this.seats[k]);
+      at.forEach((k, n) => (this.seats[k] = seats[n]));
     }
   }
 
@@ -237,6 +258,7 @@ export class Finder {
     const free = [...twins, ...found].filter(({ seat }) =>
       (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
     );
+    const central = across(where.location) === where.location;
     const toHand = where.location.includes('Arm') ? reachOf(section) : () => 1;
     return [...hand, ...free].flatMap(({ seat, flat, bonus }) => {
       const fits = this.ranking.fits(seat, needs);
@@ -249,7 +271,12 @@ export class Finder {
       });
       const mean = marks.reduce((n, v) => n + v, 0) / marks.length;
       const shoulder = 2 * Math.max(0, NEAR_HAND - toHand(seat.origin));
-      const mark = mean + shoulder - bonus - 0.04 * Math.min(2.4, flat);
+      // The chest and head carry their guns in the middle, and no gun stands
+      // on the frame of a window.
+      const beside = central ? Math.min(3, Math.abs(seat.origin[0])) : 0;
+      const frame = Math.max(0, 1 - this.ranking.toWindow(seat.origin));
+      const cost = mean + shoulder + 0.25 * beside + 3 * frame;
+      const mark = cost - bonus - 0.04 * Math.min(2.4, flat);
       return [{ seat, fits, mark }];
     });
   }
@@ -272,9 +299,10 @@ export class Finder {
     return refused;
   }
 
-  /** Two mirrored points show the same shape of the same weapon: a reviewer's
-   * choice for either side, or else the one ranked best on both together. */
-  private matchPairs(): void {
+  /** The points that belong together on the left and right: those which lie
+   * mirrored, and the other new arm points in the order they fill, as a pose
+   * can hold the arms apart. */
+  private pairs(): [number, number][] {
     const { seats } = this;
     const nearest = (location: string, rear: boolean, to: IPlace) =>
       seats
@@ -284,18 +312,37 @@ export class Finder {
             seat.location === location && !!seat.rear === rear && off < 1.5,
         )
         .sort((a, b) => a.off - b.off)[0];
-    const liked = ({ id }: IWeaponSeat, i: number) =>
-      this.fixes.prefer?.[id]?.includes(shapes[i].id);
-    for (let at = 0; at < seats.length; at++) {
-      const left = seats[at];
-      if (!left.location.includes('Left')) continue;
+    const found: [number, number][] = [];
+    seats.forEach((left, at) => {
+      if (!left.location.includes('Left')) return;
       const twin = nearest(across(left.location), !!left.rear, mirrored(left));
       // Two points of one side can lie near the same one: its nearest counts.
-      if (!twin) continue;
+      if (!twin) return;
       const back = nearest(left.location, !!left.rear, mirrored(twin.seat));
-      if (back?.at !== at) continue;
+      if (back?.at === at) found.push([at, twin.at]);
+    });
+    const single = (location: string) =>
+      [...seats.keys()].filter(
+        (at) =>
+          seats[at].location === location &&
+          !seats[at].rear &&
+          !this.kept.has(seats[at].id) &&
+          !found.some((pair) => pair.includes(at)),
+      );
+    const right = single('Right Arm');
+    const arms = single('Left Arm').slice(0, right.length);
+    return [...found, ...arms.map((at, k): [number, number] => [at, right[k]])];
+  }
+
+  /** A pair shows the same shape of the same weapon: a reviewer's choice for
+   * either side, or else the one ranked best on both together. */
+  private matchPairs(): void {
+    const { seats } = this;
+    const liked = ({ id }: IWeaponSeat, i: number) =>
+      this.fixes.prefer?.[id]?.includes(shapes[i].id);
+    for (const [at, twin] of this.pairs())
       for (const style of styles) {
-        const pair = [seats[at], seats[twin.at]];
+        const pair = [seats[at], seats[twin]];
         if (pair.some((s) => s.style === style)) continue;
         const [l, r] = pair.map((s) =>
           s.fits.filter((i) => shapes[i].style === style),
@@ -308,11 +355,10 @@ export class Finder {
         const both = l.filter((i) => r.includes(i));
         if (!both.length) continue;
         const [best] = both.sort((a, b) => rank(a) - rank(b));
-        for (const k of [at, twin.at]) {
+        for (const k of [at, twin]) {
           const fits = [...new Set([best, ...seats[k].fits])];
           seats[k] = { ...seats[k], fits };
         }
       }
-    }
   }
 }

@@ -82,6 +82,79 @@ itWithModels(
   60_000,
 );
 
+/** The points for the stock designs of a body, without anyone's corrections. */
+async function untouched(slug: string) {
+  const id = modelId(slug);
+  const body = loadBody(id);
+  const finder = new Finder(body, [], {});
+  finder.add(await stockDesigns(id), 7);
+  finder.finish();
+  const at = (location: string) =>
+    finder.seats.filter((s) => s.location === location);
+  return { body, seats: finder.seats, at };
+}
+
+itWithModels(
+  'fills the hand first and matches arms which the pose holds apart',
+  async () => {
+    const { body, seats, at } = await untouched('battle-cobra');
+    const [left, right] = [at('Left Arm'), at('Right Arm')];
+    for (const arm of [left, right]) {
+      const toHand = reachOf(sectionOf(body, arm[0].location));
+      const near = arm.map((s) => toHand(s.origin) >= 0.7);
+      // Some points are high on the arm. They come last.
+      expect(new Set(near).size).toBe(2);
+      expect(near).toEqual([...near].sort().reverse());
+    }
+    expect(apart(mirrored(left[0]).origin, right[0].origin)).toBeGreaterThan(
+      1.5,
+    );
+    const firsts = [left[0], right[0]].map((s) =>
+      styles.map((style) => s.fits.find((i) => shapes[i].style === style)),
+    );
+    const both = styles.flatMap((style, k) => {
+      const shared = left[0].fits.some(
+        (i) => shapes[i].style === style && right[0].fits.includes(i),
+      );
+      return shared ? [[firsts[0][k], firsts[1][k]]] : [];
+    });
+    expect(both.length).toBeGreaterThan(5);
+    for (const [l, r] of both) expect(l).toBe(r);
+
+    // Arms of an earlier run keep the order of their shapes, matched or not.
+    const again = new Finder(body, [], {});
+    const other = { ...right[0], fits: [...right[0].fits].reverse() };
+    again.keep(seats.map((s) => (s === right[0] ? other : s)));
+    const kept = () => again.seats.find((s) => s.id === other.id)!.fits;
+    const before = [...kept()];
+    expect(before).not.toEqual(right[0].fits);
+    again.finish();
+    expect(kept()).toEqual(before);
+  },
+  60_000,
+);
+
+itWithModels(
+  'puts the first chest and head guns in the middle',
+  async () => {
+    const { at } = await untouched('turkina');
+    for (const place of ['Center Torso', 'Head'])
+      expect(Math.abs(at(place)[0].origin[0])).toBeLessThan(0.1);
+  },
+  60_000,
+);
+
+itWithModels(
+  'keeps a head gun off the frame of the window',
+  async () => {
+    const { body, at } = await untouched('mauler');
+    const ranking = new Ranking(body);
+    const [head] = at('Head');
+    expect(ranking.toWindow(head.origin)).toBeGreaterThan(0.8);
+  },
+  60_000,
+);
+
 itWithModels(
   'finds points on the legs of a mech with four of them',
   async () => {
