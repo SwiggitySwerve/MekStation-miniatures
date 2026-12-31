@@ -1,0 +1,6 @@
+ct_pelvis_core = loft([(44.6,ms_oct(0,-0.6,9,11,2)),(48,ms_oct(0,-0.6,13.4,16,2.8)),(53.4,ms_oct(0,-0.6,12.6,14,2.6))],t=0) | bevel(sharp,0.32)
+ct_pelvis_frame_axle = cyl(2.7,19.2,segs=24,axis=x,at=(0,0,50.5)) | bevel(sharp,0.2)
+ct_waist_frame_ring = cyl(6.4,5.2,segs=28,axis=z,at=(0,-0.6,55)) | bevel(sharp,0.3)
+ct_waist_bearing = cyl(7.3,1.6,segs=28,axis=z,at=(0,-0.6,54.9)) | bevel(sharp,0.25)
+ct_groin_plate = ms_side([(5.8,52.6),(9.3,51.4),(8.9,47.2),(4.6,42.2),(1.6,43.6),(3,50)],-3.7,3.7) | bevel(sharp,0.36)
+ct_skirt_rear = ms_side([(-7,52.2),(-10.4,50.6),(-9.6,45.6),(-5,42.8),(-4,48)],-3.4,3.4) | bevel(sharp,0.34)

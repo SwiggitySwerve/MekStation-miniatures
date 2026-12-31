@@ -1,0 +1,8 @@
+ct_pelvis_core = loft([(31,ms_oct(0,-2,14,14,3)),(35,ms_oct(0,-2,21,22,4)),(43,ms_oct(0,-2,22,24,4))],t=0) | bevel(sharp,0.45)
+ct_pelvis_frame_axle = cyl(6,34,segs=28,axis=x,at=(0,-2,38)) | bevel(sharp,0.3)
+ct_waist_frame_ring = cyl(13,6,segs=36,axis=z,at=(0,-2,45)) | bevel(sharp,0.25)
+ct_waist_bearing = cyl(14.6,1.6,segs=36,axis=z,at=(0,-2,44.2)) | bevel(sharp,0.3)
+ct_groin_plate = extrude2d([(-6.6,42.8),(6.6,42.8),(7.8,39),(5.4,27.6),(-5.4,27.6),(-7.8,39)],-12.4,-6) | rot(90,0,0) | bevel(sharp,0.6)
+ct_groin_lug = extrude2d([(-3.4,40.8),(3.4,40.8),(4.2,38),(2.8,31.4),(-2.8,31.4),(-4.2,38)],-13.8,-10) | rot(90,0,0) | bevel(sharp,0.45)
+ct_groin_frame_slot = box(4,1.45,1.1,at=(0,13.325,37.55)) | bevel(sharp,0.16)
+ct_skirt_rear = extrude2d([(-7.4,42.4),(7.4,42.4),(8.4,38),(6,28.4),(-6,28.4),(-8.4,38)],9,17) | rot(90,0,0) | bevel(sharp,0.6) | cut(box(40,23.5,0.5,at=(0,-28.25,35.85)))
