@@ -1,0 +1,18 @@
+{
+  "reject": [[27.0486, 2.1862, 32.8752]],
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [27.05, 2.87, 39.1]
+    }
+  ],
+  "forbid": {
+    "left-arm-x2": ["additions-trestle-sunward"],
+    "left-arm-x4": ["additions-trestle-sunward"],
+    "right-arm-x2": ["additions-trestle-sunward"],
+    "right-arm-x3": ["additions-trestle-sunward"],
+    "right-arm-x4": ["additions-trestle-sunward"],
+    "right-arm-x5": ["additions-trestle-sunward"]
+  }
+}

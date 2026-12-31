@@ -1,0 +1,63 @@
+{
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16.85, -0.4, 30.95]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-4.5815, 5.917, 35.2008],
+      "normal": [0.0674, 0.9976, -0.0177]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [4.5815, 5.917, 35.2008],
+      "normal": [-0.0674, 0.9976, -0.0177]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-4.51, 3.21, 33.01]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [4.46, 2.95, 32.41]
+    }
+  ],
+  "forbid": {
+    "right-arm-x2": [
+      "srm-crossbar",
+      "additions-reeds-gullwing",
+      "additions-smile-stepped-jaw",
+      "srm-cuff",
+      "additions-bezel-split-crown",
+      "additions-cornice-hipped-brow",
+      "additions-tuck-srm-swept-square",
+      "additions-shoulderblade-srm-shearwing",
+      "srm-cheek",
+      "additions-hollow-srm-lantern",
+      "additions-alcove-reeffold",
+      "srm-tower",
+      "srm-shoulder",
+      "additions-spur-kestrel",
+      "additions-rosette-sunwheel",
+      "streak-srm2-hourglass",
+      "streak-srm2-sweep",
+      "additions-keystone-split-crown",
+      "streak-srm4-roundel",
+      "streak-srm4-offset",
+      "streak-srm4-kite",
+      "streak-srm4-zigzag",
+      "additions-tuck-streak-sill-row",
+      "additions-keelson-forked-prow",
+      "rack-srm-2",
+      "rack-srm-4",
+      "rack-streak-2",
+      "rack-streak-4"
+    ]
+  }
+}
