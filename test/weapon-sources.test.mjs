@@ -19,12 +19,15 @@ test('the newest weapons manifest and weapons/ describe the same shapes, byte fo
   const ids = new Set(shapes.map((s) => s.id));
   for (const { id, sourceHash } of shapes) {
     if (housings[id]) {
-      assert.ok(ids.has(housings[id]), `${id} is built around ${housings[id]}, which is not in the pack`);
+      const { face } = housings[id];
+      assert.ok(ids.has(face), `${id} is built around ${face}, which is not in the pack`);
       continue;
     }
     assert.equal(sha256(readFileSync(join(root, 'weapons', `${id}.sculta`))), sourceHash, id);
   }
-  const listed = [...ids].filter((id) => !housings[id]).map((id) => `${id}.sculta`);
+  const waiting = json('weapons/new.json').map((s) => s.id);
+  assert.deepEqual(waiting.filter((id) => ids.has(id)), [], 'released, so no longer new');
+  const listed = [...ids, ...waiting].filter((id) => !housings[id]).map((id) => `${id}.sculta`);
   assert.deepEqual(readdirSync(join(root, 'weapons')).filter((f) => f.endsWith('.sculta')).sort(), listed.sort());
   assert.deepEqual(Object.keys(housings).filter((id) => !ids.has(id)), []);
 });
