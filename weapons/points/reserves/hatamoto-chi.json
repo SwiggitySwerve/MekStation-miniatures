@@ -32,6 +32,24 @@
         "laser-keel-socket", "additions-monocle-dipping-visor",
         "rack-streak-4"
       ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -3.7384,
+        4.6332,
+        42.6637
+      ],
+      "normal": [
+        0.17277735760995458,
+        0,
+        0.984960905161886
+      ],
+      "shapes": [
+        "additions-cufflink-lodestar"
+      ]
     }
   ]
 }

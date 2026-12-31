@@ -9,6 +9,42 @@
       "shapes": [
         "additions-cufflink-lodestar", "additions-arclight-tidal-crescent", "pulse-swept-sleeve"
       ]
+    },
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6.8521,
+        -7.5485,
+        33.296
+      ],
+      "normal": [
+        0,
+        -0.48962392358033135,
+        0.8719337207940762
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6.2,
+        -1.6,
+        33.2548
+      ],
+      "normal": [
+        0,
+        -0.04993761694389223,
+        0.9987523388778446
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
     }
   ]
 }

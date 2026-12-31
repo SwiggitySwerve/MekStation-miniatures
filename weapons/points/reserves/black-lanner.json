@@ -1,0 +1,23 @@
+{
+  "id": "black-lanner-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -5.4075,
+        9.5213,
+        37.5926
+      ],
+      "normal": [
+        0.019203258735839366,
+        0.986242133318795,
+        -0.16418796947619735
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

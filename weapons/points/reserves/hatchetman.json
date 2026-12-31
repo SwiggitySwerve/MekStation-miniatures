@@ -67,6 +67,45 @@
         "additions-cufflink-lodestar",
         "artillery-long-cradle"
       ]
+    },
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -5.8227,
+        2.8743,
+        37.8478
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        0,
+        6.2,
+        41.9
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam"
+      ]
+    },
+    {
+      "id": "head-x4",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        -0.5526,
+        5.5648,
+        42.16
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
     }
   ]
 }

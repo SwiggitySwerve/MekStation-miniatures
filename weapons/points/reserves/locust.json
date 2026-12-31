@@ -117,6 +117,19 @@
         "rack-lrm-20",
         "additions-spur-kestrel", "additions-alcove-reeffold"
       ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6.1681,
+        -4.3906,
+        44.62
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

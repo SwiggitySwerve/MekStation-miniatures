@@ -35,6 +35,163 @@
         "arrow-single",
         "artillery-light-cradle", "artillery-light-brake"
       ]
+    },
+    {
+      "id": "head-rear-x2",
+      "location": "Head",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        2.1,
+        10.2,
+        42.3365
+      ],
+      "normal": [
+        -0.2461638313486884,
+        0.5500994110257038,
+        0.7979937381489333
+      ],
+      "forward": [
+        0.1,
+        -0.8045201554844627,
+        0.5854462566446693
+      ],
+      "shapes": [
+        "additions-shuttle-prism-mantle"
+      ]
+    },
+    {
+      "id": "head-rear-x3",
+      "location": "Head",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        1.65,
+        10.75,
+        41.88375
+      ],
+      "normal": [
+        0.1591568151842328,
+        0.6098883291167997,
+        0.7763409909231445
+      ],
+      "forward": [
+        0.045,
+        -0.7900287976627689,
+        0.6114159785804748
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
+    },
+    {
+      "id": "head-rear-x4",
+      "location": "Head",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        1.85,
+        10.75,
+        41.75875
+      ],
+      "normal": [
+        0,
+        0.6206836686348756,
+        0.7840610840297787
+      ],
+      "forward": [
+        0.065,
+        -0.7824030017866156,
+        0.6193710865025047
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "head-rear-x5",
+      "location": "Head",
+      "rear": true,
+      "face": "front",
+      "origin": [
+        -2.25,
+        9.35,
+        42.58
+      ],
+      "normal": [
+        0,
+        -0.3,
+        0.9539392014169457
+      ],
+      "shapes": [
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "id": "head-rear-x6",
+      "location": "Head",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        1.7,
+        10.45,
+        42.0508
+      ],
+      "normal": [
+        0.11945904756802687,
+        0.5608329073738706,
+        0.8192655161549959
+      ],
+      "forward": [
+        0.065,
+        -0.8278219890813043,
+        0.5572124858556857
+      ],
+      "shapes": [
+        "ac-ac2-pintle"
+      ]
+    },
+    {
+      "id": "head-rear-x7",
+      "location": "Head",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        1.98,
+        10.5,
+        41.8308
+      ],
+      "normal": [
+        0.11945904756802687,
+        0.5608329073738706,
+        0.8192655161549959
+      ],
+      "forward": [
+        0.065,
+        -0.8278219890813043,
+        0.5572124858556857
+      ],
+      "shapes": [
+        "pulse-watchlight"
+      ]
+    },
+    {
+      "id": "left-torso-x8",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -8.9674,
+        10.4886,
+        37.5072
+      ],
+      "normal": [
+        -0.02246324749313811,
+        0.9962894191948047,
+        -0.08308306513689052
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

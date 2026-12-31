@@ -84,6 +84,20 @@
         "artillery-short-cradle",
         "artillery-mortar-box"
       ]
+    },
+    {
+      "id": "right-torso-rear-x4",
+      "location": "Right Torso",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        9.7126,
+        -5.9409,
+        50.134
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

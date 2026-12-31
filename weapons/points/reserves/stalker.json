@@ -76,6 +76,25 @@
       "shapes": [
         "rack-lrm-20"
       ]
+    },
+    {
+      "id": "center-torso-x4",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [
+        -2.656,
+        -10.543,
+        47.5678
+      ],
+      "normal": [
+        -0.018645706487355244,
+        -0.21842833789062507,
+        0.9756748427811012
+      ],
+      "shapes": [
+        "rack-srm-2",
+        "rack-streak-2"
+      ]
     }
   ]
 }

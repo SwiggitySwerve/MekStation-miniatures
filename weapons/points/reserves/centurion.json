@@ -125,6 +125,19 @@
         "ac-lb10-lantern", "ac-lb10-button",
         "rack-lrm-20"
       ]
+    },
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        6.0152,
+        3.0279,
+        40.4373
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

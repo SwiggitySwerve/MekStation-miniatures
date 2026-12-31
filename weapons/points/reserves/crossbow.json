@@ -83,6 +83,42 @@
         "artillery-light-cradle", "artillery-light-brake",
         "artillery-mortar-box", "artillery-mortar-plate"
       ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6.658,
+        2.002,
+        43.2522
+      ],
+      "normal": [
+        -0.034425277505763074,
+        -0.012878446652536407,
+        0.9993242946513755
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        6.658,
+        2.002,
+        43.2522
+      ],
+      "normal": [
+        0.034425277505763074,
+        -0.012878446652536407,
+        0.9993242946513755
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

@@ -222,6 +222,43 @@
       "shapes": [
         "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar", "ac-ac2-chest"
       ]
+    },
+    {
+      "id": "rear-left-leg-x3",
+      "location": "Rear Left Leg",
+      "face": "right",
+      "origin": [
+        -9.8353,
+        -11.1491,
+        12.0153
+      ],
+      "normal": [
+        0.9982780562805078,
+        -0.021955374131924763,
+        -0.05439562386386056
+      ],
+      "shapes": [
+        "additions-locket-ac2-low-chest",
+        "ac-ac10-ledge",
+        "ac-lb10-button",
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "id": "rear-right-leg-x4",
+      "location": "Rear Right Leg",
+      "face": "left",
+      "origin": [
+        9.684,
+        -8.6371,
+        11.9803
+      ],
+      "shapes": [
+        "ac-ac10-ledge",
+        "ac-lb10-button",
+        "gauss-long-gauntlet",
+        "additions-archcap-lrm-15-vault"
+      ]
     }
   ]
 }

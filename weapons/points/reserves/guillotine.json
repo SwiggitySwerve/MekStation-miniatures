@@ -140,6 +140,24 @@
         "rack-streak-2",
         "additions-monocle-dipping-visor"
       ]
+    },
+    {
+      "id": "right-torso-x7",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        10.6997,
+        4.855,
+        44.594
+      ],
+      "normal": [
+        0.2574681600731812,
+        0.9657684073942132,
+        0.031646956058608726
+      ],
+      "shapes": [
+        "additions-iris-hooked-carry"
+      ]
     }
   ]
 }

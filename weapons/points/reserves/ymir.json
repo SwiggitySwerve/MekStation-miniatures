@@ -1,0 +1,18 @@
+{
+  "id": "ymir-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        2.9169,
+        7.0554,
+        50.9799
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    }
+  ]
+}

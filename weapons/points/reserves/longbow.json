@@ -86,6 +86,60 @@
         "artillery-light-cradle", "artillery-light-brake",
         "artillery-mortar-box", "artillery-mortar-plate"
       ]
+    },
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -13.8922,
+        2.458,
+        36.6212
+      ],
+      "normal": [
+        -0.9976628275519036,
+        0.0007489480600644836,
+        -0.06832511688935437
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -13.9953,
+        1.5059,
+        38.1152
+      ],
+      "normal": [
+        -0.9976628275519036,
+        0.0007489480600644836,
+        -0.06832511688935437
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -13.7315,
+        5.6836,
+        41.0375
+      ],
+      "normal": [
+        -0.9988549616662483,
+        0.03719347864938916,
+        -0.03009004321490549
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
     }
   ]
 }

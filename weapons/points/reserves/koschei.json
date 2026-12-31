@@ -1,0 +1,18 @@
+{
+  "id": "koschei-original",
+  "seats": [
+    {
+      "id": "right-torso-x6",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        4.4585,
+        9.4789,
+        39.3279
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye"
+      ]
+    }
+  ]
+}

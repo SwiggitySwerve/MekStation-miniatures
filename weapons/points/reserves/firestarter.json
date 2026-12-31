@@ -51,6 +51,24 @@
       "shapes": [
         "additions-earpiece-signet", "additions-wick-split-quill", "additions-greave-ridged-case"
       ]
+    },
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        3.9155,
+        2.6109,
+        39.9665
+      ],
+      "normal": [
+        0,
+        0.260151859811071,
+        0.9655677137502272
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
     }
   ]
 }

@@ -99,6 +99,19 @@
         "additions-monocle-dipping-visor",
         "artillery-light-cradle"
       ]
+    },
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -4.7,
+        7.1,
+        36.9
+      ],
+      "shapes": [
+        "laser-short-sling"
+      ]
     }
   ]
 }

@@ -212,6 +212,24 @@
         "artillery-light-cradle", "artillery-light-brake",
         "artillery-mortar-plate", "artillery-mortar-box"
       ]
+    },
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        0,
+        23.05,
+        36.9
+      ],
+      "normal": [
+        0,
+        0.983666610188635,
+        -0.18
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
     }
   ]
 }

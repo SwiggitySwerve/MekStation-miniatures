@@ -35,6 +35,8 @@ Lengths are body units: x is the mech's own right, y is forward and z is up. All
 
 `find` rechecks the ordinary points first, including the firing angles of mortars. It keeps reserve names and positions free during discovery, including a fresh search with `--keep none`. It checks each reserve against the board model, attachment pads, firing direction and reviewer exclusions, then appends the reserves in file order with `reserve: true`. Rebuilding rejects collisions and differences from a previously written reserve. It never adds a shape to a reserve or reorders its choices.
 
+The raised AC/2 and Medium Pulse Laser clear the Archer's rear deck. The [ranking rules](../../scripts/miniatures/fitting/ranking.ts) measure these housings only on named reserves. Discovering them on ordinary points would change the choices on existing models.
+
 To reproduce the installed layout, keep the game's ordinary points. A fresh search can choose different points. With a previous file, the count of added points measures the increase over that file. With `--keep none`, it counts all points beyond the approved stock positions.
 
 ## Give a body its weapons

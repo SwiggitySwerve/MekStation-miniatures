@@ -70,6 +70,42 @@
         "artillery-light-cradle",
         "artillery-mortar-box"
       ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -12.7844,
+        5.4671,
+        35.7903
+      ],
+      "normal": [
+        -0.9330632586177726,
+        0.35894696671584475,
+        -0.023452729117905986
+      ],
+      "shapes": [
+        "additions-kestrelpod-saddle-drum"
+      ]
+    },
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -10.7436,
+        1.9397,
+        43.1066
+      ],
+      "normal": [
+        -0.03293587145040294,
+        0.027932515883988297,
+        0.999067066281435
+      ],
+      "shapes": [
+        "additions-kestrelpod-saddle-drum"
+      ]
     }
   ]
 }

@@ -84,6 +84,19 @@
         "rack-lrm-20",
         "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle"
       ]
+    },
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.2671,
+        -2.2187,
+        49.9958
+      ],
+      "shapes": [
+        "additions-greave-ridged-case"
+      ]
     }
   ]
 }

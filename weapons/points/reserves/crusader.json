@@ -122,6 +122,24 @@
         "rack-lrm-10",
         "additions-alcove-reeffold", "additions-spur-kestrel", "additions-rosette-sunwheel"
       ]
+    },
+    {
+      "id": "center-torso-x4",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0.6783,
+        6.0659,
+        34.8885
+      ],
+      "normal": [
+        0.0000016990906804601054,
+        0.9975639602098543,
+        -0.06975776148605287
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
     }
   ]
 }

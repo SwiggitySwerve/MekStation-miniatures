@@ -1,0 +1,23 @@
+{
+  "id": "jagermech-original",
+  "seats": [
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -1.4104,
+        8.4063,
+        38.7134
+      ],
+      "normal": [
+        0.012475730230437944,
+        0.996284613547088,
+        -0.08521340836128428
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

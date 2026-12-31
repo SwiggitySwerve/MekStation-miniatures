@@ -36,6 +36,24 @@
         "artillery-light-cradle",
         "artillery-mortar-box"
       ]
+    },
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6.5385,
+        3.5401,
+        40.325
+      ],
+      "normal": [
+        0.09660478098699028,
+        0,
+        0.9953228201395042
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "thanatos-original",
+  "seats": [
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -5.9505,
+        7.9057,
+        36.5261
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill"
+      ]
+    }
+  ]
+}
