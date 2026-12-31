@@ -65,7 +65,11 @@ export const plain = (s: IWeaponSeat): IWeaponSeat => ({
 export function readPoints(from: string): readonly IBodyPoints[] {
   if (from === 'game') return armed;
   const files = readdirSync(resolve(from)).filter((f) => f.endsWith('.json'));
-  return files.sort().map((f) => json(resolve(from, f)) as IBodyPoints);
+  const found = files.sort().map((f) => json(resolve(from, f)) as IBodyPoints);
+  if (!found.length) throw Error('No points in ' + from);
+  if (new Set(found.map((b) => b.id)).size < found.length)
+    throw Error('Two files for one body in ' + from);
+  return found;
 }
 export function writePoints(dir: string, { id, seats }: IBodyPoints): void {
   const file = resolve(dir, slugOf(id) + '.json');

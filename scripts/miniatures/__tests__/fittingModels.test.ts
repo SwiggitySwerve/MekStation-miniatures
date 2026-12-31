@@ -135,6 +135,25 @@ itWithModels(
 );
 
 itWithModels(
+  'gives the left and right torso mirrored first points',
+  async () => {
+    const { at } = await untouched('griffin-iic');
+    const [left, right] = [at('Left Torso')[0], at('Right Torso')[0]];
+    expect(apart(mirrored(left).origin, right.origin)).toBeLessThan(0.5);
+  },
+  60_000,
+);
+
+itWithModels(
+  'puts the main arm gun on the front of the arm, not on its side',
+  async () => {
+    const { at } = await untouched('dragon-fire');
+    expect(at('Left Arm')[0].face).toBe('front');
+  },
+  60_000,
+);
+
+itWithModels(
   'puts the first chest and head guns in the middle',
   async () => {
     const { at } = await untouched('turkina');

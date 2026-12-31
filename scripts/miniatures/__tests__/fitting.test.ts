@@ -3,13 +3,14 @@
  */
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The fitting tools on made-up boxes and on the committed data. No model files.
-import { readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 
 import { checkPoints } from '../fitting/check';
-import { approved, fixesOf, shapeIndex } from '../fitting/data';
+import { approved, fixesOf, readPoints, shapeIndex } from '../fitting/data';
 import { stockDesigns, swapsOf } from '../fitting/designs';
 import { everyBody, sharesOf } from '../fitting/jobs';
 import { good, measure, sampled, type IPlace } from '../fitting/measure';
@@ -17,7 +18,7 @@ import { gameFiles } from '../fitting/merge';
 import { armed, galleryEntry, modelId, shapes } from '../fitting/models';
 import { withoutJoints } from '../fitting/sections';
 import { samples, solid, type Point } from '../fitting/solid';
-import { mirrored, reachOf, spots } from '../fitting/spots';
+import { mirrored, mirrorPairs, reachOf, spots } from '../fitting/spots';
 import { box } from './fittingBox.test-support';
 
 const torso = box([-6, -5, 0], [6, 5, 12]);
@@ -144,6 +145,17 @@ describe('spots', () => {
   });
 });
 
+describe('mirrorPairs', () => {
+  it('pair each place once, also where two of one side lie close', () => {
+    const places = (...xs: number[]) => xs.map((x) => onFront(x, 5));
+    expect(mirrorPairs(places(-3, -3.2, -6), places(6, 3, 9))).toEqual([
+      [0, 1],
+      [2, 0],
+    ]);
+    expect(mirrorPairs(places(-3), places(3, 3.2))).toEqual([[0, 0]]);
+  });
+});
+
 describe('reachOf', () => {
   it('runs from the shoulder to the hand, down or ahead', () => {
     const shoulder = box([-1, -1, 8], [1, 1, 10]);
@@ -231,6 +243,22 @@ describe('check', () => {
     const result = checkPoints({ id, seats }, designs);
     expect(result.complete).toBeLessThan(checkPoints(points, designs).complete);
     expect([...result.notes.keys()].join()).toMatch(/not shown: .+, Head/);
+  });
+});
+
+describe('a folder of points', () => {
+  const folder = (...ids: string[]) => {
+    const dir = mkdtempSync(join(tmpdir(), 'points-'));
+    ids.forEach((id, n) =>
+      writeFileSync(join(dir, `${n}.json`), JSON.stringify({ id, seats: [] })),
+    );
+    return dir;
+  };
+
+  it('is refused when it is empty or names a body twice', () => {
+    expect(readPoints(folder('a', 'b')).map((b) => b.id)).toEqual(['a', 'b']);
+    expect(() => readPoints(folder())).toThrow('No points');
+    expect(() => readPoints(folder('a', 'a'))).toThrow('Two files');
   });
 });
 

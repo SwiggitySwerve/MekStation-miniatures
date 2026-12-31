@@ -18,7 +18,7 @@ import { badness, type IPlace } from './measure';
 import { shapes } from './models';
 import { faceCost, isFlatOnDeck, Ranking, styles } from './ranking';
 import { sectionOf } from './sections';
-import { apart, mirrored, reachOf, spots, unit } from './spots';
+import { apart, mirrored, mirrorPairs, reachOf, spots, unit } from './spots';
 
 export const styleOf = (m: IMiniatureMount): ModuleStyle | undefined => {
   const style = weaponModuleStyle(m);
@@ -41,6 +41,8 @@ const seatIsAt = (s: IWeaponSeat, { location, rear }: IWhere): boolean =>
 
 /** People put two in three arm guns beyond this share of the arm. */
 const NEAR_HAND = 0.7;
+const isOutside = (face: IPlace['face']): boolean =>
+  face === 'left' || face === 'right';
 
 interface ICandidate {
   readonly seat: IPlace;
@@ -134,11 +136,12 @@ export class Finder {
         this.seats.splice(this.seats.indexOf(seat), 1);
     }
     this.handFirst(added);
+    this.twinsFirst(added);
   }
 
   /** The game gives a gun the first of equal points. A point high on the arm
    * often suits the most guns and so is found first, but the main gun belongs
-   * near the hand. */
+   * near the hand, and on the front rather than on the outer side. */
   private handFirst(added: readonly IWeaponSeat[]): void {
     for (const arm of ['Left Arm', 'Right Arm'] as const) {
       const at = [...this.seats.keys()].filter(
@@ -146,11 +149,32 @@ export class Finder {
       );
       if (at.length < 2) continue;
       const toHand = reachOf(sectionOf(this.body, arm));
-      const high = (k: number) => +(toHand(this.seats[k].origin) < NEAR_HAND);
-      const order = [...at].sort((a, b) => high(a) - high(b));
+      const late = (k: number) => {
+        const { origin, face } = this.seats[k];
+        return 2 * +(toHand(origin) < NEAR_HAND) + +isOutside(face);
+      };
+      const order = [...at].sort((a, b) => late(a) - late(b));
       const seats = order.map((k) => this.seats[k]);
       at.forEach((k, n) => (this.seats[k] = seats[n]));
     }
+  }
+
+  /** Equal guns of the left and right torso take mirrored points: those come
+   * first on both sides, in one order. Rear guns stay as they were found. */
+  private twinsFirst(added: readonly IWeaponSeat[]): void {
+    const at = (location: string) =>
+      [...this.seats.keys()].filter((k) => {
+        const seat = this.seats[k];
+        return seat.location === location && !seat.rear && added.includes(seat);
+      });
+    const sides = [at('Left Torso'), at('Right Torso')];
+    const [left, right] = sides.map((side) => side.map((k) => this.seats[k]));
+    const pairs = mirrorPairs(left, right);
+    [left, right].forEach((seats, n) => {
+      const first = pairs.map((pair) => seats[pair[n]]);
+      const order = [...first, ...seats.filter((s) => !first.includes(s))];
+      order.forEach((seat, i) => (this.seats[sides[n][i]] = seat));
+    });
   }
 
   private addAt(
@@ -259,7 +283,8 @@ export class Finder {
       (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
     );
     const central = across(where.location) === where.location;
-    const toHand = where.location.includes('Arm') ? reachOf(section) : () => 1;
+    const arm = where.location.includes('Arm');
+    const toHand = arm ? reachOf(section) : () => 1;
     return [...hand, ...free].flatMap(({ seat, flat, bonus }) => {
       const fits = this.ranking.fits(seat, needs);
       if (!fits.length) return [];
@@ -275,7 +300,9 @@ export class Finder {
       // on the frame of a window.
       const beside = central ? Math.min(3, Math.abs(seat.origin[0])) : 0;
       const frame = Math.max(0, 1 - this.ranking.toWindow(seat.origin));
-      const cost = mean + shoulder + 0.25 * beside + 3 * frame;
+      // More than this drives the main gun from the forearm to the elbow.
+      const outside = arm && isOutside(seat.face) ? 0.25 : 0;
+      const cost = mean + shoulder + outside + 0.25 * beside + 3 * frame;
       const mark = cost - bonus - 0.04 * Math.min(2.4, flat);
       return [{ seat, fits, mark }];
     });
