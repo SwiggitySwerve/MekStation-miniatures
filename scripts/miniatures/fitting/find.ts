@@ -48,7 +48,7 @@ export function findPoints(
     most: number,
     kept: readonly IWeaponSeat[] = [],
   ) => {
-    const finder = new Finder(body, made, fixes);
+    const finder = new Finder(body, made, fixes, reserves);
     finder.keep(kept, !!old);
     finder.add(list(finder.seats), most);
     const refused = finder.finish();
@@ -66,6 +66,14 @@ export function findPoints(
     ? appendReserves(finder.seats, reserves)
     : finder.seats;
   return { seats, refused };
+}
+
+/** With no previous file, only hand-approved stock points predate this run. */
+export function addedPoints(
+  seats: readonly IWeaponSeat[],
+  old?: readonly IWeaponSeat[],
+): number {
+  return old ? seats.length - old.length : seats.filter((s) => !s.style).length;
 }
 
 async function main(): Promise<void> {
@@ -89,10 +97,7 @@ async function main(): Promise<void> {
     const old = kept.find((b) => b.id === id)?.seats;
     const { seats, refused } = findPoints(slug, await stockDesigns(id), old);
     writePoints(out, { id, seats });
-    const extra =
-      old && seats.some((s) => s.reserve)
-        ? seats.length - old.length
-        : seats.filter((s) => !s.style).length;
+    const extra = addedPoints(seats, old);
     const seconds = ((Date.now() - start) / 1000).toFixed(1);
     console.log(
       `${slug}: ${seats.length} points, ${extra} added, ${seconds} s`,

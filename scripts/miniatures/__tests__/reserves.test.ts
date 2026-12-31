@@ -14,7 +14,7 @@ import {
   shapeIndex,
 } from '../fitting/data';
 import { stockDesigns } from '../fitting/designs';
-import { findPoints } from '../fitting/find';
+import { addedPoints, findPoints } from '../fitting/find';
 import { Finder } from '../fitting/finder';
 import { gameFiles } from '../fitting/merge';
 import { armed, GAME_POINTS, loadBody, modelId } from '../fitting/models';
@@ -29,6 +29,25 @@ const point = {
   shapes: ['ac-ac5-saddle', 'ac-ac5-lower'],
 } as const;
 const read = () => decodeReserves(id, { id, seats: [point] });
+
+it('counts only new points when ordinary points were retained', () => {
+  const [seat] = read();
+  const kept = { ...seat, reserve: undefined };
+  const extra = { ...kept, id: 'new' };
+  expect(addedPoints([kept], [kept])).toBe(0);
+  expect(addedPoints([kept, extra], [kept])).toBe(1);
+  expect(addedPoints([kept, extra], undefined)).toBe(2);
+});
+
+itWithModels('applies reviewer exclusion zones to reserve locations', () => {
+  const [seat] = read();
+  const body = loadBody(id);
+  const [x, y, z] = seat.origin;
+  const atDistance = (d: number) =>
+    new Finder(body, [], { reject: [[x + d, y, z]] }).checkReserves([seat]);
+  expect(() => atDistance(1.19)).toThrow(/rejected.*left-torso-x3/);
+  expect(() => atDistance(1.21)).not.toThrow();
+});
 
 it('keeps only the named shapes, in order, through repeat additions and merge', () => {
   const [seat] = read();

@@ -106,6 +106,10 @@ export function reservesOf(slug: string): IWeaponSeat[] {
   return existsSync(file) ? decodeReserves(modelId(slug), json(file)) : [];
 }
 
+export function sameOrigin(a: IPlace, b: IPlace): boolean {
+  return a.origin.every((v, i) => v === b.origin[i]);
+}
+
 /** The game keeps reserves last, in the order of their source file. */
 export function appendReserves(
   old: readonly IWeaponSeat[],
@@ -113,12 +117,7 @@ export function appendReserves(
 ): IWeaponSeat[] {
   const seats = old.filter((s) => !s.reserve);
   for (const seat of reserves) {
-    if (
-      seats.some(
-        (s) =>
-          s.id === seat.id || s.origin.every((v, i) => v === seat.origin[i]),
-      )
-    )
+    if (seats.some((s) => s.id === seat.id || sameOrigin(s, seat)))
       throw Error('Duplicate reserve point ' + seat.id);
     seats.push(seat);
   }

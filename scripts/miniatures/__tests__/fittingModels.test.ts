@@ -8,7 +8,7 @@ import { seatedFrame } from '@/components/gameplay/miniatureSwaps/seatFrame';
 import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 
 import { checkPoints } from '../fitting/check';
-import { approved, shapeIndex } from '../fitting/data';
+import { approved, reservesOf, shapeIndex } from '../fitting/data';
 import { stockDesigns, swapsOf, type Design } from '../fitting/designs';
 import { findPoints } from '../fitting/find';
 import { Finder } from '../fitting/finder';
@@ -42,6 +42,10 @@ itWithModels(
     const designs = await stockDesigns(id);
     const { seats } = findPoints('spider', designs);
     const stock = approved.find((b) => b.id === id)!.seats;
+    const reserves = reservesOf('spider');
+    expect(reserves.length).toBeGreaterThan(0);
+    expect(seats.filter((s) => s.reserve)).toEqual(reserves);
+    expect(new Set(seats.map((s) => s.origin.join())).size).toBe(seats.length);
     expect(seats.length).toBeGreaterThan(stock.length);
     expect(new Set(seats.map((s) => s.id)).size).toBe(seats.length);
     const { complete, faults } = checkPoints({ id, seats }, designs);
@@ -302,6 +306,8 @@ itWithModels(
     );
     expect(designs.length).toBeGreaterThan(0);
     const { seats } = findPoints('goliath', designs);
+    expect(seats.filter((s) => s.reserve)).toEqual(reservesOf('goliath'));
+    expect(new Set(seats.map((s) => s.id)).size).toBe(seats.length);
     const legs = seats.filter((s) => s.location.startsWith('Front'));
     expect(new Set(legs.map((s) => s.location)).size).toBe(2);
     // Left is left, and each leg takes the outer side of its own.
@@ -363,7 +369,11 @@ itWithModels('keeps only mortars whose seated tubes clear the horizon', () => {
   const plate = shapeIndex('artillery-mortar-plate');
   const gun = shapeIndex('artillery-short-cradle');
   const slope = (20 * Math.PI) / 180;
-  const kept = (id: string, face: IPlace['face'], normal: IPlace['normal']) => ({
+  const kept = (
+    id: string,
+    face: IPlace['face'],
+    normal: IPlace['normal'],
+  ) => ({
     id,
     location: arm.location,
     face,

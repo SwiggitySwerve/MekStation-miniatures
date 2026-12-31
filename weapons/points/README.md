@@ -33,7 +33,9 @@ Lengths are body units: x is the mech's own right, y is forward and z is up. All
 
 `reserves/<mech>.json` holds a body `id` and ordered `seats`. Each seat gives its new `id`, `location`, `face`, `origin`, optional `normal`, `forward` and `rear`, and an ordered `shapes` list of weapon shape IDs. A reserve has no stock style.
 
-`find` rechecks the ordinary points first, including the firing angles of mortars. It checks each reserve against the board model, attachment pads, firing direction and reviewer exclusions. It appends the reserves in file order, setting `reserve: true`. Rebuilding rejects collisions and differences from a previously written reserve. It never adds a shape to a reserve or reorders its choices.
+`find` rechecks the ordinary points first, including the firing angles of mortars. It keeps reserve names and positions free during discovery, including a fresh search with `--keep none`. It checks each reserve against the board model, attachment pads, firing direction and reviewer exclusions, then appends the reserves in file order with `reserve: true`. Rebuilding rejects collisions and differences from a previously written reserve. It never adds a shape to a reserve or reorders its choices.
+
+To reproduce the installed layout, keep the game's ordinary points. A fresh search can choose different points. With a previous file, the count of added points measures the increase over that file. With `--keep none`, it counts all points beyond the approved stock positions.
 
 ## Give a body its weapons
 

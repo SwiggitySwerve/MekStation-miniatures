@@ -23,6 +23,7 @@ import type { IBody } from './models';
 
 import { readSource } from '../weapons/sculta';
 import {
+  sameOrigin,
   shapeIndex,
   type IApprovedSeat,
   type IChoice,
@@ -41,9 +42,10 @@ const tubeAxes = new Map<string, FrameVec3>();
 function tubeAxis(id: string): FrameVec3 {
   const known = tubeAxes.get(id);
   if (known) return known;
-  const turn = /^def raise_tubes\([^)]*\)=[^\n]*?\brot\((\d+(?:\.\d+)?),0,0\)/m.exec(
-    readSource(id).script,
-  );
+  const turn =
+    /^def raise_tubes\([^)]*\)=[^\n]*?\brot\((\d+(?:\.\d+)?),0,0\)/m.exec(
+      readSource(id).script,
+    );
   if (!turn) throw Error('Cannot read the mortar tube elevation of ' + id);
   const angle = (Number(turn[1]) * Math.PI) / 180;
   const axis: FrameVec3 = [0, Math.cos(angle), Math.sin(angle)];
@@ -116,6 +118,7 @@ export class Finder {
     private readonly body: IBody,
     approved: readonly IApprovedSeat[],
     private readonly fixes: IFixes,
+    private readonly reserves: readonly IWeaponSeat[] = [],
   ) {
     this.ranking = new Ranking(body);
     // A direction written by hand is seldom of length one.
@@ -140,9 +143,15 @@ export class Finder {
     };
   }
 
+  private rejected(seat: IPlace): boolean {
+    return this.fixes.reject?.some((r) => apart(r, seat.origin) < 1.2) ?? false;
+  }
+
   /** Apply the ordinary board and reviewer checks without extending the list. */
   checkReserves(reserves: readonly IWeaponSeat[]): void {
     for (const seat of reserves) {
+      if (this.rejected(seat))
+        throw Error(`${this.body.id}: reviewer rejected reserve ${seat.id}`);
       const allowed = this.allowed(seat).fits;
       const wanted = [...new Set(seat.fits.map((i) => shapes[i].style))];
       const measured = this.ranking.fits(seat, wanted);
@@ -351,7 +360,10 @@ export class Finder {
     const place = location.toLowerCase().replace(/ /g, '-');
     const start = place + (rear ? '-rear' : '') + '-x';
     let n = 1 + this.seats.filter((s) => s.id.startsWith(start)).length;
-    while (this.seats.some((s) => s.id === start + n)) n++;
+    // A fresh run may discover a different number of ordinary points.
+    // Keep the reviewed reserve names free until we append them.
+    const taken = [...this.seats, ...this.reserves];
+    while (taken.some((s) => s.id === start + n)) n++;
     return start + n;
   }
 
@@ -378,13 +390,14 @@ export class Finder {
       ...s,
       bonus: 0,
     }));
-    const free = [...twins, ...found].filter(({ seat }) =>
-      (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
+    const free = [...twins, ...found].filter(
+      ({ seat }) => !this.rejected(seat),
     );
     const central = across(where.location) === where.location;
     const arm = where.location.includes('Arm');
     const toHand = arm ? reachOf(section) : () => 1;
     return [...hand, ...free].flatMap(({ seat, flat, bonus }) => {
+      if (this.reserves.some((r) => sameOrigin(r, seat))) return [];
       const fits = this.ranking.fits(seat, needs);
       if (!fits.length) return [];
       const marks = needs.flatMap((style) => {
