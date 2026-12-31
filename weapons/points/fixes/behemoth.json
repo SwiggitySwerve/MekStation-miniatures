@@ -1,0 +1,34 @@
+{
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [13.5, 11.5, 41.9]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-13.5, 11.5, 41.9]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [13.2, 11.5, 39.7]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-13.2, 11.5, 39.7]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [8.2, 7.8, 32.5]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-8.2, 7.8, 32.5]
+    }
+  ]
+}
