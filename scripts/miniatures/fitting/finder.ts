@@ -108,7 +108,7 @@ export class Finder {
       const late = (i: number) =>
         +(shapes[i].style !== seat.style && isFlatOnDeck(seat.face, i));
       const fits = order.sort((a, b) => late(a) - late(b));
-      this.seats[at] = { ...seat, fits };
+      this.seats[at] = this.allowed({ ...seat, fits });
     });
   }
 
@@ -206,25 +206,23 @@ export class Finder {
     const added: IWeaponSeat[] = [];
     for (let k = 0; k < most; k++) {
       const id = this.freeId(where);
-      const no = this.fixes.forbid?.[id] ?? [];
-      const may = (i: number) => !no.includes(shapes[i].id);
       const short = here.filter((d) => lost([d], this.seats));
       const whole = here.filter((d) => !short.includes(d));
       const now = lost(short, this.seats);
       const best = this.bestOf(pool, now, (c) => {
         const { location } = where;
-        const seat = { id, location, ...c.seat, fits: c.fits.filter(may) };
+        const seat = this.allowed({ id, location, ...c.seat, fits: c.fits });
         const seats = [...this.seats, seat];
         return [lost(short, seats), () => lost(whole, seats)];
       });
       if (!best) break;
       best.used = true;
-      const seat: IWeaponSeat = {
+      const seat = this.allowed({
         id,
         location: where.location,
         ...best.seat,
-        fits: this.ranking.fits(best.seat, styles).filter(may),
-      };
+        fits: this.ranking.fits(best.seat, styles),
+      });
       this.seats.push(seat);
       added.push(seat);
     }

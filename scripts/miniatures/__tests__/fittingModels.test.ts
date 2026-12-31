@@ -192,12 +192,21 @@ itWithModels(
     const { body, at } = await untouched('hellhound');
     const [first] = at('Left Arm');
     const names = first.fits.map((i) => shapes[i].id);
-    const finder = new Finder(body, [], { forbid: { [first.id]: names } });
+    const fixes = { forbid: { [first.id]: names } };
+    const finder = new Finder(body, [], fixes);
     const designs = await stockDesigns(body.id);
     finder.add(designs, 7);
     expect(finder.leftOff(designs)).toEqual([]);
-    const other = finder.seats.find((s) => s.id === first.id);
-    expect(other?.fits).not.toEqual([]);
+    const ruledOut = ({ seats }: Finder) =>
+      seats
+        .filter((s) => s.id === first.id)
+        .flatMap((s) => s.fits.filter((i) => names.includes(shapes[i].id)));
+    expect(ruledOut(finder)).toEqual([]);
+
+    // Nor do they come back with the points of the first stage.
+    const next = new Finder(body, [], fixes);
+    next.keep([first]);
+    expect(ruledOut(next)).toEqual([]);
   },
   60_000,
 );

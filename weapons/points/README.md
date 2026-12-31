@@ -25,7 +25,7 @@ A connection point is a place on an unarmed body where a weapon can stand, with 
 - `add`: a place to try first. `face` is `front`, `top`, `bottom`, `left` or `right`. `normal` is only needed on a slope. `"rear": true` is for a rear gun. Its weapons are measured like all others, so a bad place gets none.
 - `forbid`, `prefer`: shapes to leave out of a point, or to put first.
 
-Lengths are body units: x is the mech's own right, y is forward and z is up. Names of added points (`left-torso-x1`) can change after a `reject`, so settle those first.
+Lengths are body units: x is the mech's own right, y is forward and z is up. Names of added points (`left-torso-x1`) can change after a `reject`, an `add` or a `forbid`, so settle the places first and look again after a `forbid`.
 
 ## Give a body its weapons
 
