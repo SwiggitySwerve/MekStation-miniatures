@@ -1,0 +1,23 @@
+{
+  "add": [
+    {
+      "location": "Left Leg",
+      "face": "front",
+      "origin": [-8.4396, 5.5296, 21.4035]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [-8.4396, 5.5296, 21.4035],
+      "shapes": ["rack-streak-2", "mg-shingle-socket"]
+    },
+    {
+      "at": [-9.9782, 2.3969, 6.8651],
+      "shapes": ["mg-shingle-socket"]
+    },
+    {
+      "at": [8.5169, 8.6259, 20.8493],
+      "shapes": ["rack-streak-2"]
+    }
+  ]
+}

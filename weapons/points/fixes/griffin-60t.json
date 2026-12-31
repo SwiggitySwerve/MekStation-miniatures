@@ -1,0 +1,10 @@
+{
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [13.35, 11.67, 26.8],
+      "normal": [-0.005, 0.985, -0.172]
+    }
+  ]
+}

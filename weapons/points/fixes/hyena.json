@@ -1,0 +1,8 @@
+{
+  "prefer": [
+    {
+      "at": [0, 9.5914, 34.7321],
+      "shapes": ["laser-short-sling"]
+    }
+  ]
+}

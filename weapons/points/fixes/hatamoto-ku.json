@@ -1,0 +1,16 @@
+{
+  "reject": [[9.9309, 12.7235, 25.808]],
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [11.11965, 13.11176, 26.34708]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [11.11965, 13.11176, 26.34708],
+      "shapes": ["ppc-er-needle", "additions-bridle-skylark"]
+    }
+  ]
+}

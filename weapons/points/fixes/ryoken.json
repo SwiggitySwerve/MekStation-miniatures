@@ -1,0 +1,14 @@
+{
+  "add": [
+    {
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 12.56, 36.08]
+    },
+    {
+      "location": "Head",
+      "face": "right",
+      "origin": [3.14, 10.04, 37.13]
+    }
+  ]
+}

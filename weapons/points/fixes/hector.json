@@ -1,0 +1,17 @@
+{
+  "reject": [[-7.9677, 3.5649, 7.1015]],
+  "add": [
+    {
+      "location": "Left Leg",
+      "face": "front",
+      "origin": [-5.9553, 4.8557, 19.5517],
+      "normal": [0.01744, 0.99271, 0.11923]
+    }
+  ],
+  "prefer": [
+    {
+      "at": [-5.9553, 4.8557, 19.5517],
+      "shapes": ["additions-greave-ridged-case", "additions-gorget-open-torc"]
+    }
+  ]
+}
