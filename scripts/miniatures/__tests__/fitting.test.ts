@@ -11,7 +11,7 @@ import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 import { checkPoints } from '../fitting/check';
 import { approved, fixesOf, shapeIndex } from '../fitting/data';
 import { stockDesigns, swapsOf } from '../fitting/designs';
-import { sharesOf } from '../fitting/jobs';
+import { everyBody, sharesOf } from '../fitting/jobs';
 import { good, measure, sampled, type IPlace } from '../fitting/measure';
 import { gameFiles } from '../fitting/merge';
 import { armed, galleryEntry, modelId, shapes } from '../fitting/models';
@@ -235,17 +235,32 @@ describe('check', () => {
 });
 
 describe('shares', () => {
-  it.each([1, 3, 4, 9])(
+  it.each([1, 2.5, 3, 4, 9])(
     'hold each of seven bodies once for %i jobs',
     (jobs) => {
       const slugs = [...'abcdefg'];
       const shares = sharesOf(slugs, jobs);
-      expect(shares).toHaveLength(Math.min(jobs, 7));
+      expect(shares).toHaveLength(Math.min(Math.ceil(jobs), 7));
       expect(shares.flat().sort()).toEqual(slugs);
       const sizes = shares.map((s) => s.length);
       expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1);
     },
   );
+});
+
+describe('every body', () => {
+  it('goes on after a failure and names only the bodies that failed', async () => {
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const seen: string[] = [];
+    const run = everyBody([...'abcd'], async (slug) => {
+      seen.push(slug);
+      if (slug === 'b') throw Error('broken');
+      return slug !== 'c';
+    });
+    await expect(run).rejects.toThrow(/^Failed: b, c$/);
+    expect(seen).toEqual([...'abcd']);
+    log.mockRestore();
+  });
 });
 
 describe('merge', () => {

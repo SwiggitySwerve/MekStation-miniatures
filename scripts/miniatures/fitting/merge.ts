@@ -6,7 +6,7 @@
 // copied over a checkout of it. They are the points of the found bodies and the
 // three lists of all bodies with points. Other bodies and every shape stay as
 // they are. MekStation's own formatter (oxfmt) then lays the files out.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 import type { IBodyPoints } from '@/components/gameplay/miniatureSwaps/fittings';
@@ -56,6 +56,9 @@ export function gameFiles(
 async function main(): Promise<void> {
   const { slugs, flag } = readArgs(process.argv.slice(2), ['from', 'out']);
   if (!flag.from || !flag.out) throw Error('Name --from DIR and --out DIR');
+  // Old points in the folder would be copied into the game with the new ones.
+  if (existsSync(flag.out) && readdirSync(flag.out).length)
+    throw Error(flag.out + ' is not empty');
   const found = pick(readPoints(flag.from), slugs);
   if (!found.length) throw Error('No points in ' + flag.from);
   const files = gameFiles(found);

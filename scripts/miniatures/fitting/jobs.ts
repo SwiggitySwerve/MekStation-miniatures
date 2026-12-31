@@ -47,10 +47,28 @@ export const inShares = (
 export const sharesOf = (
   slugs: readonly string[],
   jobs: number,
-): readonly (readonly string[])[] =>
-  Array.from({ length: Math.min(jobs, slugs.length) }, (_, k) =>
-    slugs.filter((_, i) => i % jobs === k),
+): readonly (readonly string[])[] => {
+  const count = Math.min(Math.ceil(jobs), slugs.length);
+  return Array.from({ length: count }, (_, k) =>
+    slugs.filter((_, i) => i % count === k),
   );
+};
+
+/** Does every body, also after one failed, then names those that failed. */
+export async function everyBody(
+  slugs: readonly string[],
+  work: (slug: string) => Promise<boolean>,
+): Promise<void> {
+  const failed: string[] = [];
+  for (const slug of slugs) {
+    const good = await work(slug).catch((error: unknown) => {
+      console.error(slug, error);
+      return false;
+    });
+    if (!good) failed.push(slug);
+  }
+  if (failed.length) throw Error('Failed: ' + failed.join(', '));
+}
 
 async function runAll(
   tool: string,
@@ -71,7 +89,9 @@ async function runAll(
         run.on('close', done);
         run.on('error', () => done(1));
       });
-      if (code !== 0) failed.push(...share);
+      if (code === 0) continue;
+      const [first, ...more] = share;
+      failed.push(more.length ? `share of ${first}, see above` : first);
     }
   };
   await Promise.all(Array.from({ length: jobs }, work));
