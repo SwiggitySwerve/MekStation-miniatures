@@ -121,9 +121,12 @@ export class Finder {
       );
       if (!before) return;
       const order = [...new Set([...before.fits, ...seat.fits])];
-      // Only a flat port on a deck gives way to a barrel.
+      // A barrel outranks a flat port on a deck only among new choices.
+      const settled = finished ? new Set(before.fits) : undefined;
       const late = (i: number) =>
-        +(shapes[i].style !== seat.style && isFlatOnDeck(seat.face, i));
+        settled?.has(i)
+          ? -1
+          : +(shapes[i].style !== seat.style && isFlatOnDeck(seat.face, i));
       const fits = order.sort((a, b) => late(a) - late(b));
       this.seats[at] = this.allowed({ ...seat, fits });
     });
@@ -400,8 +403,8 @@ export class Finder {
     return [...found, ...arms.map((at, k): [number, number] => [at, right[k]])];
   }
 
-  /** A pair shows the same shape of the same weapon: a reviewer's choice for
-   * either side, or else the one ranked best on both together. */
+  /** Match new points to each other or to a finished twin. A reviewer's
+   * choice at a new point takes precedence over copying its finished twin. */
   private matchPairs(): void {
     const { seats } = this;
     const liked = (seat: IWeaponSeat, i: number) =>
@@ -418,17 +421,15 @@ export class Finder {
           l.indexOf(i) +
           r.indexOf(i) -
           (pair.some((s) => liked(s, i)) ? 100 : 0);
-        // A new point follows its settled twin, which keeps its look.
-        const old = pair.map(({ id }) => this.settled.has(id));
-        if (old[0] && old[1]) continue;
-        const both = old[0]
-          ? l.slice(0, 1).filter((i) => r.includes(i))
-          : old[1]
-            ? r.slice(0, 1).filter((i) => l.includes(i))
-            : l.filter((i) => r.includes(i));
+        const fixed = pair.map(({ id }) => this.settled.has(id));
+        if (fixed[0] && fixed[1]) continue;
+        if (fixed[0] && liked(pair[1], r[0])) continue;
+        if (fixed[1] && liked(pair[0], l[0])) continue;
+        const lead = fixed[0] ? l.slice(0, 1) : fixed[1] ? r.slice(0, 1) : l;
+        const both = lead.filter((i) => l.includes(i) && r.includes(i));
         if (!both.length) continue;
         const [best] = both.sort((a, b) => rank(a) - rank(b));
-        for (const k of [at, twin].filter((_, n) => !old[n])) {
+        for (const k of [at, twin].filter((_, n) => !fixed[n])) {
           const fits = [...new Set([best, ...seats[k].fits])];
           seats[k] = { ...seats[k], fits };
         }

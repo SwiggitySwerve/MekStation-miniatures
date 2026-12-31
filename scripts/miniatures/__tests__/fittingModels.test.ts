@@ -314,10 +314,34 @@ describe('the order of the shapes', () => {
   const firstOf = (fits: readonly number[], style: string) =>
     fits.find((i) => shapes[i].style === style);
 
-  itWithModels('puts a barrel before a flat port on a deck', () => {
+  /** @spec docs/miniature-weapon-mounts.md */
+  itWithModels('keeps the reviewed flat AC/20 on the Behemoth arm', () => {
+    const mech = modelId('behemoth');
+    const body = loadBody(mech);
+    const seat = armed
+      .find((b) => b.id === mech)!
+      .seats.find((s) => s.id === 'left-arm-x2')!;
+    const style = 'autocannon.s3.r20';
+    const rebuild = (finished: boolean) => {
+      const finder = new Finder(body, [], {});
+      finder.keep([seat], finished);
+      finder.finish();
+      return firstOf(finder.seats[0].fits, style)!;
+    };
+    const flat = firstOf(seat.fits, style)!;
+    expect(shapes[flat].id).toBe('additions-bulwark-ac20-breakwater');
+    expect(isFlatOnDeck(seat.face, flat)).toBe(true);
+    expect(shapes[rebuild(false)].id).toBe('ac-ac20-gauntlet');
+    expect(rebuild(true)).toBe(flat);
+  });
+
+  itWithModels('puts a barrel before a flat port on a new deck point', () => {
     const finder = new Finder(loadBody(id), made, {});
-    // An earlier run which had them the other way around.
-    finder.keep(old.map((s) => ({ ...s, fits: [...s.fits].reverse() })));
+    // A first pass which had them the other way around.
+    finder.keep(
+      old.map((s) => ({ ...s, fits: [...s.fits].reverse() })),
+      false,
+    );
     const flat = finder.seats.map((s) =>
       s.fits.map(
         (i) => +(shapes[i].style !== s.style && isFlatOnDeck(s.face, i)),
@@ -325,6 +349,36 @@ describe('the order of the shapes', () => {
     );
     expect(Math.max(...flat.flat())).toBe(1);
     for (const list of flat) expect(list).toEqual([...list].sort());
+  });
+
+  itWithModels('matches a new twin unless the reviewer chose its shape', () => {
+    const left = old.find((s) => s.id === 'left-arm-1')!;
+    const right = old.find((s) => s.id === 'right-arm-1')!;
+    const style = 'laser.s2';
+    const shared = left.fits.filter(
+      (i) => shapes[i].style === style && right.fits.includes(i),
+    );
+    expect(shared.length).toBeGreaterThanOrEqual(3);
+    const [, kept, picked] = shared;
+    const settled = {
+      ...left,
+      fits: [kept, ...left.fits.filter((i) => i !== kept)],
+    };
+    const pair = (prefer: boolean, both = false) => {
+      const finder = new Finder(loadBody(id), made, {
+        prefer: prefer
+          ? [{ at: right.origin, shapes: [shapes[picked].id] }]
+          : [],
+      });
+      finder.keep(both ? [settled, right] : [settled]);
+      expect(finder.finish()).toEqual([]);
+      return [left, right].map((seat) =>
+        firstOf(finder.seats.find((s) => s.id === seat.id)!.fits, style),
+      );
+    };
+    expect(pair(false)).toEqual([kept, kept]);
+    expect(pair(true)).toEqual([kept, picked]);
+    expect(pair(true, true)).toEqual([kept, picked]);
   });
 
   itWithModels('gives both sides of a pair the same shapes', () => {
