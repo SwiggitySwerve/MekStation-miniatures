@@ -6,8 +6,14 @@
       "origin": [-18.1126, 3.3533, 29.0655]
     }
   ],
-  "prefer": {
-    "left-arm-x1": ["ppc-er-needle", "additions-bridle-skylark"],
-    "right-arm-x1": ["ppc-er-needle", "additions-bridle-skylark"]
-  }
+  "prefer": [
+    {
+      "at": [-18.1126, 3.3533, 29.0655],
+      "shapes": ["ppc-er-needle", "additions-bridle-skylark"]
+    },
+    {
+      "at": [18.0162, 4.8311, 29.5668],
+      "shapes": ["ppc-er-needle", "additions-bridle-skylark"]
+    }
+  ]
 }

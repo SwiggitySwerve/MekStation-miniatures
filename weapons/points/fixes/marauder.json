@@ -1,111 +1,66 @@
 {
   "reject": [
-    [
-      -12.8796,
-      8.9392,
-      42.1351
-    ],
-    [
-      -10.9672,
-      -3.417,
-      47.369
-    ],
-    [
-      10.9672,
-      -3.417,
-      47.369
-    ],
-    [
-      1.1055,
-      17.51,
-      37.0718
-    ],
-    [
-      1.4093,
-      21.1262,
-      38.8988
-    ],
-    [
-      -11.0021,
-      9.2035,
-      40.2376
-    ],
-    [
-      -4.576,
-      18.643,
-      39.1003
-    ]
+    [-12.8796, 8.9392, 42.1351],
+    [-10.9672, -3.417, 47.369],
+    [10.9672, -3.417, 47.369],
+    [1.1055, 17.51, 37.0718],
+    [1.4093, 21.1262, 38.8988],
+    [-11.0021, 9.2035, 40.2376],
+    [-4.576, 18.643, 39.1003]
   ],
   "add": [
     {
       "location": "Left Torso",
       "face": "top",
-      "origin": [
-        -7.96,
-        -8.65,
-        50.8918
-      ]
+      "origin": [-7.96, -8.65, 50.8918]
     },
     {
       "location": "Left Torso",
       "face": "front",
-      "origin": [
-        -9.2,
-        -3.3,
-        48.3
-      ]
+      "origin": [-9.2, -3.3, 48.3]
     },
     {
       "location": "Right Torso",
       "face": "front",
-      "origin": [
-        9.2,
-        -3.3,
-        48.3
-      ]
+      "origin": [9.2, -3.3, 48.3]
     },
     {
       "location": "Center Torso",
       "face": "front",
-      "origin": [
-        0,
-        17.51,
-        37.0718
-      ]
+      "origin": [0, 17.51, 37.0718]
     },
     {
       "location": "Head",
       "face": "front",
-      "origin": [
-        0,
-        21.05,
-        38.8
-      ]
+      "origin": [0, 21.05, 38.8]
     }
   ],
-  "forbid": {
-    "left-torso-x1": [
-      "srm-cheek",
-      "additions-hollow-srm-lantern",
-      "additions-alcove-reeffold",
-      "srm-tower",
-      "srm-shoulder",
-      "additions-spur-kestrel",
-      "additions-rosette-sunwheel",
-      "ppc-torso-collar",
-      "ppc-coil-rifle",
-      "ppc-fluted-gauntlet",
-      "ppc-stepped-arm",
-      "additions-firn-kestrel-mantle",
-      "additions-bridle-skylark",
-      "additions-anvil-bell-guard",
-      "additions-kettle-drum-grip",
-      "streak-srm4-roundel",
-      "streak-srm4-offset",
-      "streak-srm4-kite",
-      "streak-srm4-zigzag",
-      "additions-tuck-streak-sill-row",
-      "additions-keelson-forked-prow"
-    ]
-  }
+  "forbid": [
+    {
+      "at": [-9.2, -3.3, 48.3],
+      "shapes": [
+        "srm-cheek",
+        "additions-hollow-srm-lantern",
+        "additions-alcove-reeffold",
+        "srm-tower",
+        "srm-shoulder",
+        "additions-spur-kestrel",
+        "additions-rosette-sunwheel",
+        "ppc-torso-collar",
+        "ppc-coil-rifle",
+        "ppc-fluted-gauntlet",
+        "ppc-stepped-arm",
+        "additions-firn-kestrel-mantle",
+        "additions-bridle-skylark",
+        "additions-anvil-bell-guard",
+        "additions-kettle-drum-grip",
+        "streak-srm4-roundel",
+        "streak-srm4-offset",
+        "streak-srm4-kite",
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row",
+        "additions-keelson-forked-prow"
+      ]
+    }
+  ]
 }

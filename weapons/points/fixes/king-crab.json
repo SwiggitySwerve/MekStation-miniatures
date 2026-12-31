@@ -3,24 +3,27 @@
     [-0.4084, 16.7635, 43.9087],
     [-9.459, 14.5147, 42.2322]
   ],
-  "forbid": {
-    "right-arm-x1": [
-      "additions-ridgeback-longspur",
-      "additions-lintel-ac10-belfry",
-      "ac-ac10-crown",
-      "ac-ac10-step",
-      "additions-palisade-ac10-escarpment",
-      "additions-oxbow-ac10-bellwater",
-      "ac-ac10-ledge",
-      "additions-domino-ac10-parting",
-      "ppc-torso-collar",
-      "ppc-coil-rifle",
-      "ppc-fluted-gauntlet",
-      "ppc-stepped-arm",
-      "additions-firn-kestrel-mantle",
-      "additions-bridle-skylark",
-      "additions-anvil-bell-guard",
-      "additions-kettle-drum-grip"
-    ]
-  }
+  "forbid": [
+    {
+      "at": [20.9171, 3.6199, 38.776],
+      "shapes": [
+        "additions-ridgeback-longspur",
+        "additions-lintel-ac10-belfry",
+        "ac-ac10-crown",
+        "ac-ac10-step",
+        "additions-palisade-ac10-escarpment",
+        "additions-oxbow-ac10-bellwater",
+        "ac-ac10-ledge",
+        "additions-domino-ac10-parting",
+        "ppc-torso-collar",
+        "ppc-coil-rifle",
+        "ppc-fluted-gauntlet",
+        "ppc-stepped-arm",
+        "additions-firn-kestrel-mantle",
+        "additions-bridle-skylark",
+        "additions-anvil-bell-guard",
+        "additions-kettle-drum-grip"
+      ]
+    }
+  ]
 }

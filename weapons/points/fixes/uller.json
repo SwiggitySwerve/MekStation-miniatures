@@ -71,8 +71,14 @@
       "origin": [8.2, 0.34, 44.4]
     }
   ],
-  "prefer": {
-    "left-arm-x1": ["additions-bannerman-pennant", "rack-lrm-5"],
-    "right-arm-x1": ["additions-bannerman-pennant", "rack-lrm-5"]
-  }
+  "prefer": [
+    {
+      "at": [-18.5624, 12.4879, 25.1583],
+      "shapes": ["additions-bannerman-pennant", "rack-lrm-5"]
+    },
+    {
+      "at": [20.9207, 5.4708, 26.9888],
+      "shapes": ["additions-bannerman-pennant", "rack-lrm-5"]
+    }
+  ]
 }

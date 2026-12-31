@@ -1,6 +1,12 @@
 {
-  "prefer": {
-    "left-arm-x1": ["ppc-torso-collar", "additions-crozier-hooked-keel"],
-    "right-arm-x1": ["ppc-torso-collar", "additions-crozier-hooked-keel"]
-  }
+  "prefer": [
+    {
+      "at": [-14.7822, 11.8648, 29.8639],
+      "shapes": ["ppc-torso-collar", "additions-crozier-hooked-keel"]
+    },
+    {
+      "at": [13.8803, 7.1004, 27.4844],
+      "shapes": ["ppc-torso-collar", "additions-crozier-hooked-keel"]
+    }
+  ]
 }

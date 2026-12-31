@@ -13,7 +13,10 @@
       "origin": [20.2583, 8.1414, 33.4471]
     }
   ],
-  "forbid": {
-    "left-arm-x2": ["additions-lanternfish-prism-mantle"]
-  }
+  "forbid": [
+    {
+      "at": [-20.2583, 6.1904, 33.4471],
+      "shapes": ["additions-lanternfish-prism-mantle"]
+    }
+  ]
 }

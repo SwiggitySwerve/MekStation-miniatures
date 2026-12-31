@@ -62,8 +62,14 @@
       "origin": [21, 7.6, 35]
     }
   ],
-  "prefer": {
-    "left-arm-x1": ["additions-bannerman-pennant", "ac-ac5-saddle"],
-    "right-arm-x1": ["additions-bannerman-pennant", "ac-ac5-saddle"]
-  }
+  "prefer": [
+    {
+      "at": [-19.0333, 6.2647, 37.4611],
+      "shapes": ["additions-bannerman-pennant", "ac-ac5-saddle"]
+    },
+    {
+      "at": [20.2, 7.2, 34],
+      "shapes": ["additions-bannerman-pennant", "ac-ac5-saddle"]
+    }
+  ]
 }

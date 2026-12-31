@@ -1,20 +1,26 @@
 {
-  "prefer": {
-    "left-arm-x1": [
-      "ppc-er-needle",
-      "laser-arm-spindle",
-      "additions-north-gauss-deep-keel",
-      "additions-dovetail-ac5-broadmantle",
-      "additions-crozier-hooked-keel",
-      "additions-bannerman-pennant"
-    ],
-    "right-arm-x1": [
-      "ppc-er-needle",
-      "laser-arm-spindle",
-      "additions-north-gauss-deep-keel",
-      "additions-dovetail-ac5-broadmantle",
-      "additions-crozier-hooked-keel",
-      "additions-bannerman-pennant"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [-19.0723, 7.7046, 27.8168],
+      "shapes": [
+        "ppc-er-needle",
+        "laser-arm-spindle",
+        "additions-north-gauss-deep-keel",
+        "additions-dovetail-ac5-broadmantle",
+        "additions-crozier-hooked-keel",
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "at": [19.2079, 10.8779, 29.6685],
+      "shapes": [
+        "ppc-er-needle",
+        "laser-arm-spindle",
+        "additions-north-gauss-deep-keel",
+        "additions-dovetail-ac5-broadmantle",
+        "additions-crozier-hooked-keel",
+        "additions-bannerman-pennant"
+      ]
+    }
+  ]
 }

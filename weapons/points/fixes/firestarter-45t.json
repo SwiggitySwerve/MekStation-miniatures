@@ -1,6 +1,12 @@
 {
-  "prefer": {
-    "left-arm-x1": ["laser-handheld-crest"],
-    "right-arm-x1": ["laser-handheld-crest"]
-  }
+  "prefer": [
+    {
+      "at": [-14.2705, 10.0183, 25.9294],
+      "shapes": ["laser-handheld-crest"]
+    },
+    {
+      "at": [14.4225, 5.6433, 33.4591],
+      "shapes": ["laser-handheld-crest"]
+    }
+  ]
 }

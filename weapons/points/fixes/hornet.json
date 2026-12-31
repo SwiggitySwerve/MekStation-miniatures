@@ -1,6 +1,9 @@
 {
   "reject": [[-4.577, 9.5792, 38.5633]],
-  "prefer": {
-    "left-arm-1": ["laser-split-gauntlet"]
-  }
+  "prefer": [
+    {
+      "at": [-12.48, 6.866, 33.59],
+      "shapes": ["laser-split-gauntlet"]
+    }
+  ]
 }

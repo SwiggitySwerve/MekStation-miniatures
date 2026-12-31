@@ -3,25 +3,24 @@
  */
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The finder on real models: it must agree with the points in the game.
-import { itWithModels } from '@/components/gameplay/miniatureAssets/__tests__/modelFiles.test-support';
+import { itWithModels } from "@/components/gameplay/miniatureAssets/__tests__/modelFiles.test-support";
 
-import { checkPoints } from '../fitting/check';
-import { approved } from '../fitting/data';
-import { stockDesigns, swapsOf, type Design } from '../fitting/designs';
-import { findPoints } from '../fitting/find';
-import { Finder } from '../fitting/finder';
-import { good } from '../fitting/measure';
-import { armed, loadBody, modelId, shapes } from '../fitting/models';
-import { isFlatOnDeck, Ranking, styles } from '../fitting/ranking';
-import { sectionOf } from '../fitting/sections';
-import { apart, mirrored, reachOf } from '../fitting/spots';
-import { box } from './fittingBox.test-support';
+import { checkPoints } from "../fitting/check";
+import { approved } from "../fitting/data";
+import { stockDesigns, swapsOf, type Design } from "../fitting/designs";
+import { findPoints } from "../fitting/find";
+import { Finder } from "../fitting/finder";
+import { good } from "../fitting/measure";
+import { armed, loadBody, modelId, shapes } from "../fitting/models";
+import { isFlatOnDeck, Ranking, styles } from "../fitting/ranking";
+import { sectionOf } from "../fitting/sections";
+import { apart, mirrored, reachOf } from "../fitting/spots";
+import { box } from "./fittingBox.test-support";
 
-const plainJson = (value: unknown): unknown =>
-  JSON.parse(JSON.stringify(value));
+const plainJson = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
 
-itWithModels.each(['panther', 'spider', 'wasp'])(
-  'keeps the points of the %s, and finds none missing',
+itWithModels.each(["panther", "spider", "wasp"])(
+  "keeps the points of the %s, and finds none missing",
   async (slug) => {
     const id = modelId(slug);
     const { seats } = armed.find((b) => b.id === id)!;
@@ -33,11 +32,11 @@ itWithModels.each(['panther', 'spider', 'wasp'])(
 );
 
 itWithModels(
-  'finds the points of a body from its stock weapons alone',
+  "finds the points of a body from its stock weapons alone",
   async () => {
-    const id = modelId('spider');
+    const id = modelId("spider");
     const designs = await stockDesigns(id);
-    const { seats } = findPoints('spider', designs);
+    const { seats } = findPoints("spider", designs);
     const stock = approved.find((b) => b.id === id)!.seats;
     expect(seats.length).toBeGreaterThan(stock.length);
     expect(new Set(seats.map((s) => s.id)).size).toBe(seats.length);
@@ -49,12 +48,12 @@ itWithModels(
 );
 
 itWithModels(
-  'finds every point of a body nobody made points for',
+  "finds every point of a body nobody made points for",
   async () => {
-    const id = modelId('hussar');
+    const id = modelId("hussar");
     expect(approved.some((b) => b.id === id)).toBe(false);
     const designs = await stockDesigns(id);
-    const { seats } = findPoints('hussar', designs);
+    const { seats } = findPoints("hussar", designs);
     expect(seats.every((s) => !s.style)).toBe(true);
     const { complete, faults } = checkPoints({ id, seats }, designs);
     expect(complete).toBe(designs.length);
@@ -64,13 +63,13 @@ itWithModels(
 );
 
 itWithModels(
-  'puts the arm guns of a stock design near the hand',
+  "puts the arm guns of a stock design near the hand",
   async () => {
-    const id = modelId('valkyrie');
+    const id = modelId("valkyrie");
     const body = loadBody(id);
     const finder = new Finder(body, [], {});
     finder.add(await stockDesigns(id), 7);
-    const arms = finder.seats.filter((s) => s.location.endsWith('Arm'));
+    const arms = finder.seats.filter((s) => s.location.endsWith("Arm"));
     expect(arms.length).toBeGreaterThan(1);
     for (const location of new Set(arms.map((s) => s.location))) {
       const toHand = reachOf(sectionOf(body, location));
@@ -89,16 +88,15 @@ async function untouched(slug: string) {
   const finder = new Finder(body, [], {});
   finder.add(await stockDesigns(id), 7);
   finder.finish();
-  const at = (location: string) =>
-    finder.seats.filter((s) => s.location === location);
+  const at = (location: string) => finder.seats.filter((s) => s.location === location);
   return { body, seats: finder.seats, at };
 }
 
 itWithModels(
-  'fills the hand first and matches arms which the pose holds apart',
+  "fills the hand first and matches arms which the pose holds apart",
   async () => {
-    const { body, seats, at } = await untouched('battle-cobra');
-    const [left, right] = [at('Left Arm'), at('Right Arm')];
+    const { body, seats, at } = await untouched("battle-cobra");
+    const [left, right] = [at("Left Arm"), at("Right Arm")];
     for (const arm of [left, right]) {
       const toHand = reachOf(sectionOf(body, arm[0].location));
       const near = arm.map((s) => toHand(s.origin) >= 0.7);
@@ -106,9 +104,7 @@ itWithModels(
       expect(new Set(near).size).toBe(2);
       expect(near).toEqual([...near].sort().reverse());
     }
-    expect(apart(mirrored(left[0]).origin, right[0].origin)).toBeGreaterThan(
-      1.5,
-    );
+    expect(apart(mirrored(left[0]).origin, right[0].origin)).toBeGreaterThan(1.5);
     const firsts = [left[0], right[0]].map((s) =>
       styles.map((style) => s.fits.find((i) => shapes[i].style === style)),
     );
@@ -135,48 +131,48 @@ itWithModels(
 );
 
 itWithModels(
-  'gives the left and right torso mirrored first points',
+  "gives the left and right torso mirrored first points",
   async () => {
-    const { at } = await untouched('griffin-iic');
-    const [left, right] = [at('Left Torso')[0], at('Right Torso')[0]];
+    const { at } = await untouched("griffin-iic");
+    const [left, right] = [at("Left Torso")[0], at("Right Torso")[0]];
     expect(apart(mirrored(left).origin, right.origin)).toBeLessThan(0.5);
   },
   60_000,
 );
 
 itWithModels(
-  'puts the main arm gun on the front of the arm, not on its side',
+  "puts the main arm gun on the front of the arm, not on its side",
   async () => {
-    const { at } = await untouched('dragon-fire');
-    expect(at('Left Arm')[0].face).toBe('front');
+    const { at } = await untouched("dragon-fire");
+    expect(at("Left Arm")[0].face).toBe("front");
   },
   60_000,
 );
 
 itWithModels(
-  'gives equal arms mirrored first points',
+  "gives equal arms mirrored first points",
   async () => {
-    const { at } = await untouched('fafnir');
-    const [left, right] = [at('Left Arm')[0], at('Right Arm')[0]];
+    const { at } = await untouched("fafnir");
+    const [left, right] = [at("Left Arm")[0], at("Right Arm")[0]];
     expect(apart(mirrored(left).origin, right.origin)).toBeLessThan(0.5);
   },
   60_000,
 );
 
 itWithModels(
-  'lets a hand point which only the swaps need come first',
+  "lets a hand point which only the swaps need come first",
   async () => {
-    const { body, seats } = await untouched('salamander');
+    const { body, seats } = await untouched("salamander");
     const designs = await stockDesigns(body.id);
     const swaps = swapsOf(designs, seats, body.tonnage).map(
       ({ gun, loadout }): Design => [gun.name, loadout],
     );
-    const toHand = reachOf(sectionOf(body, 'Left Arm'));
+    const toHand = reachOf(sectionOf(body, "Left Arm"));
     const first = (finished: boolean) => {
       const finder = new Finder(body, [], {});
       finder.keep(seats, finished);
       finder.add(swaps, 2);
-      const arm = finder.seats.find((s) => s.location === 'Left Arm')!;
+      const arm = finder.seats.find((s) => s.location === "Left Arm")!;
       return toHand(arm.origin);
     };
     expect(first(false)).toBeGreaterThanOrEqual(0.7);
@@ -187,70 +183,75 @@ itWithModels(
 );
 
 itWithModels(
-  'chooses no point for a shape which a reviewer ruled out there',
+  "chooses no point for a shape which a reviewer ruled out there",
   async () => {
-    const { body, at } = await untouched('hellhound');
-    const [first] = at('Left Arm');
-    const names = first.fits.map((i) => shapes[i].id);
-    const fixes = { forbid: { [first.id]: names } };
-    const finder = new Finder(body, [], fixes);
+    const { body, at } = await untouched("hellhound");
+    const [first] = at("Left Arm");
     const designs = await stockDesigns(body.id);
-    finder.add(designs, 7);
-    expect(finder.leftOff(designs)).toEqual([]);
-    const ruledOut = ({ seats }: Finder) =>
-      seats
-        .filter((s) => s.id === first.id)
-        .flatMap((s) => s.fits.filter((i) => names.includes(shapes[i].id)));
-    expect(ruledOut(finder)).toEqual([]);
+    const all = first.fits.map((i) => shapes[i]);
+    const missiles = all.filter((s) => s.style.startsWith("missile"));
+    expect(missiles.length).toBeGreaterThan(0);
+    for (const out of [all, missiles]) {
+      const names = out.map((s) => s.id);
+      const fixes = { forbid: [{ at: first.origin, shapes: names }] };
+      // By place: the point there may well get another name.
+      const ruledOut = ({ seats }: Finder) =>
+        seats
+          .filter((s) => apart(s.origin, first.origin) < 0.5)
+          .flatMap((s) => s.fits.filter((i) => names.includes(shapes[i].id)));
+      const finder = new Finder(body, [], fixes);
+      finder.add(designs, 7);
+      finder.finish();
+      expect(finder.leftOff(designs)).toEqual([]);
+      expect(ruledOut(finder)).toEqual([]);
 
-    // Nor do they come back with the points of the first stage.
-    const next = new Finder(body, [], fixes);
-    next.keep([first]);
-    expect(ruledOut(next)).toEqual([]);
+      // Nor do they come back with the points of the first stage.
+      const next = new Finder(body, [], fixes);
+      next.keep([first]);
+      expect(ruledOut(next)).toEqual([]);
+    }
   },
   60_000,
 );
 
 itWithModels(
-  'puts the first chest and head guns in the middle',
+  "puts the first chest and head guns in the middle",
   async () => {
-    const { at } = await untouched('turkina');
-    for (const place of ['Center Torso', 'Head'])
+    const { at } = await untouched("turkina");
+    for (const place of ["Center Torso", "Head"])
       expect(Math.abs(at(place)[0].origin[0])).toBeLessThan(0.1);
   },
   60_000,
 );
 
 itWithModels(
-  'keeps a head gun off the frame of the window',
+  "keeps a head gun off the frame of the window",
   async () => {
-    const { body, at } = await untouched('mauler');
+    const { body, at } = await untouched("mauler");
     const ranking = new Ranking(body);
-    const [head] = at('Head');
+    const [head] = at("Head");
     expect(ranking.toWindow(head.origin)).toBeGreaterThan(0.8);
   },
   60_000,
 );
 
 itWithModels(
-  'finds points on the legs of a mech with four of them',
+  "finds points on the legs of a mech with four of them",
   async () => {
-    const id = modelId('goliath');
+    const id = modelId("goliath");
     // The designs with guns in the front legs, but few others.
     const designs = (await stockDesigns(id)).filter(
-      ([, loadout]) =>
-        loadout.length < 8 &&
-        loadout.some((m) => m.location?.startsWith('Front')),
+      ([, loadout]) => loadout.length < 8 && loadout.some((m) => m.location?.startsWith("Front")),
     );
     expect(designs.length).toBeGreaterThan(0);
-    const { seats } = findPoints('goliath', designs);
-    const legs = seats.filter((s) => s.location.startsWith('Front'));
+    const { seats } = findPoints("goliath", designs);
+    const legs = seats.filter((s) => s.location.startsWith("Front"));
     expect(new Set(legs.map((s) => s.location)).size).toBe(2);
     // Left is left, and each leg takes the outer side of its own.
     for (const { location, origin, face } of legs) {
-      const left = location.includes('Left');
+      const left = location.includes("Left");
       expect(origin[0] < 0).toBe(left);
-      expect(face).not.toBe(left ? 'right' : 'left');
+      expect(face).not.toBe(left ? "right" : "left");
     }
     const { complete } = checkPoints({ id, seats }, designs);
     expect(complete).toBe(designs.length);
@@ -258,29 +259,27 @@ itWithModels(
   60_000,
 );
 
-describe('the order of the shapes', () => {
-  const id = modelId('marauder');
+describe("the order of the shapes", () => {
+  const id = modelId("marauder");
   const made = approved.find((b) => b.id === id)!.seats;
   const { seats: old } = armed.find((b) => b.id === id)!;
   const firstOf = (fits: readonly number[], style: string) =>
     fits.find((i) => shapes[i].style === style);
 
-  itWithModels('puts a barrel before a flat port on a deck', () => {
+  itWithModels("puts a barrel before a flat port on a deck", () => {
     const finder = new Finder(loadBody(id), made, {});
     // An earlier run which had them the other way around.
     finder.keep(old.map((s) => ({ ...s, fits: [...s.fits].reverse() })));
     const flat = finder.seats.map((s) =>
-      s.fits.map(
-        (i) => +(shapes[i].style !== s.style && isFlatOnDeck(s.face, i)),
-      ),
+      s.fits.map((i) => +(shapes[i].style !== s.style && isFlatOnDeck(s.face, i))),
     );
     expect(Math.max(...flat.flat())).toBe(1);
     for (const list of flat) expect(list).toEqual([...list].sort());
   });
 
-  itWithModels('gives both sides of a pair the same shapes', () => {
+  itWithModels("gives both sides of a pair the same shapes", () => {
     const finder = new Finder(loadBody(id), made, {});
-    const [left, right] = ['left-arm-1', 'right-arm-1'].map((name) =>
+    const [left, right] = ["left-arm-1", "right-arm-1"].map((name) =>
       finder.seats.findIndex((s) => s.id === name),
     );
     const mixed = finder.seats[left];
@@ -290,9 +289,7 @@ describe('the order of the shapes', () => {
     expect(apart(mirrored(l).origin, r.origin)).toBeLessThan(1.5);
     let compared = 0;
     for (const style of styles) {
-      const both = l.fits.some(
-        (i) => shapes[i].style === style && r.fits.includes(i),
-      );
+      const both = l.fits.some((i) => shapes[i].style === style && r.fits.includes(i));
       if (style === l.style || style === r.style || !both) continue;
       compared++;
       expect(firstOf(l.fits, style)).toBe(firstOf(r.fits, style));
@@ -300,9 +297,9 @@ describe('the order of the shapes', () => {
     expect(compared).toBeGreaterThan(5);
   });
 
-  itWithModels('prefers a shape that also suits the other side', () => {
+  itWithModels("prefers a shape that also suits the other side", () => {
     const body = loadBody(id);
-    const seat = old.find((s) => s.id === 'left-torso-x1')!;
+    const seat = old.find((s) => s.id === "left-torso-x1")!;
     const other = mirrored(seat);
     // A plate beside the other point leaves room for narrow shapes only.
     const [x, y, z] = other.origin;

@@ -17,7 +17,10 @@
       "origin": [0, 23.1, 37]
     }
   ],
-  "forbid": {
-    "center-torso-x1": ["additions-sidelight-low-sling"]
-  }
+  "forbid": [
+    {
+      "at": [0, 20, 44],
+      "shapes": ["additions-sidelight-low-sling"]
+    }
+  ]
 }

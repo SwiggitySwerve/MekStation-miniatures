@@ -1,5 +1,8 @@
 {
-  "prefer": {
-    "left-arm-2": ["additions-tandem-kingfisher"]
-  }
+  "prefer": [
+    {
+      "at": [-20.7792, 17.612192888, 28.446766879],
+      "shapes": ["additions-tandem-kingfisher"]
+    }
+  ]
 }

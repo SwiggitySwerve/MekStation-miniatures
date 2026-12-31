@@ -1,20 +1,26 @@
 {
-  "prefer": {
-    "left-arm-x1": [
-      "additions-bannerman-pennant",
-      "ppc-er-needle",
-      "additions-bellows-reed-crown",
-      "additions-sidelight-low-sling",
-      "additions-tandem-kingfisher",
-      "additions-alcove-reeffold"
-    ],
-    "right-arm-x1": [
-      "additions-bannerman-pennant",
-      "ppc-er-needle",
-      "additions-bellows-reed-crown",
-      "additions-sidelight-low-sling",
-      "additions-tandem-kingfisher",
-      "additions-alcove-reeffold"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [-15.3259, 10.9678, 29.0394],
+      "shapes": [
+        "additions-bannerman-pennant",
+        "ppc-er-needle",
+        "additions-bellows-reed-crown",
+        "additions-sidelight-low-sling",
+        "additions-tandem-kingfisher",
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "at": [15.4127, 8.6023, 28.0431],
+      "shapes": [
+        "additions-bannerman-pennant",
+        "ppc-er-needle",
+        "additions-bellows-reed-crown",
+        "additions-sidelight-low-sling",
+        "additions-tandem-kingfisher",
+        "additions-alcove-reeffold"
+      ]
+    }
+  ]
 }

@@ -1,6 +1,12 @@
 {
-  "prefer": {
-    "right-arm-x2": ["additions-north-gauss-deep-keel"],
-    "right-arm-x5": ["additions-north-gauss-deep-keel"]
-  }
+  "prefer": [
+    {
+      "at": [16.6813, 1.8106, 40.3767],
+      "shapes": ["additions-north-gauss-deep-keel"]
+    },
+    {
+      "at": [10.6948, 1.86, 39.493],
+      "shapes": ["additions-north-gauss-deep-keel"]
+    }
+  ]
 }

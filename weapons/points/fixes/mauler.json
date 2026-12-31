@@ -122,14 +122,14 @@
       "origin": [0, 9.2, 48.8]
     }
   ],
-  "prefer": {
-    "left-arm-x1": [
-      "additions-firn-kestrel-mantle",
-      "additions-domino-ac10-parting"
-    ],
-    "right-arm-x1": [
-      "additions-firn-kestrel-mantle",
-      "additions-domino-ac10-parting"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [-15.8863, 7.8941, 30.2847],
+      "shapes": ["additions-firn-kestrel-mantle", "additions-domino-ac10-parting"]
+    },
+    {
+      "at": [14.612, 10.706, 29.5109],
+      "shapes": ["additions-firn-kestrel-mantle", "additions-domino-ac10-parting"]
+    }
+  ]
 }

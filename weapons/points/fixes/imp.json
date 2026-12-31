@@ -11,8 +11,14 @@
       "origin": [24.7723, 13.5558, 22.2568]
     }
   ],
-  "prefer": {
-    "left-torso-x2": ["additions-iris-hooked-carry"],
-    "right-torso-x2": ["additions-iris-hooked-carry"]
-  }
+  "prefer": [
+    {
+      "at": [-9.1253, 15.1794, 38.1902],
+      "shapes": ["additions-iris-hooked-carry"]
+    },
+    {
+      "at": [9.1253, 15.1794, 38.1902],
+      "shapes": ["additions-iris-hooked-carry"]
+    }
+  ]
 }

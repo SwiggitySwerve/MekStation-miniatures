@@ -107,8 +107,14 @@
       "origin": [0, 12, 37.6]
     }
   ],
-  "prefer": {
-    "left-arm-x1": ["ppc-coil-rifle"],
-    "right-arm-x1": ["ppc-coil-rifle"]
-  }
+  "prefer": [
+    {
+      "at": [-16.0697, 8.5789, 24.2191],
+      "shapes": ["ppc-coil-rifle"]
+    },
+    {
+      "at": [17.6411, 6.7667, 32.4449],
+      "shapes": ["ppc-coil-rifle"]
+    }
+  ]
 }

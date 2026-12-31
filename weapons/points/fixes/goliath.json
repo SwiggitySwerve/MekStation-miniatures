@@ -19,8 +19,14 @@
     [6, 10.8, 46.4],
     [6, 10.8, 47.8]
   ],
-  "prefer": {
-    "left-torso-2": ["lrm-lrm-10-upright"],
-    "left-torso-x3": ["additions-gorget-open-torc"]
-  }
+  "prefer": [
+    {
+      "at": [-11.1, 9.607, 41.64],
+      "shapes": ["lrm-lrm-10-upright"]
+    },
+    {
+      "at": [-8.0656, 9.6096, 41.0168],
+      "shapes": ["additions-gorget-open-torc"]
+    }
+  ]
 }

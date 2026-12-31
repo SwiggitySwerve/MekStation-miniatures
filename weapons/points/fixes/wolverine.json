@@ -1,11 +1,12 @@
 {
-  "prefer": {
-    "right-arm-1": [
-      "ppc-er-needle"
-    ],
-    "right-torso-x1": [
-      "srm-cheek",
-      "streak-srm4-roundel"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [12.58, 7.398181489419136, 27.86],
+      "shapes": ["ppc-er-needle"]
+    },
+    {
+      "at": [5.3227, 5.9268, 34.8832],
+      "shapes": ["srm-cheek", "streak-srm4-roundel"]
+    }
+  ]
 }

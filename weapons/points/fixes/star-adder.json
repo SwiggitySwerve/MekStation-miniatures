@@ -28,7 +28,10 @@
       "origin": [-16.7, 4.9, 30.1]
     }
   ],
-  "prefer": {
-    "left-arm-x1": ["laser-arm-spindle"]
-  }
+  "prefer": [
+    {
+      "at": [-16.9, 7.2, 27.1],
+      "shapes": ["laser-arm-spindle"]
+    }
+  ]
 }

@@ -1,70 +1,49 @@
 {
   "reject": [
-    [
-      8.9674,
-      10.5439,
-      37.9226
-    ],
-    [
-      -3.8495,
-      -3.4357,
-      49.4594
-    ],
-    [
-      1.9273,
-      15.188,
-      33.8742
-    ],
-    [
-      -3.9121,
-      -1.6313,
-      49.3968
-    ]
+    [8.9674, 10.5439, 37.9226],
+    [-3.8495, -3.4357, 49.4594],
+    [1.9273, 15.188, 33.8742],
+    [-3.9121, -1.6313, 49.3968]
   ],
   "add": [
     {
       "location": "Right Torso",
       "face": "front",
-      "origin": [
-        7.9005,
-        10.3506,
-        37.0649
-      ]
+      "origin": [7.9005, 10.3506, 37.0649]
     },
     {
       "location": "Center Torso",
       "face": "top",
-      "origin": [
-        0,
-        -2.5,
-        50.95
-      ]
+      "origin": [0, -2.5, 50.95]
     },
     {
       "location": "Head",
       "face": "front",
-      "origin": [
-        0,
-        15.1,
-        33.8742
-      ]
+      "origin": [0, 15.1, 33.8742]
     }
   ],
-  "prefer": {
-    "left-arm-1": [
-      "additions-keystone-split-crown",
-      "additions-cufflink-lodestar",
-      "ppc-torso-collar",
-      "ppc-er-hull-recess"
-    ],
-    "right-arm-1": [
-      "additions-keystone-split-crown",
-      "additions-cufflink-lodestar",
-      "ppc-torso-collar",
-      "ppc-er-hull-recess"
-    ],
-    "center-torso-x1": [
-      "additions-kettle-drum-grip"
-    ]
-  }
+  "prefer": [
+    {
+      "at": [-16.8, 5.76045, 29.2],
+      "shapes": [
+        "additions-keystone-split-crown",
+        "additions-cufflink-lodestar",
+        "ppc-torso-collar",
+        "ppc-er-hull-recess"
+      ]
+    },
+    {
+      "at": [16.75, 3.105, 26.35],
+      "shapes": [
+        "additions-keystone-split-crown",
+        "additions-cufflink-lodestar",
+        "ppc-torso-collar",
+        "ppc-er-hull-recess"
+      ]
+    },
+    {
+      "at": [0, -2.5, 50.95],
+      "shapes": ["additions-kettle-drum-grip"]
+    }
+  ]
 }

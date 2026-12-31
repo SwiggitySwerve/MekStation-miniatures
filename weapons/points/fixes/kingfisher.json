@@ -6,8 +6,14 @@
       "origin": [14.9247, 10.4675, 31.7104]
     }
   ],
-  "prefer": {
-    "left-arm-x1": ["ppc-er-needle"],
-    "right-arm-x1": ["ppc-er-needle"]
-  }
+  "prefer": [
+    {
+      "at": [-15.2427, 8.5644, 29.2709],
+      "shapes": ["ppc-er-needle"]
+    },
+    {
+      "at": [14.9247, 10.4675, 31.7104],
+      "shapes": ["ppc-er-needle"]
+    }
+  ]
 }
