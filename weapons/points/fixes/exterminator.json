@@ -1,0 +1,19 @@
+{
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [13.836, 5.7388, 22.382]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [12.9086, 4.0144, 27.0561]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [13.23, 3.16, 29.68]
+    }
+  ]
+}

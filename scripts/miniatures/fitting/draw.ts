@@ -9,9 +9,10 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import type { IBodyPoints } from '@/components/gameplay/miniatureSwaps/fittings';
 import type { IFittedWeapon } from '@/components/gameplay/miniatureSwaps/fitWeapons';
 
-import { pick, readPoints, type IBodyPoints } from './data';
+import { pick, readPoints } from './data';
 import { fitted, stockDesigns, swapsOf, type Design } from './designs';
 import { perBody, readArgs, runTool } from './jobs';
 import { loadBody, slugOf } from './models';

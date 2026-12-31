@@ -1,3 +1,4 @@
+import type { IBodyPoints } from '@/components/gameplay/miniatureSwaps/fittings';
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Tries points the way the game uses them, on every stock design and swap.
 //   node harness/run.mjs tool scripts/miniatures/fitting/check.ts
@@ -12,10 +13,10 @@ import { applyFrame } from '@/components/gameplay/miniatureHierarchy/frames';
 
 import type { Point } from './solid';
 
-import { pick, readPoints, type IBodyPoints } from './data';
+import { pick, readPoints } from './data';
 import { fitted, stockDesigns, swapsOf, type Design } from './designs';
 import { styleOf } from './finder';
-import { perBody, readArgs, runTool } from './jobs';
+import { everyBody, inShares, readArgs, runTool } from './jobs';
 import { galleryEntry, slugOf } from './models';
 import { apart, mirrored } from './spots';
 
@@ -151,22 +152,23 @@ async function main(): Promise<void> {
   const from = flag.from ?? 'game';
   const bodies = pick(readPoints(from), slugs);
   const jobs = Number(flag.jobs ?? 4);
+  const all = bodies.map((b) => slugOf(b.id));
   if (jobs > 1 && bodies.length > 1) {
-    const all = bodies.map((b) => slugOf(b.id));
-    return perBody(__filename, all, ['--from', from], jobs);
+    return inShares(__filename, all, ['--from', from], jobs);
   }
-  for (const body of bodies) {
+  return everyBody(all, async (slug) => {
+    const [body] = pick(bodies, [slug]);
     const r = checkPoints(body, await stockDesigns(body.id));
     const lines = [
-      `${slugOf(body.id)}: ${r.complete} of ${r.designs} designs complete, ` +
+      `${slug}: ${r.complete} of ${r.designs} designs complete, ` +
         `${r.weapons} weapons, ${r.swapsShown} of ${r.swaps} swaps shown, ` +
         `${r.choices} choices, ${r.pairs} pairs, ${r.faults.size} faults`,
       ...[...r.notes].map(([what, n]) => `  ${n} x ${what}`),
       ...[...r.faults].map(([what, n]) => `  FAULT ${n} x ${what}`),
     ];
     console.log(lines.join('\n'));
-    if (r.faults.size) process.exitCode = 1;
-  }
+    return !r.faults.size;
+  });
 }
 
 if (require.main === module) runTool(main);

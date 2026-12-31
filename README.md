@@ -34,7 +34,7 @@ GitHub release assets cannot be put in folders, so each asset name starts with i
 - `gallery.<referenceId>.bin.br`: one per gallery body (538). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. One bundle per body lets a reader fetch only the bodies it needs.
 - `mounts.<baseId>.bin.br`: one per prepared weapon-mount base (3 today), with the same member order.
 - `weapons.bin.br` (format 3): for each weapon shape in manifest order, `<id>.board.glb` then `<id>.studio.glb`.
-- `index.json`, `gallery-manifest.json`, `mounts-manifest.json`, `weapons-manifest.json` (format 3) and `CREDITS.md`, uncompressed. The manifests are byte-for-byte copies of MekStation's at the release. MekStation may later change the connection points in its weapons manifest without a new pack; the shapes and their files stay the same.
+- `index.json`, `gallery-manifest.json`, `mounts-manifest.json`, `weapons-manifest.json` (format 3) and `CREDITS.md`, uncompressed. The manifests are byte-for-byte copies of MekStation's at the release. MekStation keeps the connection points in `src/components/gameplay/miniatureSwaps/points/` and may change them without a new pack; the shapes and their files stay the same.
 
 A raw bundle is its member files joined end to end in index order, with no header and no padding. From format 2 on, each asset is the Brotli stream of the raw bundle. `index.json` is grouped the same way as the assets:
 

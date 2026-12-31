@@ -3,7 +3,7 @@
  */
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The fitting tools on made-up boxes and on the committed data. No model files.
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
@@ -11,9 +11,10 @@ import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 import { checkPoints } from '../fitting/check';
 import { approved, fixesOf, shapeIndex } from '../fitting/data';
 import { stockDesigns, swapsOf } from '../fitting/designs';
+import { everyBody, sharesOf } from '../fitting/jobs';
 import { good, measure, sampled, type IPlace } from '../fitting/measure';
-import { manifestWith } from '../fitting/merge';
-import { game, galleryEntry, modelId } from '../fitting/models';
+import { gameFiles } from '../fitting/merge';
+import { armed, galleryEntry, modelId, shapes } from '../fitting/models';
 import { withoutJoints } from '../fitting/sections';
 import { samples, solid, type Point } from '../fitting/solid';
 import { mirrored, reachOf, spots } from '../fitting/spots';
@@ -161,12 +162,12 @@ describe('the committed points', () => {
       expect(galleryEntry(id).defaultModel).toBe(id);
       for (const seat of seats)
         for (const shape of seat.shapes)
-          expect(game.shapes[shapeIndex(shape)].style).toBe(seat.style);
+          expect(shapes[shapeIndex(shape)].style).toBe(seat.style);
     }
   });
 
   it('are the stock points of every body in the game', () => {
-    for (const { id, seats } of game.bodies) {
+    for (const { id, seats } of armed) {
       const stock = seats
         .filter((s) => s.style)
         .map(({ fits: _, ...seat }) => seat);
@@ -195,7 +196,7 @@ describe('the committed points', () => {
 
 describe('swaps', () => {
   const id = modelId('hunchback');
-  const { seats } = game.bodies.find((b) => b.id === id)!;
+  const { seats } = armed.find((b) => b.id === id)!;
 
   it('put no large gun in a head or a center torso', async () => {
     const swaps = swapsOf(await stockDesigns(id), seats, 50);
@@ -215,7 +216,7 @@ describe('swaps', () => {
 
 describe('check', () => {
   const id = modelId('hunchback');
-  const points = game.bodies.find((b) => b.id === id)!;
+  const points = armed.find((b) => b.id === id)!;
 
   it('finds no fault in the points of the game', async () => {
     const result = checkPoints(points, await stockDesigns(id));
@@ -233,20 +234,58 @@ describe('check', () => {
   });
 });
 
+describe('shares', () => {
+  it.each([1, 2.5, 3, 4, 9])(
+    'hold each of seven bodies once for %i jobs',
+    (jobs) => {
+      const slugs = [...'abcdefg'];
+      const shares = sharesOf(slugs, jobs);
+      expect(shares).toHaveLength(Math.min(Math.ceil(jobs), 7));
+      expect(shares.flat().sort()).toEqual(slugs);
+      const sizes = shares.map((s) => s.length);
+      expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1);
+    },
+  );
+});
+
+describe('every body', () => {
+  it('goes on after a failure and names only the bodies that failed', async () => {
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    const seen: string[] = [];
+    const run = everyBody([...'abcd'], async (slug) => {
+      seen.push(slug);
+      if (slug === 'b') throw Error('broken');
+      return slug !== 'c';
+    });
+    await expect(run).rejects.toThrow(/^Failed: b, c$/);
+    expect(seen).toEqual([...'abcd']);
+    log.mockRestore();
+  });
+});
+
 describe('merge', () => {
-  it('gives the manifest of the game back when nothing is new', () => {
-    expect(JSON.stringify(manifestWith([]))).toBe(JSON.stringify(game));
+  /** The formatter of the game changes only the white space. */
+  const words = (text: string) => text.replace(/\s+/g, '');
+  const inGame = (path: string) => words(readFileSync(path, 'utf8'));
+
+  it('writes the files of the game again when nothing is new', () => {
+    const files = gameFiles(armed);
+    expect(files.size).toBe(armed.length + 3);
+    const other = [...files].filter(([path, s]) => words(s) !== inGame(path));
+    expect(other.map(([path]) => path)).toEqual([]);
   });
 
-  it('adds a body in its place and keeps the others', () => {
+  it('adds a body to every list and leaves the other bodies alone', () => {
     // No mech has this id, so the game can never have points for it.
     const id = 'mech-without-points';
-    const { seats } = game.bodies[0];
-    const { bodies, shapes } = manifestWith([{ id, seats }]);
-    expect(shapes).toBe(game.shapes);
-    const ids = bodies.map((b) => b.id);
-    expect(ids).toEqual([...ids].sort());
-    expect(ids).toContain(id);
-    expect(bodies.filter((b) => b.id !== id)).toEqual(game.bodies);
+    const files = [...gameFiles([{ id, seats: armed[0].seats }])];
+    const [[path, points], ...lists] = files;
+    expect(path).toMatch(/\/points\/mech-without-points\.json$/);
+    expect(JSON.parse(points)).toEqual({ id, seats: armed[0].seats });
+    const ids = [...armed.map((b) => b.id), id].sort();
+    expect(lists).toHaveLength(3);
+    for (const [, text] of lists)
+      expect(ids.filter((name) => !text.includes(name))).toEqual([]);
+    expect(JSON.parse(lists[1][1])).toEqual(ids);
   });
 });

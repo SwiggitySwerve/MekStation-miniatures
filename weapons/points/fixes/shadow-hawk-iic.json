@@ -1,0 +1,14 @@
+{
+  "reject": [[18.2, 2.9, 29.1]],
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.4, 6.2, 30.8]
+    }
+  ],
+  "prefer": {
+    "right-arm-x1": ["additions-bridle-skylark"],
+    "right-arm-x2": ["additions-north-gauss-deep-keel"]
+  }
+}

@@ -4,11 +4,14 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import type { FrameVec3 } from '@/components/gameplay/miniatureHierarchy/frames';
-import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings';
+import type {
+  IBodyPoints,
+  IWeaponSeat,
+} from '@/components/gameplay/miniatureSwaps/fittings';
 
 import type { IPlace } from './measure';
 
-import { game, modelId, shapes, slugOf } from './models';
+import { armed, modelId, shapes, slugOf } from './models';
 
 const POINTS = resolve(__dirname, '../../../weapons/points');
 
@@ -45,11 +48,6 @@ export function shapeIndex(id: string): number {
   return i;
 }
 
-export interface IBodyPoints {
-  readonly id: string;
-  readonly seats: readonly IWeaponSeat[];
-}
-
 /** A point with its fields in the order of the game's file. */
 export const plain = (s: IWeaponSeat): IWeaponSeat => ({
   id: s.id,
@@ -65,7 +63,7 @@ export const plain = (s: IWeaponSeat): IWeaponSeat => ({
 
 /** The points of the game, or of a folder which `find` wrote. */
 export function readPoints(from: string): readonly IBodyPoints[] {
-  if (from === 'game') return game.bodies;
+  if (from === 'game') return armed;
   const files = readdirSync(resolve(from)).filter((f) => f.endsWith('.json'));
   return files.sort().map((f) => json(resolve(from, f)) as IBodyPoints);
 }

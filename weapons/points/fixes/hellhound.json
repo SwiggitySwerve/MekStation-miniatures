@@ -1,0 +1,20 @@
+{
+  "reject": [[16.5, 4.7, 29.9]],
+  "add": [
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [12, 12, 27.8]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [13.6, 8.4, 32.4]
+    },
+    {
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [14.6, 8.6, 31.8]
+    }
+  ]
+}

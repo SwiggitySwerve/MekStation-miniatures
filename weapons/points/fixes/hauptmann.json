@@ -1,0 +1,18 @@
+{
+  "add": [
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [9.1, 7.5, 41.6]
+    },
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-9.1, 7.5, 41.6]
+    }
+  ],
+  "prefer": {
+    "right-torso-x1": ["streak-srm2-sweep"],
+    "left-torso-x1": ["streak-srm2-sweep"]
+  }
+}

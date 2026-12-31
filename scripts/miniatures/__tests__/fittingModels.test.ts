@@ -11,7 +11,7 @@ import { stockDesigns } from '../fitting/designs';
 import { findPoints } from '../fitting/find';
 import { Finder } from '../fitting/finder';
 import { good } from '../fitting/measure';
-import { game, loadBody, modelId, shapes } from '../fitting/models';
+import { armed, loadBody, modelId, shapes } from '../fitting/models';
 import { isFlatOnDeck, Ranking, styles } from '../fitting/ranking';
 import { sectionOf } from '../fitting/sections';
 import { apart, mirrored, reachOf } from '../fitting/spots';
@@ -24,7 +24,7 @@ itWithModels.each(['panther', 'spider', 'wasp'])(
   'keeps the points of the %s, and finds none missing',
   async (slug) => {
     const id = modelId(slug);
-    const { seats } = game.bodies.find((b) => b.id === id)!;
+    const { seats } = armed.find((b) => b.id === id)!;
     const found = findPoints(slug, await stockDesigns(id), seats);
     expect(plainJson(found.seats)).toEqual(seats);
     expect(found.refused).toEqual([]);
@@ -184,7 +184,7 @@ itWithModels(
 describe('the order of the shapes', () => {
   const id = modelId('marauder');
   const made = approved.find((b) => b.id === id)!.seats;
-  const { seats: old } = game.bodies.find((b) => b.id === id)!;
+  const { seats: old } = armed.find((b) => b.id === id)!;
   const firstOf = (fits: readonly number[], style: string) =>
     fits.find((i) => shapes[i].style === style);
 

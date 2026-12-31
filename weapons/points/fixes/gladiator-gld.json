@@ -1,0 +1,12 @@
+{
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-6.9395, 7.42, 39.0858]
+    }
+  ],
+  "forbid": {
+    "left-arm-x2": ["additions-sidelight-low-sling"]
+  }
+}
