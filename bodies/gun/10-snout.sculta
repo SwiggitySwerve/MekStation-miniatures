@@ -1,0 +1,10 @@
+# Small slanted canopy tucked under the ridge line.
+hd_frame_mount = loft([(-18,ms_oct(0,66.2,8.8,7,1.6)),(-6,ms_oct(0,67,8.6,9,2))],t=0) | bevel(sharp,0.16) | rot(90,0,0)
+hd_shell = ms_side([(9,62),(9,73.6),(14,72.8),(20.4,69.9),(20.8,68.9),(18.8,68.4),(20.2,64.6),(22,64),(21.4,61.6),(16,60.2),(11,60.2)],-4.9,4.9) | bevel(sharp,0.32) | cut(box(0.6,7.6,6,at=(0,13.8,73)))
+hd_glass_pane = ms_side([(17.4,64.6),(20.7,64.7),(19.4,68.3),(17.4,68.5)],-4.1,4.1) | bevel(sharp,0.14)
+hd_frame_bar = ms_side([(18,64.4),(21.1,64.5),(19.7,68.6),(18,68.7)],-0.4,0.4) | bevel(sharp,0.06)
+hd_cheek_r = ms_side([(10,61.4),(10,72.6),(14.4,72),(21.6,68.8),(22.8,65.4),(21.2,61.8),(16,61)],4.2,6) | bevel(sharp,0.32)
+hd_cheek_l = ms_left(hd_cheek_r)
+hd_rim_sensor_r = cyl(0.85,3.9,segs=12,axis="y",at=(5.1,20.95,63.6)) | bevel(sharp,0.14)
+hd_rim_sensor_l = ms_left(hd_rim_sensor_r)
+hd_beak = ms_side([(15,58.8),(15,62),(22.6,63.8),(24,62.6),(21,59.6)],-3.1,3.1) | bevel(sharp,0.3) | cut(box(3.8,3,0.6,at=(0,23.5,62)))
