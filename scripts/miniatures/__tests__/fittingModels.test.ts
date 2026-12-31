@@ -354,6 +354,37 @@ itWithModels(
   },
 );
 
+/** @spec docs/miniature-weapon-mounts.md */
+itWithModels('keeps only mortars whose seated tubes clear the horizon', () => {
+  const arm = armed
+    .find((b) => b.id === modelId('whitworth'))!
+    .seats.find((s) => s.id === 'right-arm-1')!;
+  const mortar = shapeIndex('artillery-mortar-box');
+  const plate = shapeIndex('artillery-mortar-plate');
+  const gun = shapeIndex('artillery-short-cradle');
+  const slope = (20 * Math.PI) / 180;
+  const kept = (id: string, face: IPlace['face'], normal: IPlace['normal']) => ({
+    id,
+    location: arm.location,
+    face,
+    origin: arm.origin,
+    normal,
+    fits: [mortar, plate, gun],
+  });
+  const finder = new Finder(loadBody(modelId('whitworth')), [], {});
+  finder.keep([
+    kept(arm.id, arm.face, arm.normal),
+    kept('slope', 'front', [0, Math.cos(slope), -Math.sin(slope)]),
+    kept('deck', 'top', [0, 0.5, Math.sqrt(0.75)]),
+    kept('level', 'top', [0, 0, 1]),
+  ]);
+  const retained = (i: number) =>
+    finder.seats.filter((s) => s.fits.includes(i)).map((s) => s.id);
+  expect(retained(mortar)).toEqual(['slope', 'level']);
+  expect(retained(plate)).toEqual([]);
+  expect(retained(gun)).toEqual([arm.id, 'slope', 'deck', 'level']);
+});
+
 describe('the order of the shapes', () => {
   const id = modelId('marauder');
   const made = approved.find((b) => b.id === id)!.seats;

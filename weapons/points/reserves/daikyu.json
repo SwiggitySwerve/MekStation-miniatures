@@ -1,0 +1,48 @@
+{
+  "id": "daikyu-original",
+  "seats": [
+    {
+      "id": "right-torso-x2",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [5.7837, 4.0465, 34.361],
+      "normal": [0.02301404898361223, 0.9748342620665015, -0.2217397462130763],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "additions-domino-ac5-pennant", "ac-ac5-lower",
+        "additions-lintel-ac10-belfry", "ac-ac10-ledge", "ac-ac10-step", "additions-domino-ac10-parting",
+        "additions-domino-ac20-compass", "ac-ac20-inset", "ac-ac20-gauntlet", "additions-bulwark-ac20-breakwater",
+        "additions-earpiece-signet", "laser-inset-shield", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "additions-iris-swept-cheek-collar", "laser-chin-collar", "laser-short-sling", "additions-iris-hooked-carry", "laser-split-gauntlet",
+        "additions-parapet-crown-socket", "laser-arm-spindle", "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault", "rack-lrm-15",
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw", "rack-srm-2",
+        "additions-shoulderblade-srm-shearwing", "additions-cornice-hipped-brow", "additions-bezel-split-crown", "srm-cuff", "rack-srm-4",
+        "additions-alcove-reeffold", "additions-rosette-sunwheel", "additions-spur-kestrel",
+        "ppc-torso-collar", "ppc-stepped-arm", "ppc-fluted-gauntlet", "ppc-coil-rifle",
+        "additions-plume-ember-wheel", "flamer-chin-visor", "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve",
+        "ac-ac2-chest", "additions-locket-ac2-low-chest",
+        "ac-lb10-button", "ac-lb10-lantern",
+        "pulse-sidecar-eye", "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-lanternfish-prism-mantle", "ppc-er-hull-recess",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-rampart-twist-fin", "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-arclight-tidal-crescent", "additions-cufflink-lodestar", "additions-tandem-kingfisher", "pulse-swept-sleeve",
+        "mg-kite-ams",
+        "additions-bastion-tidewall", "ac-ultra20-mantle", "additions-foil-night-mask",
+        "additions-arclight-fanlight", "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "rack-streak-2",
+        "laser-keel-socket", "additions-monocle-dipping-visor",
+        "rack-streak-4", "streak-srm4-roundel", "streak-srm4-kite",
+        "arrow-gate", "arrow-stack", "arrow-single", "arrow-battery", "arrow-cuff", "arrow-bay",
+        "artillery-heavy-brake", "artillery-short-cradle",
+        "artillery-light-brake",
+        "artillery-mortar-plate", "artillery-mortar-box"
+      ]
+    }
+  ]
+}

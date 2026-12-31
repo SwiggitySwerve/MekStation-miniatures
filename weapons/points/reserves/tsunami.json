@@ -1,0 +1,65 @@
+{
+  "id": "tsunami-original",
+  "seats": [
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [6.2508, 5.4442, 36.1442],
+      "normal": [0.9304684931829519, 0.3663719192212296, 0],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ac10-step", "ac-ac10-ledge",
+        "ac-ac20-inset", "additions-bulwark-ac20-breakwater",
+        "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-alcove-reeffold", "additions-spur-kestrel",
+        "flamer-split-gauntlet", "flamer-flare-bell", "flamer-chin-visor",
+        "ac-lb10-button",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle", "laser-hull-comet", "additions-ferrule-swift-sleeve", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "additions-bastion-tidewall",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-single"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [7.048, 2.504, 40.139],
+      "shapes": [
+        "additions-greave-ridged-case",
+        "additions-bellows-reed-crown",
+        "rack-lrm-20",
+        "additions-firn-kestrel-mantle",
+        "gauss-stepped-mantle",
+        "ppc-er-split-visor", "ppc-er-needle",
+        "additions-foil-night-mask", "ac-ultra20-mantle",
+        "additions-bannerman-pennant",
+        "arrow-battery"
+      ]
+    },
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [5.5671, 0.2934, 42.1153],
+      "normal": [0.080598199008268, 0.19587684992104284, 0.9773106926569629],
+      "shapes": [
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish"
+      ]
+    }
+  ]
+}

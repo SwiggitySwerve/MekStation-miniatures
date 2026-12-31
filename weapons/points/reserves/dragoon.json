@@ -1,0 +1,45 @@
+{
+  "id": "dragoon-original",
+  "seats": [
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [18.987, 8.805, 34.9978],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-saddle", "additions-domino-ac5-pennant", "ac-ac5-octave",
+        "additions-lintel-ac10-belfry", "additions-domino-ac10-parting", "ac-ac10-step", "ac-ac10-crown", "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "additions-greave-ridged-case", "additions-yardarm-twin-spar", "additions-bustle-crown-casket", "additions-minnow-small-laser",
+        "additions-iris-hooked-carry", "additions-iris-swept-cheek-collar", "laser-short-sling", "laser-split-gauntlet", "laser-chin-collar",
+        "additions-bellows-reed-crown", "laser-handheld-crest", "laser-arm-spindle",
+        "mg-kestrel-arm", "mg-ruff-drum",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault", "rack-lrm-15",
+        "rack-srm-2",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-alcove-reeffold", "additions-spur-kestrel", "additions-rosette-sunwheel",
+        "ppc-coil-rifle", "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet", "additions-bridle-skylark", "ppc-torso-collar",
+        "flamer-lace-sleeve", "flamer-flare-bell", "flamer-split-gauntlet",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar", "ac-ac2-upper", "ac-ac2-chest",
+        "ac-lb10-lantern", "ac-lb10-button",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle", "gauss-long-gauntlet",
+        "pulse-deck-wing", "pulse-cheek-plate", "pulse-sidecar-eye",
+        "ppc-er-needle", "ppc-er-hull-recess",
+        "additions-sidelight-low-sling", "additions-shuttle-prism-mantle", "additions-browline-horizon", "laser-hull-comet", "laser-underhand-cuff",
+        "laser-long-sail", "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "pulse-swept-sleeve",
+        "additions-bastion-tidewall", "additions-foil-night-mask", "ac-ultra20-mantle",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "pulse-notched-ridge",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-cuff", "arrow-single", "arrow-battery", "arrow-bay", "arrow-stack",
+        "artillery-short-cradle", "artillery-long-cradle", "artillery-heavy-brake",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "axman-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [-8.1008, -1.019, 35.4931],
+      "normal": [-0.9913282572547827, 0.016737479662108264, -0.1303385712011439],
+      "shapes": [
+        "ac-ac5-saddle", "additions-ridgeback-longspur",
+        "ac-ac10-ledge",
+        "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "ppc-coil-rifle",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "gauss-stepped-mantle", "gauss-long-gauntlet", "additions-north-gauss-deep-keel",
+        "laser-long-sail",
+        "mg-lantern-ams",
+        "artillery-long-cradle"
+      ]
+    },
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [8.1008, -1.019, 35.4931],
+      "normal": [0.9913282572547827, 0.016737479662108264, -0.1303385712011439],
+      "shapes": [
+        "ac-ac5-saddle",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "laser-underhand-cuff",
+        "mg-lantern-ams"
+      ]
+    }
+  ]
+}

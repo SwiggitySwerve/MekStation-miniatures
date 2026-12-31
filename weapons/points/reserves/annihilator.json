@@ -1,0 +1,91 @@
+{
+  "id": "annihilator-original",
+  "seats": [
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [17.9624, 2.0559, 30.2894],
+      "normal": [0.9961944876724461, 0.08715814781285842, 9.29679191803818e-7],
+      "shapes": [
+        "ac-ac5-lower", "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle",
+        "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "ac-ac10-step", "additions-oxbow-ac10-bellwater",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case", "additions-yardarm-twin-spar",
+        "laser-short-sling", "additions-killick-sunfish",
+        "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "additions-kestrelpod-saddle-drum", "rack-lrm-10", "additions-fairlead-lrm-10-breakwater",
+        "additions-trestle-sunward", "additions-archcap-lrm-15-vault",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-spur-kestrel",
+        "ppc-stepped-arm", "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "additions-anvil-bell-guard", "ppc-coil-rifle",
+        "flamer-lace-sleeve", "flamer-split-gauntlet", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle", "gauss-long-gauntlet",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-ferrule-swift-sleeve", "additions-shuttle-prism-mantle", "laser-underhand-cuff", "laser-hull-comet",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-trefoil-mantle",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-single", "arrow-battery", "arrow-cuff",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    },
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [-0.6105, 11.2932, 34.3793],
+      "shapes": [
+        "ac-ac5-saddle", "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry", "additions-domino-ac10-parting", "ac-ac10-crown", "ac-ac10-step",
+        "ac-ac20-gauntlet",
+        "additions-greave-ridged-case", "additions-yardarm-twin-spar", "additions-bustle-crown-casket",
+        "laser-short-sling", "laser-split-gauntlet", "additions-iris-hooked-carry",
+        "additions-bellows-reed-crown", "laser-arm-spindle", "laser-handheld-crest",
+        "mg-kestrel-arm", "mg-ruff-drum",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-alcove-reeffold", "additions-spur-kestrel", "additions-rosette-sunwheel",
+        "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet", "additions-bridle-skylark", "ppc-stepped-arm", "ppc-torso-collar",
+        "flamer-flare-bell", "flamer-lace-sleeve", "flamer-split-gauntlet",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar", "ac-ac2-chest",
+        "ac-lb10-lantern", "ac-lb10-button",
+        "gauss-long-gauntlet", "gauss-stepped-mantle",
+        "pulse-cheek-plate", "pulse-deck-wing", "pulse-sidecar-eye",
+        "additions-shuttle-prism-mantle", "additions-browline-horizon", "laser-underhand-cuff", "laser-hull-comet", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "pulse-swept-sleeve",
+        "additions-bastion-tidewall", "additions-foil-night-mask", "ac-ultra20-mantle",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "pulse-notched-ridge",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-cuff", "arrow-battery", "arrow-single", "arrow-gate",
+        "artillery-long-cradle", "artillery-short-cradle", "artillery-heavy-brake",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "center-torso-x4",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [-2.5905, 10.7127, 34.1965],
+      "shapes": [
+        "ppc-er-needle", "additions-chancel-high-arc"
+      ]
+    }
+  ]
+}

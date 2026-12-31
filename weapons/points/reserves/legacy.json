@@ -1,0 +1,18 @@
+{
+  "id": "legacy-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [18, 7, 29],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "rack-lrm-20",
+        "additions-firn-kestrel-mantle", "additions-bridle-skylark",
+        "ppc-er-split-visor",
+        "ac-ultra20-mantle", "additions-foil-night-mask"
+      ]
+    }
+  ]
+}

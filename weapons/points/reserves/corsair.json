@@ -1,0 +1,44 @@
+{
+  "id": "corsair-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [-0.1155, 1.4039, 53.4698],
+      "normal": [-0.03607988874798258, -0.025530204560184972, 0.9990227476304272],
+      "shapes": [
+        "ac-ac5-saddle", "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "additions-ridgeback-longspur",
+        "ac-ac10-step", "ac-ac10-ledge",
+        "ac-ac20-inset",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case", "additions-yardarm-twin-spar",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm", "mg-shingle-socket",
+        "additions-kestrelpod-saddle-drum", "additions-fairlead-lrm-10-breakwater",
+        "additions-trestle-sunward",
+        "rack-srm-2",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "ppc-stepped-arm", "ppc-fluted-gauntlet", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-flare-bell", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-north-gauss-deep-keel", "gauss-long-gauntlet", "gauss-stepped-mantle",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle", "additions-ferrule-swift-sleeve", "laser-hull-comet", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "pulse-swept-sleeve",
+        "mg-lantern-ams",
+        "additions-trefoil-mantle", "additions-bannerman-pennant", "pulse-notched-ridge",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-single", "arrow-battery", "arrow-cuff",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

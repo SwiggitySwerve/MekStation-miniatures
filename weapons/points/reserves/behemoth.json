@@ -1,0 +1,24 @@
+{
+  "id": "behemoth-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [0, -2.1401, 53.676],
+      "shapes": [
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [23.0528, 6.8796, 43.1146],
+      "shapes": [
+        "rack-lrm-20",
+        "special-narc-halo", "additions-pennant-narc-sash-socket"
+      ]
+    }
+  ]
+}

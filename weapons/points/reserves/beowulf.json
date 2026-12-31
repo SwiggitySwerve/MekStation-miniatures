@@ -1,0 +1,44 @@
+{
+  "id": "beowulf-original",
+  "seats": [
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-13.9911, 11.5349, 30.0186],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-octave", "ac-ac5-saddle", "additions-domino-ac5-pennant", "ac-ac5-lower",
+        "additions-lintel-ac10-belfry", "ac-ac10-crown", "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "additions-greave-ridged-case", "additions-yardarm-twin-spar", "additions-minnow-small-laser",
+        "laser-short-sling", "additions-iris-hooked-carry",
+        "laser-handheld-crest", "additions-bellows-reed-crown", "laser-arm-spindle",
+        "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-rosette-sunwheel",
+        "ppc-coil-rifle", "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet", "ppc-stepped-arm", "additions-bridle-skylark",
+        "flamer-lace-sleeve", "flamer-flare-bell", "flamer-split-gauntlet",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar", "ac-ac2-upper", "ac-ac2-chest",
+        "ac-lb10-lantern", "ac-lb10-button",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle", "gauss-long-gauntlet",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "ppc-er-needle", "ppc-er-split-visor", "ppc-er-hull-recess",
+        "additions-sidelight-low-sling", "additions-shuttle-prism-mantle", "additions-browline-horizon", "laser-underhand-cuff", "laser-hull-comet",
+        "laser-long-sail", "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher",
+        "additions-foil-night-mask", "ac-ultra20-mantle",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "pulse-notched-ridge",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-cuff", "arrow-single", "arrow-stack",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

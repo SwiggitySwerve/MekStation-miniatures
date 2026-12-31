@@ -1,0 +1,36 @@
+{
+  "id": "nobori-nin-original",
+  "seats": [
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.9957, -0.9927, 48.5581],
+      "shapes": [
+        "ac-ac5-lower", "ac-ac5-octave", "ac-ac5-saddle", "additions-ridgeback-longspur",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "mg-kestrel-arm",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-trestle-sunward",
+        "rack-lrm-20",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "additions-anvil-bell-guard", "ppc-stepped-arm", "ppc-coil-rifle",
+        "flamer-lace-sleeve",
+        "additions-locket-ac2-low-chest",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle", "gauss-long-gauntlet",
+        "ppc-er-split-visor",
+        "additions-ferrule-swift-sleeve", "laser-underhand-cuff", "laser-hull-comet",
+        "additions-sidelight-offset-mantle", "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-trefoil-mantle",
+        "additions-keelson-forked-prow",
+        "arrow-cuff", "arrow-battery",
+        "artillery-long-cradle", "artillery-short-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

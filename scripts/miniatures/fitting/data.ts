@@ -9,6 +9,8 @@ import type {
   IWeaponSeat,
 } from '@/components/gameplay/miniatureSwaps/fittings';
 
+import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
+
 import type { IPlace } from './measure';
 
 import { armed, modelId, shapes, slugOf } from './models';
@@ -59,6 +61,7 @@ export const plain = (s: IWeaponSeat): IWeaponSeat => ({
   id: s.id,
   location: s.location,
   style: s.style,
+  reserve: s.reserve,
   rear: s.rear,
   face: s.face,
   origin: s.origin,
@@ -66,6 +69,68 @@ export const plain = (s: IWeaponSeat): IWeaponSeat => ({
   forward: s.forward,
   fits: s.fits,
 });
+
+/** A reserve is an added point with an exact, reviewed list of shapes. */
+export function decodeReserves(id: string, source: unknown): IWeaponSeat[] {
+  const body = source as IApprovedBody;
+  if (body?.id !== id || !Array.isArray(body.seats) || !body.seats.length)
+    throw Error('Invalid reserve points for ' + id);
+  const vector = (v: FrameVec3) =>
+    Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+  return body.seats.map((point: IApprovedSeat) => {
+    if (
+      !point ||
+      typeof point.id !== 'string' ||
+      !point.id.trim() ||
+      !Object.values(MechLocation).includes(point.location) ||
+      !['front', 'left', 'right', 'top', 'bottom'].includes(point.face) ||
+      !vector(point.origin) ||
+      (point.normal !== undefined && !vector(point.normal)) ||
+      (point.forward !== undefined && !vector(point.forward)) ||
+      (point.rear !== undefined && point.rear !== true) ||
+      'style' in point ||
+      'reserve' in point ||
+      'fits' in point ||
+      !Array.isArray(point.shapes) ||
+      !point.shapes.length ||
+      new Set(point.shapes).size !== point.shapes.length
+    )
+      throw Error('Invalid reserve point on ' + id + ': ' + point?.id);
+    const { shapes: names, ...seat } = point;
+    return plain({ ...seat, reserve: true, fits: names.map(shapeIndex) });
+  });
+}
+
+export function reservesOf(slug: string): IWeaponSeat[] {
+  const file = join(POINTS, 'reserves', slug + '.json');
+  return existsSync(file) ? decodeReserves(modelId(slug), json(file)) : [];
+}
+
+/** The game keeps reserves last, in the order of their source file. */
+export function appendReserves(
+  old: readonly IWeaponSeat[],
+  reserves: readonly IWeaponSeat[],
+): IWeaponSeat[] {
+  const seats = old.filter((s) => !s.reserve);
+  for (const seat of reserves) {
+    if (
+      seats.some(
+        (s) =>
+          s.id === seat.id || s.origin.every((v, i) => v === seat.origin[i]),
+      )
+    )
+      throw Error('Duplicate reserve point ' + seat.id);
+    seats.push(seat);
+  }
+  for (const [i, seat] of old.entries()) {
+    if (
+      !seats[i] ||
+      JSON.stringify(plain(seat)) !== JSON.stringify(plain(seats[i]))
+    )
+      throw Error('Reserve points disagree at ' + seat.id);
+  }
+  return seats;
+}
 
 /** The points of the game, or of a folder which `find` wrote. */
 export function readPoints(from: string): readonly IBodyPoints[] {

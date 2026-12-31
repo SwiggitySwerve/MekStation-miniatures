@@ -1,0 +1,56 @@
+{
+  "id": "firestarter-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, 0.0765, 47.5],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave", "additions-ridgeback-longspur",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "ac-ac20-inset",
+        "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5", "additions-ribbon-lrm-5-scalloped-seam",
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-archcap-lrm-15-vault", "additions-keelwing-talon", "additions-trestle-sunward",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel", "additions-alcove-reeffold",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "ppc-stepped-arm", "additions-anvil-bell-guard", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle", "gauss-long-gauntlet",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-ferrule-swift-sleeve", "laser-hull-comet", "additions-shuttle-prism-mantle", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-sidelight-offset-mantle", "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "additions-bastion-tidewall",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "additions-keelson-forked-prow", "rack-streak-4", "additions-tuck-streak-sill-row",
+        "arrow-stack", "arrow-single", "arrow-battery", "arrow-cuff",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [4.6248, 5.3182, 37.098],
+      "normal": [-0.009828428592812107, 0.976978290706156, 0.2131122274302288],
+      "shapes": [
+        "additions-earpiece-signet", "additions-wick-split-quill", "additions-greave-ridged-case"
+      ]
+    }
+  ]
+}

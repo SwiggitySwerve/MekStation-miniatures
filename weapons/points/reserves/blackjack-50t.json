@@ -1,0 +1,51 @@
+{
+  "id": "blackjack-50t-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [0, 7.7616, 33.3971],
+      "shapes": [
+        "ac-ac5-saddle", "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry", "additions-domino-ac10-parting", "ac-ac10-crown", "ac-ac10-step",
+        "additions-earpiece-signet", "additions-greave-ridged-case", "additions-wick-split-quill", "additions-yardarm-twin-spar", "additions-bustle-crown-casket", "additions-minnow-small-laser", "laser-inset-shield",
+        "additions-sparrow-kestrel-eye", "laser-short-sling", "additions-oculus-fluted-diadem", "additions-iris-swept-cheek-collar", "laser-chin-collar", "laser-split-gauntlet", "additions-iris-hooked-carry",
+        "additions-bellows-reed-crown", "laser-arm-spindle",
+        "mg-shingle-socket", "additions-gorget-open-torc", "mg-kestrel-arm", "mg-ruff-drum",
+        "additions-ribbon-lrm-5-scalloped-seam", "rack-lrm-5",
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-2", "srm-crossbar", "additions-reeds-gullwing",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-alcove-reeffold", "additions-spur-kestrel",
+        "additions-firn-kestrel-mantle",
+        "flamer-lace-sleeve", "flamer-split-gauntlet", "flamer-flare-bell", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar", "ac-ac2-chest",
+        "pulse-deck-wing", "pulse-cheek-plate", "additions-binnacle-pole-star", "pulse-sidecar-eye",
+        "special-narc-halo",
+        "additions-lanternfish-prism-mantle", "additions-chancel-high-arc",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "additions-pinhole-kite-eye", "laser-underhand-cuff", "laser-hull-comet", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle",
+        "additions-cufflink-lodestar", "additions-arclight-tidal-crescent", "additions-tandem-kingfisher",
+        "additions-meridian-nightjar", "mg-kite-ams",
+        "additions-bastion-tidewall", "ac-ultra20-mantle", "additions-foil-night-mask",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "pulse-notched-ridge",
+        "rack-streak-2", "additions-keystone-split-crown", "streak-srm2-sweep",
+        "additions-monocle-dipping-visor", "laser-keel-socket",
+        "additions-tuck-streak-sill-row", "rack-streak-4",
+        "arrow-single", "arrow-gate", "arrow-cuff", "arrow-bay",
+        "artillery-heavy-brake",
+        "artillery-light-cradle", "artillery-light-brake"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.0854, 3.9837, 34.9189],
+      "shapes": [
+        "lrm-lrm-5-fan", "rack-lrm-5", "lrm-lrm-5-keel"
+      ]
+    }
+  ]
+}

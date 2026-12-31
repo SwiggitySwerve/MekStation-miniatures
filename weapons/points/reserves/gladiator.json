@@ -1,0 +1,14 @@
+{
+  "id": "gladiator-original",
+  "seats": [
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-10.0223, 4.7164, 43.2],
+      "shapes": [
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "laser-short-sling", "additions-iris-swept-cheek-collar", "additions-iris-hooked-carry", "laser-chin-collar", "laser-split-gauntlet"
+      ]
+    }
+  ]
+}

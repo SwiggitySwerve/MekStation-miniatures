@@ -2,7 +2,7 @@
 
 A connection point is a place on an unarmed body where a weapon can stand, with the weapon shapes that were measured to stand well there. MekStation keeps the finished points in `src/components/gameplay/miniatureSwaps/points/`, one file per body. This folder holds what people decided, and [`scripts/miniatures/fitting/`](../../scripts/miniatures/fitting/) works out the rest from the models.
 
-Mortars stand on a deck or face forward or aft. Their tubes must point up. The finder leaves them off side and underside points, where the deck pad would turn them sideways or upside down.
+Mortars stand on a deck or face forward or aft. The finder reads each housing's tube elevation from its Sculta source and checks the mounted angle against the horizon. A sloping point can carry a mortar only if its tubes still point level or upward. Side and underside points would turn the mortar sideways or upside down.
 
 - `approved.json`: the points made for the stock weapons of 101 bodies, with the shapes a reviewer approved for each. They always stay. The other bodies have none: `find` then measures all their points, and prefers the places people chose on those 101, such as arm guns near the hand.
 - `fixes/<mech>.json`: a reviewer's corrections, all optional.
@@ -29,6 +29,12 @@ Mortars stand on a deck or face forward or aft. Their tubes must point up. The f
 
 Lengths are body units: x is the mech's own right, y is forward and z is up. All corrections name places, because the names of added points (`left-torso-x1`) can change with each correction. Look again after a `forbid`: another point can be chosen instead.
 
+### Reserve points
+
+`reserves/<mech>.json` holds a body `id` and ordered `seats`. Each seat gives its new `id`, `location`, `face`, `origin`, optional `normal`, `forward` and `rear`, and an ordered `shapes` list of weapon shape IDs. A reserve has no stock style.
+
+`find` rechecks the ordinary points first, including the firing angles of mortars. It checks each reserve against the board model, attachment pads, firing direction and reviewer exclusions. It appends the reserves in file order, setting `reserve: true`. Rebuilding rejects collisions and differences from a previously written reserve. It never adds a shape to a reserve or reorders its choices.
+
 ## Give a body its weapons
 
 Set up the [harness](../../README.md#model-tools-harness) and fetch the models. Every tool takes mech names such as `marauder`. Without a name `find` takes the 101 approved bodies, and the others all bodies with points. They work on four bodies at a time, or `--jobs`.
@@ -51,3 +57,7 @@ Paths are relative to `app/`, which must stay clean, so keep the output outside 
 5. `merge` writes the points of these bodies and the three lists that name all bodies with points. The files have the paths of MekStation's repository, so copy the folder over a checkout of it and run its formatter there. Points alone need no new model pack.
 
 A new shape goes at the end of the list of shapes, because each point names its shapes by their place in it.
+
+### Check swaps on every stock variant
+
+By default, `check` tries swaps on one representative design per body. Run `node harness/run.mjs tool scripts/miniatures/fitting/check.ts --all-variants --from ../found` to try the same substitutions on each design. The report counts visible replacements and complete loadouts separately and names each missing companion weapon, its design and the replacement point. These omissions are for review.

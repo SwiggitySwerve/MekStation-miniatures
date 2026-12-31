@@ -1,0 +1,109 @@
+{
+  "id": "cyclops-original",
+  "seats": [
+    {
+      "id": "left-arm-x2",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [-19.4544, -0.2507, 29.5132],
+      "normal": [-0.8479454742996844, -0.0462812340703866, -0.528059201214793],
+      "shapes": [
+        "additions-keelson-forked-prow",
+        "pulse-notched-ridge",
+        "pulse-swept-sleeve",
+        "additions-sidelight-offset-mantle",
+        "additions-ferrule-swift-sleeve",
+        "flamer-split-gauntlet",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-killick-sunfish",
+        "ac-ac5-lower", "additions-ridgeback-longspur",
+        "additions-palisade-ac10-escarpment", "ac-ac10-step", "ac-ac10-ledge",
+        "additions-bustle-crown-casket",
+        "laser-short-sling",
+        "laser-handheld-crest", "additions-towerline-merlon",
+        "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "additions-kestrelpod-saddle-drum",
+        "additions-trestle-sunward",
+        "additions-spur-kestrel",
+        "additions-kettle-drum-grip", "ppc-stepped-arm", "ppc-coil-rifle", "additions-firn-kestrel-mantle", "additions-anvil-bell-guard",
+        "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "laser-underhand-cuff", "additions-shuttle-prism-mantle", "laser-hull-comet",
+        "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher",
+        "mg-lantern-ams",
+        "additions-trefoil-mantle",
+        "arrow-stack", "arrow-battery", "arrow-cuff",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    },
+    {
+      "id": "right-arm-x2",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [19.7088, 0.7294, 29.1589],
+      "normal": [0.9928686697149803, 0.1186373421220211, -0.011704091277309283],
+      "shapes": [
+        "additions-keelson-forked-prow",
+        "pulse-notched-ridge",
+        "pulse-swept-sleeve",
+        "additions-sidelight-offset-mantle",
+        "additions-ferrule-swift-sleeve",
+        "flamer-split-gauntlet",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-killick-sunfish",
+        "additions-palisade-ac10-escarpment", "ac-ac10-ledge",
+        "additions-bustle-crown-casket",
+        "laser-short-sling",
+        "laser-handheld-crest", "additions-crook-swept-palm",
+        "mg-kestrel-arm", "mg-shingle-socket",
+        "additions-kestrelpod-saddle-drum",
+        "additions-spur-kestrel",
+        "additions-kettle-drum-grip", "ppc-stepped-arm", "ppc-coil-rifle",
+        "flamer-lace-sleeve", "flamer-chin-visor",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle", "laser-underhand-cuff", "laser-hull-comet",
+        "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "additions-trefoil-mantle",
+        "additions-monocle-dipping-visor",
+        "arrow-battery",
+        "artillery-short-cradle",
+        "artillery-light-cradle"
+      ]
+    },
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [-17.1286, 6.8749, 27.3692],
+      "normal": [-0.8585124950543385, -0.16425769943630808, -0.48577330516555317],
+      "shapes": [
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [14.7343, -1.8876, 41.6337],
+      "shapes": [
+        "ac-ultra20-mantle",
+        "gauss-stepped-mantle", "additions-north-gauss-deep-keel", "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "id": "right-torso-x2",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [7.4766, 7.4572, 39.0886],
+      "shapes": [
+        "additions-iris-swept-cheek-collar", "laser-short-sling", "additions-iris-hooked-carry", "laser-split-gauntlet", "laser-chin-collar", "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem"
+      ]
+    }
+  ]
+}

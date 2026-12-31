@@ -1,0 +1,88 @@
+{
+  "id": "kingfisher-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [19.6339, 1.1565, 34.0497],
+      "normal": [0.9987745446263915, -0.02364516095777287, 0.0434777571825605],
+      "shapes": [
+        "ac-ac5-lower", "ac-ac5-octave", "additions-ridgeback-longspur",
+        "ac-ac10-ledge", "additions-palisade-ac10-escarpment", "additions-oxbow-ac10-bellwater",
+        "additions-bustle-crown-casket",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "laser-handheld-crest", "additions-towerline-merlon",
+        "mg-kestrel-arm",
+        "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-trestle-sunward",
+        "additions-spur-kestrel",
+        "additions-kettle-drum-grip", "ppc-stepped-arm", "ppc-fluted-gauntlet", "ppc-coil-rifle", "additions-firn-kestrel-mantle", "additions-anvil-bell-guard",
+        "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "gauss-stepped-mantle", "gauss-long-gauntlet", "additions-north-gauss-deep-keel",
+        "additions-shuttle-prism-mantle", "additions-ferrule-swift-sleeve", "laser-underhand-cuff", "laser-hull-comet",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "pulse-swept-sleeve", "additions-tandem-kingfisher", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-trefoil-mantle",
+        "additions-keelson-forked-prow",
+        "arrow-battery",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    },
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-6.2062, 7.0411, 43.5788],
+      "normal": [0.03048516005719934, 0.9861846351338237, 0.16282051603607517],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "additions-domino-ac5-pennant", "ac-ac5-lower", "ac-ac5-octave", "ac-ac5-saddle",
+        "additions-lintel-ac10-belfry", "ac-ac10-ledge", "ac-ac10-step", "additions-domino-ac10-parting", "ac-ac10-crown", "additions-palisade-ac10-escarpment", "additions-oxbow-ac10-bellwater",
+        "additions-domino-ac20-compass", "ac-ac20-inset", "ac-ac20-gauntlet",
+        "additions-minnow-small-laser", "additions-bustle-crown-casket", "additions-wick-split-quill", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "additions-iris-swept-cheek-collar", "laser-chin-collar", "laser-short-sling", "laser-split-gauntlet",
+        "laser-arm-spindle", "laser-handheld-crest",
+        "mg-ruff-drum", "additions-gorget-open-torc", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-keelwing-talon",
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw", "rack-srm-2",
+        "additions-cornice-hipped-brow", "additions-shoulderblade-srm-shearwing", "rack-srm-4", "additions-bezel-split-crown",
+        "additions-rosette-sunwheel",
+        "ppc-torso-collar", "ppc-coil-rifle", "ppc-fluted-gauntlet", "ppc-stepped-arm", "additions-bridle-skylark",
+        "flamer-chin-visor", "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve",
+        "ac-ac2-chest", "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "ac-lb10-button", "ac-lb10-lantern",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "pulse-sidecar-eye", "pulse-cheek-plate", "pulse-deck-wing",
+        "additions-lanternfish-prism-mantle", "ppc-er-hull-recess", "ppc-er-split-visor", "ppc-er-needle",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle",
+        "additions-arclight-tidal-crescent", "additions-cufflink-lodestar", "pulse-swept-sleeve", "additions-tandem-kingfisher",
+        "additions-meridian-nightjar", "mg-kite-ams",
+        "additions-bastion-tidewall", "additions-foil-night-mask", "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "rack-streak-2",
+        "laser-keel-socket", "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-gate", "arrow-stack", "arrow-single", "arrow-bay", "arrow-cuff", "arrow-battery",
+        "artillery-heavy-brake", "artillery-short-cradle",
+        "artillery-light-brake", "artillery-light-cradle",
+        "artillery-mortar-plate", "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [13.4291, 5.4325, 46.4632],
+      "shapes": [
+        "additions-lanternfish-prism-mantle", "ppc-er-hull-recess", "ppc-er-split-visor", "ppc-er-needle"
+      ]
+    }
+  ]
+}

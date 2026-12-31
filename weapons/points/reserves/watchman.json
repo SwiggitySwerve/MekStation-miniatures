@@ -1,0 +1,23 @@
+{
+  "id": "watchman-original",
+  "seats": [
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [5.14, 3.379, 32.2998],
+      "shapes": [
+        "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem", "additions-iris-hooked-carry", "laser-chin-collar"
+      ]
+    },
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-5.2231, 2.9932, 31.2489],
+      "shapes": [
+        "additions-browline-horizon", "additions-shuttle-prism-mantle"
+      ]
+    }
+  ]
+}

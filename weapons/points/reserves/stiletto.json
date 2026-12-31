@@ -1,0 +1,30 @@
+{
+  "id": "stiletto-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-5.5486, 3.8683, 41.8806],
+      "shapes": [
+        "additions-earpiece-signet", "additions-wick-split-quill",
+        "additions-gorget-open-torc",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle"
+      ]
+    },
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [5.5486, 3.8683, 41.8806],
+      "shapes": [
+        "additions-earpiece-signet", "additions-wick-split-quill",
+        "additions-gorget-open-torc",
+        "additions-north-gauss-deep-keel",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "firefly-original",
+  "seats": [
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [7.1054, 4.8187, 45.4212],
+      "normal": [-0.03710579521041856, -0.02842543799929425, 0.9989069798716749],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "additions-ridgeback-longspur",
+        "additions-palisade-ac10-escarpment", "ac-ac10-step", "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case", "additions-yardarm-twin-spar",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "additions-fairlead-lrm-10-breakwater", "rack-lrm-10", "additions-kestrelpod-saddle-drum",
+        "additions-archcap-lrm-15-vault", "additions-trestle-sunward", "additions-keelwing-talon",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel", "additions-alcove-reeffold",
+        "additions-firn-kestrel-mantle", "ppc-stepped-arm", "ppc-fluted-gauntlet", "additions-anvil-bell-guard", "additions-kettle-drum-grip", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-flare-bell", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "ac-lb10-button",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "pulse-deck-wing",
+        "special-narc-halo",
+        "ppc-er-needle",
+        "additions-shuttle-prism-mantle", "additions-ferrule-swift-sleeve", "laser-hull-comet", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-battery", "arrow-single",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

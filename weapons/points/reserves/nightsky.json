@@ -1,0 +1,40 @@
+{
+  "id": "nightsky-original",
+  "seats": [
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-3.5822, 5.4474, 36.5454],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-octave", "ac-ac5-saddle", "ac-ac5-lower",
+        "additions-lintel-ac10-belfry",
+        "additions-earpiece-signet", "additions-greave-ridged-case", "additions-wick-split-quill", "additions-minnow-small-laser", "additions-yardarm-twin-spar", "additions-bustle-crown-casket", "laser-inset-shield",
+        "additions-sparrow-kestrel-eye", "laser-chin-collar", "additions-oculus-fluted-diadem", "additions-iris-hooked-carry", "laser-split-gauntlet", "laser-short-sling", "additions-iris-swept-cheek-collar",
+        "additions-parapet-crown-socket",
+        "additions-gorget-open-torc", "mg-shingle-socket", "mg-kestrel-arm", "mg-ruff-drum",
+        "lrm-lrm-5-keel", "lrm-lrm-5-fan",
+        "additions-smile-stepped-jaw", "rack-srm-2", "srm-crossbar",
+        "rack-srm-4",
+        "additions-alcove-reeffold",
+        "additions-firn-kestrel-mantle",
+        "flamer-lace-sleeve", "flamer-split-gauntlet", "flamer-flare-bell", "additions-plume-ember-wheel", "flamer-chin-visor",
+        "ac-ac2-upper", "ac-ac2-chest", "ac-ac2-long-spar", "additions-locket-ac2-low-chest",
+        "ac-lb10-lantern",
+        "additions-north-gauss-deep-keel",
+        "pulse-deck-wing", "pulse-cheek-plate", "additions-binnacle-pole-star", "pulse-sidecar-eye",
+        "additions-browline-horizon", "laser-underhand-cuff", "additions-shuttle-prism-mantle", "additions-sidelight-low-sling", "laser-hull-comet", "additions-pinhole-kite-eye",
+        "additions-crozier-hooked-keel", "additions-rampart-twist-fin", "laser-long-sail",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "additions-arclight-tidal-crescent",
+        "mg-kite-ams", "additions-meridian-nightjar",
+        "additions-bastion-tidewall",
+        "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "rack-streak-2", "additions-keystone-split-crown", "streak-srm2-hourglass", "streak-srm2-sweep",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-stack",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

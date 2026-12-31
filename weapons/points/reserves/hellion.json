@@ -1,0 +1,26 @@
+{
+  "id": "hellion-original",
+  "seats": [
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [1.5722, -5.394, 44.2893],
+      "normal": [0, -0.5700732343125443, 0.8215938823533405],
+      "shapes": [
+        "ac-ac20-inset",
+        "additions-bustle-crown-casket",
+        "laser-short-sling",
+        "additions-gorget-open-torc", "mg-ruff-drum", "mg-shingle-socket",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "flamer-split-gauntlet", "flamer-chin-visor",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle",
+        "mg-lantern-ams",
+        "additions-monocle-dipping-visor"
+      ]
+    }
+  ]
+}

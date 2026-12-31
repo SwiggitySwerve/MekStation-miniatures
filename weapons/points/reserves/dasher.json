@@ -1,0 +1,37 @@
+{
+  "id": "dasher-original",
+  "seats": [
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [11.9944, 6.5719, 44.0524],
+      "shapes": [
+        "additions-greave-ridged-case", "additions-bustle-crown-casket", "additions-minnow-small-laser",
+        "additions-oculus-fluted-diadem",
+        "rack-srm-2",
+        "additions-locket-ac2-low-chest",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "additions-browline-horizon", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "right-leg-x2",
+      "location": "Right Leg",
+      "face": "front",
+      "origin": [4.9281, 3.4522, 20.2215],
+      "normal": [-0.0182521721161324, 0.9909155138370157, 0.1332415199934551],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "additions-firn-kestrel-mantle", "additions-bridle-skylark",
+        "gauss-stepped-mantle", "additions-north-gauss-deep-keel",
+        "ppc-er-split-visor", "ppc-er-needle",
+        "ac-ultra20-mantle", "additions-foil-night-mask",
+        "arrow-battery", "arrow-cuff"
+      ]
+    }
+  ]
+}

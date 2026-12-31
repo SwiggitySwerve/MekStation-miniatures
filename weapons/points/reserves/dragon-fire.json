@@ -1,0 +1,15 @@
+{
+  "id": "dragon-fire-original",
+  "seats": [
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 16.3977, 40.8218],
+      "normal": [0, 0.997351079593137, 0.07273805080151623],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    }
+  ]
+}

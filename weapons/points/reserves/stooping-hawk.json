@@ -1,0 +1,30 @@
+{
+  "id": "stooping-hawk-original",
+  "seats": [
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [7.4375, 0.162, 32.6436],
+      "normal": [0.8268366607717599, 0.013933896390202271, -0.5622694931571454],
+      "shapes": [
+        "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave", "additions-ridgeback-longspur",
+        "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-trestle-sunward",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "ppc-stepped-arm", "additions-anvil-bell-guard", "ppc-coil-rifle",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "gauss-long-gauntlet", "gauss-stepped-mantle", "additions-north-gauss-deep-keel",
+        "ppc-er-split-visor",
+        "laser-underhand-cuff",
+        "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

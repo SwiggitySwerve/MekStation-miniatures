@@ -2,7 +2,7 @@ import type { IBodyPoints } from '@/components/gameplay/miniatureSwaps/fittings'
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Tries points the way the game uses them, on every stock design and swap.
 //   node harness/run.mjs tool scripts/miniatures/fitting/check.ts
-//     [--from game|DIR] [--jobs 4] [slug ...]
+//     [--from game|DIR] [--all-variants] [--jobs 4] [slug ...]
 // It fails on what the game must never do: draw another weapon type's shape,
 // change a second weapon when a player picks a shape, or let a pick run
 // further into a neighbor. It also lists what a person should judge: weapons
@@ -26,6 +26,10 @@ export interface ICheck {
   readonly weapons: number;
   readonly swaps: number;
   readonly swapsShown: number;
+  /** A visible replacement may leave one or more other weapons off. */
+  readonly swapsComplete: number;
+  readonly missingCompanions: number;
+  readonly companionCases: number;
   readonly choices: number;
   readonly pairs: number;
   /** What a person should judge, with how often it happens. */
@@ -66,6 +70,7 @@ const tally = () => {
 export function checkPoints(
   { id, seats }: IBodyPoints,
   designs: readonly Design[],
+  allVariants = false,
 ): ICheck {
   const { tonnage } = galleryEntry(id);
   const notes = tally();
@@ -123,16 +128,38 @@ export function checkPoints(
     weapons += fit.weapons.length + fit.leftOff.length;
     if (!fit.leftOff.length) complete++;
     for (const { name, location } of fit.leftOff)
-      notes.add(`not shown: ${name}, ${location ?? 'no location'}`);
+      notes.add(
+        `${allVariants ? design[0] + ': ' : ''}not shown: ${name}, ${location ?? 'no location'}`,
+      );
     comparePairs(fit.weapons);
     tryChoices(design, fit.weapons);
   }
-  const swaps = swapsOf(designs, seats, tonnage);
-  let swapsShown = 0;
-  for (const { gun, loadout, seat } of swaps) {
-    const { weapons: drawn } = fitted(seats, loadout, tonnage);
-    if (drawn.some((w) => w.mount === gun)) swapsShown++;
-    else notes.add(`swap not shown: ${gun.name}, ${seat.id} (${seat.face})`);
+  const swaps = allVariants
+    ? designs.flatMap((design) => swapsOf([design], seats, tonnage))
+    : swapsOf(designs, seats, tonnage);
+  let swapsShown = 0,
+    swapsComplete = 0,
+    missingCompanions = 0,
+    companionCases = 0;
+  for (const { design, gun, loadout, seat } of swaps) {
+    const { weapons: drawn, leftOff } = fitted(seats, loadout, tonnage);
+    const shown = drawn.some((w) => w.mount === gun);
+    if (shown) swapsShown++;
+    if (shown && !leftOff.length) {
+      swapsComplete++;
+      continue;
+    }
+    const at = `${gun.name}, ${seat.id} (${seat.face})`;
+    if (!shown)
+      notes.add(`${allVariants ? design + ': ' : ''}swap not shown: ${at}`);
+    const companions = leftOff.filter((m) => m !== gun);
+    if (companions.length) companionCases++;
+    missingCompanions += companions.length;
+    if (allVariants)
+      for (const { name, location } of companions)
+        notes.add(
+          `${design}: ${at}, companion not shown: ${name}, ${location ?? 'no location'}`,
+        );
   }
   return {
     designs: designs.length,
@@ -140,6 +167,9 @@ export function checkPoints(
     weapons,
     swaps: swaps.length,
     swapsShown,
+    swapsComplete,
+    missingCompanions,
+    companionCases,
     choices,
     pairs,
     notes: notes.count,
@@ -148,20 +178,32 @@ export function checkPoints(
 }
 
 async function main(): Promise<void> {
-  const { slugs, flag } = readArgs(process.argv.slice(2), ['from', 'jobs']);
+  const { slugs, flag } = readArgs(
+    process.argv.slice(2),
+    ['from', 'jobs'],
+    ['all-variants'],
+  );
+  const allVariants = !!flag['all-variants'];
   const from = flag.from ?? 'game';
   const bodies = pick(readPoints(from), slugs);
   const jobs = Number(flag.jobs ?? 4);
   const all = bodies.map((b) => slugOf(b.id));
   if (jobs > 1 && bodies.length > 1) {
-    return inShares(__filename, all, ['--from', from], jobs);
+    const args = ['--from', from];
+    if (allVariants) args.push('--all-variants');
+    return inShares(__filename, all, args, jobs);
   }
   return everyBody(all, async (slug) => {
     const [body] = pick(bodies, [slug]);
-    const r = checkPoints(body, await stockDesigns(body.id));
+    const r = checkPoints(body, await stockDesigns(body.id), allVariants);
+    const coverage = allVariants
+      ? `${r.swapsShown} of ${r.swaps} replacements shown, ` +
+        `${r.swapsComplete} complete loadouts, ` +
+        `${r.missingCompanions} missing companions in ${r.companionCases} swaps`
+      : `${r.swapsShown} of ${r.swaps} swaps shown`;
     const lines = [
       `${slug}: ${r.complete} of ${r.designs} designs complete, ` +
-        `${r.weapons} weapons, ${r.swapsShown} of ${r.swaps} swaps shown, ` +
+        `${r.weapons} weapons, ${coverage}, ` +
         `${r.choices} choices, ${r.pairs} pairs, ${r.faults.size} faults`,
       ...[...r.notes].map(([what, n]) => `  ${n} x ${what}`),
       ...[...r.faults].map(([what, n]) => `  FAULT ${n} x ${what}`),

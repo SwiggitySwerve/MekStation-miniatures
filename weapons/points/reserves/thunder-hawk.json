@@ -1,0 +1,40 @@
+{
+  "id": "thunder-hawk-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [23.3639, 3.402, 29.3207],
+      "normal": [0.9129508737256742, -0.06037867758165565, -0.4035778951541063],
+      "shapes": [
+        "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave", "additions-ridgeback-longspur",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "additions-bustle-crown-casket",
+        "laser-short-sling", "additions-killick-sunfish",
+        "laser-handheld-crest", "additions-towerline-merlon",
+        "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-trestle-sunward",
+        "rack-lrm-20",
+        "additions-spur-kestrel",
+        "additions-kettle-drum-grip", "ppc-stepped-arm", "additions-firn-kestrel-mantle", "additions-anvil-bell-guard", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle", "gauss-long-gauntlet",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle", "laser-hull-comet", "additions-ferrule-swift-sleeve", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-trefoil-mantle",
+        "additions-monocle-dipping-visor",
+        "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-cuff", "arrow-battery",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

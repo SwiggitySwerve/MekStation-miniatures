@@ -1,0 +1,58 @@
+{
+  "id": "verfolger-original",
+  "seats": [
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [8.7985, 7.6457, 41.5242],
+      "shapes": [
+        "ac-ac5-octave", "ac-ac5-lower", "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry", "ac-ac10-crown", "ac-ac10-step", "ac-ac10-ledge", "additions-domino-ac10-parting",
+        "additions-domino-ac20-compass", "ac-ac20-gauntlet", "ac-ac20-inset", "additions-bulwark-ac20-breakwater",
+        "laser-inset-shield", "additions-minnow-small-laser", "additions-bustle-crown-casket", "additions-earpiece-signet", "additions-wick-split-quill", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-iris-swept-cheek-collar", "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem", "additions-iris-hooked-carry", "laser-split-gauntlet", "laser-short-sling", "laser-chin-collar",
+        "additions-parapet-crown-socket", "laser-handheld-crest", "laser-arm-spindle", "additions-bellows-reed-crown",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-ruff-drum",
+        "lrm-lrm-5-keel", "lrm-lrm-5-fan", "rack-lrm-5", "additions-ribbon-lrm-5-scalloped-seam",
+        "lrm-lrm-10-prow", "lrm-lrm-10-drum",
+        "additions-archcap-lrm-15-vault", "rack-lrm-15",
+        "additions-gatepost-splayed-collar",
+        "srm-crossbar", "additions-reeds-gullwing", "additions-smile-stepped-jaw", "rack-srm-2",
+        "additions-shoulderblade-srm-shearwing", "rack-srm-4", "additions-cornice-hipped-brow", "additions-tuck-srm-swept-square", "srm-cuff", "additions-bezel-split-crown",
+        "additions-rosette-sunwheel", "additions-spur-kestrel", "srm-cheek", "srm-shoulder", "srm-tower",
+        "ppc-torso-collar", "ppc-coil-rifle", "ppc-stepped-arm", "additions-firn-kestrel-mantle", "additions-bridle-skylark", "ppc-fluted-gauntlet",
+        "additions-plume-ember-wheel", "flamer-chin-visor", "flamer-flare-bell", "flamer-split-gauntlet", "flamer-lace-sleeve",
+        "ac-ac2-long-spar", "ac-ac2-upper", "additions-locket-ac2-low-chest", "ac-ac2-chest",
+        "ac-lb10-lantern", "ac-lb10-button",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "pulse-sidecar-eye", "additions-binnacle-pole-star", "pulse-deck-wing", "pulse-cheek-plate",
+        "special-narc-halo", "additions-pennant-narc-sash-socket",
+        "additions-lanternfish-prism-mantle", "ppc-er-needle", "ppc-er-hull-recess", "ppc-er-split-visor",
+        "additions-pinhole-kite-eye", "additions-browline-horizon", "additions-sidelight-low-sling", "additions-shuttle-prism-mantle",
+        "additions-rampart-twist-fin", "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle",
+        "additions-arclight-tidal-crescent", "pulse-swept-sleeve", "additions-tandem-kingfisher", "additions-cufflink-lodestar",
+        "additions-meridian-nightjar", "mg-kite-ams",
+        "ac-ultra20-mantle", "additions-foil-night-mask", "additions-bastion-tidewall",
+        "additions-arclight-fanlight", "pulse-notched-ridge", "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "streak-srm2-hourglass", "streak-srm2-sweep", "additions-keystone-split-crown", "rack-streak-2",
+        "laser-keel-socket", "additions-monocle-dipping-visor",
+        "rack-streak-4", "streak-srm4-roundel", "streak-srm4-kite", "streak-srm4-offset", "streak-srm4-zigzag",
+        "arrow-cuff", "arrow-single", "arrow-battery", "arrow-gate", "arrow-stack", "arrow-bay",
+        "artillery-long-cradle", "artillery-short-cradle", "artillery-heavy-brake",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-plate", "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [7.9427, -0.3278, 44.7219],
+      "normal": [-0.03185745441726243, 0.041660955621166375, 0.9986237867058763],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum"
+      ]
+    }
+  ]
+}

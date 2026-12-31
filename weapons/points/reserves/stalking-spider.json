@@ -1,0 +1,14 @@
+{
+  "id": "stalking-spider-original",
+  "seats": [
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-5.7329, 12.1198, 27.3661],
+      "shapes": [
+        "additions-cufflink-lodestar", "additions-arclight-tidal-crescent", "pulse-swept-sleeve"
+      ]
+    }
+  ]
+}

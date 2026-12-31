@@ -10,7 +10,14 @@ import { resolve } from 'node:path';
 
 import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings';
 
-import { approved, fixesOf, readPoints, writePoints } from './data';
+import {
+  appendReserves,
+  approved,
+  fixesOf,
+  readPoints,
+  reservesOf,
+  writePoints,
+} from './data';
 import { stockDesigns, swapsOf, type Design } from './designs';
 import { Finder } from './finder';
 import { perBody, readArgs, runTool } from './jobs';
@@ -31,6 +38,11 @@ export function findPoints(
   // Most bodies have none. Then every point is a measured one.
   const made = approved.find((b) => b.id === id)?.seats ?? [];
   const fixes = fixesOf(slug);
+  const reserves = reservesOf(slug);
+  // A previous reserve suffix must agree with its source. Rebuild ordinary
+  // points separately so all their current fitting rules still apply.
+  if (old?.some((s) => s.reserve)) appendReserves(old, reserves);
+  const ordinary = old?.filter((s) => !s.reserve);
   const stage = (
     list: (seats: readonly IWeaponSeat[]) => readonly Design[],
     most: number,
@@ -40,15 +52,20 @@ export function findPoints(
     finder.keep(kept, !!old);
     finder.add(list(finder.seats), most);
     const refused = finder.finish();
-    return { seats: finder.seats, refused };
+    return { finder, refused };
   };
   // Also a body in the game gets points for the stock weapons it lacks.
-  const before = stage(() => designs, STOCK, old).seats;
+  const before = stage(() => designs, STOCK, ordinary).finder.seats;
   const swaps = (seats: readonly IWeaponSeat[]) =>
     swapsOf(designs, seats, body.tonnage).map(
       ({ gun, loadout }): Design => [gun.name, loadout],
     );
-  return stage(swaps, SWAPS, before);
+  const { finder, refused } = stage(swaps, SWAPS, before);
+  finder.checkReserves(reserves);
+  const seats = reserves.length
+    ? appendReserves(finder.seats, reserves)
+    : finder.seats;
+  return { seats, refused };
 }
 
 async function main(): Promise<void> {
@@ -72,7 +89,10 @@ async function main(): Promise<void> {
     const old = kept.find((b) => b.id === id)?.seats;
     const { seats, refused } = findPoints(slug, await stockDesigns(id), old);
     writePoints(out, { id, seats });
-    const extra = seats.filter((s) => !s.style).length;
+    const extra =
+      old && seats.some((s) => s.reserve)
+        ? seats.length - old.length
+        : seats.filter((s) => !s.style).length;
     const seconds = ((Date.now() - start) / 1000).toFixed(1);
     console.log(
       `${slug}: ${seats.length} points, ${extra} added, ${seconds} s`,

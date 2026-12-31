@@ -1,0 +1,70 @@
+{
+  "id": "ostscout-original",
+  "seats": [
+    {
+      "id": "left-arm-x2",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-10.9542, 2.3098, 25.647],
+      "shapes": [
+        "additions-crozier-hooked-keel",
+        "laser-hull-comet",
+        "flamer-split-gauntlet",
+        "additions-alcove-reeffold",
+        "additions-gorget-open-torc",
+        "laser-short-sling",
+        "additions-bustle-crown-casket",
+        "ac-ac5-saddle", "ac-ac5-lower", "additions-dovetail-ac5-broadmantle", "ac-ac5-octave", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry",
+        "additions-greave-ridged-case", "additions-yardarm-twin-spar", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-earpiece-signet", "laser-inset-shield",
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "additions-iris-swept-cheek-collar", "additions-iris-hooked-carry", "laser-chin-collar",
+        "laser-handheld-crest", "additions-parapet-crown-socket", "laser-arm-spindle", "additions-bellows-reed-crown",
+        "mg-kestrel-arm", "mg-shingle-socket", "mg-ruff-drum",
+        "rack-lrm-5",
+        "rack-srm-2", "additions-smile-stepped-jaw", "srm-crossbar", "additions-reeds-gullwing",
+        "rack-srm-4",
+        "additions-bridle-skylark",
+        "flamer-flare-bell", "flamer-lace-sleeve", "additions-plume-ember-wheel",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "pulse-cheek-plate", "pulse-deck-wing", "additions-binnacle-pole-star", "pulse-sidecar-eye",
+        "special-narc-halo", "additions-pennant-narc-sash-socket",
+        "additions-browline-horizon", "laser-underhand-cuff", "additions-sidelight-low-sling", "additions-shuttle-prism-mantle",
+        "laser-long-sail", "additions-rampart-twist-fin",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar",
+        "additions-meridian-nightjar", "mg-kite-ams",
+        "additions-bastion-tidewall",
+        "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "rack-streak-2", "additions-keystone-split-crown",
+        "additions-monocle-dipping-visor", "laser-keel-socket"
+      ]
+    },
+    {
+      "id": "right-arm-x2",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [12.2422, 4.3338, 30.0617],
+      "normal": [0.10548042100557097, 0.5028675384587529, 0.8579033276243438],
+      "shapes": [
+        "additions-crozier-hooked-keel",
+        "laser-hull-comet",
+        "flamer-split-gauntlet",
+        "additions-alcove-reeffold",
+        "additions-gorget-open-torc",
+        "laser-short-sling",
+        "additions-bustle-crown-casket",
+        "ac-ac20-inset",
+        "mg-shingle-socket",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "flamer-chin-visor",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "additions-bastion-tidewall",
+        "additions-monocle-dipping-visor"
+      ]
+    }
+  ]
+}

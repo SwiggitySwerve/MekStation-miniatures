@@ -1,0 +1,15 @@
+{
+  "id": "crosscut-original",
+  "seats": [
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 6.6955, 41.1479],
+      "normal": [0, 0.9740430008975981, -0.2263630544112751],
+      "shapes": [
+        "additions-bezel-split-crown"
+      ]
+    }
+  ]
+}

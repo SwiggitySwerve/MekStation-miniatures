@@ -1,0 +1,46 @@
+{
+  "id": "orion-original",
+  "seats": [
+    {
+      "id": "left-arm-x2",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-16.7521, 4.271, 29.2129],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "ac-ac5-saddle", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry", "ac-ac10-crown", "ac-ac10-step", "additions-domino-ac10-parting", "ac-ac10-ledge",
+        "ac-ac20-gauntlet", "ac-ac20-inset", "additions-bulwark-ac20-breakwater",
+        "additions-greave-ridged-case", "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "additions-iris-hooked-carry", "laser-short-sling", "laser-split-gauntlet",
+        "additions-bellows-reed-crown", "laser-handheld-crest", "laser-arm-spindle",
+        "mg-kestrel-arm", "mg-ruff-drum",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault", "rack-lrm-15",
+        "rack-lrm-20",
+        "rack-srm-2", "additions-smile-stepped-jaw",
+        "rack-srm-4",
+        "additions-alcove-reeffold", "additions-rosette-sunwheel", "additions-spur-kestrel",
+        "additions-firn-kestrel-mantle", "ppc-coil-rifle", "ppc-stepped-arm", "ppc-fluted-gauntlet", "additions-bridle-skylark", "ppc-torso-collar",
+        "flamer-flare-bell", "flamer-lace-sleeve", "flamer-split-gauntlet",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "ac-lb10-lantern", "ac-lb10-button",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "ppc-er-needle", "ppc-er-split-visor", "ppc-er-hull-recess",
+        "additions-sidelight-low-sling", "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-underhand-cuff",
+        "laser-long-sail", "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle",
+        "additions-cufflink-lodestar", "additions-tandem-kingfisher", "pulse-swept-sleeve",
+        "ac-ultra20-mantle", "additions-foil-night-mask", "additions-bastion-tidewall",
+        "additions-bannerman-pennant", "pulse-notched-ridge", "additions-trefoil-mantle",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-battery", "arrow-cuff", "arrow-single", "arrow-stack", "arrow-gate",
+        "artillery-long-cradle", "artillery-short-cradle",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "uni-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [-0.8301, 25.0925, 35.7331],
+      "normal": [0.011596225154112924, 0.9963127369945318, -0.08500857406544353],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave",
+        "additions-lintel-ac10-belfry",
+        "additions-earpiece-signet", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case", "laser-inset-shield",
+        "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem", "additions-iris-swept-cheek-collar", "laser-short-sling", "laser-chin-collar", "additions-iris-hooked-carry", "laser-split-gauntlet",
+        "additions-bellows-reed-crown", "additions-parapet-crown-socket", "laser-arm-spindle",
+        "mg-shingle-socket", "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm",
+        "additions-ribbon-lrm-5-scalloped-seam", "rack-lrm-5", "lrm-lrm-5-fan",
+        "additions-archcap-lrm-15-vault",
+        "additions-reeds-gullwing", "srm-crossbar", "rack-srm-2",
+        "rack-srm-4",
+        "additions-alcove-reeffold", "additions-spur-kestrel",
+        "flamer-lace-sleeve", "additions-plume-ember-wheel", "flamer-chin-visor", "flamer-split-gauntlet", "flamer-flare-bell",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "pulse-cheek-plate", "pulse-deck-wing", "additions-binnacle-pole-star", "pulse-sidecar-eye",
+        "special-narc-halo", "additions-pennant-narc-sash-socket",
+        "additions-lanternfish-prism-mantle",
+        "additions-browline-horizon", "additions-pinhole-kite-eye", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "laser-long-sail", "additions-rampart-twist-fin",
+        "additions-cufflink-lodestar", "additions-arclight-tidal-crescent", "additions-tandem-kingfisher",
+        "additions-meridian-nightjar", "mg-kite-ams",
+        "additions-bastion-tidewall",
+        "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "additions-keystone-split-crown", "streak-srm2-sweep", "rack-streak-2",
+        "additions-monocle-dipping-visor", "laser-keel-socket",
+        "additions-tuck-streak-sill-row", "streak-srm4-zigzag"
+      ]
+    }
+  ]
+}

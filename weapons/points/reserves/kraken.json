@@ -1,0 +1,37 @@
+{
+  "id": "kraken-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 17.6507, 39.0863],
+      "normal": [0, 0.9983350655818819, -0.05768099192645671],
+      "shapes": [
+        "additions-domino-ac5-pennant", "ac-ac5-lower", "ac-ac5-saddle", "ac-ac5-octave",
+        "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case", "additions-minnow-small-laser",
+        "laser-short-sling", "laser-split-gauntlet", "laser-chin-collar", "additions-iris-hooked-carry",
+        "laser-arm-spindle", "laser-handheld-crest",
+        "mg-ruff-drum", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-srm-2",
+        "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve",
+        "additions-locket-ac2-low-chest", "ac-ac2-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "ac-lb10-lantern",
+        "additions-north-gauss-deep-keel",
+        "pulse-cheek-plate", "pulse-deck-wing", "pulse-sidecar-eye",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-underhand-cuff", "laser-hull-comet", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "pulse-swept-sleeve",
+        "mg-kite-ams",
+        "additions-bannerman-pennant",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "arrow-single", "arrow-bay",
+        "artillery-heavy-brake", "artillery-short-cradle",
+        "artillery-light-brake", "artillery-light-cradle",
+        "artillery-mortar-plate"
+      ]
+    }
+  ]
+}

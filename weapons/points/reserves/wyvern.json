@@ -1,0 +1,41 @@
+{
+  "id": "wyvern-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, 1.0104, 48.5],
+      "shapes": [
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "rack-lrm-5", "additions-ribbon-lrm-5-scalloped-seam",
+        "rack-srm-2",
+        "additions-shoulderblade-srm-shearwing", "rack-srm-4",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-5.745, 5.228300095, 36.965],
+      "shapes": [
+        "mg-kite-ams", "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-6.0421, 5.281, 36.3448],
+      "normal": [-0.028780382581686952, 0.999489488771212, 0.013872685908402887],
+      "shapes": [
+        "additions-pennant-narc-sash-socket", "special-narc-halo"
+      ]
+    }
+  ]
+}

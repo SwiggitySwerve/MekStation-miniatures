@@ -1,0 +1,39 @@
+{
+  "id": "raven-original",
+  "seats": [
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-15.0957, 1.5631, 39.0803],
+      "shapes": [
+        "ac-ac5-saddle", "ac-ac5-lower",
+        "additions-greave-ridged-case", "additions-yardarm-twin-spar", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-earpiece-signet",
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "laser-chin-collar", "additions-iris-hooked-carry",
+        "laser-arm-spindle",
+        "additions-gorget-open-torc", "mg-kestrel-arm",
+        "rack-srm-4",
+        "additions-bridle-skylark",
+        "flamer-lace-sleeve", "flamer-flare-bell",
+        "ac-ac2-upper", "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "additions-sidelight-low-sling", "laser-hull-comet",
+        "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher",
+        "mg-kite-ams",
+        "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [8.9323, 8.5534, 34.5885],
+      "normal": [0, 0.9873068744385985, -0.15882422890190695],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    }
+  ]
+}
