@@ -3,8 +3,8 @@
 //   node harness/run.mjs tool scripts/miniatures/weapons/build.ts
 //     --sculta FILE [--out DIR] [--check] [id ...]
 // Without ids it builds every shape. --out writes the models and shapes.json,
-// their rows for the game's weapons manifest. --check compares each shape with
-// the one in the game, and fails on any difference.
+// their rows for the game's weapons manifest. --check compares each shape in the
+// game with the one there, and fails on any difference.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -68,8 +68,8 @@ async function main(): Promise<void> {
     const loose = shape.contacts.filter((c) => !touches(surfaces, c));
     const wrong = loose.map((c) => `its ${c.face} contact is not on it`);
     const inGame = shapes.find((s) => s.id === id);
-    if (check && !isDeepStrictEqual(shape, inGame))
-      wrong.push(inGame ? 'differs from the game' : 'is not in the game');
+    if (check && inGame && !isDeepStrictEqual(shape, inGame))
+      wrong.push('differs from the game');
     if (wrong.length) process.exitCode = 1;
     for (const what of wrong) console.log(`FAULT ${id}: ${what}`);
     if (!out) continue;

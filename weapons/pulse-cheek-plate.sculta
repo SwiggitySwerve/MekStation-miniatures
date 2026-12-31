@@ -1,0 +1,32 @@
+# Cheek pulse. The two arrow-shaped plates and the shoe have flush outer faces.
+metal_back = ms_panel(0,0.126,0,0.796,0.252,0.897,0.178,0.029)
+metal_shoe = ms_rail(0,0.861,-0.65,0.668,1.252,0.204,0.131,0.022)
+dark_core = loft([(0.124,ms_oct(0,0,0.864,0.934,0.199)),(0.448,ms_oct(0,0.033,0.94,1.079,0.214)),(1.204,ms_oct(0,0.033,0.906,1.041,0.216)),(1.827,ms_oct(0,0,0.706,0.768,0.207))],t=0) | rot(-90,0,0) | bevel(sharp,0.026)
+
+# The crest rises from the heel and hooks down behind the exposed collar.
+armor_crest = ms_side([(0.182,0.212),(1.464,0.212),(1.851,0.38),(1.703,0.486),(0.847,0.593),(0.462,0.593),(0.182,0.462)],-0.317,0.317) | bevel(sharp,0.032)
+dark_crest_inset = ms_side([(0.293,0.488),(1.274,0.49),(1.54,0.539),(0.84,0.627),(0.503,0.627)],-0.158,0.158) | bevel(sharp,0.013)
+trim_crest = ms_side([(0.445,0.576),(1.383,0.535),(1.196,0.589),(0.764,0.65),(0.556,0.65)],-0.09,0.09) | bevel(sharp,0.012)
+armor_chin = ms_side([(0.186,-0.368),(0.473,-0.563),(1.224,-0.563),(1.82,-0.348),(1.45,-0.22),(0.267,-0.234)],-0.35,0.35) | bevel(sharp,0.032)
+_leaf = ms_side([(0.182,-0.198),(0.454,-0.432),(1.062,-0.391),(1.647,-0.122),(1.8,0.074),(1.249,0.302),(0.529,0.483),(0.182,0.26)],0.298,0.463) | bevel(sharp,0.028)
+armor_right_leaf = _leaf
+armor_left_leaf = ms_left(_leaf)
+_socket = ms_side([(0.288,-0.119),(0.511,-0.294),(1.033,-0.26),(1.594,0.046),(0.691,0.311),(0.331,0.189)],0.44,0.49) | bevel(sharp,0.014)
+dark_right_socket = _socket
+dark_left_socket = ms_left(_socket)
+_pad = ms_side([(0.398,-0.076),(0.569,-0.204),(0.992,-0.184),(1.404,0.035),(0.702,0.209),(0.398,0.119)],0.456,0.55) | bevel(sharp,0.012)
+metal_right_pad = _pad
+metal_left_pad = ms_left(_pad)
+_dash = ms_side([(0.548,0.359),(1.243,0.192),(1.416,0.171),(1.244,0.26),(0.548,0.425)],0.44,0.481) | bevel(sharp,0.01)
+trim_right_dash = _dash
+trim_left_dash = ms_left(_dash)
+
+dark_throat = spl_turn([(0,1.448),(0.351,1.448),(0.4,1.716),(0.357,1.96),(0.38,2.129),(0,2.129)],20)
+metal_step = spl_ring(1.764,0.473,0.136)
+armor_cowl = spl_turn([(0.323,1.95),(0.391,1.95),(0.482,2.036),(0.504,2.149),(0.454,2.285),(0.369,2.285),(0.323,1.95)])
+metal_belt = spl_ring(2.062,0.522,0.102)
+trim_lip = spl_lip() | move(0,2.4,0)
+dark_well = spl_well() | move(0,2.4,0)
+metal_halo = spl_halo() | move(0,2.4,0)
+glass_lens = spl_lens() | move(0,2.4,0)
+glow_glint = spl_glint() | move(0,2.4,0)

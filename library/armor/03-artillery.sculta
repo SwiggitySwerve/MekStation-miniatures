@@ -1,0 +1,22 @@
+# Field guns. Profiles use (radius, forward distance). The brake starts at Y 0.
+def fg_turn(p,n=20)=revolve(p,segs=n) | rot(-90,0,0)
+def fg_drum(a,b,r,t=0.04,n=16)=fg_turn([(0,a),(r-t,a),(r,a+t),(r,b-t),(r-t,b),(0,b)],n)
+def fg_shell(rows,b)=loft([(y,ms_oct(0,-z,w,h,c)) for (y,z,w,h,c) in rows],t=0) | rot(-90,0,0) | bevel(sharp,b)
+
+# Side vents break through into the bore. The flared lip overlaps the front baffle.
+def fg_slot(y)=ms_side([(y-0.21,-0.37),(y+0.10,-0.37),(y+0.28,0.27),(y+0.21,0.37),(y-0.10,0.37),(y-0.28,-0.27)],-1.8,1.8)
+def fg_bore()=cyl(0.585,2.5,segs=24,axis="y",at=(0,0.9,0))
+def fg_brake()=fg_shell([(0,0,1.86,1.69,0.46),(0.23,0,2.86,1.86,0.39),(1.58,0,2.86,1.86,0.39),(1.73,0,2.53,1.78,0.38)],0.047) | cut(fg_bore()) | cut([fg_slot(y) for y in [0.56,1.20]])
+def fg_escutcheon()=ms_panel(0,1.735,0,2.39,0.15,1.67,0.36,0.032) | cut(fg_bore())
+def fg_lip()=fg_turn([(0.57,1.54),(0.75,1.54),(0.81,1.78),(0.81,1.89),(0.75,1.95),(0.624,1.95),(0.57,1.88),(0.57,1.54)],48)
+def fg_stripe()=ms_panel(0.946,1.813,0,0.139,0.078,0.79,0.055,0.014)
+def fg_throat()=fg_turn([(0,-0.28),(0.705,-0.28),(0.705,0.135),(0.527,0.135),(0.485,0.074),(0.485,0.063),(0,0.063)],32)
+
+# Each piston runs out of a dark socket into its own capped cylinder.
+def fg_piston(end)=fg_turn([(0,0),(0.29,0),(0.29,0.38),(0.35,0.45),(0.35,end-0.3),(0.30,end-0.23),(0.30,end-0.08),(0.23,end),(0,end)],20)
+def fg_gland(end)=fg_turn([(0,end-0.47),(0.36,end-0.47),(0.39,end-0.43),(0.39,end-0.25),(0.32,end-0.18),(0,end-0.18)],14)
+
+# Mortar tubes. Each well has its own floor and a thick rolled muzzle.
+def fg_well(l)=fg_turn([(0,-0.14),(0.561,-0.14),(0.561,0.07),(0.513,0.13),(0.513,l-0.11),(0.394,l-0.11),(0.394,0.18),(0,0.18)],32)
+def fg_rim(l)=fg_turn([(0.388,l-0.34),(0.552,l-0.34),(0.618,l-0.26),(0.618,l-0.058),(0.563,l),(0.452,l),(0.388,l-0.06),(0.388,l-0.34)],32)
+def fg_tube(l)=fg_turn([(0.495,0.026),(0.563,0.026),(0.563,l-0.4),(0.532,l-0.34),(0.495,l-0.34),(0.495,0.026)],14)

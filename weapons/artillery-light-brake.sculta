@@ -1,0 +1,23 @@
+# Inset Thumper. A compact breech steps down to a long exposed chase.
+dark_heel = ms_panel(0,0.14,0,2.28,0.28,2.12,0.42,0.039)
+armor_collar = fg_shell([(0.09,0,2.56,2.36,0.57),(0.34,0,2.56,2.36,0.57),(0.49,0,2.03,1.95,0.52)],0.035)
+dark_seat = fg_drum(0.385,0.76,0.896,0.036,24)
+trim_band = fg_drum(0.535,0.688,0.951,0.028,24)
+metal_chase = fg_drum(0.67,1.522,0.737,0.045,24)
+
+# Three transverse baffles stand proud of the dark liner. The two open
+# channels wrap around the top shoulders, either side of the narrow rib.
+def thumper_bore()=cyl(0.902,2.6,segs=32,axis="y",at=(0,2.61,0))
+# Cut through the liner slightly inside each baffle so the slot walls stay dark.
+def thumper_port(y)=ms_side(ms_oct(y,0,0.525,1.33,0.093),-1.16,1.16)
+dark_liner = fg_turn([(0,1.32),(0.789,1.32),(1.025,1.535),(1.025,3.361),(0.865,3.361),(0.865,1.737),(0.738,1.643),(0,1.643)],32)
+  | cut([thumper_port(y) for y in [1.961,2.869]])
+armor_rear = fg_shell([(1.342,0,1.82,1.78,0.38),(1.466,0,3.2,2.6,0.48),(1.663,0,3.2,2.6,0.48)],0.035) | cut(thumper_bore())
+trim_divider = ms_panel(0,2.415,0,3.2,0.311,2.6,0.48,0.036) | cut(thumper_bore())
+armor_front = fg_shell([(3.167,0,3.2,2.6,0.48),(3.366,0,3.2,2.6,0.48),(3.46,0,2.92,2.37,0.45)],0.033) | cut(thumper_bore())
+armor_rib = ms_rail(0,2.423,0.925,0.74,1.826,0.322,0.109,0.035)
+metal_keel = ms_rail(0,2.423,-1.238,1.524,1.826,0.361,0.12,0.039)
+
+# The chamfer rolls into an unlit, full-depth bore.
+armor_mask = ms_panel(0,3.441,0,2.81,0.123,2.28,0.445,0.023) | cut(thumper_bore())
+trim_lip = fg_turn([(0.835,3.221),(1.038,3.221),(1.158,3.5),(1.158,3.555),(1.092,3.645),(0.963,3.645),(0.835,3.501),(0.835,3.221)],56)

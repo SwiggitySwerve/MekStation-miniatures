@@ -1,0 +1,29 @@
+# Arrow IV / broad flush bay. Two cells between clipped door leaves.
+def bay_turn(p)=revolve(p,segs=24) | rot(-90,0,0)
+_x = 0.853
+_outline = [(-1.886,-0.498),(-1.339,-1.005),(-0.552,-1.005),(0,-0.818),(0.552,-1.005),(1.339,-1.005),(1.886,-0.498),(1.886,0.467),(1.445,0.958),(0.493,0.958),(0,0.812),(-0.493,0.958),(-1.445,0.958),(-1.886,0.467)]
+dark_seat = ms_front(_outline,0,0.452) | scale(0.973,1,0.969) | bevel(sharp,0.046)
+armor_frame = ms_front(_outline,0.267,1.032) | bevel(sharp,0.056)
+  | cut([cyl(0.766,1.16,segs=24,axis="y",at=(x,0.68,0)) for x in [-_x,_x]])
+_cell = bay_turn([(0,0.319),(0.779,0.319),(0.779,1.083),(0.623,1.083),(0.623,0.477),(0,0.477)])
+dark_cell_r = _cell | move(_x,0,0)
+dark_cell_l = _cell | move(-_x,0,0)
+_liner = bay_turn([(0.642,0.923),(0.791,0.923),(0.812,1.114),(0.784,1.186),(0.718,1.186),(0.642,1.104),(0.642,0.923)])
+metal_liner_r = _liner | move(_x,0,0)
+metal_liner_l = _liner | move(-_x,0,0)
+_round = bay_turn([(0,0.415),(0.433,0.415),(0.433,0.739),(0.35,1.006),(0.152,1.352),(0,1.39)])
+trim_round_r = _round | move(_x,0,0)
+trim_round_l = _round | move(-_x,0,0)
+_seeker = bay_turn([(0,1.258),(0.195,1.258),(0.159,1.366),(0.081,1.446),(0,1.467)])
+trim_tip_r = _seeker | move(_x,0,0)
+trim_tip_l = _seeker | move(-_x,0,0)
+
+# Folded doors leave the central V open. Their edges shelter the rim.
+_leaf = ms_front([(0.069,0.721),(0.394,0.785),(1.278,0.785),(1.781,0.385),(1.941,0.385),(1.941,0.586),(1.427,1.097),(0.473,1.097)],0.192,1.231) | bevel(sharp,0.038)
+armor_door_r = _leaf
+armor_door_l = ms_left(_leaf)
+_inlay = ms_front([(0.461,0.888),(1.285,0.888),(1.459,0.764),(1.319,1.013),(0.592,1.013)],1.194,1.259) | bevel(sharp,0.012)
+trim_door_r = _inlay
+trim_door_l = ms_left(_inlay)
+dark_latch = ms_front([(-0.304,-0.815),(0,-1.073),(0.304,-0.815),(0.103,-0.461),(-0.103,-0.461)],0.215,1.149) | bevel(sharp,0.029)
+metal_lock = ms_panel(0,1.139,-0.766,0.283,0.179,0.266,0.073,0.019)

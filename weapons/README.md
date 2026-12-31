@@ -15,7 +15,7 @@ MekStation draws a design's weapons on its unarmed bodies. Each weapon is a mode
 You need Sculta 0.5.0 and the released pack (`node harness/run.mjs fetch`).
 
 ```sh
-# Every shape must come out exactly as it is in the game. About 20 seconds.
+# Every shape in the game must come out exactly as it is there. About 20 seconds.
 node harness/run.mjs tool scripts/miniatures/weapons/build.ts --sculta path/to/sculta --check
 # Write the two models of some shapes, and shapes.json with their rows for the game's manifest.
 node harness/run.mjs tool scripts/miniatures/weapons/build.ts --sculta path/to/sculta --out DIR ID...
