@@ -1,6 +1,7 @@
+import type { ModuleStyle } from '@/components/gameplay/miniatureAssets/weapons';
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Which weapon shapes stand well on a point of one body, best first.
-import type { ModuleStyle } from '@/components/gameplay/miniatureAssets/weapons';
+import type { FrameVec3 } from '@/components/gameplay/miniatureHierarchy/frames';
 import type { IWeaponShape } from '@/components/gameplay/miniatureSwaps/fittings';
 import type { SeatFace } from '@/components/gameplay/miniatureSwaps/seatFrame';
 
@@ -16,7 +17,7 @@ import {
 } from './measure';
 import { shapes, type IBody } from './models';
 import { samples, solid, type ISolid, type Point } from './solid';
-import { mirrored } from './spots';
+import { apart, mirrored } from './spots';
 
 export const styles: readonly ModuleStyle[] = [
   ...new Set(shapes.map((s) => s.style)),
@@ -99,6 +100,11 @@ export class Ranking {
     this.windows = samples(glass, 0.6)
       .map(({ p }) => p)
       .filter((p) => p[1] > 0);
+  }
+
+  /** How far a place is from the nearest window. */
+  toWindow(p: FrameVec3): number {
+    return Math.min(...this.windows.map((q) => apart(p, q)));
   }
 
   private hides([lo, hi]: IMeasure['box']): number {

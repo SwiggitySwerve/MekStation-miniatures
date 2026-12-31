@@ -110,6 +110,12 @@ export function spots(
   if (location.includes('Left')) faces.push(['left', [-1, 0, 0], 0.82]);
   if (location.includes('Right')) faces.push(['right', [1, 0, 0], 0.82]);
   const all = facing(section);
+  // The middle of the chest or head, where a sample only comes close to it.
+  const central = !/Left|Right/.test(location);
+  if (central)
+    for (const { p, n } of [...all])
+      if (Math.abs(p[0]) < 0.5)
+        all.push({ p: [0, p[1], p[2]], n: unit([0, n[1], n[2]]) });
   return faces.flatMap(([face, axis, least]) => {
     const found: ISpot[] = [];
     for (const { p, n } of all) {
@@ -127,7 +133,8 @@ export function spots(
       };
       found.push({ seat, flat });
     }
-    found.sort((a, b) => b.flat - a.flat);
+    const aside = ({ seat }: ISpot) => (central ? Math.abs(seat.origin[0]) : 0);
+    found.sort((a, b) => b.flat - a.flat || aside(a) - aside(b));
     const kept: ISpot[] = [];
     for (const spot of found) {
       if (kept.length >= PER_FACE) break;
