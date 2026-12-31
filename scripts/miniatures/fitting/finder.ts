@@ -3,16 +3,27 @@
 // the fewest points that place the weapons of a list of designs, and lists
 // every weapon shape that stands well on each point.
 import type { ModuleStyle } from '@/components/gameplay/miniatureAssets/weapons';
-import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings';
+import type { FrameVec3 } from '@/components/gameplay/miniatureHierarchy/frames';
+import type {
+  IWeaponSeat,
+  IWeaponShape,
+} from '@/components/gameplay/miniatureSwaps/fittings';
 import type { IMiniatureMount } from '@/components/gameplay/miniatureWorkshop/loadout/types';
 import type { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 
 import { weaponModuleStyle } from '@/components/gameplay/miniatureAssets/weaponStyle';
+import {
+  frameErrors,
+  rotateDirection,
+} from '@/components/gameplay/miniatureHierarchy/frames';
 import { modelledStyle } from '@/components/gameplay/miniatureSwaps/fitWeapons';
+import { seatedFrame } from '@/components/gameplay/miniatureSwaps/seatFrame';
 
 import type { IBody } from './models';
 
+import { readSource } from '../weapons/sculta';
 import {
+  sameOrigin,
   shapeIndex,
   type IApprovedSeat,
   type IChoice,
@@ -24,6 +35,31 @@ import { shapes } from './models';
 import { faceCost, isFlatOnDeck, Ranking, styles } from './ranking';
 import { sectionOf } from './sections';
 import { apart, mirrored, mirrorPairs, reachOf, spots, unit } from './spots';
+
+// Sculta's raise_tubes rotates local +Y around X before the gun is seated.
+// Read each source once so a revised housing cannot leave a stale angle here.
+const tubeAxes = new Map<string, FrameVec3>();
+function tubeAxis(id: string): FrameVec3 {
+  const known = tubeAxes.get(id);
+  if (known) return known;
+  const turn =
+    /^def raise_tubes\([^)]*\)=[^\n]*?\brot\((\d+(?:\.\d+)?),0,0\)/m.exec(
+      readSource(id).script,
+    );
+  if (!turn) throw Error('Cannot read the mortar tube elevation of ' + id);
+  const angle = (Number(turn[1]) * Math.PI) / 180;
+  const axis: FrameVec3 = [0, Math.cos(angle), Math.sin(angle)];
+  tubeAxes.set(id, axis);
+  return axis;
+}
+
+/** @spec docs/miniature-weapon-mounts.md */
+export function mortarAllowed(seat: IPlace, shape: IWeaponShape): boolean {
+  if (shape.style !== 'artillery.mortar.s2.r4') return true;
+  if (seat.face !== 'front' && seat.face !== 'top') return false;
+  const frame = seatedFrame(seat, shape.contacts, 1);
+  return !!frame && rotateDirection(frame, tubeAxis(shape.id))[2] >= 0;
+}
 
 export const styleOf = (m: IMiniatureMount): ModuleStyle | undefined => {
   const style = weaponModuleStyle(m);
@@ -82,6 +118,7 @@ export class Finder {
     private readonly body: IBody,
     approved: readonly IApprovedSeat[],
     private readonly fixes: IFixes,
+    private readonly reserves: readonly IWeaponSeat[] = [],
   ) {
     this.ranking = new Ranking(body);
     // A direction written by hand is seldom of length one.
@@ -100,22 +137,55 @@ export class Finder {
     const no = chosen(this.fixes.forbid, seat);
     return {
       ...seat,
-      fits: seat.fits.filter((i) => !no.includes(shapes[i].id)),
+      fits: seat.fits.filter(
+        (i) => mortarAllowed(seat, shapes[i]) && !no.includes(shapes[i].id),
+      ),
     };
+  }
+
+  private rejected(seat: IPlace): boolean {
+    return this.fixes.reject?.some((r) => apart(r, seat.origin) < 1.2) ?? false;
+  }
+
+  /** Apply the ordinary board and reviewer checks without extending the list. */
+  checkReserves(reserves: readonly IWeaponSeat[]): void {
+    for (const seat of reserves) {
+      if (this.rejected(seat))
+        throw Error(`${this.body.id}: reviewer rejected reserve ${seat.id}`);
+      const allowed = this.allowed(seat).fits;
+      const wanted = [...new Set(seat.fits.map((i) => shapes[i].style))];
+      const measured = this.ranking.fits(seat, wanted);
+      for (const i of seat.fits) {
+        const shape = shapes[i];
+        const frame = seatedFrame(seat, shape.contacts, 1);
+        if (
+          !frame ||
+          frameErrors(frame).length ||
+          Math.sign(frame.forward[1]) !== (seat.rear ? -1 : 1) ||
+          !allowed.includes(i) ||
+          !measured.includes(i)
+        )
+          throw Error(
+            `${this.body.id}: ${shape.id} does not fit reserve ${seat.id}`,
+          );
+      }
+    }
   }
 
   /** Takes over the added points of an earlier run. Its shapes keep their
    * order and new ones follow. The points of a finished body stay in order. */
   keep(old: readonly IWeaponSeat[], finished = true): void {
-    for (const { id, style } of old) {
+    for (const { id, style, reserve } of old) {
       this.kept.add(id);
-      if (finished) this.settled.add(id);
-      if (!finished && !style) this.open.add(id);
+      if (finished || reserve) this.settled.add(id);
+      else if (!style) this.open.add(id);
     }
     for (const seat of old)
-      if (!seat.style)
+      if (seat.reserve) this.seats.push(seat);
+      else if (!seat.style)
         this.seats.push({ ...seat, fits: this.ranking.fits(seat, styles) });
     this.seats.forEach((seat, at) => {
+      if (seat.reserve) return;
       const before = old.find(
         (s) => s.id === seat.id && apart(s.origin, seat.origin) < 1e-6,
       );
@@ -290,7 +360,10 @@ export class Finder {
     const place = location.toLowerCase().replace(/ /g, '-');
     const start = place + (rear ? '-rear' : '') + '-x';
     let n = 1 + this.seats.filter((s) => s.id.startsWith(start)).length;
-    while (this.seats.some((s) => s.id === start + n)) n++;
+    // A fresh run may discover a different number of ordinary points.
+    // Keep the reviewed reserve names free until we append them.
+    const taken = [...this.seats, ...this.reserves];
+    while (taken.some((s) => s.id === start + n)) n++;
     return start + n;
   }
 
@@ -317,13 +390,14 @@ export class Finder {
       ...s,
       bonus: 0,
     }));
-    const free = [...twins, ...found].filter(({ seat }) =>
-      (this.fixes.reject ?? []).every((r) => apart(r, seat.origin) >= 1.2),
+    const free = [...twins, ...found].filter(
+      ({ seat }) => !this.rejected(seat),
     );
     const central = across(where.location) === where.location;
     const arm = where.location.includes('Arm');
     const toHand = arm ? reachOf(section) : () => 1;
     return [...hand, ...free].flatMap(({ seat, flat, bonus }) => {
+      if (this.reserves.some((r) => sameOrigin(r, seat))) return [];
       const fits = this.ranking.fits(seat, needs);
       if (!fits.length) return [];
       const marks = needs.flatMap((style) => {
@@ -355,6 +429,7 @@ export class Finder {
       )
       .map(({ at, shapes: names }) => `no point at ${at}: ${names}`);
     this.seats.forEach((seat, at) => {
+      if (seat.reserve) return;
       const { fits } = this.allowed(seat);
       const wanted = chosen(this.fixes.prefer, seat);
       const first = wanted.map(shapeIndex).filter((i) => {
@@ -362,7 +437,18 @@ export class Finder {
         refused.push(seat.id + ' ' + shapes[i].id);
         return false;
       });
-      this.seats[at] = { ...seat, fits: [...new Set([...first, ...fits])] };
+      // The game compares only shapes of the requested style. Reapplying a
+      // preference it already honors must not reorder other styles on a
+      // finished point when a new pack adds alternatives.
+      const satisfied =
+        this.settled.has(seat.id) &&
+        first.every(
+          (i) => fits.find((j) => shapes[j].style === shapes[i].style) === i,
+        );
+      this.seats[at] = {
+        ...seat,
+        fits: satisfied ? fits : [...new Set([...first, ...fits])],
+      };
     });
     this.matchPairs();
     return refused;

@@ -1,0 +1,35 @@
+{
+  "id": "hornet-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "front",
+      "origin": [0, 10.724, 38.525],
+      "normal": [0, 0.9901202949573096, 0.14022054597543948],
+      "shapes": [
+        "ac-ac5-lower",
+        "additions-earpiece-signet", "laser-inset-shield", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem", "additions-iris-swept-cheek-collar", "laser-chin-collar", "laser-short-sling", "additions-iris-hooked-carry", "laser-split-gauntlet",
+        "additions-parapet-crown-socket", "laser-arm-spindle", "laser-handheld-crest",
+        "mg-shingle-socket", "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm",
+        "additions-ribbon-lrm-5-scalloped-seam", "lrm-lrm-5-fan",
+        "additions-reeds-gullwing", "srm-crossbar", "additions-smile-stepped-jaw", "rack-srm-2",
+        "additions-bezel-split-crown",
+        "additions-plume-ember-wheel", "flamer-chin-visor", "flamer-lace-sleeve",
+        "ac-ac2-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "additions-binnacle-pole-star", "pulse-sidecar-eye", "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-lanternfish-prism-mantle",
+        "additions-pinhole-kite-eye", "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-rampart-twist-fin", "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-arclight-tidal-crescent", "additions-tandem-kingfisher",
+        "additions-meridian-nightjar", "mg-kite-ams",
+        "additions-bannerman-pennant",
+        "additions-keystone-split-crown", "streak-srm2-sweep", "rack-streak-2",
+        "laser-keel-socket", "additions-monocle-dipping-visor",
+        "additions-tuck-streak-sill-row"
+      ]
+    }
+  ]
+}

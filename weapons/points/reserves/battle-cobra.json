@@ -1,0 +1,57 @@
+{
+  "id": "battle-cobra-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [1.2005, 7.81, 36.7313],
+      "normal": [0, 0.9896605813267277, -0.14342919426686934],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "ac-ac5-lower", "additions-domino-ac5-pennant", "ac-ac5-octave",
+        "additions-lintel-ac10-belfry", "ac-ac10-step", "ac-ac10-crown", "additions-domino-ac10-parting", "ac-ac10-ledge",
+        "additions-domino-ac20-compass", "ac-ac20-gauntlet",
+        "additions-earpiece-signet", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case", "laser-inset-shield",
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "laser-chin-collar", "additions-iris-hooked-carry", "additions-iris-swept-cheek-collar", "laser-short-sling", "laser-split-gauntlet",
+        "additions-parapet-crown-socket", "laser-handheld-crest", "laser-arm-spindle",
+        "mg-shingle-socket", "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "rack-lrm-20",
+        "rack-srm-2", "srm-crossbar", "additions-reeds-gullwing", "additions-smile-stepped-jaw",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-alcove-reeffold", "additions-rosette-sunwheel",
+        "additions-bridle-skylark", "ppc-coil-rifle", "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-flare-bell", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-chest", "ac-ac2-long-spar",
+        "ac-lb10-lantern", "ac-lb10-button",
+        "additions-north-gauss-deep-keel", "gauss-long-gauntlet", "gauss-stepped-mantle",
+        "additions-binnacle-pole-star", "pulse-cheek-plate", "pulse-deck-wing", "pulse-sidecar-eye",
+        "special-narc-halo", "additions-pennant-narc-sash-socket",
+        "ppc-er-split-visor", "ppc-er-needle",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "additions-sidelight-low-sling", "laser-underhand-cuff", "laser-hull-comet", "additions-pinhole-kite-eye",
+        "additions-rampart-twist-fin", "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "additions-arclight-tidal-crescent", "pulse-swept-sleeve",
+        "mg-kite-ams", "additions-meridian-nightjar",
+        "additions-bastion-tidewall", "ac-ultra20-mantle", "additions-foil-night-mask",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "additions-arclight-fanlight", "pulse-notched-ridge",
+        "rack-streak-2", "additions-keystone-split-crown", "streak-srm2-sweep",
+        "laser-keel-socket", "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-stack", "arrow-gate", "arrow-cuff", "arrow-battery", "arrow-single",
+        "artillery-heavy-brake", "artillery-short-cradle",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box", "artillery-mortar-plate"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-16.5175, 5.9867, 26.1291],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

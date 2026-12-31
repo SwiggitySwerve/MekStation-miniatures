@@ -19,5 +19,18 @@
       "at": [8.5169, 8.6259, 20.8493],
       "shapes": ["rack-streak-2"]
     }
+  ],
+  "forbid": [
+    {
+      "at": [8.6268, 6.6211, 34.9852],
+      "shapes": [
+        "arrow-stack",
+        "arrow-cuff",
+        "arrow-single",
+        "arrow-battery",
+        "arrow-gate",
+        "arrow-bay"
+      ]
+    }
   ]
 }

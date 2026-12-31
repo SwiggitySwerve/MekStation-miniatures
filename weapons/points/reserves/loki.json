@@ -1,0 +1,89 @@
+{
+  "id": "loki-original",
+  "seats": [
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [7.6532, 5.0583, 35.9683],
+      "shapes": [
+        "ac-ac5-saddle", "ac-ac5-lower", "additions-dovetail-ac5-broadmantle", "ac-ac5-octave",
+        "additions-lintel-ac10-belfry", "ac-ac10-crown", "ac-ac10-step", "additions-domino-ac10-parting", "ac-ac10-ledge", "additions-palisade-ac10-escarpment", "additions-oxbow-ac10-bellwater",
+        "additions-greave-ridged-case", "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "laser-split-gauntlet",
+        "additions-bellows-reed-crown", "laser-arm-spindle", "laser-handheld-crest",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault", "rack-lrm-15", "additions-keelwing-talon",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-alcove-reeffold", "additions-spur-kestrel", "additions-rosette-sunwheel",
+        "additions-firn-kestrel-mantle", "additions-bridle-skylark", "ppc-fluted-gauntlet", "ppc-stepped-arm", "ppc-coil-rifle",
+        "flamer-flare-bell", "flamer-lace-sleeve", "flamer-split-gauntlet",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "ac-lb10-lantern",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "ppc-er-needle", "ppc-er-split-visor", "ppc-er-hull-recess", "additions-chancel-high-arc",
+        "additions-sidelight-low-sling", "additions-shuttle-prism-mantle",
+        "laser-long-sail", "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar",
+        "additions-foil-night-mask", "additions-bastion-tidewall", "ac-ultra20-mantle",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "pulse-notched-ridge",
+        "rack-streak-2",
+        "arrow-battery", "arrow-cuff", "arrow-single", "arrow-stack",
+        "artillery-long-cradle", "artillery-short-cradle",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [15.1942, 2.0985, 36.859],
+      "normal": [0.03944961414540516, 0.9965615633088459, -0.0728613647910027],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "ac-ac5-saddle",
+        "additions-lintel-ac10-belfry", "ac-ac10-step", "ac-ac10-ledge", "ac-ac10-crown", "additions-domino-ac10-parting", "additions-palisade-ac10-escarpment", "additions-oxbow-ac10-bellwater",
+        "ac-ac20-inset", "ac-ac20-gauntlet", "additions-bulwark-ac20-breakwater",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case",
+        "laser-handheld-crest", "additions-bellows-reed-crown",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault", "rack-lrm-15", "additions-keelwing-talon",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-alcove-reeffold", "additions-rosette-sunwheel", "additions-spur-kestrel",
+        "ppc-coil-rifle", "additions-bridle-skylark", "ppc-stepped-arm", "ppc-fluted-gauntlet", "additions-firn-kestrel-mantle",
+        "flamer-flare-bell", "flamer-lace-sleeve",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "ac-lb10-button", "ac-lb10-lantern",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "ppc-er-hull-recess", "ppc-er-needle", "ppc-er-split-visor",
+        "additions-shuttle-prism-mantle", "additions-sidelight-low-sling",
+        "laser-long-sail", "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar",
+        "additions-bastion-tidewall", "additions-foil-night-mask", "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "rack-streak-2",
+        "rack-streak-4",
+        "arrow-stack", "arrow-single", "arrow-gate", "arrow-battery", "arrow-cuff",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [8.4215, -3.6951, 50.0848],
+      "normal": [0.12666359849345324, 0, 0.9919457307820269],
+      "shapes": [
+        "rack-lrm-20",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle"
+      ]
+    }
+  ]
+}

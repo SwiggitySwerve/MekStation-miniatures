@@ -22,6 +22,18 @@
       "location": "Left Arm",
       "face": "front",
       "origin": [-20.6, 4.29, 38.43]
+    },
+    {
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [-10.6904, -3.7267, 53.7246],
+      "normal": [0, 0.1318, 0.9913]
+    }
+  ],
+  "forbid": [
+    {
+      "at": [-10.6904, -3.7267, 53.7246],
+      "shapes": ["mg-shingle-socket"]
     }
   ]
 }

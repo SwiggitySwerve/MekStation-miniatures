@@ -1,0 +1,47 @@
+{
+  "id": "icarus-ii-original",
+  "seats": [
+    {
+      "id": "right-arm-x2",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [16.9056, 0.458, 29.8386],
+      "normal": [-0.07318739006870217, 0.982789324540343, 0.16961352983906663],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "ac-ac5-saddle",
+        "additions-lintel-ac10-belfry", "ac-ac10-step", "ac-ac10-crown",
+        "ac-ac20-gauntlet",
+        "additions-earpiece-signet", "additions-wick-split-quill", "additions-minnow-small-laser", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-oculus-fluted-diadem", "additions-iris-swept-cheek-collar", "additions-iris-hooked-carry", "laser-split-gauntlet",
+        "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-rosette-sunwheel",
+        "ppc-coil-rifle", "additions-bridle-skylark", "ppc-fluted-gauntlet", "ppc-stepped-arm",
+        "flamer-flare-bell", "flamer-lace-sleeve",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "ac-lb10-lantern",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "ppc-er-needle", "ppc-er-split-visor",
+        "additions-shuttle-prism-mantle", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle",
+        "additions-cufflink-lodestar", "additions-tandem-kingfisher",
+        "additions-foil-night-mask", "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-cuff", "arrow-battery", "arrow-single",
+        "artillery-short-cradle",
+        "artillery-light-brake", "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

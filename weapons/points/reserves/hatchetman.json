@@ -1,0 +1,72 @@
+{
+  "id": "hatchetman-original",
+  "seats": [
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [-8.4522, -0.8377, 42.7883],
+      "normal": [-0.20845592419263367, 0.3345076004212614, 0.9190488523084096],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ac10-ledge",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case",
+        "laser-short-sling",
+        "additions-gorget-open-torc", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-srm-4",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-chin-visor",
+        "ac-lb10-button",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle", "additions-ferrule-swift-sleeve", "laser-hull-comet", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "pulse-notched-ridge",
+        "additions-monocle-dipping-visor",
+        "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-single",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "front",
+      "origin": [-2.1823, -7.5437, 47.6903],
+      "normal": [0, 0.9719522990730086, 0.23517807790415504],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "additions-wick-split-quill", "additions-minnow-small-laser", "additions-bustle-crown-casket", "additions-greave-ridged-case", "additions-yardarm-twin-spar",
+        "additions-oculus-fluted-diadem", "additions-iris-hooked-carry",
+        "mg-ruff-drum",
+        "rack-srm-2",
+        "additions-alcove-reeffold",
+        "additions-locket-ac2-low-chest",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher",
+        "additions-bannerman-pennant",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [6.5694, -3.0571, 36.6737],
+      "normal": [0.9947526611587358, 0.0035966763716406202, -0.102245816719762],
+      "shapes": [
+        "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-anvil-bell-guard", "ppc-coil-rifle",
+        "additions-north-gauss-deep-keel",
+        "laser-long-sail",
+        "additions-cufflink-lodestar",
+        "artillery-long-cradle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "marauder-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, 14.5131, 46.0675],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    }
+  ]
+}

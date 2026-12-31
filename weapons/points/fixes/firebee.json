@@ -1,0 +1,14 @@
+{
+  "add": [
+    {
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-3.87, 4.663, 33.752]
+    },
+    {
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [3.87, 4.663, 33.752]
+    }
+  ]
+}

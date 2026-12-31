@@ -1,0 +1,39 @@
+{
+  "id": "men-shen-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, 1.9821, 47.6728],
+      "normal": [0, -0.2922633013023565, 0.9563378914964353],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ac10-step", "ac-ac10-ledge",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case",
+        "laser-short-sling", "laser-split-gauntlet",
+        "laser-handheld-crest",
+        "mg-kestrel-arm",
+        "rack-lrm-5",
+        "additions-fairlead-lrm-10-breakwater", "rack-lrm-10", "additions-kestrelpod-saddle-drum",
+        "additions-keelwing-talon", "additions-trestle-sunward",
+        "rack-srm-4",
+        "additions-spur-kestrel",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-flare-bell", "flamer-chin-visor",
+        "ac-lb10-button",
+        "pulse-deck-wing",
+        "additions-shuttle-prism-mantle", "additions-ferrule-swift-sleeve", "laser-hull-comet", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-battery", "arrow-single",
+        "artillery-short-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

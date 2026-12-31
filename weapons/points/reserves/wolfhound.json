@@ -1,0 +1,36 @@
+{
+  "id": "wolfhound-original",
+  "seats": [
+    {
+      "id": "right-torso-x2",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [5.6544, 0.1934, 31.5428],
+      "normal": [0.8663246604940583, 0.012254909763248608, -0.4993309521815659],
+      "shapes": [
+        "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "ac-ac10-crown", "additions-oxbow-ac10-bellwater",
+        "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "mg-kestrel-arm",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "ppc-stepped-arm", "ppc-coil-rifle",
+        "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "gauss-long-gauntlet", "gauss-stepped-mantle", "additions-north-gauss-deep-keel",
+        "ppc-er-split-visor",
+        "additions-shuttle-prism-mantle", "additions-ferrule-swift-sleeve", "laser-hull-comet", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-trefoil-mantle",
+        "additions-keelson-forked-prow",
+        "arrow-battery", "arrow-cuff",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

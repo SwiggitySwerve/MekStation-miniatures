@@ -1,0 +1,77 @@
+{
+  "id": "vindicator-original",
+  "seats": [
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [5.3049, 3.5824, 37.5275],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-saddle", "ac-ac5-octave", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry", "ac-ac10-crown", "ac-ac10-step", "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "additions-greave-ridged-case", "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "additions-iris-hooked-carry",
+        "laser-handheld-crest", "additions-bellows-reed-crown",
+        "rack-lrm-10",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-alcove-reeffold", "additions-rosette-sunwheel", "additions-spur-kestrel",
+        "additions-bridle-skylark", "ppc-coil-rifle", "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet", "ppc-stepped-arm",
+        "additions-locket-ac2-low-chest", "ac-ac2-upper",
+        "ac-lb10-button",
+        "additions-north-gauss-deep-keel", "gauss-long-gauntlet", "gauss-stepped-mantle",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "ppc-er-needle", "ppc-er-split-visor", "ppc-er-hull-recess",
+        "additions-sidelight-low-sling", "additions-shuttle-prism-mantle", "additions-browline-horizon", "laser-underhand-cuff",
+        "laser-long-sail", "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle",
+        "additions-bastion-tidewall", "additions-foil-night-mask", "ac-ultra20-mantle",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "pulse-notched-ridge",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-single", "arrow-battery", "arrow-stack", "arrow-cuff", "arrow-gate",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-6.0234, 3.3634, 34.3534],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "ac-ac5-lower",
+        "additions-lintel-ac10-belfry",
+        "additions-greave-ridged-case", "additions-minnow-small-laser",
+        "additions-iris-hooked-carry",
+        "laser-arm-spindle",
+        "additions-gorget-open-torc", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-srm-2",
+        "additions-bridle-skylark",
+        "flamer-flare-bell",
+        "additions-locket-ac2-low-chest",
+        "pulse-deck-wing", "pulse-cheek-plate",
+        "additions-browline-horizon", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar",
+        "additions-bannerman-pennant", "additions-trefoil-mantle",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [6.2208, 0.5093, 40.3427],
+      "normal": [0.05726734235951364, 0.04068479859880206, 0.997529547763901],
+      "shapes": [
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "rack-lrm-5",
+        "additions-trestle-sunward"
+      ]
+    }
+  ]
+}

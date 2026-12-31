@@ -1,0 +1,44 @@
+{
+  "id": "banshee-original",
+  "seats": [
+    {
+      "id": "left-torso-x2",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [-7.8838, -1.3164, 39.9901],
+      "normal": [-0.9390658293698637, -0.002120935976111772, -0.34373080999595507],
+      "shapes": [
+        "additions-keelson-forked-prow",
+        "additions-trefoil-mantle",
+        "additions-north-gauss-deep-keel",
+        "additions-fairlead-lrm-10-breakwater",
+        "ac-ac5-saddle", "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "additions-ridgeback-longspur",
+        "ac-ac10-step", "ac-ac10-crown", "ac-ac10-ledge",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel", "additions-alcove-reeffold",
+        "additions-kettle-drum-grip", "ppc-fluted-gauntlet", "additions-firn-kestrel-mantle", "ppc-stepped-arm", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "gauss-long-gauntlet", "gauss-stepped-mantle",
+        "pulse-deck-wing",
+        "ppc-er-split-visor",
+        "additions-ferrule-swift-sleeve", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve",
+        "mg-lantern-ams",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-bannerman-pennant",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "arrow-cuff", "arrow-battery",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

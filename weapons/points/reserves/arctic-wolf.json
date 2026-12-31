@@ -1,0 +1,25 @@
+{
+  "id": "arctic-wolf-original",
+  "seats": [
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [16.1221, 6.1933, 31.2093],
+      "normal": [0.34523198047814546, 0.15165559073758011, 0.926183276383877],
+      "shapes": [
+        "ppc-stepped-arm", "additions-kettle-drum-grip", "ppc-coil-rifle",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [12.8557, 5.1888, 37.841],
+      "shapes": [
+        "rack-streak-4", "streak-srm4-roundel"
+      ]
+    }
+  ]
+}

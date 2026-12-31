@@ -1,0 +1,70 @@
+{
+  "id": "king-crab-original",
+  "seats": [
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [-24.4513, -0.123, 46.3669],
+      "normal": [-0.38782177614887603, 0.04832107169447334, 0.9204669162848977],
+      "shapes": [
+        "ppc-er-split-visor",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "ac-ac20-gauntlet",
+        "rack-lrm-5",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel", "additions-alcove-reeffold",
+        "special-narc-halo",
+        "ppc-er-needle",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-bannerman-pennant", "additions-trefoil-mantle"
+      ]
+    },
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [32.6336, 0.6435, 25.2064],
+      "normal": [0.9939503448520111, -0.10691449750061699, -0.025139653791551336],
+      "shapes": [
+        "additions-firn-kestrel-mantle",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "rack-lrm-20",
+        "additions-kettle-drum-grip", "ppc-stepped-arm", "additions-anvil-bell-guard", "ppc-fluted-gauntlet", "ppc-coil-rifle",
+        "special-narc-halo",
+        "mg-lantern-ams"
+      ]
+    },
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "front",
+      "origin": [-3.5009, 15.8375, 45.6843],
+      "normal": [0.012656738002728426, 0.9887790169781744, 0.1488484550366759],
+      "shapes": [
+        "rack-lrm-5",
+        "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve"
+      ]
+    },
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-23.0411, 17.2949, 22.8192],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "head-x4",
+      "location": "Head",
+      "face": "front",
+      "origin": [-2.3422, 15.8105, 45.7648],
+      "normal": [0.012656738002728426, 0.9887790169781744, 0.1488484550366759],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    }
+  ]
+}

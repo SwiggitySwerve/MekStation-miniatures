@@ -1,0 +1,47 @@
+{
+  "id": "starslayer-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, 1.2582, 48.7275],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave", "additions-ridgeback-longspur",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "additions-greave-ridged-case", "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "laser-split-gauntlet", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "mg-kestrel-arm",
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-keelwing-talon", "additions-trestle-sunward",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "additions-anvil-bell-guard", "ppc-stepped-arm", "ppc-fluted-gauntlet", "ppc-coil-rifle",
+        "flamer-flare-bell", "flamer-lace-sleeve",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "ppc-er-split-visor",
+        "additions-ferrule-swift-sleeve", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-sidelight-offset-mantle", "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "additions-keelson-forked-prow",
+        "arrow-battery", "arrow-single", "arrow-stack", "arrow-cuff",
+        "artillery-long-cradle", "artillery-short-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, -0.8142, 48.5546],
+      "normal": [0, -0.3952893950520606, 0.918556636337344],
+      "shapes": [
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing"
+      ]
+    }
+  ]
+}

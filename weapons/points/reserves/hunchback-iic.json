@@ -1,0 +1,43 @@
+{
+  "id": "hunchback-iic-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, -0.9044, 46.5646],
+      "shapes": [
+        "ac-ac5-saddle",
+        "additions-palisade-ac10-escarpment", "ac-ac10-ledge",
+        "ac-ac20-inset",
+        "additions-bustle-crown-casket",
+        "laser-short-sling", "additions-killick-sunfish",
+        "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-ruff-drum", "mg-shingle-socket",
+        "rack-lrm-5", "additions-ribbon-lrm-5-scalloped-seam",
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-keelwing-talon", "additions-archcap-lrm-15-vault", "rack-lrm-15",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel", "additions-alcove-reeffold",
+        "ppc-stepped-arm", "additions-kettle-drum-grip", "ppc-coil-rifle",
+        "flamer-lace-sleeve", "flamer-chin-visor",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle", "additions-ferrule-swift-sleeve", "laser-underhand-cuff",
+        "additions-sidelight-offset-mantle", "additions-crozier-hooked-keel", "laser-long-sail",
+        "pulse-swept-sleeve", "additions-cufflink-lodestar", "additions-tandem-kingfisher",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-trefoil-mantle",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow", "additions-tuck-streak-sill-row",
+        "arrow-cuff", "arrow-single",
+        "artillery-short-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

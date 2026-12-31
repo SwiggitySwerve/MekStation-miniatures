@@ -1,0 +1,24 @@
+{
+  "id": "charger-original",
+  "seats": [
+    {
+      "id": "right-torso-x3",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [5.97, 4.52, 33.01],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "rack-lrm-10",
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet",
+        "gauss-stepped-mantle", "gauss-long-gauntlet", "additions-north-gauss-deep-keel",
+        "ppc-er-split-visor", "ppc-er-needle",
+        "additions-foil-night-mask", "ac-ultra20-mantle",
+        "rack-streak-4",
+        "arrow-battery", "arrow-cuff",
+        "artillery-long-cradle"
+      ]
+    }
+  ]
+}

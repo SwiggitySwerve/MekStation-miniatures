@@ -1,0 +1,42 @@
+{
+  "id": "star-adder-original",
+  "seats": [
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [18.3965, 1.0437, 31.801],
+      "normal": [-0.03024549753635112, 0.9682853070813885, 0.24800962475089508],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry", "ac-ac10-step", "additions-domino-ac10-parting", "ac-ac10-ledge",
+        "additions-earpiece-signet", "additions-wick-split-quill", "additions-minnow-small-laser", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem", "laser-chin-collar", "laser-short-sling", "additions-iris-hooked-carry", "laser-split-gauntlet",
+        "laser-arm-spindle", "laser-handheld-crest",
+        "mg-shingle-socket", "additions-gorget-open-torc", "mg-ruff-drum", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault", "rack-lrm-15",
+        "rack-lrm-20",
+        "rack-srm-4",
+        "additions-spur-kestrel", "additions-rosette-sunwheel",
+        "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve",
+        "ac-ac2-chest",
+        "ac-lb10-button",
+        "pulse-sidecar-eye", "pulse-cheek-plate", "pulse-deck-wing",
+        "ppc-er-hull-recess",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel",
+        "additions-cufflink-lodestar", "additions-tandem-kingfisher", "pulse-swept-sleeve",
+        "additions-bastion-tidewall",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-single", "arrow-stack", "arrow-cuff", "arrow-battery",
+        "artillery-heavy-brake", "artillery-short-cradle",
+        "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

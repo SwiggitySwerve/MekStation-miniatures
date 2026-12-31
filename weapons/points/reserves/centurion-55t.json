@@ -1,0 +1,41 @@
+{
+  "id": "centurion-55t-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [-5.9087, 4.8705, 40.2639],
+      "normal": [0.09660478098699028, 0, 0.9953228201395042],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "additions-ridgeback-longspur",
+        "additions-palisade-ac10-escarpment", "ac-ac10-step", "ac-ac10-ledge",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case",
+        "laser-short-sling", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "additions-archcap-lrm-15-vault",
+        "additions-spur-kestrel",
+        "additions-firn-kestrel-mantle", "ppc-stepped-arm", "additions-kettle-drum-grip", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-flare-bell", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-north-gauss-deep-keel", "gauss-long-gauntlet", "gauss-stepped-mantle",
+        "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-ferrule-swift-sleeve", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-battery", "arrow-single",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

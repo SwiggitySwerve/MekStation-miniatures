@@ -1,0 +1,47 @@
+{
+  "id": "nightstar-original",
+  "seats": [
+    {
+      "id": "left-torso-x2",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-13.3264, 3.663, 44.3607],
+      "normal": [0, 0.9659425796400383, 0.25875651264914673],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "additions-domino-ac5-pennant",
+        "additions-domino-ac10-parting", "additions-lintel-ac10-belfry", "ac-ac10-ledge", "ac-ac10-step",
+        "additions-domino-ac20-compass", "ac-ac20-inset", "additions-bulwark-ac20-breakwater",
+        "additions-earpiece-signet", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "additions-iris-swept-cheek-collar", "laser-chin-collar", "laser-short-sling", "additions-iris-hooked-carry", "laser-split-gauntlet",
+        "additions-parapet-crown-socket", "laser-arm-spindle", "laser-handheld-crest",
+        "mg-ruff-drum", "additions-gorget-open-torc", "mg-shingle-socket", "mg-kestrel-arm",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "rack-lrm-15",
+        "additions-fascia-folded-sill", "rack-lrm-20",
+        "additions-smile-stepped-jaw", "rack-srm-2",
+        "additions-cornice-hipped-brow", "additions-shoulderblade-srm-shearwing", "rack-srm-4",
+        "additions-alcove-reeffold", "additions-spur-kestrel", "srm-tower", "additions-rosette-sunwheel", "additions-hollow-srm-lantern",
+        "ppc-torso-collar",
+        "flamer-chin-visor", "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve",
+        "ac-ac2-chest",
+        "ac-lb10-button",
+        "pulse-sidecar-eye", "pulse-cheek-plate", "pulse-deck-wing",
+        "additions-lanternfish-prism-mantle", "ppc-er-hull-recess",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff", "additions-sidelight-low-sling",
+        "additions-rampart-twist-fin", "additions-crozier-hooked-keel",
+        "additions-cufflink-lodestar", "pulse-swept-sleeve", "additions-tandem-kingfisher",
+        "mg-kite-ams", "additions-meridian-nightjar",
+        "additions-bastion-tidewall",
+        "additions-arclight-fanlight", "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "streak-srm2-hourglass", "rack-streak-2",
+        "laser-keel-socket", "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-gate", "arrow-bay", "arrow-stack", "arrow-single", "arrow-cuff",
+        "artillery-heavy-brake",
+        "artillery-light-brake",
+        "artillery-mortar-plate", "artillery-mortar-box"
+      ]
+    }
+  ]
+}

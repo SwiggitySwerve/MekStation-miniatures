@@ -1,0 +1,66 @@
+{
+  "id": "puma-original",
+  "seats": [
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-14.3584, 3.5435, 31.8124],
+      "normal": [0.12616482236562482, 0.9918862901461988, -0.015621300120695094],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-saddle", "ac-ac5-octave", "additions-domino-ac5-pennant",
+        "additions-lintel-ac10-belfry", "ac-ac10-step", "ac-ac10-crown", "ac-ac10-ledge", "additions-domino-ac10-parting",
+        "ac-ac20-gauntlet",
+        "additions-earpiece-signet", "laser-inset-shield", "additions-minnow-small-laser", "additions-wick-split-quill", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-greave-ridged-case",
+        "additions-oculus-fluted-diadem", "additions-sparrow-kestrel-eye", "laser-chin-collar", "laser-short-sling", "additions-iris-swept-cheek-collar", "additions-iris-hooked-carry", "laser-split-gauntlet",
+        "additions-parapet-crown-socket", "laser-arm-spindle", "laser-handheld-crest", "additions-bellows-reed-crown",
+        "mg-shingle-socket", "additions-gorget-open-torc",
+        "lrm-lrm-5-keel", "rack-lrm-5", "lrm-lrm-5-fan",
+        "rack-lrm-10",
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw", "rack-srm-2", "srm-crossbar", "additions-reeds-gullwing",
+        "rack-srm-4", "additions-bezel-split-crown", "additions-shoulderblade-srm-shearwing", "srm-cuff", "additions-cornice-hipped-brow", "additions-tuck-srm-swept-square",
+        "additions-alcove-reeffold", "additions-rosette-sunwheel",
+        "additions-bridle-skylark", "ppc-coil-rifle", "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet", "ppc-stepped-arm", "ppc-torso-collar",
+        "additions-plume-ember-wheel", "flamer-split-gauntlet", "flamer-flare-bell", "flamer-lace-sleeve", "flamer-chin-visor",
+        "ac-ac2-chest", "additions-locket-ac2-low-chest", "ac-ac2-upper", "ac-ac2-long-spar",
+        "ac-lb10-lantern", "ac-lb10-button",
+        "additions-north-gauss-deep-keel",
+        "additions-binnacle-pole-star", "pulse-sidecar-eye", "pulse-cheek-plate", "pulse-deck-wing",
+        "special-narc-halo", "additions-pennant-narc-sash-socket",
+        "additions-lanternfish-prism-mantle", "ppc-er-hull-recess", "ppc-er-needle", "ppc-er-split-visor",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "laser-hull-comet", "laser-underhand-cuff", "additions-pinhole-kite-eye", "additions-sidelight-low-sling",
+        "additions-rampart-twist-fin", "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "pulse-swept-sleeve", "additions-arclight-tidal-crescent",
+        "additions-meridian-nightjar", "mg-kite-ams",
+        "additions-bastion-tidewall", "additions-foil-night-mask", "ac-ultra20-mantle",
+        "additions-bannerman-pennant", "additions-trefoil-mantle", "additions-arclight-fanlight", "pulse-notched-ridge",
+        "rack-streak-2", "streak-srm2-hourglass", "additions-keystone-split-crown", "streak-srm2-sweep",
+        "laser-keel-socket", "additions-monocle-dipping-visor",
+        "rack-streak-4", "streak-srm4-roundel", "streak-srm4-kite", "streak-srm4-offset",
+        "arrow-gate", "arrow-stack", "arrow-single", "arrow-battery", "arrow-cuff",
+        "artillery-heavy-brake", "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box", "artillery-mortar-plate"
+      ]
+    },
+    {
+      "id": "left-arm-x6",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-18.4965, 3.553, 31.6002],
+      "shapes": [
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "right-torso-x6",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [6.5694, 6.9018, 38.3134],
+      "shapes": [
+        "mg-ruff-drum", "mg-kestrel-arm", "additions-gorget-open-torc", "mg-shingle-socket"
+      ]
+    }
+  ]
+}

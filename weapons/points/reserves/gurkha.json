@@ -1,0 +1,45 @@
+{
+  "id": "gurkha-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, 4.1527, 46.5474],
+      "normal": [0, 0.17364350986470375, 0.9848085760602752],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-crown", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-keelwing-talon", "additions-trestle-sunward",
+        "rack-lrm-20",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel", "additions-alcove-reeffold",
+        "ppc-fluted-gauntlet", "additions-kettle-drum-grip", "ppc-stepped-arm", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "additions-north-gauss-deep-keel", "gauss-long-gauntlet", "gauss-stepped-mantle",
+        "pulse-deck-wing",
+        "special-narc-halo",
+        "ppc-er-split-visor",
+        "additions-shuttle-prism-mantle", "laser-hull-comet", "additions-ferrule-swift-sleeve", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "additions-sidelight-offset-mantle", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "mg-lantern-ams",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-single", "arrow-cuff", "arrow-battery",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

@@ -80,5 +80,19 @@
       "at": [20.9207, 5.4708, 26.9888],
       "shapes": ["additions-bannerman-pennant", "rack-lrm-5"]
     }
+  ],
+  "forbid": [
+    {
+      "at": [-18.8713, 10.5061, 26.5315],
+      "shapes": ["pulse-deck-wing", "pulse-cheek-plate"]
+    },
+    {
+      "at": [-22.9478, -2.3955, 25.8659],
+      "shapes": ["pulse-deck-wing", "pulse-cheek-plate"]
+    },
+    {
+      "at": [-22.7813, 3.0417, 25.4545],
+      "shapes": ["pulse-cheek-plate", "pulse-deck-wing"]
+    }
   ]
 }

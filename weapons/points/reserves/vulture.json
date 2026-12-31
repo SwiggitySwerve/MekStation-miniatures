@@ -1,0 +1,15 @@
+{
+  "id": "vulture-original",
+  "seats": [
+    {
+      "id": "left-arm-x2",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [-14.7314, 1.5202, 36.9041],
+      "normal": [0.08338773259753703, 0.9725739944783908, 0.21713201356913944],
+      "shapes": [
+        "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem", "additions-iris-swept-cheek-collar", "laser-chin-collar", "laser-short-sling", "additions-iris-hooked-carry", "laser-split-gauntlet"
+      ]
+    }
+  ]
+}

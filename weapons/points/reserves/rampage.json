@@ -1,0 +1,43 @@
+{
+  "id": "rampage-original",
+  "seats": [
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [-24.4664, -0.9046, 25.8753],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle", "ac-ac5-lower", "ac-ac5-octave", "ac-ac5-saddle", "additions-ridgeback-longspur",
+        "ac-ac10-step", "additions-palisade-ac10-escarpment", "ac-ac10-ledge", "additions-oxbow-ac10-bellwater",
+        "additions-bustle-crown-casket", "additions-greave-ridged-case",
+        "laser-short-sling", "laser-split-gauntlet", "additions-killick-sunfish",
+        "additions-towerline-merlon", "laser-handheld-crest",
+        "additions-gorget-open-torc", "mg-kestrel-arm", "mg-shingle-socket",
+        "rack-lrm-5",
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-trestle-sunward",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "additions-shoulderblade-srm-shearwing", "rack-srm-4",
+        "additions-spur-kestrel", "additions-alcove-reeffold",
+        "additions-kettle-drum-grip", "additions-firn-kestrel-mantle", "ppc-stepped-arm", "additions-anvil-bell-guard", "ppc-coil-rifle",
+        "flamer-split-gauntlet", "flamer-lace-sleeve", "flamer-chin-visor",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar",
+        "gauss-long-gauntlet", "gauss-stepped-mantle", "additions-north-gauss-deep-keel",
+        "pulse-deck-wing",
+        "ppc-er-split-visor",
+        "additions-ferrule-swift-sleeve", "additions-shuttle-prism-mantle", "laser-underhand-cuff", "laser-hull-comet",
+        "additions-sidelight-offset-mantle", "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve",
+        "mg-lantern-ams",
+        "pulse-notched-ridge", "additions-trefoil-mantle", "additions-bannerman-pennant",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4", "additions-keelson-forked-prow",
+        "arrow-cuff", "arrow-stack", "arrow-battery",
+        "artillery-long-cradle", "artillery-short-cradle",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

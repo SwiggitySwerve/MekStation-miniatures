@@ -4,13 +4,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The finder on real models: it must agree with the points in the game.
 import { itWithModels } from '@/components/gameplay/miniatureAssets/__tests__/modelFiles.test-support';
+import { seatedFrame } from '@/components/gameplay/miniatureSwaps/seatFrame';
+import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 
 import { checkPoints } from '../fitting/check';
-import { approved } from '../fitting/data';
+import { approved, reservesOf, shapeIndex } from '../fitting/data';
 import { stockDesigns, swapsOf, type Design } from '../fitting/designs';
 import { findPoints } from '../fitting/find';
 import { Finder } from '../fitting/finder';
-import { good } from '../fitting/measure';
+import { good, type IPlace } from '../fitting/measure';
 import { armed, loadBody, modelId, shapes } from '../fitting/models';
 import { isFlatOnDeck, Ranking, styles } from '../fitting/ranking';
 import { sectionOf } from '../fitting/sections';
@@ -20,7 +22,8 @@ import { box } from './fittingBox.test-support';
 const plainJson = (value: unknown): unknown =>
   JSON.parse(JSON.stringify(value));
 
-itWithModels.each(['panther', 'spider', 'wasp'])(
+/** @spec docs/miniature-weapon-mounts.md */
+itWithModels.each(['panther', 'spider', 'wasp', 'archer'])(
   'keeps the points of the %s, and finds none missing',
   async (slug) => {
     const id = modelId(slug);
@@ -39,6 +42,10 @@ itWithModels(
     const designs = await stockDesigns(id);
     const { seats } = findPoints('spider', designs);
     const stock = approved.find((b) => b.id === id)!.seats;
+    const reserves = reservesOf('spider');
+    expect(reserves.length).toBeGreaterThan(0);
+    expect(seats.filter((s) => s.reserve)).toEqual(reserves);
+    expect(new Set(seats.map((s) => s.origin.join())).size).toBe(seats.length);
     expect(seats.length).toBeGreaterThan(stock.length);
     expect(new Set(seats.map((s) => s.id)).size).toBe(seats.length);
     const { complete, faults } = checkPoints({ id, seats }, designs);
@@ -99,11 +106,13 @@ itWithModels(
   async () => {
     const { body, seats, at } = await untouched('battle-cobra');
     const [left, right] = [at('Left Arm'), at('Right Arm')];
+    // Compact housings let the right arm carry all its guns near the hand.
+    // The left must still exercise the ordering of both near and high points.
     for (const arm of [left, right]) {
       const toHand = reachOf(sectionOf(body, arm[0].location));
       const near = arm.map((s) => toHand(s.origin) >= 0.7);
-      // Some points are high on the arm. They come last.
-      expect(new Set(near).size).toBe(2);
+      expect(near[0]).toBe(true);
+      if (arm === left) expect(near).toContain(false);
       expect(near).toEqual([...near].sort().reverse());
     }
     expect(apart(mirrored(left[0]).origin, right[0].origin)).toBeGreaterThan(
@@ -223,7 +232,11 @@ itWithModels(
   async () => {
     const { body, at } = await untouched('hellhound');
     const [seat] = at('Left Arm');
-    const last = seat.fits[seat.fits.length - 1];
+    // Pick a real alternative. The last shape in the pack may already be
+    // the only shape of its style that fits here.
+    const last = seat.fits.findLast(
+      (i) => seat.fits.find((j) => shapes[j].style === shapes[i].style) !== i,
+    )!;
     const shapeIds = [shapes[last].id];
     const far: [number, number, number] = [99, 99, 99];
     const finder = new Finder(body, [], {
@@ -293,6 +306,8 @@ itWithModels(
     );
     expect(designs.length).toBeGreaterThan(0);
     const { seats } = findPoints('goliath', designs);
+    expect(seats.filter((s) => s.reserve)).toEqual(reservesOf('goliath'));
+    expect(new Set(seats.map((s) => s.id)).size).toBe(seats.length);
     const legs = seats.filter((s) => s.location.startsWith('Front'));
     expect(new Set(legs.map((s) => s.location)).size).toBe(2);
     // Left is left, and each leg takes the outer side of its own.
@@ -307,12 +322,107 @@ itWithModels(
   60_000,
 );
 
+/** @spec docs/miniature-weapon-mounts.md */
+itWithModels(
+  'keeps mortars upright on the chest and deck, even after a previous run',
+  () => {
+    const surfaces = [box([-6, -5, 0], [6, 5, 12])];
+    const finder = new Finder({ id: 'box', surfaces, tonnage: 50 }, [], {});
+    const mortar = shapeIndex('artillery-mortar-box');
+    const plate = shapeIndex('artillery-mortar-plate');
+    const gun = shapeIndex('artillery-short-cradle');
+    const point = (
+      face: IPlace['face'],
+      origin: IPlace['origin'],
+      fits: number[] = [],
+    ) => ({
+      id: face,
+      location: MechLocation.CENTER_TORSO,
+      face,
+      origin,
+      fits,
+    });
+    // The left side inherits a bad fit. The right has no previous choice.
+    finder.keep([
+      point('front', [0, 5, 6]),
+      point('top', [0, 0, 12]),
+      point('left', [-6, 0, 6], [mortar, gun]),
+      point('right', [6, 0, 6]),
+      point('bottom', [0, 0, 0], [mortar]),
+    ]);
+    const [, deck, left] = finder.seats;
+    const faces = (i: number) =>
+      finder.seats.filter((s) => s.fits.includes(i)).map((s) => s.face);
+    expect(seatedFrame(deck, shapes[mortar].contacts, 1)?.up[2]).toBe(1);
+    expect(left.fits).toContain(gun);
+    expect(faces(plate)).toEqual(['front']);
+    expect(faces(mortar)).toEqual(['front', 'top']);
+  },
+);
+
+/** @spec docs/miniature-weapon-mounts.md */
+itWithModels('keeps only mortars whose seated tubes clear the horizon', () => {
+  const arm = armed
+    .find((b) => b.id === modelId('whitworth'))!
+    .seats.find((s) => s.id === 'right-arm-1')!;
+  const mortar = shapeIndex('artillery-mortar-box');
+  const plate = shapeIndex('artillery-mortar-plate');
+  const gun = shapeIndex('artillery-short-cradle');
+  const slope = (20 * Math.PI) / 180;
+  const kept = (
+    id: string,
+    face: IPlace['face'],
+    normal: IPlace['normal'],
+  ) => ({
+    id,
+    location: arm.location,
+    face,
+    origin: arm.origin,
+    normal,
+    fits: [mortar, plate, gun],
+  });
+  const finder = new Finder(loadBody(modelId('whitworth')), [], {});
+  finder.keep([
+    kept(arm.id, arm.face, arm.normal),
+    kept('slope', 'front', [0, Math.cos(slope), -Math.sin(slope)]),
+    kept('deck', 'top', [0, 0.5, Math.sqrt(0.75)]),
+    kept('level', 'top', [0, 0, 1]),
+  ]);
+  const retained = (i: number) =>
+    finder.seats.filter((s) => s.fits.includes(i)).map((s) => s.id);
+  expect(retained(mortar)).toEqual(['slope', 'level']);
+  expect(retained(plate)).toEqual([]);
+  expect(retained(gun)).toEqual([arm.id, 'slope', 'deck', 'level']);
+});
+
 describe('the order of the shapes', () => {
   const id = modelId('marauder');
   const made = approved.find((b) => b.id === id)!.seats;
   const { seats: old } = armed.find((b) => b.id === id)!;
   const firstOf = (fits: readonly number[], style: string) =>
     fits.find((i) => shapes[i].style === style);
+
+  /** @spec docs/miniature-weapon-mounts.md */
+  itWithModels(
+    'keeps a finished point in order when the preferred laser already leads its style',
+    () => {
+      const mech = modelId('atlas');
+      const seat = armed
+        .find((b) => b.id === mech)!
+        .seats.find((s) => s.id === 'left-torso-x1')!;
+      const laser = shapeIndex('laser-handheld-crest');
+      expect(firstOf(seat.fits, shapes[laser].style)).toBe(laser);
+      expect(seat.fits[0]).not.toBe(laser);
+      const finder = new Finder(loadBody(mech), [], {
+        prefer: [{ at: seat.origin, shapes: [shapes[laser].id] }],
+      });
+      finder.keep([seat]);
+      expect(finder.finish()).toEqual([]);
+      expect(finder.seats[0].fits.slice(0, seat.fits.length)).toEqual(
+        seat.fits,
+      );
+    },
+  );
 
   /** @spec docs/miniature-weapon-mounts.md */
   itWithModels('keeps the reviewed flat AC/20 on the Behemoth arm', () => {

@@ -1,0 +1,42 @@
+{
+  "id": "mauler-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [0, 3.9564, 50.7577],
+      "normal": [0, 0.3515837792099116, 0.9361564218636096],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "laser-short-sling",
+        "additions-gorget-open-torc",
+        "rack-srm-2",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "flamer-split-gauntlet", "flamer-flare-bell", "flamer-chin-visor",
+        "ac-lb10-button",
+        "pulse-cheek-plate", "pulse-deck-wing",
+        "additions-shuttle-prism-mantle", "laser-hull-comet", "additions-ferrule-swift-sleeve", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher", "additions-cufflink-lodestar", "pulse-swept-sleeve",
+        "mg-lantern-ams",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "arrow-single", "arrow-stack"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [19.2171, 4.084, 43.7109],
+      "normal": [-0.0018982527946903858, 0.9738509494084052, 0.22717993963524918],
+      "shapes": [
+        "additions-browline-horizon", "additions-pinhole-kite-eye", "additions-shuttle-prism-mantle", "laser-underhand-cuff", "laser-hull-comet", "additions-sidelight-low-sling"
+      ]
+    }
+  ]
+}

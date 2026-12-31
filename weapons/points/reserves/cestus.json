@@ -1,0 +1,40 @@
+{
+  "id": "cestus-original",
+  "seats": [
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [20.5603, 6.8304, 26.7192],
+      "normal": [0.9504108309552911, -0.17635252286270045, -0.25616213631767276],
+      "shapes": [
+        "laser-short-sling", "additions-killick-sunfish",
+        "rack-lrm-10", "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "ac-lb10-button",
+        "special-narc-halo",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "id": "right-torso-x2",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [7.1997, -1.2457, 46.6714],
+      "normal": [0, 0.1510316916710621, 0.9885289212314313],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [17.8994, 1.5531, 40.9176],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "additions-bridle-skylark", "additions-firn-kestrel-mantle", "ppc-fluted-gauntlet", "ppc-coil-rifle",
+        "ppc-er-needle"
+      ]
+    }
+  ]
+}

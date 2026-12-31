@@ -1,0 +1,49 @@
+{
+  "id": "uller-original",
+  "seats": [
+    {
+      "id": "left-torso-x2",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-6.7179, 0.3408, 43.0147],
+      "shapes": [
+        "pulse-sidecar-eye",
+        "ac-ac5-octave", "ac-ac5-saddle", "additions-dovetail-ac5-broadmantle", "additions-domino-ac5-pennant", "ac-ac5-lower",
+        "ac-ac10-crown", "additions-lintel-ac10-belfry", "additions-domino-ac10-parting", "ac-ac10-step", "ac-ac10-ledge", "additions-palisade-ac10-escarpment", "additions-oxbow-ac10-bellwater",
+        "ac-ac20-gauntlet", "ac-ac20-inset", "additions-domino-ac20-compass", "additions-bulwark-ac20-breakwater",
+        "additions-greave-ridged-case", "additions-bustle-crown-casket", "additions-yardarm-twin-spar", "additions-wick-split-quill", "additions-earpiece-signet", "additions-minnow-small-laser", "laser-inset-shield",
+        "additions-iris-swept-cheek-collar", "additions-iris-hooked-carry", "additions-oculus-fluted-diadem", "laser-split-gauntlet", "laser-short-sling", "additions-sparrow-kestrel-eye", "laser-chin-collar",
+        "additions-bellows-reed-crown", "laser-handheld-crest", "laser-arm-spindle", "additions-parapet-crown-socket",
+        "mg-ruff-drum", "mg-kestrel-arm", "additions-gorget-open-torc", "mg-shingle-socket",
+        "rack-lrm-5", "lrm-lrm-5-keel", "lrm-lrm-5-fan", "additions-ribbon-lrm-5-scalloped-seam",
+        "rack-lrm-10", "lrm-lrm-10-upright", "lrm-lrm-10-prow", "lrm-lrm-10-drum",
+        "additions-archcap-lrm-15-vault",
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw", "rack-srm-2", "srm-crossbar", "additions-reeds-gullwing",
+        "rack-srm-4", "additions-shoulderblade-srm-shearwing", "additions-cornice-hipped-brow", "additions-bezel-split-crown", "additions-tuck-srm-swept-square", "srm-cuff",
+        "additions-alcove-reeffold", "additions-rosette-sunwheel", "additions-hollow-srm-lantern", "srm-tower", "additions-spur-kestrel", "srm-cheek", "srm-shoulder",
+        "additions-bridle-skylark", "additions-firn-kestrel-mantle", "ppc-coil-rifle", "ppc-fluted-gauntlet", "ppc-stepped-arm", "ppc-torso-collar",
+        "flamer-flare-bell", "flamer-lace-sleeve", "flamer-split-gauntlet", "flamer-chin-visor", "additions-plume-ember-wheel",
+        "additions-locket-ac2-low-chest", "ac-ac2-long-spar", "ac-ac2-upper", "ac-ac2-chest",
+        "ac-lb10-button", "ac-lb10-lantern",
+        "gauss-long-gauntlet", "additions-north-gauss-deep-keel", "gauss-stepped-mantle",
+        "pulse-cheek-plate", "pulse-deck-wing", "additions-binnacle-pole-star",
+        "special-narc-halo", "additions-pennant-narc-sash-socket",
+        "ppc-er-needle", "ppc-er-split-visor", "ppc-er-hull-recess", "additions-lanternfish-prism-mantle",
+        "additions-browline-horizon", "additions-shuttle-prism-mantle", "additions-sidelight-low-sling", "laser-underhand-cuff", "laser-hull-comet", "additions-pinhole-kite-eye",
+        "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle", "additions-rampart-twist-fin",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar", "additions-arclight-tidal-crescent",
+        "mg-kite-ams", "additions-meridian-nightjar",
+        "ac-ultra20-mantle", "additions-bastion-tidewall", "additions-foil-night-mask", "additions-caisson-sunken-halo",
+        "additions-bannerman-pennant", "pulse-notched-ridge", "additions-trefoil-mantle", "additions-arclight-fanlight",
+        "rack-streak-2", "additions-keystone-split-crown", "streak-srm2-hourglass", "streak-srm2-sweep",
+        "additions-monocle-dipping-visor", "laser-keel-socket",
+        "rack-streak-4", "streak-srm4-roundel", "streak-srm4-kite", "streak-srm4-offset",
+        "arrow-battery", "arrow-cuff", "arrow-gate", "arrow-single", "arrow-stack", "arrow-bay",
+        "artillery-long-cradle", "artillery-short-cradle", "artillery-heavy-brake",
+        "artillery-light-cradle", "artillery-light-brake",
+        "artillery-mortar-box", "artillery-mortar-plate"
+      ]
+    }
+  ]
+}

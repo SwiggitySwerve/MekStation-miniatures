@@ -1,0 +1,26 @@
+{
+  "id": "marauder-iic-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "front",
+      "origin": [-2.6093, 21.9558, 37.7006],
+      "normal": [0.09180788885045146, 0.9949009799407516, -0.04175346282352701],
+      "shapes": [
+        "additions-wick-split-quill", "additions-greave-ridged-case", "additions-earpiece-signet", "additions-minnow-small-laser", "additions-bustle-crown-casket", "additions-yardarm-twin-spar",
+        "additions-sparrow-kestrel-eye", "additions-oculus-fluted-diadem", "additions-iris-swept-cheek-collar",
+        "additions-gorget-open-torc", "mg-shingle-socket",
+        "rack-srm-2",
+        "additions-locket-ac2-low-chest",
+        "pulse-cheek-plate", "pulse-deck-wing", "additions-binnacle-pole-star",
+        "additions-browline-horizon",
+        "additions-crozier-hooked-keel", "laser-long-sail",
+        "additions-tandem-kingfisher",
+        "additions-meridian-nightjar",
+        "additions-bannerman-pennant",
+        "rack-streak-2"
+      ]
+    }
+  ]
+}

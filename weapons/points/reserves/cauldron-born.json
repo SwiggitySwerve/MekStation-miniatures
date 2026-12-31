@@ -1,0 +1,16 @@
+{
+  "id": "cauldron-born-original",
+  "seats": [
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [-7.0633, 16.6592, 36.6742],
+      "normal": [-0.2664962020073559, 0.9638359685733119, 0],
+      "shapes": [
+        "ac-ac20-inset", "additions-bulwark-ac20-breakwater",
+        "rack-streak-4"
+      ]
+    }
+  ]
+}

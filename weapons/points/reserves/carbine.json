@@ -1,0 +1,37 @@
+{
+  "id": "carbine-original",
+  "seats": [
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [15.1569, 0.4858, 19.2908],
+      "normal": [0.9789197805962228, -0.1118931453142945, 0.17086833290319636],
+      "shapes": [
+        "ac-ac5-saddle", "ac-ac5-lower", "ac-ac5-octave",
+        "ac-ac10-ledge", "ac-ac10-step", "additions-palisade-ac10-escarpment", "additions-oxbow-ac10-bellwater",
+        "additions-killick-sunfish",
+        "laser-handheld-crest",
+        "mg-kestrel-arm",
+        "additions-fairlead-lrm-10-breakwater", "additions-kestrelpod-saddle-drum",
+        "additions-trestle-sunward",
+        "rack-lrm-20",
+        "additions-spur-kestrel",
+        "ppc-coil-rifle", "additions-kettle-drum-grip", "ppc-stepped-arm", "additions-firn-kestrel-mantle", "additions-anvil-bell-guard",
+        "flamer-lace-sleeve",
+        "additions-locket-ac2-low-chest",
+        "additions-north-gauss-deep-keel", "gauss-stepped-mantle", "gauss-long-gauntlet",
+        "ppc-er-split-visor",
+        "additions-ferrule-swift-sleeve", "laser-hull-comet", "additions-sidelight-low-sling", "laser-underhand-cuff",
+        "additions-crozier-hooked-keel", "laser-long-sail", "additions-sidelight-offset-mantle",
+        "additions-tandem-kingfisher", "pulse-swept-sleeve", "additions-cufflink-lodestar",
+        "ac-ultra20-mantle",
+        "additions-bannerman-pennant", "pulse-notched-ridge", "additions-trefoil-mantle",
+        "additions-keelson-forked-prow",
+        "arrow-stack", "arrow-single", "arrow-cuff", "arrow-battery",
+        "artillery-short-cradle", "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

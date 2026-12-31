@@ -14,5 +14,15 @@
       "face": "front",
       "origin": [-22, 5, 35.2]
     }
+  ],
+  "forbid": [
+    {
+      "at": [14.028, 11.1725, 38.0769],
+      "shapes": ["artillery-light-cradle", "artillery-light-brake"]
+    },
+    {
+      "at": [9.8542, 11.1725, 38.2385],
+      "shapes": ["artillery-light-cradle", "artillery-light-brake"]
+    }
   ]
 }
