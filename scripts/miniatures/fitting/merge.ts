@@ -60,7 +60,6 @@ async function main(): Promise<void> {
   if (existsSync(flag.out) && readdirSync(flag.out).length)
     throw Error(flag.out + ' is not empty');
   const found = pick(readPoints(flag.from), slugs);
-  if (!found.length) throw Error('No points in ' + flag.from);
   const files = gameFiles(found);
   for (const [path, text] of files) {
     const file = resolve(flag.out, path);

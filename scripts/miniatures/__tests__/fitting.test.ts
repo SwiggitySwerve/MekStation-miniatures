@@ -3,13 +3,14 @@
  */
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The fitting tools on made-up boxes and on the committed data. No model files.
-import { readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 
 import { checkPoints } from '../fitting/check';
-import { approved, fixesOf, shapeIndex } from '../fitting/data';
+import { approved, fixesOf, readPoints, shapeIndex } from '../fitting/data';
 import { stockDesigns, swapsOf } from '../fitting/designs';
 import { everyBody, sharesOf } from '../fitting/jobs';
 import { good, measure, sampled, type IPlace } from '../fitting/measure';
@@ -231,6 +232,22 @@ describe('check', () => {
     const result = checkPoints({ id, seats }, designs);
     expect(result.complete).toBeLessThan(checkPoints(points, designs).complete);
     expect([...result.notes.keys()].join()).toMatch(/not shown: .+, Head/);
+  });
+});
+
+describe('a folder of points', () => {
+  const folder = (...ids: string[]) => {
+    const dir = mkdtempSync(join(tmpdir(), 'points-'));
+    ids.forEach((id, n) =>
+      writeFileSync(join(dir, `${n}.json`), JSON.stringify({ id, seats: [] })),
+    );
+    return dir;
+  };
+
+  it('is refused when it is empty or names a body twice', () => {
+    expect(readPoints(folder('a', 'b')).map((b) => b.id)).toEqual(['a', 'b']);
+    expect(() => readPoints(folder())).toThrow('No points');
+    expect(() => readPoints(folder('a', 'a'))).toThrow('Two files');
   });
 });
 
