@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0,
+        2.6867,
+        46.54
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        -2.7816,
+        4.784,
+        45.111
+      ],
+      "shapes": [
+        "flamer-lace-sleeve"
+      ]
+    }
+  ]
+}

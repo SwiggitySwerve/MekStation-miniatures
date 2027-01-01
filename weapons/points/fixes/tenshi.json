@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        24.6072,
+        1.3919,
+        24.9906
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.8584,
+        8.3759,
+        37.1091
+      ],
+      "shapes": [
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        4.9055,
+        9.0873,
+        31.6512
+      ],
+      "shapes": [
+        "additions-alcove-reeffold",
+        "additions-meridian-nightjar",
+        "additions-bannerman-pennant"
+      ]
+    }
+  ]
+}

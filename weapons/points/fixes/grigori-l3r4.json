@@ -1,0 +1,20 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.9505,
+        9.3909,
+        28.2062
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "ac-ac20-inset",
+        "additions-spur-kestrel",
+        "additions-alcove-reeffold",
+        "ppc-er-needle",
+        "additions-bastion-tidewall",
+        "additions-bannerman-pennant"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.1823,
+        13.0554,
+        38.5406
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        -11.5679,
+        13.0554,
+        36.7678
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        11.5679,
+        13.0554,
+        36.7678
+      ],
+      "shapes": [
+        "mg-kite-ams",
+        "additions-meridian-nightjar"
+      ]
+    }
+  ]
+}

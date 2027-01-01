@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.9775,
+        6.4568,
+        34.1991
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "additions-gorget-open-torc"
+      ]
+    }
+  ]
+}

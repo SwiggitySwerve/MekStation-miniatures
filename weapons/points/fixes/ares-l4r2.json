@@ -1,0 +1,58 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.2329,
+        10.8641,
+        36.369
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        11.331,
+        2.6796,
+        41.6141
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        -22.8826,
+        12.0114,
+        31.1466
+      ],
+      "shapes": [
+        "additions-spur-kestrel",
+        "pulse-notched-ridge"
+      ]
+    },
+    {
+      "at": [
+        20.5537,
+        1.6484,
+        39.4653
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        19.5273,
+        3.117,
+        38.6253
+      ],
+      "shapes": [
+        "additions-reeds-gullwing",
+        "srm-crossbar",
+        "additions-pennant-narc-sash-socket"
+      ]
+    }
+  ]
+}

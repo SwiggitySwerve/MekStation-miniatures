@@ -15,6 +15,23 @@ const seats = armed
   .find((b) => b.id === id)!
   .seats.filter((s) => s.id !== 'center-torso-x2');
 
+it('counts each Preta stock design once on the assigned arm layout', async () => {
+  const selected = async (slug: string) =>
+    (await stockDesigns(modelId(slug))).map(([design]) => design);
+  expect(await selected('preta')).toEqual([
+    'preta-c-prt-o-invictus',
+    'preta-c-prt-ob-infernus',
+    'preta-c-prt-ou-exanimus',
+  ]);
+  expect(await selected('preta-l4r4')).toEqual([
+    'preta-c-prt-oa-dominus',
+    'preta-c-prt-od-luminos',
+    'preta-c-prt-os-caelestis',
+  ]);
+  expect(await selected('preta-l3r3')).toEqual(['preta-c-prt-oc-comminus']);
+  expect(await selected('preta-l4r3')).toEqual(['preta-c-prt-oe-eminus']);
+});
+
 async function twoDesigns(): Promise<Design[]> {
   const stock = await stockDesigns(id);
   const [, loadout] = stock.find(([name]) => name === 'tarantula-zph-1')!;

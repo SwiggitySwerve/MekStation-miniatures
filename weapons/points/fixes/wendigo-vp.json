@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.8352,
+        6.3475,
+        32.2031
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        15.4706,
+        7.9524,
+        29.4347
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        18.9845,
+        2.9306,
+        31.8395
+      ],
+      "shapes": [
+        "additions-bulwark-ac20-breakwater"
+      ]
+    }
+  ]
+}

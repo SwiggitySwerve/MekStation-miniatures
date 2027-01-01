@@ -1,0 +1,55 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.3189,
+        -1.313,
+        32.3657
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "rack-lrm-10",
+        "rack-srm-2",
+        "additions-alcove-reeffold",
+        "ac-lb10-button",
+        "additions-bastion-tidewall",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        9.3189,
+        -1.313,
+        32.3657
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "rack-lrm-10",
+        "rack-srm-2",
+        "ac-lb10-button",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -16.6841,
+        9.7146,
+        24.0898
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        18.1083,
+        9.3588,
+        24.4374
+      ],
+      "shapes": [
+        "additions-keystone-split-crown"
+      ]
+    }
+  ]
+}

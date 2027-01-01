@@ -1,0 +1,52 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.2032,
+        10.42661,
+        34.6125
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "lrm-lrm-10-upright",
+        "srm-cuff",
+        "srm-tower"
+      ]
+    },
+    {
+      "at": [
+        6.6033,
+        10.4266,
+        37.5929
+      ],
+      "shapes": [
+        "lrm-lrm-15-catapult",
+        "additions-archcap-lrm-15-vault",
+        "additions-fascia-folded-sill",
+        "rack-lrm-20",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        -6.2032,
+        10.42661,
+        34.6125
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright"
+      ]
+    },
+    {
+      "at": [
+        -6.6033,
+        10.4266,
+        37.5929
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill",
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

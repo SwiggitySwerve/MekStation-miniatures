@@ -1,0 +1,48 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.0262,
+        11.14,
+        31.1806
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "mg-kestrel-arm",
+        "mg-ruff-drum",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        -6.5082,
+        0.9455,
+        35.0936
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        6.5082,
+        0.9455,
+        35.0936
+      ],
+      "shapes": [
+        "ppc-coil-rifle",
+        "additions-locket-ac2-low-chest"
+      ]
+    },
+    {
+      "at": [
+        -5.1681,
+        4.6313,
+        29.0998
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { automaticModel } from '@/components/gameplay/miniatureAssets/gallery';
 import { MechLocation } from '@/types/construction/CriticalSlotAllocation';
 
 import { checkPoints } from '../fitting/check';
@@ -194,8 +195,14 @@ describe('the committed points', () => {
     expect(files.length).toBeGreaterThan(0);
     for (const file of files) {
       const slug = file.replace(/\.json$/, '');
-      const { defaultModel } = galleryEntry(modelId(slug));
-      expect(defaultModel).toBe(modelId(slug));
+      const id = modelId(slug);
+      const body = galleryEntry(id);
+      expect(body.models.find((asset) => asset.id === id)?.unarmed).toBe(true);
+      expect(
+        body.variantIds.some(
+          (design) => automaticModel(body, design)?.id === id,
+        ),
+      ).toBe(true);
       const { forbid = [], prefer = [], ...rest } = fixesOf(slug);
       expect(
         Object.keys(rest).filter((k) => !/^(add|reject)$/.test(k)),

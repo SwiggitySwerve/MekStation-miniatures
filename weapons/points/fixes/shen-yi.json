@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        12.9677,
+        3.1576,
+        30.2842
+      ],
+      "shapes": [
+        "additions-locket-ac2-low-chest"
+      ]
+    },
+    {
+      "at": [
+        12.876,
+        5.9961,
+        36.2955
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    }
+  ]
+}

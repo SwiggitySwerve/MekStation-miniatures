@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -19.7304,
+        14.5113,
+        23.0044
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        -5.1916,
+        -5.787,
+        30.8551
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    }
+  ]
+}

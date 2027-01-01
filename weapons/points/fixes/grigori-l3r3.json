@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -7.8015,
+        -6.6836,
+        37.2894
+      ],
+      "shapes": [
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw"
+      ]
+    },
+    {
+      "at": [
+        5.7174,
+        7.8363,
+        31.0641
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    }
+  ]
+}

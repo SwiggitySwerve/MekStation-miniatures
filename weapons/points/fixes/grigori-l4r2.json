@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        5.07008,
+        6.18041,
+        35.3076
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        0,
+        5.1449,
+        44.1123
+      ],
+      "shapes": [
+        "additions-bustle-crown-casket",
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    }
+  ]
+}

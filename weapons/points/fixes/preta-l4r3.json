@@ -1,0 +1,61 @@
+{
+  "add": [
+    {
+      "face": "front",
+      "origin": [
+        7.47621,
+        -4.0566,
+        42.00447
+      ],
+      "location": "Right Torso"
+    }
+  ],
+  "prefer": [
+    {
+      "at": [
+        7.47621,
+        -4.0566,
+        42.00447
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    }
+  ],
+  "forbid": [
+    {
+      "at": [
+        18.2773,
+        5.5895,
+        27.8874
+      ],
+      "shapes": [
+        "ac-ac10-step",
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        -7.2941,
+        10.1568,
+        31.0404
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        0,
+        6.4696,
+        37.807
+      ],
+      "shapes": [
+        "laser-split-gauntlet",
+        "flamer-split-gauntlet",
+        "ac-ac2-long-spar",
+        "additions-locket-ac2-low-chest"
+      ]
+    }
+  ]
+}

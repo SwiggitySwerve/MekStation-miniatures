@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.815,
+        3.767,
+        37.8636
+      ],
+      "shapes": [
+        "additions-firn-kestrel-mantle"
+      ]
+    },
+    {
+      "at": [
+        15.4347,
+        8.2233,
+        28.4055
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

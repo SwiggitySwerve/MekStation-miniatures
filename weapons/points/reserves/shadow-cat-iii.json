@@ -1,0 +1,41 @@
+{
+  "id": "shadow-cat-iii-original",
+  "seats": [
+    {
+      "id": "left-torso-x2",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.5021,
+        -0.1613,
+        42.0026
+      ],
+      "normal": [
+        0,
+        0.11290929122331225,
+        0.9936052998829311
+      ],
+      "shapes": [
+        "additions-keelwing-talon"
+      ]
+    },
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6.3371,
+        -1.4619,
+        42.0962
+      ],
+      "normal": [
+        0.02432512461062851,
+        0.0879753908083011,
+        0.9958255966406989
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

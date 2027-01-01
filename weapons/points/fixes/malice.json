@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.3132,
+        8.34,
+        34.4258
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

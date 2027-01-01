@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0,
+        5.9311,
+        29.8167
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    }
+  ]
+}

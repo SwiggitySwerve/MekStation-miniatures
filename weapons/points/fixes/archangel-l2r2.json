@@ -1,0 +1,37 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.9422,
+        2.3876,
+        27.2775
+      ],
+      "shapes": [
+        "special-narc-halo",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        1.5289,
+        5.4477,
+        39.6937
+      ],
+      "shapes": [
+        "additions-yardarm-twin-spar",
+        "rack-srm-2",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        0,
+        12.3604,
+        35.0331
+      ],
+      "shapes": [
+        "flamer-flare-bell"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "jupiter-original",
+  "seats": [
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [
+        1.9189,
+        -2.8114,
+        52.1269
+      ],
+      "normal": [
+        0.1950898363922743,
+        0,
+        0.9807853769996958
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    }
+  ]
+}

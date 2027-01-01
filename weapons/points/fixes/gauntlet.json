@@ -1,0 +1,36 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.3554,
+        9.2864,
+        29.1226
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "additions-cornice-hipped-brow",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -16.0568,
+        9.582,
+        30.7573
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem"
+      ]
+    },
+    {
+      "at": [
+        -17.0195,
+        9.3569,
+        29.2055
+      ],
+      "shapes": [
+        "ac-ac10-step"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.6698,
+        8.88002,
+        36.12693
+      ],
+      "shapes": [
+        "mg-ruff-drum"
+      ]
+    },
+    {
+      "at": [
+        7.11713,
+        7.63581,
+        33.37892
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "laser-inset-shield",
+        "additions-arclight-tidal-crescent",
+        "additions-meridian-nightjar",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        18.0898,
+        2.7917,
+        29.5774
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "additions-parapet-crown-socket",
+        "special-narc-halo",
+        "additions-caisson-sunken-halo",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        20.1084,
+        2.5154,
+        29.3929
+      ],
+      "shapes": [
+        "lrm-lrm-5-keel"
+      ]
+    },
+    {
+      "at": [
+        -7.11713,
+        7.63581,
+        33.37892
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "laser-inset-shield",
+        "additions-arclight-tidal-crescent"
+      ]
+    }
+  ]
+}

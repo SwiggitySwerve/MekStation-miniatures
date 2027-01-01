@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.6108,
+        14.1074,
+        37.3623
+      ],
+      "shapes": [
+        "additions-quay-fluted-mantle"
+      ]
+    },
+    {
+      "at": [
+        -8.2312,
+        14.0803,
+        35.2486
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -12.5858,
+        8.1113,
+        40.1003
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -19.7722,
+        8.3718,
+        23.6139
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        22.1342,
+        8.2137,
+        25.7735
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "flamer-flare-bell",
+        "ac-ac2-upper",
+        "additions-cufflink-lodestar",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        17.8161,
+        9.3742,
+        26.6289
+      ],
+      "shapes": [
+        "additions-bustle-crown-casket"
+      ]
+    }
+  ]
+}

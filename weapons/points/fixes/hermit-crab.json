@@ -1,0 +1,17 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -8.5844,
+        15.3591,
+        20.0625
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "rack-srm-4",
+        "additions-meridian-nightjar",
+        "additions-bastion-tidewall"
+      ]
+    }
+  ]
+}

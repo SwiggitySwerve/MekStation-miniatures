@@ -1,0 +1,36 @@
+{
+  "id": "boreas-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [
+        0,
+        -8.0708,
+        49.3378
+      ],
+      "normal": [
+        0,
+        -0.10289842863582123,
+        0.9946918685624604
+      ],
+      "shapes": [
+        "ac-ac2-pintle"
+      ]
+    },
+    {
+      "id": "center-torso-x8",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0.43381,
+        7.60829,
+        43.29553
+      ],
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    }
+  ]
+}

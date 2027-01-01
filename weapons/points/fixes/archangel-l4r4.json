@@ -1,0 +1,46 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -21.1387,
+        7.572,
+        24.1331
+      ],
+      "shapes": [
+        "additions-meridian-nightjar",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -17.1571,
+        2.2844,
+        31.963
+      ],
+      "shapes": [
+        "mg-shingle-socket",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        0,
+        -6.5996,
+        47.3598
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        0,
+        12.3604,
+        35.0331
+      ],
+      "shapes": [
+        "flamer-flare-bell"
+      ]
+    }
+  ]
+}

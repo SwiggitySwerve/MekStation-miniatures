@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.7191,
+        4.3998,
+        42.9824
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "at": [
+        16.2192,
+        6.5256,
+        36.2995
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        1.5289,
+        5.4477,
+        39.6937
+      ],
+      "shapes": [
+        "additions-yardarm-twin-spar",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        16.4354,
+        4.3363,
+        30.0414
+      ],
+      "shapes": [
+        "additions-gorget-open-torc"
+      ]
+    }
+  ]
+}

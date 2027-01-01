@@ -1,0 +1,27 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.3973,
+        9.1667,
+        32.2258
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan",
+        "rack-lrm-20",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -6.3973,
+        9.1667,
+        32.2258
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan",
+        "additions-pinhole-kite-eye"
+      ]
+    }
+  ]
+}

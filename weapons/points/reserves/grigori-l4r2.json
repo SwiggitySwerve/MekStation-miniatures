@@ -1,0 +1,41 @@
+{
+  "id": "grigori-l4r2-original",
+  "seats": [
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -21.3261,
+        -1.9089,
+        29.3406
+      ],
+      "normal": [
+        -0.9676173179734713,
+        -1.547076119638381e-7,
+        0.2524217224364852
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -16.6701,
+        1.0931,
+        32.0736
+      ],
+      "normal": [
+        -0.06964860766560274,
+        0.9968436836115905,
+        -0.03810173085199665
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

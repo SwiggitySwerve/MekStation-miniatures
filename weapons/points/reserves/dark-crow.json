@@ -1,0 +1,23 @@
+{
+  "id": "dark-crow-original",
+  "seats": [
+    {
+      "id": "right-torso-x2",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [
+        10.2669,
+        -3.9011,
+        42.6603
+      ],
+      "normal": [
+        0.8865849060675439,
+        -1.882282460136961e-8,
+        0.4625658918826637
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    }
+  ]
+}

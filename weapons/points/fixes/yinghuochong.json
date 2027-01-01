@@ -1,0 +1,18 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -12.8806,
+        4.4689,
+        30.786
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "rack-lrm-20",
+        "rack-srm-4",
+        "additions-spur-kestrel",
+        "additions-bastion-tidewall"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.1541,
+        4.1906,
+        34.4977
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        -4.1586,
+        4.6167,
+        19.5987
+      ],
+      "shapes": [
+        "ac-lb10-button",
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "at": [
+        4.8038,
+        3.5932,
+        34.0424
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    }
+  ]
+}

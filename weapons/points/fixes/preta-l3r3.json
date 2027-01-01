@@ -1,0 +1,42 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.9986,
+        8.9588,
+        24.0872
+      ],
+      "shapes": [
+        "laser-arm-spindle",
+        "additions-arclight-tidal-crescent",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        18.6739,
+        3.3052,
+        24.6398
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-4",
+        "ac-lb10-lantern",
+        "additions-lanternfish-prism-mantle",
+        "additions-meridian-nightjar",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        7.2941,
+        10.1568,
+        31.0404
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "gauss-long-gauntlet"
+      ]
+    }
+  ]
+}
