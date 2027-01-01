@@ -1,0 +1,34 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.6032,
+        0.7445,
+        40.6144
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        0,
+        2.0423,
+        43.6196
+      ],
+      "shapes": [
+        "additions-gorget-open-torc"
+      ]
+    },
+    {
+      "at": [
+        -3.50569,
+        5.46895,
+        40.80213
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel"
+      ]
+    }
+  ]
+}

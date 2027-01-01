@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.2217,
+        3.3066,
+        36.2981
+      ],
+      "shapes": [
+        "additions-caisson-sunken-halo"
+      ]
+    }
+  ]
+}

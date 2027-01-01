@@ -1,0 +1,49 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -7.0266,
+        7.6725,
+        36.3212
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        -14.50283,
+        9.44657,
+        23.05625
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "additions-firn-kestrel-mantle"
+      ]
+    },
+    {
+      "at": [
+        15.6548,
+        9.0513,
+        26.1846
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "mg-ruff-drum",
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "at": [
+        10.82831,
+        6.20977,
+        10.11398
+      ],
+      "shapes": [
+        "additions-iris-hooked-carry",
+        "rack-lrm-15",
+        "additions-browline-horizon"
+      ]
+    }
+  ]
+}

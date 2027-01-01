@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -21.4523,
+        0.5224,
+        25.3802
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ultra20-mantle"
+      ]
+    }
+  ]
+}

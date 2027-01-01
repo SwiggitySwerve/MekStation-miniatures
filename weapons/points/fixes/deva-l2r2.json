@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.621,
+        2.3281,
+        27.2129
+      ],
+      "shapes": [
+        "additions-sidelight-low-sling"
+      ]
+    }
+  ]
+}

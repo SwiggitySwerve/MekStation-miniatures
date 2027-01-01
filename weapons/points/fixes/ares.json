@@ -1,0 +1,46 @@
+{
+  "forbid": [
+    {
+      "at": [
+        10.611,
+        -1.8235,
+        45.316
+      ],
+      "shapes": [
+        "additions-kestrelpod-saddle-drum"
+      ]
+    },
+    {
+      "at": [
+        19.833,
+        3.4614,
+        36.0127
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "streak-srm4-offset"
+      ]
+    },
+    {
+      "at": [
+        15.8628,
+        3.51,
+        44.8207
+      ],
+      "shapes": [
+        "srm-crossbar",
+        "additions-reeds-gullwing"
+      ]
+    },
+    {
+      "at": [
+        -20.4642,
+        1.8649,
+        37.3998
+      ],
+      "shapes": [
+        "additions-keystone-split-crown"
+      ]
+    }
+  ]
+}

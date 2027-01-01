@@ -1,0 +1,77 @@
+{
+  "id": "seraph-l2r2-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.0387,
+        3.1062,
+        30.4427
+      ],
+      "normal": [
+        0.13103270783966262,
+        0.9901542594114126,
+        -0.049244005174668204
+      ],
+      "shapes": [
+        "laser-hull-comet"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.9514,
+        1.2658,
+        34.7551
+      ],
+      "normal": [
+        0.09830396623576283,
+        0.9943440104299606,
+        0.04020347179511153
+      ],
+      "shapes": [
+        "ppc-torso-collar"
+      ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        19.0179,
+        2.7489,
+        31.1872
+      ],
+      "normal": [
+        0.13103270783966262,
+        0.9901542594114126,
+        -0.049244005174668204
+      ],
+      "shapes": [
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0,
+        8.9486,
+        35.7508
+      ],
+      "normal": [
+        0,
+        0.957574878292043,
+        -0.2881845805451412
+      ],
+      "shapes": [
+        "ac-ac2-pintle"
+      ]
+    }
+  ]
+}

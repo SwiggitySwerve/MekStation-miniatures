@@ -4,6 +4,7 @@ import type { IWeaponSeat } from '@/components/gameplay/miniatureSwaps/fittings'
 // and every weapon type in turn in place of each of them.
 import type { IMiniatureMount } from '@/components/gameplay/miniatureWorkshop/loadout/types';
 
+import { automaticModel } from '@/components/gameplay/miniatureAssets/gallery';
 import { weaponModuleStyle } from '@/components/gameplay/miniatureAssets/weaponStyle';
 import {
   fitWeapons,
@@ -12,7 +13,7 @@ import {
 
 // MekStation's own reader of stock designs, until that tool moves here too.
 import { stockMounts } from '../../../app/scripts/miniatures/mounts/checks';
-import { gallery, shapes } from './models';
+import { galleryEntry, shapes } from './models';
 
 export type Loadout = readonly IMiniatureMount[];
 /** A name to show, and the weapons. */
@@ -26,9 +27,10 @@ export const fitted = (
 ): IWeaponFit => fitWeapons(seats, loadout, tonnage, choices, shapes);
 
 export async function stockDesigns(id: string): Promise<readonly Design[]> {
-  const ids = gallery
-    .filter((b) => b.defaultModel === id)
-    .flatMap((b) => b.variantIds);
+  const body = galleryEntry(id);
+  const ids = body.variantIds.filter(
+    (variant) => automaticModel(body, variant)?.id === id,
+  );
   const designs: Design[] = [];
   for (const variant of new Set(ids)) {
     const mounts = await stockMounts(variant);

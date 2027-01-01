@@ -1,0 +1,28 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.3577,
+        6.8462,
+        36.8978
+      ],
+      "shapes": [
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket"
+      ]
+    },
+    {
+      "at": [
+        5.3577,
+        6.8462,
+        36.8978
+      ],
+      "shapes": [
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket",
+        "additions-meridian-nightjar",
+        "rack-streak-2"
+      ]
+    }
+  ]
+}

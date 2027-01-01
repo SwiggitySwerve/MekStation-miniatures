@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0.9563,
+        -6.5221,
+        45.8174
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        -5.8688,
+        -3.0965,
+        45.6778
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "flamer-flare-bell"
+      ]
+    }
+  ]
+}

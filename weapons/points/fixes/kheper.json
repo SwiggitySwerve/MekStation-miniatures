@@ -1,0 +1,18 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.3364,
+        11.607,
+        25.1366
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem",
+        "mg-shingle-socket",
+        "additions-gorget-open-torc",
+        "additions-tandem-kingfisher",
+        "rack-streak-2"
+      ]
+    }
+  ]
+}

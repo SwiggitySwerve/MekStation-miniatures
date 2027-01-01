@@ -1,0 +1,62 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.4355,
+        8.2196,
+        38.3452
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        -8.898,
+        7.6637,
+        34.3193
+      ],
+      "shapes": [
+        "additions-gorget-open-torc"
+      ]
+    },
+    {
+      "at": [
+        -19.2475,
+        14.2851,
+        32.3915
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "additions-archcap-lrm-15-vault",
+        "flamer-lace-sleeve",
+        "additions-lanternfish-prism-mantle",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        17.6669,
+        13.7985,
+        26.1949
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "ac-ac20-gauntlet",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        21.0792,
+        6.5494,
+        30.2867
+      ],
+      "shapes": [
+        "additions-spur-kestrel",
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

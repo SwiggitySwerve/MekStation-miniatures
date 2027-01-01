@@ -1,0 +1,27 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.109,
+        -4.0916,
+        47.7099
+      ],
+      "shapes": [
+        "rack-srm-2",
+        "ac-lb10-button",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        11.109,
+        -4.0916,
+        47.7099
+      ],
+      "shapes": [
+        "ppc-er-split-visor",
+        "additions-bastion-tidewall"
+      ]
+    }
+  ]
+}

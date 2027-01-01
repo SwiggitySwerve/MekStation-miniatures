@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -13.9988,
+        3.1859,
+        22.2034
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    },
+    {
+      "at": [
+        6.0225,
+        4.2471,
+        31.8422
+      ],
+      "shapes": [
+        "lrm-lrm-5-keel"
+      ]
+    }
+  ]
+}

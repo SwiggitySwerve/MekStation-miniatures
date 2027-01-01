@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -3.03415,
+        3.48678,
+        29.52886
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "at": [
+        -14.5791,
+        3.1299,
+        25.7261
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    }
+  ]
+}

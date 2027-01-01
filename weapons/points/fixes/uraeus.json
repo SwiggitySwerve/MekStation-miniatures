@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        15.1265,
+        6.086,
+        23.2848
+      ],
+      "shapes": [
+        "ac-lb10-lantern",
+        "gauss-long-gauntlet"
+      ]
+    }
+  ]
+}

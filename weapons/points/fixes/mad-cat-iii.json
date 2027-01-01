@@ -1,0 +1,44 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.1851,
+        11.7634,
+        28.6179
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        17.1851,
+        11.7634,
+        28.6179
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        -13.9318,
+        8.6211,
+        44.4288
+      ],
+      "shapes": [
+        "additions-binnacle-pole-star"
+      ]
+    },
+    {
+      "at": [
+        13.9318,
+        8.6211,
+        44.4288
+      ],
+      "shapes": [
+        "additions-binnacle-pole-star"
+      ]
+    }
+  ]
+}

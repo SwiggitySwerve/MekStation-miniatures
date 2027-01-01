@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.8471,
+        9.7818,
+        26.3575
+      ],
+      "shapes": [
+        "additions-arclight-fanlight"
+      ]
+    },
+    {
+      "at": [
+        0,
+        9.1361,
+        36.3938
+      ],
+      "shapes": [
+        "mg-kestrel-arm"
+      ]
+    },
+    {
+      "at": [
+        -21.0891,
+        7.4523,
+        26.9977
+      ],
+      "shapes": [
+        "ac-lb10-button",
+        "ppc-er-needle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.2076,
+        4.6546,
+        37.4275
+      ],
+      "shapes": [
+        "additions-gorget-open-torc"
+      ]
+    },
+    {
+      "at": [
+        5.2076,
+        4.6546,
+        37.4275
+      ],
+      "shapes": [
+        "additions-gorget-open-torc"
+      ]
+    }
+  ]
+}

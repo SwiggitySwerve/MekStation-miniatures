@@ -1,0 +1,46 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -20.4169,
+        5.4652,
+        28.4513
+      ],
+      "shapes": [
+        "flamer-split-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        19.1866,
+        7.4045,
+        20.7999
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        7.6153,
+        6.8599,
+        36.1284
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        0,
+        3.4173,
+        46.8579
+      ],
+      "shapes": [
+        "mg-lantern-ams"
+      ]
+    }
+  ]
+}

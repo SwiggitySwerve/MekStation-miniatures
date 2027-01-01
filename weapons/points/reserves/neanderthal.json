@@ -1,0 +1,41 @@
+{
+  "id": "neanderthal-original",
+  "seats": [
+    {
+      "id": "left-arm-x2",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -17.3792,
+        -1.8676,
+        39.4242
+      ],
+      "normal": [
+        -0.34202016752493647,
+        0,
+        0.9396926119780948
+      ],
+      "shapes": [
+        "additions-locket-ac2-low-chest"
+      ]
+    },
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -19.2818,
+        -2.6667,
+        34.6232
+      ],
+      "normal": [
+        -0.9396928976060901,
+        0,
+        -0.3420193827675129
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.8021,
+        4.6717,
+        23.9741
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    }
+  ]
+}

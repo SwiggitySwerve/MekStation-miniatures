@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -6.9009,
+        -4.1524,
+        42.3274
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam"
+      ]
+    }
+  ]
+}

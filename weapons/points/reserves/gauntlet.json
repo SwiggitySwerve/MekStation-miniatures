@@ -1,0 +1,18 @@
+{
+  "id": "gauntlet-original",
+  "seats": [
+    {
+      "id": "left-torso-x2",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -6.7586,
+        5.742,
+        33.5249
+      ],
+      "shapes": [
+        "additions-pennant-narc-sash-socket"
+      ]
+    }
+  ]
+}

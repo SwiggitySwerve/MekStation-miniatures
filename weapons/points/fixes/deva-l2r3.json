@@ -1,0 +1,17 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.5521,
+        11.75,
+        23.5807
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "laser-handheld-crest",
+        "rack-lrm-5",
+        "additions-bastion-tidewall"
+      ]
+    }
+  ]
+}

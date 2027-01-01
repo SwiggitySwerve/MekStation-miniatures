@@ -1,0 +1,18 @@
+{
+  "id": "avalanche-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        19.5609,
+        -1.8378,
+        42.0363
+      ],
+      "shapes": [
+        "additions-kettle-drum-grip"
+      ]
+    }
+  ]
+}

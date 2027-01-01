@@ -1,0 +1,36 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -23.4737,
+        8.1577,
+        29.6201
+      ],
+      "shapes": [
+        "ac-lb10-lantern",
+        "pulse-swept-sleeve",
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        23.80397,
+        9.56679,
+        29.14817
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        18.4841,
+        2.3142,
+        36.6758
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "deva-original",
+  "seats": [
+    {
+      "id": "left-torso-rear-x2",
+      "location": "Left Torso",
+      "rear": true,
+      "face": "front",
+      "origin": [
+        -7.7636,
+        -7.4679,
+        34.0643
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "id": "left-torso-rear-x3",
+      "location": "Left Torso",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        -6.0044,
+        -2.8803,
+        40.3302
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "id": "left-torso-rear-x4",
+      "location": "Left Torso",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        -6.6026,
+        -0.5539,
+        40.405
+      ],
+      "shapes": [
+        "gauss-stepped-mantle"
+      ]
+    },
+    {
+      "id": "left-torso-rear-x5",
+      "location": "Left Torso",
+      "rear": true,
+      "face": "front",
+      "origin": [
+        -6.175,
+        -7.1787,
+        35.8136
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "id": "left-torso-rear-x6",
+      "location": "Left Torso",
+      "rear": true,
+      "face": "top",
+      "origin": [
+        -10.3735,
+        -0.6537,
+        39.7344
+      ],
+      "normal": [
+        -0.2847464668447387,
+        -0.027484724700726385,
+        0.9582087661504477
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-torso-rear-x7",
+      "location": "Left Torso",
+      "rear": true,
+      "face": "front",
+      "origin": [
+        -10.8179,
+        -4.8938,
+        35.8788
+      ],
+      "normal": [
+        -0.2956834893555211,
+        -0.9552859645794779,
+        0
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}
