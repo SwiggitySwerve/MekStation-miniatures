@@ -1,0 +1,72 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0,
+        7.9762,
+        30.3233
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem",
+        "additions-plume-ember-wheel",
+        "special-narc-halo",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        0,
+        8.446,
+        33.4965
+      ],
+      "shapes": [
+        "pulse-swept-sleeve"
+      ]
+    },
+    {
+      "at": [
+        -1.3513,
+        8.77296,
+        35.46237
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        0.6345,
+        8.0764,
+        37.11
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "flamer-split-gauntlet",
+        "laser-hull-comet",
+        "laser-underhand-cuff",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        17.3492,
+        5.2541,
+        21.58271
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan"
+      ]
+    },
+    {
+      "at": [
+        0.579,
+        6.6598,
+        47.3669
+      ],
+      "shapes": [
+        "additions-escutcheon-oval-cuff",
+        "additions-hollow-srm-lantern"
+      ]
+    }
+  ]
+}

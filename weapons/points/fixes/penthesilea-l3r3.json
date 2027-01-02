@@ -1,0 +1,89 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.20027,
+        7.3457,
+        23.81968
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        14.23398,
+        7.20599,
+        25.35812
+      ],
+      "shapes": [
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        18.1464,
+        7.14082,
+        24.92045
+      ],
+      "shapes": [
+        "ac-ac10-ledge",
+        "laser-split-gauntlet",
+        "rack-lrm-20",
+        "srm-cuff",
+        "additions-cornice-hipped-brow",
+        "additions-spur-kestrel",
+        "additions-rosette-sunwheel",
+        "ppc-fluted-gauntlet",
+        "ppc-er-hull-recess",
+        "ppc-er-needle",
+        "artillery-heavy-brake",
+        "artillery-short-cradle",
+        "artillery-long-cradle"
+      ]
+    },
+    {
+      "at": [
+        -16.5738,
+        4.478,
+        26.1713
+      ],
+      "shapes": [
+        "ac-ac10-crown",
+        "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "ac-ac20-inset",
+        "rack-lrm-10",
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw",
+        "additions-rosette-sunwheel",
+        "ppc-fluted-gauntlet",
+        "ppc-stepped-arm",
+        "additions-bridle-skylark",
+        "ppc-torso-collar",
+        "ac-lb10-button",
+        "ppc-er-needle",
+        "ppc-er-split-visor",
+        "ppc-er-hull-recess",
+        "additions-foil-night-mask",
+        "ac-ultra20-mantle",
+        "arrow-stack",
+        "artillery-heavy-brake",
+        "artillery-long-cradle",
+        "artillery-mortar-plate"
+      ]
+    },
+    {
+      "at": [
+        -16.26495,
+        5.57989,
+        23.26663
+      ],
+      "shapes": [
+        "ac-ac5-lower",
+        "additions-loft-lrm-10-mantle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "white-raven-original",
+  "seats": [
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -2.4945,
+        5.2281,
+        32.7873
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    }
+  ]
+}

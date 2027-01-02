@@ -1,0 +1,101 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.6031,
+        9.6795,
+        36.2983
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "ppc-torso-collar",
+        "additions-caisson-sunken-halo",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        9.785,
+        9.69046,
+        33.8369
+      ],
+      "shapes": [
+        "srm-cheek",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        9.127,
+        9.6654,
+        39.0323
+      ],
+      "shapes": [
+        "streak-srm4-offset"
+      ]
+    },
+    {
+      "at": [
+        -20.7704,
+        6.4011,
+        25.4486
+      ],
+      "shapes": [
+        "additions-domino-ac10-parting",
+        "rack-srm-4",
+        "laser-underhand-cuff"
+      ]
+    },
+    {
+      "at": [
+        -21.0028,
+        4.7241,
+        27.9925
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        20.7704,
+        6.4011,
+        25.4486
+      ],
+      "shapes": [
+        "additions-domino-ac10-parting",
+        "rack-srm-4",
+        "laser-underhand-cuff"
+      ]
+    },
+    {
+      "at": [
+        21.0028,
+        4.7241,
+        27.9925
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        -0.6221,
+        11.16015,
+        41.39938
+      ],
+      "shapes": [
+        "ac-ac10-step",
+        "ac-ac20-gauntlet",
+        "lrm-lrm-5-keel",
+        "additions-bezel-split-crown",
+        "ac-lb10-button",
+        "artillery-heavy-brake",
+        "artillery-short-cradle",
+        "artillery-mortar-plate"
+      ]
+    }
+  ]
+}

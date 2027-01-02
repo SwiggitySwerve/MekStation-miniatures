@@ -1,0 +1,23 @@
+{
+  "id": "hierofalcon-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        14.5896,
+        3.4884,
+        33.0337
+      ],
+      "normal": [
+        0.28734896413414657,
+        0.9578259616501493,
+        0
+      ],
+      "shapes": [
+        "additions-plume-ember-wheel"
+      ]
+    }
+  ]
+}

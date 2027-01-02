@@ -1,0 +1,26 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.62096,
+        6.55335,
+        27.29566
+      ],
+      "shapes": [
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        -17.1697,
+        7.3136,
+        26.3216
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-4",
+        "ac-lb10-lantern"
+      ]
+    }
+  ]
+}

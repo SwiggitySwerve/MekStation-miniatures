@@ -1,0 +1,143 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.1368,
+        5.39398,
+        47.27
+      ],
+      "shapes": [
+        "lrm-lrm-15-roundel",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        -8.772,
+        7.633,
+        33.2163
+      ],
+      "shapes": [
+        "laser-inset-shield",
+        "additions-parapet-crown-socket",
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-split-rail",
+        "additions-plume-ember-wheel"
+      ]
+    },
+    {
+      "at": [
+        -6.63,
+        7.64419,
+        36.12
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle",
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -15.9316,
+        9.409,
+        28.2937
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "additions-alcove-reeffold",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        15.9316,
+        9.465,
+        28.2937
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "additions-alcove-reeffold",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        15.6944,
+        3.75506,
+        36.65546
+      ],
+      "shapes": [
+        "additions-split-rail"
+      ]
+    },
+    {
+      "at": [
+        8.1192,
+        7.638,
+        34.8728
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "lrm-lrm-5-fan",
+        "lrm-lrm-10-upright",
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-archcap-lrm-15-vault",
+        "lrm-lrm-15-mantle",
+        "additions-ribbon-lrm-15-open-fan",
+        "additions-hollow-srm-lantern",
+        "additions-bridle-skylark",
+        "ppc-coil-rifle",
+        "additions-lanternfish-prism-mantle",
+        "laser-keel-socket",
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        8.772,
+        7.629,
+        33.2163
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "lrm-lrm-5-fan",
+        "srm-cuff",
+        "additions-lanternfish-prism-mantle",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        0,
+        7.9228,
+        34.8615
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "ppc-torso-collar",
+        "ppc-stepped-arm",
+        "ppc-er-hull-recess",
+        "ac-ultra20-mantle",
+        "arrow-stack",
+        "artillery-mortar-plate"
+      ]
+    },
+    {
+      "at": [
+        6.63,
+        7.634,
+        36.12
+      ],
+      "shapes": [
+        "lrm-lrm-5-keel",
+        "flamer-lace-sleeve",
+        "additions-crozier-hooked-keel"
+      ]
+    }
+  ]
+}

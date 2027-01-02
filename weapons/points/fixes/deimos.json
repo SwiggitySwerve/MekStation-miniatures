@@ -1,0 +1,101 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -18.0673,
+        9.2895,
+        33.8488
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "laser-handheld-crest",
+        "additions-firn-kestrel-mantle",
+        "ac-ac2-chest",
+        "pulse-notched-ridge"
+      ]
+    },
+    {
+      "at": [
+        18.72,
+        9.23,
+        33.85
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-firn-kestrel-mantle",
+        "ac-ac2-chest",
+        "additions-cufflink-lodestar",
+        "pulse-notched-ridge"
+      ]
+    },
+    {
+      "at": [
+        16.3117,
+        8.6147,
+        33.2438
+      ],
+      "shapes": [
+        "rack-srm-2",
+        "additions-locket-ac2-low-chest",
+        "pulse-deck-wing",
+        "pulse-sidecar-eye",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -9.4836,
+        7.53943,
+        36.7858
+      ],
+      "shapes": [
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        -9.4648,
+        6.9055,
+        41.1612
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        9.4836,
+        7.53943,
+        36.7858
+      ],
+      "shapes": [
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        9.4648,
+        6.9055,
+        41.1612
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        0,
+        8.38166,
+        44.44697
+      ],
+      "shapes": [
+        "additions-yardarm-twin-spar",
+        "rack-srm-2",
+        "additions-plume-ember-wheel",
+        "laser-hull-comet"
+      ]
+    }
+  ]
+}

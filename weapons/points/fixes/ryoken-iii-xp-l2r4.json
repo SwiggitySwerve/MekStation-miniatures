@@ -1,0 +1,63 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -8.3374,
+        8.5258,
+        34.355
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "additions-split-rail",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        -9.2509,
+        8.5896,
+        32.455
+      ],
+      "shapes": [
+        "lrm-lrm-20-nimbus",
+        "srm-cheek",
+        "ppc-torso-collar",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        -0.9498,
+        12.3944,
+        30.8667
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "additions-alcove-reeffold",
+        "additions-plume-ember-wheel",
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.46517,
+        44.3519
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
+    },
+    {
+      "at": [
+        16.2342,
+        4.85424,
+        39.02878
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye",
+        "additions-caisson-sunken-halo"
+      ]
+    }
+  ]
+}

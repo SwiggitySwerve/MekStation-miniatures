@@ -1,0 +1,54 @@
+{
+  "id": "agrotera-original",
+  "seats": [
+    {
+      "id": "left-arm-x6",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -9.8487,
+        1.332,
+        33.3169
+      ],
+      "normal": [
+        0.0260793531648373,
+        0.9937839249967634,
+        0.10822835929889632
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -9.1986,
+        3.3081,
+        40.8134
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "left-arm-x8",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -13.713,
+        2.918,
+        29.1379
+      ],
+      "normal": [
+        -0.9976118335217896,
+        0.06666864272539999,
+        -0.018053301483277977
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

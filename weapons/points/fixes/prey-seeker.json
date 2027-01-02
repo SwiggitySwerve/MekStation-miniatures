@@ -1,0 +1,124 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.6943,
+        4.6749,
+        29.61904
+      ],
+      "shapes": [
+        "additions-minnow-small-laser",
+        "additions-sparrow-kestrel-eye",
+        "additions-oculus-fluted-diadem",
+        "additions-locket-ac2-low-chest",
+        "additions-binnacle-pole-star",
+        "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel",
+        "additions-bastion-tidewall",
+        "rack-streak-2",
+        "additions-keystone-split-crown"
+      ]
+    },
+    {
+      "at": [
+        -10.4939,
+        1.8909,
+        37.6952
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        -11.4076,
+        4.7451,
+        30.0585
+      ],
+      "shapes": [
+        "additions-gorget-open-torc"
+      ]
+    },
+    {
+      "at": [
+        10.4716,
+        -0.5042,
+        32.9132
+      ],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        13.56682,
+        2.52739,
+        28.15054
+      ],
+      "shapes": [
+        "mg-ruff-drum"
+      ]
+    },
+    {
+      "at": [
+        9.2996,
+        3.0779,
+        26.9921
+      ],
+      "shapes": [
+        "mg-kite-ams",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -6.1002,
+        4.71469,
+        34.0679
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        5.75008,
+        4.6825,
+        34.0679
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "lrm-lrm-10-drum",
+        "additions-loft-lrm-10-mantle",
+        "additions-archcap-lrm-15-vault",
+        "additions-fascia-folded-sill",
+        "additions-gatepost-splayed-collar",
+        "additions-cornice-hipped-brow",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-bezel-split-crown",
+        "srm-tower",
+        "srm-cheek",
+        "srm-shoulder",
+        "additions-arclight-tidal-crescent",
+        "streak-srm4-roundel",
+        "streak-srm4-offset",
+        "streak-srm4-kite",
+        "arrow-bay"
+      ]
+    },
+    {
+      "at": [
+        13.9946,
+        -0.1983,
+        28.4045
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "additions-archcap-lrm-15-vault"
+      ]
+    }
+  ]
+}

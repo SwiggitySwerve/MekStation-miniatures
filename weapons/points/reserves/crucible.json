@@ -1,0 +1,140 @@
+{
+  "id": "crucible-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -11.6356,
+        0.215,
+        32.4253
+      ],
+      "normal": [
+        -0.8565805046791966,
+        0,
+        -0.5160134097128996
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -6.0034,
+        5.6423,
+        31.3558
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -9.0477,
+        6.5877,
+        44.6934
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -5.4766,
+        4.9357,
+        46.0421
+      ],
+      "shapes": [
+        "additions-firn-kestrel-mantle"
+      ]
+    },
+    {
+      "id": "left-torso-x8",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.3317,
+        7.7605,
+        44.6934
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    },
+    {
+      "id": "left-torso-x9",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -7.4742,
+        5.1335,
+        45.5342
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        9.0477,
+        6.5877,
+        44.6934
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "id": "left-torso-x10",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.3671,
+        -2.3032,
+        48.6433
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        7.3671,
+        -2.3032,
+        48.6433
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "right-torso-x6",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        8.0982,
+        10.0641,
+        36.9198
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

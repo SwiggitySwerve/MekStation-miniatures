@@ -1,0 +1,147 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.6897,
+        8.7519,
+        38.5029
+      ],
+      "shapes": [
+        "rack-lrm-15"
+      ]
+    },
+    {
+      "at": [
+        -7.7001,
+        5.5273,
+        29.1651
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "ac-ac10-crown",
+        "additions-domino-ac10-parting",
+        "ac-ac10-step",
+        "ac-ac20-gauntlet",
+        "laser-split-gauntlet",
+        "rack-lrm-10",
+        "rack-srm-4",
+        "additions-spur-kestrel",
+        "additions-rosette-sunwheel",
+        "additions-bridle-skylark",
+        "ppc-fluted-gauntlet",
+        "flamer-lace-sleeve",
+        "flamer-flare-bell",
+        "ac-lb10-lantern",
+        "ac-lb10-button",
+        "gauss-long-gauntlet",
+        "gauss-stepped-mantle",
+        "ppc-er-needle",
+        "additions-sidelight-low-sling",
+        "additions-foil-night-mask",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge",
+        "arrow-cuff",
+        "arrow-battery",
+        "arrow-single",
+        "artillery-long-cradle",
+        "artillery-light-cradle",
+        "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "at": [
+        18.7959,
+        8.9904,
+        23.9718
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "additions-firn-kestrel-mantle",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.9722,
+        47.22101
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -9.4546,
+        8.6535,
+        34.5088
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "additions-awning-ribbed-hatch",
+        "lrm-lrm-20-bay"
+      ]
+    },
+    {
+      "at": [
+        0,
+        -1.5835,
+        47.2678
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "ac-ac10-ledge",
+        "additions-lintel-ac10-belfry",
+        "ac-ac20-inset",
+        "additions-bustle-crown-casket",
+        "laser-short-sling",
+        "additions-killick-sunfish",
+        "laser-handheld-crest",
+        "additions-gorget-open-torc",
+        "mg-kestrel-arm",
+        "mg-ruff-drum",
+        "mg-shingle-socket",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-kestrelpod-saddle-drum",
+        "additions-archcap-lrm-15-vault",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "additions-alcove-reeffold",
+        "ppc-stepped-arm",
+        "additions-kettle-drum-grip",
+        "ppc-coil-rifle",
+        "flamer-lace-sleeve",
+        "flamer-chin-visor",
+        "pulse-cheek-plate",
+        "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle",
+        "additions-ferrule-swift-sleeve",
+        "laser-underhand-cuff",
+        "additions-sidelight-offset-mantle",
+        "additions-crozier-hooked-keel",
+        "laser-long-sail",
+        "pulse-swept-sleeve",
+        "additions-cufflink-lodestar",
+        "additions-tandem-kingfisher",
+        "mg-lantern-ams",
+        "pulse-notched-ridge",
+        "additions-trefoil-mantle",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "additions-keelson-forked-prow",
+        "arrow-cuff",
+        "arrow-single",
+        "artillery-short-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

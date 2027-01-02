@@ -1,0 +1,102 @@
+{
+  "forbid": [
+    {
+      "at": [
+        12.6877,
+        3.87154,
+        37.63887
+      ],
+      "shapes": [
+        "additions-quay-fluted-mantle"
+      ]
+    },
+    {
+      "at": [
+        18.004,
+        1.65238,
+        28.21439
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ac10-step",
+        "laser-short-sling",
+        "laser-split-gauntlet",
+        "rack-lrm-20",
+        "additions-shuttle-prism-mantle",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        -17.38292,
+        3.82315,
+        28.70256
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-alcove-reeffold",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -14.20182,
+        5.35556,
+        28.04552
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "at": [
+        -6.5083,
+        5.05104,
+        39.14115
+      ],
+      "shapes": [
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        0,
+        6.9414,
+        37.42181
+      ],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "rack-srm-4",
+        "additions-bannerman-pennant",
+        "additions-trefoil-mantle"
+      ]
+    },
+    {
+      "at": [
+        0,
+        6.1231,
+        39.96316
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "ac-ac10-step",
+        "laser-split-gauntlet",
+        "additions-archcap-lrm-15-vault",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-firn-kestrel-mantle",
+        "flamer-chin-visor",
+        "ac-ac2-chest",
+        "ac-lb10-lantern",
+        "gauss-stepped-mantle",
+        "additions-sidelight-offset-mantle",
+        "additions-foil-night-mask",
+        "pulse-notched-ridge",
+        "additions-arclight-fanlight",
+        "arrow-cuff",
+        "artillery-short-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

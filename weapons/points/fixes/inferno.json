@@ -1,0 +1,84 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -7.6485,
+        6.07294,
+        36.8718
+      ],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "special-narc-halo",
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        -8.9122,
+        6.1357,
+        39.1963
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-smile-stepped-jaw",
+        "srm-crossbar",
+        "additions-bezel-split-crown",
+        "srm-cuff",
+        "additions-plume-ember-wheel",
+        "ac-ac2-long-spar",
+        "additions-crozier-hooked-keel",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        7.34024,
+        6.2097,
+        36.8718
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "rack-lrm-15",
+        "additions-keelwing-talon",
+        "additions-escutcheon-oval-cuff",
+        "lrm-lrm-15-catapult",
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        8.3722,
+        6.1297,
+        39.1963
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-smile-stepped-jaw",
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        2.1155,
+        7.7029,
+        35.5965
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle"
+      ]
+    },
+    {
+      "at": [
+        0,
+        7.7227,
+        38.536
+      ],
+      "shapes": [
+        "additions-browline-horizon",
+        "additions-meridian-nightjar"
+      ]
+    }
+  ]
+}

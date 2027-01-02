@@ -1,0 +1,49 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -18.7891,
+        7.2683,
+        25.7605
+      ],
+      "shapes": [
+        "ac-lb10-lantern",
+        "laser-underhand-cuff"
+      ]
+    },
+    {
+      "at": [
+        -20.54182,
+        7.2047,
+        25.8309
+      ],
+      "shapes": [
+        "laser-underhand-cuff"
+      ]
+    },
+    {
+      "at": [
+        18.7891,
+        7.2683,
+        25.7605
+      ],
+      "shapes": [
+        "additions-locket-ac2-low-chest",
+        "ac-lb10-lantern",
+        "laser-underhand-cuff",
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "at": [
+        20.5129,
+        7.2769,
+        25.8309
+      ],
+      "shapes": [
+        "laser-underhand-cuff",
+        "laser-hull-comet"
+      ]
+    }
+  ]
+}

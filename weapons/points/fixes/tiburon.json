@@ -1,0 +1,101 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -12.149,
+        2.3641,
+        26.8897
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "additions-iris-hooked-carry",
+        "rack-srm-4",
+        "laser-hull-comet"
+      ]
+    },
+    {
+      "at": [
+        -14.9822,
+        2.3311,
+        27.136
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        11.2078,
+        2.3249,
+        33.1423
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye",
+        "rack-srm-4",
+        "additions-browline-horizon",
+        "additions-sidelight-low-sling",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -6.2994,
+        6.6633,
+        34.8936
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        -7.1276,
+        6.6283,
+        31.1495
+      ],
+      "shapes": [
+        "additions-loft-lrm-10-mantle",
+        "additions-escutcheon-oval-cuff",
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-15-twins",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        6.2994,
+        6.6633,
+        34.8936
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        7.1276,
+        6.6283,
+        31.1495
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "additions-escutcheon-oval-cuff",
+        "lrm-lrm-15-gauntlet",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        13.5174,
+        -0.0227,
+        30.7039
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

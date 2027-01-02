@@ -1,0 +1,28 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.634,
+        11.6428,
+        29.919
+      ],
+      "shapes": [
+        "additions-browline-horizon",
+        "additions-arclight-tidal-crescent",
+        "streak-srm2-sweep"
+      ]
+    },
+    {
+      "at": [
+        16.634,
+        11.6428,
+        29.919
+      ],
+      "shapes": [
+        "additions-browline-horizon",
+        "additions-arclight-tidal-crescent",
+        "streak-srm2-sweep"
+      ]
+    }
+  ]
+}

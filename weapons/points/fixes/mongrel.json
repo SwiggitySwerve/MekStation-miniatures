@@ -1,0 +1,42 @@
+{
+  "forbid": [
+    {
+      "at": [
+        9.0014,
+        8.25569,
+        33.3662
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "at": [
+        7.7198,
+        8.30119,
+        34.9892
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        6.4282,
+        8.30119,
+        33.067
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "additions-oxbow-ac10-bellwater",
+        "additions-loft-lrm-10-mantle",
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-keelwing-talon",
+        "additions-escutcheon-oval-cuff",
+        "additions-fascia-folded-sill",
+        "special-narc-halo",
+        "streak-srm4-zigzag"
+      ]
+    }
+  ]
+}

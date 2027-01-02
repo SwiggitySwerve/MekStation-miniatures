@@ -1,0 +1,93 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.9248,
+        9.0393,
+        29.2991
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "rack-lrm-15",
+        "srm-cheek",
+        "additions-plume-ember-wheel",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        -20.91654,
+        -5.398,
+        31.2008
+      ],
+      "shapes": [
+        "ac-lb10-button",
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        8.9867,
+        6.45024,
+        38.1306
+      ],
+      "shapes": [
+        "lrm-lrm-15-mantle",
+        "additions-fascia-folded-sill",
+        "gauss-long-gauntlet",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        7.5851,
+        6.5143,
+        37.2538
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "streak-srm4-roundel",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        10.1754,
+        6.1608,
+        41.5194
+      ],
+      "shapes": [
+        "ac-ac5-saddle",
+        "additions-loft-lrm-10-mantle",
+        "additions-gatepost-splayed-collar",
+        "ac-ac2-chest",
+        "additions-lanternfish-prism-mantle",
+        "laser-hull-comet"
+      ]
+    },
+    {
+      "at": [
+        17.9248,
+        9.0393,
+        29.2991
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "srm-cheek",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        20.91654,
+        -5.398,
+        31.2008
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "additions-gorget-open-torc",
+        "additions-bastion-tidewall"
+      ]
+    }
+  ]
+}

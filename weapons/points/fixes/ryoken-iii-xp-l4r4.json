@@ -1,0 +1,118 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.1551,
+        7.3896,
+        32.69351
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        -15.7801,
+        5.0365,
+        36.86218
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "additions-hollow-srm-lantern",
+        "srm-tower",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        -16.2342,
+        4.85424,
+        39.02878
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        15.0445,
+        5.01869,
+        36.78757
+      ],
+      "shapes": [
+        "additions-bulwark-ac20-breakwater",
+        "lrm-lrm-10-prow",
+        "rack-lrm-15",
+        "srm-tower",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        16.2342,
+        4.85424,
+        39.02878
+      ],
+      "shapes": [
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-20-portal",
+        "additions-awning-ribbed-hatch",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -8.3374,
+        8.5258,
+        34.355
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "additions-iris-swept-cheek-collar",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-split-rail",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        -9.2509,
+        8.5896,
+        32.455
+      ],
+      "shapes": [
+        "lrm-lrm-15-mantle",
+        "additions-ribbon-lrm-15-open-fan",
+        "srm-cheek",
+        "ppc-torso-collar",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        8.3374,
+        8.5258,
+        34.355
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "additions-iris-swept-cheek-collar",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-split-rail",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        9.2509,
+        8.5896,
+        32.455
+      ],
+      "shapes": [
+        "srm-cheek",
+        "ppc-torso-collar",
+        "additions-monocle-dipping-visor"
+      ]
+    }
+  ]
+}

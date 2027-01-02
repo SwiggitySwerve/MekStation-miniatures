@@ -1,0 +1,29 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -13.0828,
+        -8.4614,
+        41.6526
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "ac-ac10-ledge",
+        "additions-greave-ridged-case",
+        "laser-inset-shield",
+        "mg-ruff-drum",
+        "rack-lrm-5",
+        "ppc-coil-rifle",
+        "flamer-chin-visor",
+        "additions-binnacle-pole-star",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher",
+        "pulse-swept-sleeve",
+        "additions-bannerman-pennant",
+        "artillery-heavy-brake",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

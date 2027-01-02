@@ -1,0 +1,26 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.5313,
+        5.853,
+        24.6488
+      ],
+      "shapes": [
+        "additions-chancel-high-arc"
+      ]
+    },
+    {
+      "at": [
+        19.729,
+        6.16516,
+        26.54991
+      ],
+      "shapes": [
+        "additions-spur-kestrel",
+        "additions-tandem-kingfisher",
+        "additions-cufflink-lodestar"
+      ]
+    }
+  ]
+}

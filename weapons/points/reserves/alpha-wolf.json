@@ -1,0 +1,18 @@
+{
+  "id": "alpha-wolf-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -9.3212,
+        6.7714,
+        32.7754
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    }
+  ]
+}

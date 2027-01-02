@@ -1,0 +1,44 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0,
+        7.8606,
+        29.12636
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -7.3429,
+        6.41867,
+        36.9722
+      ],
+      "shapes": [
+        "srm-tower"
+      ]
+    },
+    {
+      "at": [
+        7.3429,
+        6.41867,
+        36.9722
+      ],
+      "shapes": [
+        "srm-tower"
+      ]
+    },
+    {
+      "at": [
+        -14.9675,
+        5.1846,
+        29.4468
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    }
+  ]
+}

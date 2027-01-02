@@ -1,0 +1,48 @@
+{
+  "forbid": [
+    {
+      "at": [
+        8.1656,
+        9.0782,
+        38.6726
+      ],
+      "shapes": [
+        "additions-loft-lrm-10-mantle",
+        "additions-keelwing-talon",
+        "additions-fascia-folded-sill",
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        8.15861,
+        9.13,
+        33.6757
+      ],
+      "shapes": [
+        "additions-keelwing-talon",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        10.0857,
+        9.1302,
+        38.6726
+      ],
+      "shapes": [
+        "pulse-cheek-plate"
+      ]
+    },
+    {
+      "at": [
+        11.0457,
+        9.1302,
+        40.6473
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    }
+  ]
+}

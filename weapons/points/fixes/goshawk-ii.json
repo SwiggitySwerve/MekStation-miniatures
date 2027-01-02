@@ -1,0 +1,106 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.6426,
+        7.0798,
+        29.1177
+      ],
+      "shapes": [
+        "laser-handheld-crest",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        15.0931,
+        7.0861,
+        28.1783
+      ],
+      "shapes": [
+        "mg-kestrel-arm",
+        "rack-lrm-10",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        14.7139,
+        7.0608,
+        30.5543
+      ],
+      "shapes": [
+        "pulse-deck-wing",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        -15.0849,
+        5.3676,
+        24.3317
+      ],
+      "shapes": [
+        "ppc-coil-rifle",
+        "additions-firn-kestrel-mantle",
+        "ac-lb10-lantern",
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "at": [
+        -13.2636,
+        1.74715,
+        31.82704
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "lrm-lrm-10-prow",
+        "srm-shoulder"
+      ]
+    },
+    {
+      "at": [
+        -12.6559,
+        5.0046,
+        23.6771
+      ],
+      "shapes": [
+        "additions-greave-ridged-case",
+        "additions-bridle-skylark"
+      ]
+    },
+    {
+      "at": [
+        -13.9278,
+        5.208,
+        25.6234
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        -6.77588,
+        6.11195,
+        33.9981
+      ],
+      "shapes": [
+        "lrm-lrm-15-roundel",
+        "lrm-lrm-20-bay"
+      ]
+    },
+    {
+      "at": [
+        16.98157,
+        2.9679,
+        28.5155
+      ],
+      "shapes": [
+        "ac-ac5-saddle",
+        "rack-lrm-15"
+      ]
+    }
+  ]
+}

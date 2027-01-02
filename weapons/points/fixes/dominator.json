@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        15.0926,
+        11.0162,
+        24.2019
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        -8.4495,
+        5.36484,
+        35.602
+      ],
+      "shapes": [
+        "additions-awning-ribbed-hatch"
+      ]
+    }
+  ]
+}

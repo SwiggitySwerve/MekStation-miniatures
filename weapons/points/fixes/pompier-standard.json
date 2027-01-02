@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.4162,
+        5.4821,
+        17.5716
+      ],
+      "shapes": [
+        "additions-plume-ember-wheel"
+      ]
+    }
+  ]
+}

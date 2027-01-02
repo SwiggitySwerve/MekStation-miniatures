@@ -1,0 +1,85 @@
+{
+  "id": "rime-otter-l2r4-original",
+  "seats": [
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.4023,
+        3.1115,
+        39.6696
+      ],
+      "normal": [
+        0.12399851777902197,
+        0.9844403896290198,
+        -0.12450496719275607
+      ],
+      "shapes": [
+        "lrm-lrm-10-prow"
+      ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        14.7131,
+        2.6518,
+        38.8133
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        21.3728,
+        3.5158,
+        26.1484
+      ],
+      "normal": [
+        0.9954725247875422,
+        -0.08402005668877635,
+        0.04444189990460607
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "id": "right-arm-x8",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        17.6033,
+        0.5514,
+        33.5506
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "id": "right-arm-x9",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        18.9684,
+        -0.5077,
+        41.6206
+      ],
+      "normal": [
+        0.914874038634732,
+        -0.01467213287670823,
+        0.4034727028548809
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

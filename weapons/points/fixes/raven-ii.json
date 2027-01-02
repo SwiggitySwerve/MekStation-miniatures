@@ -1,0 +1,23 @@
+{
+  "forbid": [
+    {
+      "at": [
+        12.3928,
+        6.5626,
+        28.1534
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "ac-ac20-gauntlet",
+        "additions-domino-ac20-compass",
+        "rack-srm-4",
+        "additions-firn-kestrel-mantle",
+        "gauss-long-gauntlet",
+        "gauss-stepped-mantle",
+        "additions-bastion-tidewall",
+        "additions-bannerman-pennant",
+        "additions-trefoil-mantle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.30782,
+        7.82362,
+        25.08358
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-split-rail",
+        "additions-fascia-folded-sill",
+        "additions-caisson-sunken-halo",
+        "streak-srm4-zigzag"
+      ]
+    }
+  ]
+}

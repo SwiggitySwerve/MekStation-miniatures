@@ -1,0 +1,111 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -8.9829,
+        7.3394,
+        42.1191
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "lrm-lrm-10-upright",
+        "lrm-lrm-15-mantle",
+        "lrm-lrm-15-roundel",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        -11.0908,
+        7.1566,
+        38.7872
+      ],
+      "shapes": [
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        8.9829,
+        7.3394,
+        42.1191
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "lrm-lrm-10-upright",
+        "lrm-lrm-15-mantle",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        11.0908,
+        7.1566,
+        38.7872
+      ],
+      "shapes": [
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        -19.8959,
+        7.0865,
+        24.57132
+      ],
+      "shapes": [
+        "laser-split-gauntlet",
+        "additions-split-rail",
+        "lrm-lrm-15-mantle",
+        "lrm-lrm-15-roundel",
+        "lrm-lrm-15-twins",
+        "ac-ac2-long-spar",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        -20.1904,
+        7.0958,
+        26.3552
+      ],
+      "shapes": [
+        "laser-inset-shield",
+        "additions-iris-swept-cheek-collar",
+        "additions-oculus-fluted-diadem",
+        "laser-short-sling",
+        "laser-chin-collar",
+        "additions-archcap-lrm-15-vault",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        20.5054,
+        6.9146,
+        26.3552
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem",
+        "laser-short-sling",
+        "additions-iris-swept-cheek-collar",
+        "laser-chin-collar",
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        0,
+        4.23,
+        47.49029
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan",
+        "additions-shoulderblade-srm-shearwing",
+        "flamer-flare-bell",
+        "additions-pennant-narc-sash-socket",
+        "additions-tuck-streak-sill-row"
+      ]
+    }
+  ]
+}

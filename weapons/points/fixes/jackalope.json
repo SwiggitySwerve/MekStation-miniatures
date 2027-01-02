@@ -1,0 +1,52 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.43457,
+        4.40971,
+        23.21517
+      ],
+      "shapes": [
+        "lrm-lrm-10-drum",
+        "additions-gatepost-splayed-collar"
+      ]
+    },
+    {
+      "at": [
+        4.5574,
+        6.3131,
+        29.9626
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        0,
+        3.6246,
+        34.5173
+      ],
+      "shapes": [
+        "additions-greave-ridged-case",
+        "additions-wick-split-quill",
+        "additions-yardarm-twin-spar",
+        "additions-oculus-fluted-diadem"
+      ]
+    },
+    {
+      "at": [
+        -4.5574,
+        6.3091,
+        29.9626
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "additions-escutcheon-oval-cuff",
+        "additions-quay-fluted-mantle",
+        "additions-tuck-streak-sill-row"
+      ]
+    }
+  ]
+}

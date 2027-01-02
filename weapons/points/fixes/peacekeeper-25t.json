@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.5462,
+        4.6006,
+        24.4011
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        -15.56478,
+        9.21023,
+        26.95802
+      ],
+      "shapes": [
+        "streak-srm4-offset",
+        "arrow-bay"
+      ]
+    }
+  ]
+}

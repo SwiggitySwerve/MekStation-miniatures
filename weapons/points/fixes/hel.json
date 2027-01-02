@@ -1,0 +1,41 @@
+{
+  "forbid": [
+    {
+      "at": [
+        15.3507,
+        3.9022,
+        24.6576
+      ],
+      "shapes": [
+        "ac-ac10-crown",
+        "rack-srm-4",
+        "additions-shoulderblade-srm-shearwing",
+        "ac-lb10-lantern",
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -6.4783,
+        6.3834,
+        36.0988
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        14.81061,
+        4.96719,
+        20.88878
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-parapet-crown-socket",
+        "additions-fascia-folded-sill",
+        "additions-caisson-sunken-halo"
+      ]
+    }
+  ]
+}

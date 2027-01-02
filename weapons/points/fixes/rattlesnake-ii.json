@@ -1,0 +1,46 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.1662,
+        3.5486,
+        24.5312
+      ],
+      "shapes": [
+        "rack-lrm-20",
+        "additions-bridle-skylark"
+      ]
+    },
+    {
+      "at": [
+        -16.6593,
+        4.37759,
+        27.68861
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        16.1662,
+        3.5486,
+        24.5312
+      ],
+      "shapes": [
+        "rack-lrm-20",
+        "additions-bridle-skylark"
+      ]
+    },
+    {
+      "at": [
+        16.6593,
+        4.37759,
+        27.68861
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

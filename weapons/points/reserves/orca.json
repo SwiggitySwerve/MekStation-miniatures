@@ -1,0 +1,23 @@
+{
+  "id": "orca-original",
+  "seats": [
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -17.2065,
+        -1.2837,
+        41.2224
+      ],
+      "normal": [
+        0.2873468730412792,
+        0,
+        0.9578265889780879
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

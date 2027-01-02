@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        3.0413,
+        1.9582,
+        42.2205
+      ],
+      "shapes": [
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        5.6772,
+        6.39846,
+        35.41483
+      ],
+      "shapes": [
+        "additions-escutcheon-oval-cuff",
+        "additions-quay-fluted-mantle"
+      ]
+    }
+  ]
+}

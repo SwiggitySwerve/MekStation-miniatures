@@ -1,0 +1,86 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -15.2376,
+        6.0836,
+        19.4492
+      ],
+      "shapes": [
+        "srm-cheek"
+      ]
+    },
+    {
+      "at": [
+        -15.8607,
+        5.4726,
+        23.6369
+      ],
+      "shapes": [
+        "additions-domino-ac10-parting",
+        "rack-srm-4",
+        "additions-spur-kestrel",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        -16.25123,
+        3.04886,
+        27.69658
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "streak-srm4-roundel",
+        "streak-srm4-offset"
+      ]
+    },
+    {
+      "at": [
+        16.2515,
+        3.0915,
+        27.7043
+      ],
+      "shapes": [
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        13.3563,
+        2.5764,
+        29.0444
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-locket-ac2-low-chest",
+        "additions-sidelight-low-sling",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        -15.6571,
+        4.6002,
+        25.2597
+      ],
+      "shapes": [
+        "rack-lrm-20",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        2.3933,
+        1.2197,
+        48.9682
+      ],
+      "shapes": [
+        "additions-greave-ridged-case",
+        "ppc-stepped-arm",
+        "additions-north-gauss-deep-keel"
+      ]
+    }
+  ]
+}

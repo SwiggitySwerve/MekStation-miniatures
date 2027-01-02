@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.8092,
+        5.2134,
+        31.3521
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "lrm-lrm-15-roundel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.9619,
+        5.4576,
+        33.8653
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "ac-ac2-long-spar",
+        "laser-hull-comet"
+      ]
+    },
+    {
+      "at": [
+        -6.7641,
+        5.4882,
+        35.3906
+      ],
+      "shapes": [
+        "additions-browline-horizon",
+        "laser-hull-comet",
+        "additions-shuttle-prism-mantle"
+      ]
+    }
+  ]
+}

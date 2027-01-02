@@ -1,0 +1,30 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.47577,
+        4.49279,
+        23.53305
+      ],
+      "shapes": [
+        "mg-shingle-socket",
+        "ac-lb10-button",
+        "special-narc-halo",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        17.39054,
+        1.45137,
+        25.49786
+      ],
+      "shapes": [
+        "ppc-fluted-gauntlet",
+        "ppc-er-split-visor",
+        "ac-ultra20-mantle",
+        "additions-bannerman-pennant"
+      ]
+    }
+  ]
+}

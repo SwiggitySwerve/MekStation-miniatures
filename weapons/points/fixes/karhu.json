@@ -1,0 +1,99 @@
+{
+  "forbid": [
+    {
+      "at": [
+        17.8723,
+        7.22367,
+        22.45092
+      ],
+      "shapes": [
+        "lrm-lrm-10-drum"
+      ]
+    },
+    {
+      "at": [
+        17.8537,
+        6.7462,
+        24.8362
+      ],
+      "shapes": [
+        "additions-binnacle-pole-star",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -18.0115,
+        7.07294,
+        29.4725
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "rack-lrm-15",
+        "additions-alcove-reeffold",
+        "special-narc-halo",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        -16.4439,
+        7.1801,
+        28.0379
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-pinhole-kite-eye",
+        "additions-keystone-split-crown"
+      ]
+    },
+    {
+      "at": [
+        -7.4447,
+        5.7961,
+        34.44673
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "rack-lrm-15",
+        "ac-ultra20-mantle",
+        "streak-srm4-offset",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        -9.2054,
+        5.7211,
+        37.9036
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "streak-srm4-offset"
+      ]
+    },
+    {
+      "at": [
+        7.4447,
+        5.7411,
+        34.4969
+      ],
+      "shapes": [
+        "ac-ac10-crown",
+        "additions-lintel-ac10-belfry",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        7.7988,
+        5.7211,
+        37.9036
+      ],
+      "shapes": [
+        "additions-tuck-streak-sill-row"
+      ]
+    }
+  ]
+}

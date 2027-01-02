@@ -1,0 +1,37 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -15.73418,
+        4.53559,
+        25.88409
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill",
+        "additions-gatepost-splayed-collar"
+      ]
+    },
+    {
+      "at": [
+        -15.43499,
+        2.02064,
+        22.76911
+      ],
+      "shapes": [
+        "lrm-lrm-5-keel",
+        "lrm-lrm-5-fan",
+        "streak-srm4-roundel"
+      ]
+    },
+    {
+      "at": [
+        -14.66059,
+        4.6624,
+        31.39566
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "scourge-original",
+  "seats": [
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -16.7644,
+        5.7429,
+        38.6997
+      ],
+      "normal": [
+        0,
+        0.9985648326257701,
+        0.05355627921231999
+      ],
+      "shapes": [
+        "mg-ruff-drum"
+      ]
+    },
+    {
+      "id": "left-arm-x6",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -19.9797,
+        5.7179,
+        39.1668
+      ],
+      "normal": [
+        0,
+        0.9985648326257702,
+        0.05355627921232
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -15.9703,
+        4.2599,
+        43.5062
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem"
+      ]
+    },
+    {
+      "id": "left-arm-x8",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -17.8383,
+        -1.1073,
+        45.8089
+      ],
+      "normal": [
+        -0.2049820794254314,
+        -0.009417777011168965,
+        0.9787204159465531
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

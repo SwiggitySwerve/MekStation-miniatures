@@ -1,0 +1,36 @@
+{
+  "forbid": [
+    {
+      "at": [
+        10.9908,
+        2.352,
+        25.1547
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        4.57524,
+        4.4128,
+        31.0726
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "flamer-chin-visor",
+        "arrow-bay"
+      ]
+    },
+    {
+      "at": [
+        13.0375,
+        -2.0782,
+        25.7576
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.32384,
+        6.53448,
+        28.4666
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        13.1313,
+        6.6087,
+        26.8903
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "mg-ruff-drum",
+        "additions-smile-stepped-jaw",
+        "additions-arclight-tidal-crescent"
+      ]
+    }
+  ]
+}

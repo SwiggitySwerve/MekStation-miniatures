@@ -1,0 +1,62 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.8716,
+        5.5555,
+        25.9192
+      ],
+      "shapes": [
+        "ac-ac10-step",
+        "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "additions-domino-ac20-compass",
+        "rack-lrm-10",
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw",
+        "additions-cornice-hipped-brow",
+        "srm-cuff",
+        "additions-bezel-split-crown",
+        "additions-tuck-srm-swept-square",
+        "additions-rosette-sunwheel",
+        "ppc-fluted-gauntlet",
+        "ppc-torso-collar",
+        "ppc-stepped-arm",
+        "ac-lb10-button",
+        "gauss-stepped-mantle",
+        "ppc-er-needle",
+        "ppc-er-hull-recess",
+        "ppc-er-split-visor",
+        "ac-ultra20-mantle",
+        "arrow-single",
+        "arrow-gate",
+        "arrow-stack",
+        "arrow-bay",
+        "artillery-heavy-brake",
+        "artillery-long-cradle",
+        "artillery-mortar-plate"
+      ]
+    },
+    {
+      "at": [
+        17.46617,
+        2.1167,
+        24.42765
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        -17.45842,
+        2.1167,
+        24.42739
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

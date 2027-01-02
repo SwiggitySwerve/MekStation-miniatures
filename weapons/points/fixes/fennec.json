@@ -1,0 +1,53 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -12.3428,
+        4.79307,
+        34.53092
+      ],
+      "shapes": [
+        "lrm-lrm-15-catapult",
+        "lrm-lrm-20-portal",
+        "additions-awning-ribbed-hatch"
+      ]
+    },
+    {
+      "at": [
+        13.406,
+        4.27094,
+        29.22192
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "lrm-lrm-10-prow",
+        "lrm-lrm-10-drum"
+      ]
+    },
+    {
+      "at": [
+        11.6376,
+        3.643,
+        26.3456
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye",
+        "laser-handheld-crest",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-lanternfish-prism-mantle",
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        12.286,
+        4.3976,
+        31.17633
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "additions-ribbon-lrm-10-offset-sail"
+      ]
+    }
+  ]
+}

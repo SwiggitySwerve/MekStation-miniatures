@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -21.9144,
+        4.258,
+        20.7584
+      ],
+      "shapes": [
+        "additions-keelwing-talon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -12.9044,
+        2.8099,
+        22.1915
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "mg-shingle-socket",
+        "additions-gorget-open-torc",
+        "additions-plume-ember-wheel"
+      ]
+    },
+    {
+      "at": [
+        -14.5722,
+        0.9729,
+        26.1878
+      ],
+      "shapes": [
+        "flamer-lace-sleeve"
+      ]
+    },
+    {
+      "at": [
+        11.89735,
+        2.74133,
+        34.31463
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        12.00089,
+        0.34181,
+        29.83514
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass"
+      ]
+    }
+  ]
+}

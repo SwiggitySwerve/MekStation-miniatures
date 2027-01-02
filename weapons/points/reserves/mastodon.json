@@ -1,0 +1,23 @@
+{
+  "id": "mastodon-original",
+  "seats": [
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.77656,
+        4.01017,
+        37.63901
+      ],
+      "normal": [
+        -0.3823886305272944,
+        0.9236922558245254,
+        -0.02390714899897991
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    }
+  ]
+}

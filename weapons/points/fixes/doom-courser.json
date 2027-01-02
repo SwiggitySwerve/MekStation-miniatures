@@ -1,0 +1,48 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.1681,
+        8.6792,
+        39.517
+      ],
+      "shapes": [
+        "lrm-lrm-10-drum",
+        "lrm-lrm-15-mantle"
+      ]
+    },
+    {
+      "at": [
+        9.7655,
+        8.6792,
+        43.1934
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-split-rail",
+        "additions-keystone-split-crown"
+      ]
+    },
+    {
+      "at": [
+        11.9914,
+        8.6792,
+        36.3866
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    },
+    {
+      "at": [
+        10.2014,
+        -2.8782,
+        46.8677
+      ],
+      "shapes": [
+        "ac-lb10-button",
+        "ppc-er-needle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -8.01725,
+        6.41515,
+        35.57893
+      ],
+      "shapes": [
+        "laser-handheld-crest",
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle",
+        "additions-locket-ac2-low-chest",
+        "streak-srm4-offset",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        -9.80889,
+        6.4243,
+        38.736
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "lrm-lrm-15-twins",
+        "additions-cornice-hipped-brow",
+        "additions-cufflink-lodestar",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        -8.92663,
+        6.23139,
+        32.41425
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem",
+        "mg-ruff-drum"
+      ]
+    },
+    {
+      "at": [
+        7.47999,
+        6.4869,
+        35.5788
+      ],
+      "shapes": [
+        "laser-handheld-crest"
+      ]
+    },
+    {
+      "at": [
+        9.80889,
+        6.4243,
+        38.736
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-cornice-hipped-brow",
+        "streak-srm4-offset",
+        "additions-tuck-streak-sill-row",
+        "streak-srm4-kite"
+      ]
+    },
+    {
+      "at": [
+        8.4796,
+        6.6199,
+        35.9489
+      ],
+      "shapes": [
+        "lrm-lrm-10-prow"
+      ]
+    }
+  ]
+}

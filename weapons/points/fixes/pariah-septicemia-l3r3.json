@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -8.2799,
+        6.6793,
+        36.67392
+      ],
+      "shapes": [
+        "lrm-lrm-10-prow",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        7.7399,
+        6.64568,
+        36.67742
+      ],
+      "shapes": [
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        7.8757,
+        6.37198,
+        34.2235
+      ],
+      "shapes": [
+        "additions-escutcheon-oval-cuff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sphinx-original",
+  "seats": [
+    {
+      "face": "left",
+      "origin": [
+        -20.2435,
+        -0.4213,
+        38.3306
+      ],
+      "normal": [
+        -0.9451902714636662,
+        0,
+        0.32652006175798887
+      ],
+      "id": "left-arm-x2",
+      "location": "Left Arm",
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "face": "right",
+      "origin": [
+        20.3086,
+        -0.4295,
+        38.1422
+      ],
+      "normal": [
+        0.9451900313761188,
+        0,
+        0.3265207567478855
+      ],
+      "id": "right-arm-x2",
+      "location": "Right Arm",
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    }
+  ]
+}

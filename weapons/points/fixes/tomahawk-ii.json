@@ -1,0 +1,114 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -19.617,
+        9.93416,
+        24.1012
+      ],
+      "shapes": [
+        "lrm-lrm-15-mantle"
+      ]
+    },
+    {
+      "at": [
+        -20.2173,
+        9.93416,
+        29.6858
+      ],
+      "shapes": [
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle",
+        "streak-srm4-offset",
+        "streak-srm4-roundel",
+        "streak-srm4-kite"
+      ]
+    },
+    {
+      "at": [
+        -23.5876,
+        3.825,
+        31.8335
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "ac-lb10-button",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        20.2173,
+        9.93416,
+        29.6858
+      ],
+      "shapes": [
+        "additions-quay-fluted-mantle",
+        "additions-pinhole-kite-eye",
+        "streak-srm2-sweep",
+        "streak-srm4-offset",
+        "streak-srm4-roundel",
+        "streak-srm4-kite"
+      ]
+    },
+    {
+      "at": [
+        23.5876,
+        3.825,
+        31.8335
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "ac-lb10-button",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -9.9507,
+        7.5101,
+        32.626
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "lrm-lrm-20-bay",
+        "additions-firn-kestrel-mantle",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        10.7538,
+        7.5582,
+        36.62267
+      ],
+      "shapes": [
+        "lrm-lrm-15-twins"
+      ]
+    },
+    {
+      "at": [
+        9.9507,
+        7.5101,
+        32.626
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "lrm-lrm-20-bay",
+        "lrm-lrm-20-nimbus",
+        "additions-firn-kestrel-mantle",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        -1.5692,
+        13.2416,
+        38.6653
+      ],
+      "shapes": [
+        "additions-rampart-twist-fin"
+      ]
+    }
+  ]
+}

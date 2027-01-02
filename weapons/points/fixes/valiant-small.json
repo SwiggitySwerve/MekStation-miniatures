@@ -1,0 +1,38 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.4837,
+        4.48373,
+        34.3168
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        5.4837,
+        4.48373,
+        34.3168
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-escutcheon-oval-cuff",
+        "additions-pinhole-kite-eye",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        0,
+        2.3353,
+        44.0969
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    }
+  ]
+}

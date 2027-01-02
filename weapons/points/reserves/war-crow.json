@@ -1,0 +1,23 @@
+{
+  "id": "war-crow-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        19.7923,
+        0.9551,
+        34.1915
+      ],
+      "normal": [
+        0.9905381674883974,
+        -0.009123529548371779,
+        0.13693392551631475
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

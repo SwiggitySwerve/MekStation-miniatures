@@ -1,0 +1,45 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.1691,
+        2.52738,
+        38.16779
+      ],
+      "shapes": [
+        "streak-srm2-sweep"
+      ]
+    },
+    {
+      "at": [
+        -13.58202,
+        3.44193,
+        30.98442
+      ],
+      "shapes": [
+        "mg-ruff-drum"
+      ]
+    },
+    {
+      "at": [
+        11.6285,
+        3.8062,
+        30.6349
+      ],
+      "shapes": [
+        "additions-plume-ember-wheel",
+        "additions-arclight-fanlight"
+      ]
+    },
+    {
+      "at": [
+        5.77856,
+        5.4266,
+        37.0811
+      ],
+      "shapes": [
+        "additions-split-rail"
+      ]
+    }
+  ]
+}

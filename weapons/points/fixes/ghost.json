@@ -1,0 +1,36 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.59517,
+        4.33276,
+        38.57621
+      ],
+      "shapes": [
+        "ac-ac5-lower",
+        "additions-greave-ridged-case",
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "at": [
+        -5.4617,
+        5.05078,
+        36.304
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -5.1781,
+        1.8264,
+        41.4467
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    }
+  ]
+}

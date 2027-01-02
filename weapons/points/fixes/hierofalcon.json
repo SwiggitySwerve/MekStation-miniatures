@@ -1,0 +1,96 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -12.38077,
+        3.40919,
+        35.5171
+      ],
+      "shapes": [
+        "additions-bulwark-ac20-breakwater",
+        "rack-lrm-15",
+        "srm-cheek",
+        "srm-tower"
+      ]
+    },
+    {
+      "at": [
+        -14.4035,
+        7.73746,
+        25.98016
+      ],
+      "shapes": [
+        "ac-ac5-saddle"
+      ]
+    },
+    {
+      "at": [
+        14.2424,
+        7.73746,
+        27.6122
+      ],
+      "shapes": [
+        "laser-short-sling",
+        "additions-bellows-reed-crown",
+        "additions-archcap-lrm-15-vault",
+        "additions-cornice-hipped-brow",
+        "gauss-long-gauntlet",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        14.4035,
+        7.7537,
+        25.7361
+      ],
+      "shapes": [
+        "ac-ac5-lower",
+        "rack-lrm-5",
+        "additions-escutcheon-oval-cuff",
+        "ppc-coil-rifle",
+        "flamer-flare-bell",
+        "flamer-lace-sleeve",
+        "flamer-split-gauntlet",
+        "ac-lb10-lantern",
+        "gauss-long-gauntlet",
+        "laser-hull-comet",
+        "additions-bannerman-pennant",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        17.6819,
+        0.3422,
+        26.6787
+      ],
+      "shapes": [
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        -6.0499,
+        6.0168,
+        32.3179
+      ],
+      "shapes": [
+        "lrm-lrm-15-roundel"
+      ]
+    },
+    {
+      "at": [
+        -17.6821,
+        0.3422,
+        26.6787
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "flamer-flare-bell",
+        "additions-sidelight-low-sling"
+      ]
+    }
+  ]
+}

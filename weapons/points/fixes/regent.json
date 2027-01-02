@@ -1,0 +1,131 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.1384,
+        6.8113,
+        28.0736
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        -7.4947,
+        6.084,
+        35.3531
+      ],
+      "shapes": [
+        "ac-ac5-saddle",
+        "additions-parapet-crown-socket",
+        "ppc-coil-rifle",
+        "additions-plume-ember-wheel",
+        "additions-crozier-hooked-keel",
+        "streak-srm4-roundel"
+      ]
+    },
+    {
+      "at": [
+        -7.7453,
+        6.084,
+        37.4209
+      ],
+      "shapes": [
+        "ac-ac5-lower",
+        "laser-chin-collar",
+        "ac-ac2-upper",
+        "special-narc-halo",
+        "additions-meridian-nightjar",
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        7.8097,
+        5.92196,
+        35.3531
+      ],
+      "shapes": [
+        "additions-chancel-high-arc"
+      ]
+    },
+    {
+      "at": [
+        -16.1384,
+        6.6893,
+        28.0736
+      ],
+      "shapes": [
+        "ac-ac5-lower",
+        "ac-ac5-octave",
+        "additions-dovetail-ac5-broadmantle",
+        "additions-lintel-ac10-belfry",
+        "additions-bulwark-ac20-breakwater",
+        "laser-inset-shield",
+        "laser-short-sling",
+        "laser-arm-spindle",
+        "lrm-lrm-5-fan",
+        "rack-lrm-10",
+        "lrm-lrm-10-prow",
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-4",
+        "additions-rosette-sunwheel",
+        "additions-spur-kestrel",
+        "srm-cheek",
+        "srm-shoulder",
+        "additions-firn-kestrel-mantle",
+        "ppc-torso-collar",
+        "flamer-flare-bell",
+        "flamer-lace-sleeve",
+        "flamer-chin-visor",
+        "ac-ac2-long-spar",
+        "ac-ac2-chest",
+        "ac-lb10-lantern",
+        "additions-north-gauss-deep-keel",
+        "additions-pennant-narc-sash-socket",
+        "additions-sidelight-low-sling",
+        "pulse-swept-sleeve",
+        "mg-kite-ams",
+        "additions-foil-night-mask",
+        "laser-keel-socket",
+        "arrow-cuff",
+        "arrow-battery",
+        "arrow-bay",
+        "artillery-light-cradle"
+      ]
+    },
+    {
+      "at": [
+        0.9359,
+        3.78738,
+        43.46487
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -8.6935,
+        6.076,
+        33.42931
+      ],
+      "shapes": [
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        0.00119,
+        1.06585,
+        48.42519
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "rack-streak-4"
+      ]
+    }
+  ]
+}

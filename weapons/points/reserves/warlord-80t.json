@@ -1,0 +1,23 @@
+{
+  "id": "warlord-80t-original",
+  "seats": [
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        15.86,
+        2.7494,
+        34.9301
+      ],
+      "normal": [
+        0,
+        0.9989365868162363,
+        -0.04610526564209325
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.8914,
+        5.78335,
+        31.92899
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright",
+        "additions-loft-lrm-10-mantle",
+        "rack-lrm-15"
+      ]
+    },
+    {
+      "at": [
+        15.9808,
+        9.4907,
+        27.6267
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    }
+  ]
+}

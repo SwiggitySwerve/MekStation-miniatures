@@ -1,0 +1,16 @@
+{
+  "forbid": [
+    {
+      "at": [
+        12.40851,
+        5.55699,
+        25.06134
+      ],
+      "shapes": [
+        "mg-shingle-socket",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-meridian-nightjar"
+      ]
+    }
+  ]
+}

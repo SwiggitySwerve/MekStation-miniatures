@@ -1,0 +1,375 @@
+{
+  "id": "cygnus-original",
+  "seats": [
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -8.2772,
+        1.0813,
+        45.0929
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        7.7511,
+        1.0813,
+        45.0929
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -8.0732,
+        -1.1077,
+        45.0929
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        8.1752,
+        -0.8875,
+        45.0929
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.1689,
+        4.7581,
+        43.5969
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "right-torso-x6",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        7.6888,
+        4.7451,
+        43.5759
+      ],
+      "normal": [
+        -0.026634866580858608,
+        0.19740597388506756,
+        0.9799599304852765
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -9.71,
+        4.7581,
+        43.5969
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    },
+    {
+      "id": "right-torso-x7",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        8.2772,
+        -3.1572,
+        45.0929
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    },
+    {
+      "id": "left-torso-x8",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -11.7788,
+        -10.0783,
+        47.085
+      ],
+      "normal": [
+        -0.9563047777668591,
+        -7.155915699815856e-8,
+        -0.2923716334056256
+      ],
+      "shapes": [
+        "ac-ac10-step"
+      ]
+    },
+    {
+      "id": "left-torso-x9",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -8.0955,
+        7.5333,
+        38.9313
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "right-torso-x8",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        8.0955,
+        7.5333,
+        35.6536
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "right-torso-x9",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [
+        11.7788,
+        -10.0783,
+        47.085
+      ],
+      "normal": [
+        0.9563047777668591,
+        -7.155915699815856e-8,
+        -0.2923716334056256
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment"
+      ]
+    },
+    {
+      "id": "right-torso-x10",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        10.1792,
+        -2.1995,
+        45.0556
+      ],
+      "normal": [
+        0.5637350878450651,
+        0,
+        0.8259556590594419
+      ],
+      "shapes": [
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "id": "right-torso-x11",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [
+        11.1174,
+        -7.6763,
+        44.9623
+      ],
+      "normal": [
+        0.9743700453663694,
+        -6.897407651612317e-7,
+        -0.22495113845514006
+      ],
+      "shapes": [
+        "additions-firn-kestrel-mantle"
+      ]
+    },
+    {
+      "id": "right-torso-x12",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        7.8158,
+        7.1346,
+        40.9705
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "right-torso-x13",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        5.188,
+        4.4665,
+        31.0067
+      ],
+      "normal": [
+        0,
+        0.9994716426805187,
+        0.03250285337482993
+      ],
+      "shapes": [
+        "additions-bellows-reed-crown"
+      ]
+    },
+    {
+      "id": "right-torso-x14",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        10.0529,
+        7.1346,
+        40.9705
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "id": "right-torso-x15",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        9.2042,
+        3.2398,
+        44.549
+      ],
+      "shapes": [
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "id": "right-torso-x16",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [
+        11.3165,
+        -9.3902,
+        45.5728
+      ],
+      "normal": [
+        0.9563047777668591,
+        -7.155915699815856e-8,
+        -0.2923716334056256
+      ],
+      "shapes": [
+        "flamer-lace-sleeve"
+      ]
+    },
+    {
+      "id": "right-torso-x17",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        10.1792,
+        0.3189,
+        45.0556
+      ],
+      "normal": [
+        0.5637350878450651,
+        0,
+        0.8259556590594419
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "id": "right-torso-x18",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        10.539,
+        4.292,
+        43.5969
+      ],
+      "shapes": [
+        "additions-spur-kestrel"
+      ]
+    },
+    {
+      "id": "right-torso-x19",
+      "location": "Right Torso",
+      "face": "right",
+      "origin": [
+        10.9641,
+        -5.856,
+        44.2979
+      ],
+      "normal": [
+        0.9743700453663694,
+        -6.897407651612317e-7,
+        -0.22495113845514006
+      ],
+      "shapes": [
+        "mg-lantern-ams"
+      ]
+    },
+    {
+      "id": "left-torso-x10",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -6.8717,
+        7.5333,
+        35.5695
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "right-torso-x20",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        7.81545,
+        -0.61887,
+        45.38675
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-torso-x11",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.81545,
+        -1.42029,
+        45.38675
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

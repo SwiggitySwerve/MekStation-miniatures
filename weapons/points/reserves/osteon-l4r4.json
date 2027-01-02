@@ -1,0 +1,80 @@
+{
+  "id": "osteon-l4r4-original",
+  "seats": [
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -17.9266,
+        4.5917,
+        42.6033
+      ],
+      "normal": [
+        -0.0033786524655094728,
+        0.9611383807066074,
+        0.2760463690038288
+      ],
+      "shapes": [
+        "additions-rampart-twist-fin"
+      ]
+    },
+    {
+      "id": "head-x4",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        0,
+        7.6858,
+        40.4525
+      ],
+      "normal": [
+        0,
+        0.9871523713138269,
+        0.15978171300085783
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    },
+    {
+      "id": "head-x5",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        -0.7719,
+        7.7228,
+        37.6628
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "head-x6",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        0,
+        7.4541,
+        44.4979
+      ],
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "id": "head-x7",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        -2.0985,
+        7.5884,
+        44.2507
+      ],
+      "shapes": [
+        "additions-meridian-nightjar"
+      ]
+    }
+  ]
+}

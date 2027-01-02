@@ -1,0 +1,173 @@
+{
+  "forbid": [
+    {
+      "at": [
+        19.3068,
+        6.11986,
+        24.75159
+      ],
+      "shapes": [
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-15-catapult",
+        "additions-alcove-reeffold",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        20.3573,
+        5.7004,
+        27.5941
+      ],
+      "shapes": [
+        "rack-srm-2",
+        "additions-browline-horizon",
+        "additions-tandem-kingfisher",
+        "rack-streak-4"
+      ]
+    },
+    {
+      "at": [
+        18.3313,
+        3.248,
+        42.7297
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel",
+        "special-narc-halo",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        18.72,
+        4.10557,
+        39.6981
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-hollow-srm-lantern",
+        "ppc-torso-collar",
+        "streak-srm4-roundel",
+        "streak-srm4-offset",
+        "rack-streak-4"
+      ]
+    },
+    {
+      "at": [
+        19.0619,
+        6.0698,
+        30.9086
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-archcap-lrm-15-vault",
+        "additions-escutcheon-oval-cuff",
+        "additions-quay-fluted-mantle",
+        "additions-smile-stepped-jaw",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        19.6946,
+        4.904,
+        35.5787
+      ],
+      "shapes": [
+        "additions-plume-ember-wheel",
+        "additions-browline-horizon",
+        "additions-rampart-twist-fin",
+        "additions-tandem-kingfisher",
+        "additions-arclight-tidal-crescent",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        -19.3668,
+        6.12242,
+        24.38624
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-archcap-lrm-15-vault",
+        "additions-keelwing-talon",
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-15-catapult",
+        "additions-quay-fluted-mantle",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        -20.1576,
+        6.0037,
+        29.4881
+      ],
+      "shapes": [
+        "additions-awning-ribbed-hatch"
+      ]
+    },
+    {
+      "at": [
+        -7.66799,
+        6.3051,
+        36.6613
+      ],
+      "shapes": [
+        "rack-lrm-15"
+      ]
+    },
+    {
+      "at": [
+        -9.3809,
+        5.1174,
+        30.7052
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "ac-ac10-crown",
+        "ac-ac10-step",
+        "ac-ac20-gauntlet",
+        "ac-ac20-inset",
+        "laser-arm-spindle",
+        "laser-handheld-crest",
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault",
+        "additions-spur-kestrel",
+        "additions-rosette-sunwheel",
+        "additions-firn-kestrel-mantle",
+        "additions-bridle-skylark",
+        "ppc-stepped-arm",
+        "ppc-fluted-gauntlet",
+        "ppc-torso-collar",
+        "ac-ac2-chest",
+        "ac-lb10-lantern",
+        "ac-lb10-button",
+        "gauss-stepped-mantle",
+        "gauss-long-gauntlet",
+        "ppc-er-hull-recess",
+        "ppc-er-needle",
+        "ppc-er-split-visor",
+        "additions-sidelight-low-sling",
+        "pulse-swept-sleeve",
+        "mg-kite-ams",
+        "additions-foil-night-mask",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge",
+        "rack-streak-4",
+        "arrow-cuff",
+        "arrow-battery",
+        "arrow-single",
+        "arrow-stack",
+        "artillery-short-cradle",
+        "artillery-long-cradle",
+        "artillery-heavy-brake",
+        "artillery-light-cradle",
+        "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

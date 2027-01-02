@@ -1,0 +1,87 @@
+{
+  "forbid": [
+    {
+      "at": [
+        19.65745,
+        4.82319,
+        27.1357
+      ],
+      "shapes": [
+        "additions-spur-kestrel"
+      ]
+    },
+    {
+      "at": [
+        17.5291,
+        1.2192,
+        33.6274
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "rack-lrm-10",
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        17.8919,
+        7.6258,
+        23.3532
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        19.10406,
+        6.76778,
+        25.4139
+      ],
+      "shapes": [
+        "additions-domino-ac5-pennant",
+        "additions-domino-ac10-parting",
+        "additions-lintel-ac10-belfry",
+        "laser-short-sling",
+        "laser-split-gauntlet",
+        "additions-archcap-lrm-15-vault",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "ac-ac2-chest",
+        "gauss-stepped-mantle",
+        "additions-shuttle-prism-mantle",
+        "additions-pinhole-kite-eye",
+        "additions-sidelight-offset-mantle",
+        "mg-kite-ams",
+        "artillery-light-brake"
+      ]
+    },
+    {
+      "at": [
+        -19.02105,
+        6.94302,
+        22.16952
+      ],
+      "shapes": [
+        "additions-domino-ac10-parting",
+        "ac-ac10-ledge",
+        "ac-ac20-inset",
+        "additions-spur-kestrel",
+        "ppc-stepped-arm"
+      ]
+    },
+    {
+      "at": [
+        -19.56817,
+        6.4298,
+        24.04651
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket",
+        "additions-browline-horizon"
+      ]
+    }
+  ]
+}

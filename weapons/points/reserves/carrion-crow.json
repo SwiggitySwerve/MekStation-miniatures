@@ -1,0 +1,121 @@
+{
+  "id": "carrion-crow-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        0,
+        4.0379,
+        44.4146
+      ],
+      "normal": [
+        0,
+        -0.20785778941446306,
+        0.9781590562785445
+      ],
+      "shapes": [
+        "ac-ac2-pintle"
+      ]
+    },
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        1.8675,
+        5.52836,
+        44.68537
+      ],
+      "normal": [
+        0,
+        -0.20785778941446306,
+        0.9781590562785445
+      ],
+      "shapes": [
+        "mg-lantern-ams"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        0,
+        7.12744,
+        36.539
+      ],
+      "normal": [
+        0,
+        0.9557788599235753,
+        -0.29408633243180576
+      ],
+      "id": "head-x4",
+      "location": "Head",
+      "shapes": [
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        0,
+        6.6181,
+        44.447
+      ],
+      "normal": [
+        0,
+        0.36565135731046533,
+        0.9307518922339156
+      ],
+      "id": "head-x5",
+      "location": "Head",
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        0,
+        14.4146,
+        37.118
+      ],
+      "id": "head-x6",
+      "location": "Head",
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        0,
+        2.3098,
+        44.0474
+      ],
+      "normal": [
+        0,
+        -0.20785778941446306,
+        0.9781590562785445
+      ],
+      "id": "head-x7",
+      "location": "Head",
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        2.4589,
+        8.6489,
+        39.6978
+      ],
+      "id": "head-x8",
+      "location": "Head",
+      "shapes": [
+        "rack-streak-2"
+      ]
+    }
+  ]
+}

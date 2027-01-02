@@ -1,0 +1,75 @@
+{
+  "id": "pack-hunter-ii-original",
+  "seats": [
+    {
+      "id": "right-leg-x2",
+      "location": "Right Leg",
+      "face": "front",
+      "origin": [
+        7.6207,
+        0.2451,
+        10.8789
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "face": "right",
+      "origin": [
+        9.603,
+        2.9351,
+        19.6051
+      ],
+      "normal": [
+        0.9956269899732884,
+        -0.08716541160364526,
+        -0.03360190257555187
+      ],
+      "id": "right-leg-x3",
+      "location": "Right Leg",
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        8.0127,
+        1.2158,
+        8.8801
+      ],
+      "id": "right-leg-x4",
+      "location": "Right Leg",
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        8.0907,
+        -1.1509,
+        12.3408
+      ],
+      "id": "right-leg-x5",
+      "location": "Right Leg",
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        7.5908,
+        9.6277,
+        21.2641
+      ],
+      "id": "right-leg-x6",
+      "location": "Right Leg",
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    }
+  ]
+}

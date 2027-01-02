@@ -1,0 +1,28 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.2929,
+        7.7992,
+        23.4291
+      ],
+      "shapes": [
+        "rack-lrm-20",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        13.74806,
+        8.86096,
+        24.60259
+      ],
+      "shapes": [
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-roundel",
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-15-catapult"
+      ]
+    }
+  ]
+}

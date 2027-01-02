@@ -1,0 +1,122 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.9108,
+        6.9411,
+        39.63624
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "laser-arm-spindle",
+        "additions-bellows-reed-crown",
+        "lrm-lrm-5-fan",
+        "flamer-chin-visor",
+        "ac-ac2-long-spar",
+        "laser-hull-comet",
+        "streak-srm2-sweep"
+      ]
+    },
+    {
+      "at": [
+        -10.4933,
+        -0.9696,
+        30.4464
+      ],
+      "shapes": [
+        "ac-lb10-button",
+        "gauss-long-gauntlet",
+        "ppc-er-split-visor"
+      ]
+    },
+    {
+      "at": [
+        -7.4947,
+        6.0842,
+        35.3531
+      ],
+      "shapes": [
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-15-catapult"
+      ]
+    },
+    {
+      "at": [
+        8.1333,
+        7.0345,
+        40.03075
+      ],
+      "shapes": [
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        10.48834,
+        -0.96967,
+        30.44977
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-gorget-open-torc",
+        "rack-srm-4",
+        "ac-lb10-button",
+        "gauss-long-gauntlet",
+        "ppc-er-split-visor",
+        "additions-bastion-tidewall",
+        "arrow-stack"
+      ]
+    },
+    {
+      "at": [
+        -16.2637,
+        11.1991,
+        24.0284
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        16.2637,
+        11.1991,
+        24.0284
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        0.9359,
+        3.78738,
+        43.46487
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -6.7525,
+        4.6531,
+        29.0194
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        0.00119,
+        1.06585,
+        48.42519
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "rack-streak-4"
+      ]
+    }
+  ]
+}

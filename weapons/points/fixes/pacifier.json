@@ -1,0 +1,81 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.0294,
+        6.259,
+        22.5027
+      ],
+      "shapes": [
+        "additions-locket-ac2-low-chest",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        -8.2451,
+        6.586,
+        25.6505
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "additions-bellows-reed-crown",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-split-rail",
+        "srm-cuff",
+        "additions-bezel-split-crown",
+        "ppc-coil-rifle",
+        "arrow-battery",
+        "arrow-stack"
+      ]
+    },
+    {
+      "at": [
+        8.2451,
+        6.586,
+        25.7605
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "additions-bellows-reed-crown",
+        "rack-lrm-15",
+        "additions-hollow-srm-lantern",
+        "ppc-coil-rifle",
+        "additions-north-gauss-deep-keel",
+        "arrow-battery",
+        "arrow-stack"
+      ]
+    },
+    {
+      "at": [
+        -14.0294,
+        6.274,
+        22.3727
+      ],
+      "shapes": [
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -19.4263,
+        1.8261,
+        20.97329
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        19.4263,
+        1.8261,
+        20.97329
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

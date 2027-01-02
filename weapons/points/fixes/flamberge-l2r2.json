@@ -1,0 +1,62 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.39761,
+        0.08288,
+        29.52219
+      ],
+      "shapes": [
+        "ac-lb10-button",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        -15.50739,
+        8.4608,
+        27.91874
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "additions-cornice-hipped-brow",
+        "additions-spur-kestrel",
+        "additions-firn-kestrel-mantle"
+      ]
+    },
+    {
+      "at": [
+        -14.04174,
+        8.49257,
+        30.63322
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "additions-oculus-fluted-diadem",
+        "additions-gorget-open-torc",
+        "additions-north-gauss-deep-keel",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -14.1552,
+        1.4007,
+        34.0939
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan"
+      ]
+    },
+    {
+      "at": [
+        -18.4116,
+        0.0823,
+        29.5222
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

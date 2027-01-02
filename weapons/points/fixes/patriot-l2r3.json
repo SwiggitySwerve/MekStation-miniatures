@@ -1,0 +1,97 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -19.6263,
+        8.887,
+        21.155
+      ],
+      "shapes": [
+        "additions-domino-ac5-pennant",
+        "additions-locket-ac2-low-chest"
+      ]
+    },
+    {
+      "at": [
+        17.6206,
+        8.9904,
+        24.1363
+      ],
+      "shapes": [
+        "additions-domino-ac10-parting",
+        "ac-lb10-lantern",
+        "pulse-swept-sleeve"
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.9722,
+        47.22101
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        0,
+        -1.5835,
+        47.2678
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "ac-ac10-ledge",
+        "additions-lintel-ac10-belfry",
+        "ac-ac20-inset",
+        "additions-bustle-crown-casket",
+        "laser-short-sling",
+        "additions-killick-sunfish",
+        "laser-handheld-crest",
+        "additions-gorget-open-torc",
+        "mg-kestrel-arm",
+        "mg-ruff-drum",
+        "mg-shingle-socket",
+        "rack-lrm-5",
+        "rack-lrm-10",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-kestrelpod-saddle-drum",
+        "additions-archcap-lrm-15-vault",
+        "rack-lrm-20",
+        "rack-srm-2",
+        "rack-srm-4",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "additions-alcove-reeffold",
+        "ppc-stepped-arm",
+        "additions-kettle-drum-grip",
+        "ppc-coil-rifle",
+        "flamer-lace-sleeve",
+        "flamer-chin-visor",
+        "pulse-cheek-plate",
+        "pulse-deck-wing",
+        "special-narc-halo",
+        "additions-shuttle-prism-mantle",
+        "additions-ferrule-swift-sleeve",
+        "laser-underhand-cuff",
+        "additions-sidelight-offset-mantle",
+        "additions-crozier-hooked-keel",
+        "laser-long-sail",
+        "pulse-swept-sleeve",
+        "additions-cufflink-lodestar",
+        "additions-tandem-kingfisher",
+        "mg-lantern-ams",
+        "pulse-notched-ridge",
+        "additions-trefoil-mantle",
+        "additions-monocle-dipping-visor",
+        "rack-streak-4",
+        "additions-keelson-forked-prow",
+        "arrow-cuff",
+        "arrow-single",
+        "artillery-short-cradle",
+        "artillery-light-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.65445,
+        2.60165,
+        30.21428
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-escutcheon-oval-cuff",
+        "rack-lrm-20",
+        "gauss-long-gauntlet",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        12.4799,
+        2.2681,
+        20.4622
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        11.7027,
+        0.6337,
+        27.1355
+      ],
+      "shapes": [
+        "additions-yardarm-twin-spar"
+      ]
+    },
+    {
+      "at": [
+        6.4292,
+        4.0604,
+        29.6455
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "srm-shoulder",
+        "gauss-long-gauntlet",
+        "ac-ultra20-mantle"
+      ]
+    }
+  ]
+}

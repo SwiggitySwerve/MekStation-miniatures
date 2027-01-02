@@ -1,0 +1,140 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -19.23021,
+        5.73688,
+        30.16918
+      ],
+      "shapes": [
+        "additions-bulwark-ac20-breakwater",
+        "rack-srm-2",
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -7.966,
+        7.1843,
+        37.4418
+      ],
+      "shapes": [
+        "ac-ac10-crown",
+        "additions-caisson-sunken-halo",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        -7.966,
+        7.1525,
+        34.4266
+      ],
+      "shapes": [
+        "streak-srm4-kite"
+      ]
+    },
+    {
+      "at": [
+        7.966,
+        7.1843,
+        37.4418
+      ],
+      "shapes": [
+        "ac-ac10-crown",
+        "additions-caisson-sunken-halo",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        7.966,
+        7.1525,
+        34.4266
+      ],
+      "shapes": [
+        "streak-srm4-kite"
+      ]
+    },
+    {
+      "at": [
+        -20.0722,
+        11.1017,
+        26.7195
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -20.36827,
+        6.80453,
+        26.24565
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "additions-dovetail-ac5-broadmantle",
+        "additions-ridgeback-longspur",
+        "ac-ac5-saddle",
+        "ac-ac5-lower",
+        "ac-ac10-crown",
+        "ac-ac10-ledge",
+        "ac-ac10-step",
+        "additions-palisade-ac10-escarpment",
+        "additions-oxbow-ac10-bellwater",
+        "ac-ac20-gauntlet",
+        "ac-ac20-inset",
+        "additions-bulwark-ac20-breakwater",
+        "laser-short-sling",
+        "additions-killick-sunfish",
+        "laser-handheld-crest",
+        "additions-towerline-merlon",
+        "additions-gorget-open-torc",
+        "rack-lrm-5",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-fairlead-lrm-10-breakwater",
+        "additions-kestrelpod-saddle-drum",
+        "additions-archcap-lrm-15-vault",
+        "additions-trestle-sunward",
+        "rack-srm-2",
+        "additions-shoulderblade-srm-shearwing",
+        "additions-spur-kestrel",
+        "additions-alcove-reeffold",
+        "ppc-stepped-arm",
+        "additions-anvil-bell-guard",
+        "ppc-fluted-gauntlet",
+        "ppc-coil-rifle",
+        "flamer-split-gauntlet",
+        "flamer-lace-sleeve",
+        "flamer-chin-visor",
+        "ac-lb10-lantern",
+        "gauss-stepped-mantle",
+        "additions-north-gauss-deep-keel",
+        "ppc-er-split-visor",
+        "ppc-er-needle",
+        "additions-ferrule-swift-sleeve",
+        "laser-underhand-cuff",
+        "additions-shuttle-prism-mantle",
+        "additions-crozier-hooked-keel",
+        "laser-long-sail",
+        "pulse-swept-sleeve",
+        "additions-tandem-kingfisher",
+        "mg-lantern-ams",
+        "additions-bastion-tidewall",
+        "ac-ultra20-mantle",
+        "additions-trefoil-mantle",
+        "pulse-notched-ridge",
+        "rack-streak-2",
+        "additions-monocle-dipping-visor",
+        "additions-keelson-forked-prow",
+        "arrow-battery",
+        "arrow-stack",
+        "arrow-single",
+        "artillery-short-cradle",
+        "artillery-long-cradle",
+        "artillery-light-cradle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "jade-hawk-l4r4-original",
+  "seats": [
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -16.7077,
+        3.7779,
+        35.0178
+      ],
+      "normal": [
+        0,
+        0.9774140580770138,
+        -0.21133328908012564
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass"
+      ]
+    },
+    {
+      "id": "left-arm-x6",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -15.8938,
+        4.7668,
+        39.6012
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -16.5009,
+        0.702,
+        42.3507
+      ],
+      "normal": [
+        1.3161354879250767e-7,
+        0.08304568708561401,
+        0.9965457409755266
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-arm-x8",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -17.1888,
+        4.2764,
+        40.666
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

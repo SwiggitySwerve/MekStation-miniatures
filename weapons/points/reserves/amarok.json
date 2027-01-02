@@ -1,0 +1,36 @@
+{
+  "id": "amarok-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -9.3233,
+        -7.2291,
+        49.6224
+      ],
+      "normal": [
+        0.48191910793882053,
+        0,
+        0.8762157116848862
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "right-torso-x4",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        13.4211,
+        9.69764,
+        38.7597
+      ],
+      "shapes": [
+        "streak-srm4-roundel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -19.0987,
+        5.42495,
+        34.65303
+      ],
+      "shapes": [
+        "additions-escutcheon-oval-cuff"
+      ]
+    },
+    {
+      "at": [
+        19.0987,
+        5.42495,
+        34.65303
+      ],
+      "shapes": [
+        "additions-escutcheon-oval-cuff",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        -8.70307,
+        5.0832,
+        32.3013
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem",
+        "additions-parapet-crown-socket",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        0.54,
+        6.7501,
+        34.89689
+      ],
+      "shapes": [
+        "laser-keel-socket"
+      ]
+    }
+  ]
+}

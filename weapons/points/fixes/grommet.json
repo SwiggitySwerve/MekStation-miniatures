@@ -1,0 +1,40 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -15.2971,
+        10.4868,
+        25.1368
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright",
+        "lrm-lrm-15-catapult",
+        "srm-tower",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        -19.3026,
+        10.487,
+        25.6172
+      ],
+      "shapes": [
+        "additions-bridle-skylark",
+        "flamer-lace-sleeve"
+      ]
+    },
+    {
+      "at": [
+        -13.2454,
+        10.4818,
+        26.3908
+      ],
+      "shapes": [
+        "rack-srm-2",
+        "flamer-split-gauntlet",
+        "flamer-flare-bell"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -21.70071,
+        4.94641,
+        24.98315
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-arclight-tidal-crescent",
+        "additions-tandem-kingfisher",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -9.29558,
+        10.73974,
+        37.10852
+      ],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        0,
+        15.1917,
+        34.1413
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "at": [
+        0,
+        15.1199,
+        31.9649
+      ],
+      "shapes": [
+        "mg-ruff-drum",
+        "additions-loft-lrm-10-mantle",
+        "additions-escutcheon-oval-cuff",
+        "additions-keelwing-talon",
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle",
+        "additions-ribbon-lrm-15-open-fan",
+        "lrm-lrm-15-roundel",
+        "lrm-lrm-15-catapult",
+        "lrm-lrm-15-gauntlet",
+        "additions-quay-fluted-mantle",
+        "additions-awning-ribbed-hatch",
+        "additions-hollow-srm-lantern",
+        "ppc-coil-rifle",
+        "additions-arclight-tidal-crescent",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        -14.4822,
+        4.10992,
+        30.5285
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "ac-ac20-gauntlet",
+        "additions-yardarm-twin-spar",
+        "additions-trestle-sunward",
+        "additions-anvil-bell-guard",
+        "flamer-flare-bell",
+        "ac-lb10-button",
+        "ppc-er-needle",
+        "ppc-er-split-visor",
+        "additions-sidelight-low-sling",
+        "additions-cufflink-lodestar",
+        "additions-foil-night-mask"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -14.3264,
+        5.6729,
+        24.54234
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        0,
+        13.67523,
+        38.26552
+      ],
+      "shapes": [
+        "mg-lantern-ams"
+      ]
+    },
+    {
+      "at": [
+        0,
+        7.1354,
+        32.9562
+      ],
+      "shapes": [
+        "ac-ac2-long-spar",
+        "ac-ac2-upper",
+        "additions-locket-ac2-low-chest"
+      ]
+    }
+  ]
+}

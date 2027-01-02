@@ -1,0 +1,23 @@
+{
+  "id": "night-stalker-original",
+  "seats": [
+    {
+      "id": "left-arm-x12",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -13.8637,
+        1.8637,
+        32.7615
+      ],
+      "normal": [
+        -0.019155490729226284,
+        0.9949851256517646,
+        -0.0981716196599854
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

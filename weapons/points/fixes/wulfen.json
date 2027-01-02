@@ -1,0 +1,49 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -12.0466,
+        5.4786,
+        28.9327
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "ac-lb10-lantern",
+        "additions-browline-horizon",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -13.77,
+        5.4286,
+        30.51
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        -10.938,
+        5.4724,
+        30.6503
+      ],
+      "shapes": [
+        "additions-shuttle-prism-mantle",
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        -10.4539,
+        5.4786,
+        27.8196
+      ],
+      "shapes": [
+        "additions-shuttle-prism-mantle",
+        "additions-browline-horizon"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "targe-original",
+  "seats": [
+    {
+      "id": "head-x4",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        0.36852,
+        2.33813,
+        45.62725
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "id": "head-x5",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        -2.39281,
+        1.50896,
+        43.61452
+      ],
+      "normal": [
+        -0.7071080878897156,
+        0.7010627805931977,
+        -0.09224494407762576
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    }
+  ]
+}

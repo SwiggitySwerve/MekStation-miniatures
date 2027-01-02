@@ -1,0 +1,50 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.3929,
+        9.461,
+        26.7677
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        17.3929,
+        9.461,
+        26.7677
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        -19.4141,
+        -7.0918,
+        44.3397
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "additions-fascia-folded-sill",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        19.4141,
+        -7.0918,
+        44.2937
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "additions-fascia-folded-sill",
+        "additions-caisson-sunken-halo"
+      ]
+    }
+  ]
+}

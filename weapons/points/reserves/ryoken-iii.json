@@ -1,0 +1,41 @@
+{
+  "id": "ryoken-iii-original",
+  "seats": [
+    {
+      "face": "top",
+      "origin": [
+        0,
+        -0.1723,
+        43.3219
+      ],
+      "normal": [
+        0,
+        0.16439792419661425,
+        0.9863941010163455
+      ],
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "shapes": [
+        "rack-srm-2"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        -1.4989,
+        -6.2554,
+        43.6646
+      ],
+      "normal": [
+        0,
+        -0.4596744609816768,
+        0.8880874900150352
+      ],
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "shapes": [
+        "rack-streak-2"
+      ]
+    }
+  ]
+}

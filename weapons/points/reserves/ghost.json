@@ -1,0 +1,41 @@
+{
+  "id": "ghost-original",
+  "seats": [
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -5.6086,
+        0.3567,
+        42.4322
+      ],
+      "normal": [
+        0,
+        0.17134117475124774,
+        0.9852117548196745
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -5.6819,
+        -1.4202,
+        42.7412
+      ],
+      "normal": [
+        0,
+        0.17134117475124774,
+        0.9852117548196746
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

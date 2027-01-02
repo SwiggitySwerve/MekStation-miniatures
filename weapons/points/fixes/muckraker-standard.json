@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        20.37659,
+        11.77025,
+        20.73803
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "additions-smile-stepped-jaw"
+      ]
+    },
+    {
+      "at": [
+        8.6304,
+        7.57205,
+        40.99678
+      ],
+      "shapes": [
+        "additions-chancel-high-arc"
+      ]
+    }
+  ]
+}

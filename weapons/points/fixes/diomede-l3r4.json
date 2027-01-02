@@ -1,0 +1,18 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.67899,
+        6.13236,
+        28.18821
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "rack-lrm-20",
+        "srm-shoulder",
+        "srm-cheek",
+        "ppc-stepped-arm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "jade-hawk-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0,
+        7.7645,
+        35.9767
+      ],
+      "normal": [
+        0,
+        0.9944411048492404,
+        -0.10529429702610558
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

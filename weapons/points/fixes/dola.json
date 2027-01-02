@@ -1,0 +1,33 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.92269,
+        4.61784,
+        25.95648
+      ],
+      "shapes": [
+        "laser-handheld-crest",
+        "ppc-coil-rifle",
+        "flamer-lace-sleeve",
+        "additions-locket-ac2-low-chest",
+        "ac-ac2-upper",
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket",
+        "laser-hull-comet",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        -11.6844,
+        3.62,
+        27.3665
+      ],
+      "shapes": [
+        "ac-lb10-lantern",
+        "additions-browline-horizon"
+      ]
+    }
+  ]
+}

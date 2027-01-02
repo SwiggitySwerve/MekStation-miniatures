@@ -1,0 +1,75 @@
+{
+  "id": "mangonel-original",
+  "seats": [
+    {
+      "id": "left-torso-x2",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -7.2017,
+        8.6773,
+        33.7179
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -8.5657,
+        8.6773,
+        32.5574
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -6.6839,
+        -5.3086,
+        41.6065
+      ],
+      "normal": [
+        0,
+        0.955064272701961,
+        0.29639877700198836
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        -6.0758,
+        8.6773,
+        32.1934
+      ],
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "shapes": [
+        "additions-domino-ac20-compass"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        -8.7603,
+        8.6773,
+        34.8099
+      ],
+      "id": "left-torso-x6",
+      "location": "Left Torso",
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    }
+  ]
+}

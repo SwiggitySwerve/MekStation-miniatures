@@ -1,0 +1,19 @@
+{
+  "forbid": [
+    {
+      "at": [
+        9.9581,
+        6.3008,
+        29.6388
+      ],
+      "shapes": [
+        "laser-handheld-crest",
+        "flamer-lace-sleeve",
+        "ac-ac2-upper",
+        "ac-ac2-long-spar",
+        "pulse-sidecar-eye",
+        "additions-pennant-narc-sash-socket"
+      ]
+    }
+  ]
+}

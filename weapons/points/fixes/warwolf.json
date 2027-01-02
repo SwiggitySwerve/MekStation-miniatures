@@ -1,0 +1,90 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.6517,
+        10.04281,
+        27.265
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "additions-cornice-hipped-brow",
+        "special-narc-halo",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        17.7784,
+        10.2107,
+        29.233
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "additions-domino-ac20-compass",
+        "laser-inset-shield",
+        "additions-bezel-split-crown",
+        "additions-cornice-hipped-brow",
+        "additions-plume-ember-wheel",
+        "ac-ac2-long-spar",
+        "additions-crozier-hooked-keel",
+        "pulse-swept-sleeve",
+        "pulse-notched-ridge"
+      ]
+    },
+    {
+      "at": [
+        0,
+        17.4936,
+        39.2186
+      ],
+      "shapes": [
+        "laser-hull-comet"
+      ]
+    },
+    {
+      "at": [
+        0,
+        9.10934,
+        32.77734
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "laser-arm-spindle",
+        "ac-ac2-chest",
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "at": [
+        1.6803,
+        9.12001,
+        33.87361
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        -0.9454,
+        8.9624,
+        31.30442
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan",
+        "additions-pennant-narc-sash-socket"
+      ]
+    },
+    {
+      "at": [
+        15.8379,
+        10.2107,
+        25.9029
+      ],
+      "shapes": [
+        "additions-arclight-tidal-crescent"
+      ]
+    }
+  ]
+}

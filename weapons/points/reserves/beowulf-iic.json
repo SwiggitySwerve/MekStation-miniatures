@@ -1,0 +1,72 @@
+{
+  "id": "beowulf-iic-original",
+  "seats": [
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -12.5772,
+        0.05,
+        41.0366
+      ],
+      "normal": [
+        -0.360994294543482,
+        0,
+        0.9325680239569948
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "left-arm-x6",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -12.5079,
+        -2.0993,
+        41.0634
+      ],
+      "normal": [
+        -0.360994294543482,
+        0,
+        0.9325680239569948
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -9.415,
+        -2.1461,
+        41.2944
+      ],
+      "normal": [
+        0.3303517050187757,
+        0,
+        0.9438579082633085
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-arm-x8",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -10.075,
+        3.8218,
+        39.9035
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

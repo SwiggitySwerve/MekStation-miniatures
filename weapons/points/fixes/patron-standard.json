@@ -1,0 +1,65 @@
+{
+  "forbid": [
+    {
+      "at": [
+        8.041,
+        5.52383,
+        34.2221
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "lrm-lrm-10-prow",
+        "additions-ribbon-lrm-10-offset-sail",
+        "lrm-lrm-15-twins",
+        "additions-cornice-hipped-brow",
+        "srm-shoulder"
+      ]
+    },
+    {
+      "at": [
+        8.65961,
+        5.5381,
+        26.3824
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle",
+        "additions-ribbon-lrm-15-open-fan",
+        "additions-fascia-folded-sill"
+      ]
+    },
+    {
+      "at": [
+        9.41342,
+        5.03975,
+        37.11045
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "additions-alcove-reeffold",
+        "ppc-torso-collar"
+      ]
+    },
+    {
+      "at": [
+        -19.4082,
+        7.8734,
+        18.5283
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    },
+    {
+      "at": [
+        19.4082,
+        7.8734,
+        18.5283
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    }
+  ]
+}

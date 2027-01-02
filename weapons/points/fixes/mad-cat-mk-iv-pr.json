@@ -1,0 +1,17 @@
+{
+  "forbid": [
+    {
+      "at": [
+        7.5813,
+        -11.0014,
+        38.1451
+      ],
+      "shapes": [
+        "lrm-lrm-10-prow",
+        "srm-cheek",
+        "srm-shoulder",
+        "arrow-bay"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.855,
+        5.9086,
+        26.19
+      ],
+      "shapes": [
+        "ac-ac5-lower",
+        "additions-reeds-gullwing",
+        "srm-crossbar",
+        "srm-cuff"
+      ]
+    }
+  ]
+}

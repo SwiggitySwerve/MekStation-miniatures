@@ -1,0 +1,73 @@
+{
+  "forbid": [
+    {
+      "at": [
+        8.4032,
+        1.6681,
+        41.7144
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        7.9713,
+        4.35389,
+        29.77956
+      ],
+      "shapes": [
+        "rack-lrm-20",
+        "srm-cheek",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        8.4114,
+        8.20214,
+        38.6728
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar",
+        "rack-srm-2",
+        "srm-crossbar",
+        "additions-smile-stepped-jaw",
+        "flamer-lace-sleeve"
+      ]
+    },
+    {
+      "at": [
+        11.0191,
+        8.2161,
+        34.4277
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "additions-gorget-open-torc",
+        "mg-shingle-socket",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        0.8859,
+        7.7004,
+        37.0391
+      ],
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        0,
+        12.2592,
+        31.0002
+      ],
+      "shapes": [
+        "laser-keel-socket"
+      ]
+    }
+  ]
+}

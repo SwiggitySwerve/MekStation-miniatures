@@ -1,0 +1,75 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.3755,
+        6.2002,
+        22.2025
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem",
+        "rack-lrm-20",
+        "additions-bridle-skylark",
+        "additions-firn-kestrel-mantle",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        -18.84927,
+        6.78388,
+        23.52389
+      ],
+      "shapes": [
+        "additions-wick-split-quill",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "rack-lrm-20",
+        "srm-crossbar",
+        "ac-ac2-upper",
+        "additions-keystone-split-crown"
+      ]
+    },
+    {
+      "at": [
+        -17.0743,
+        7.0563,
+        24.4383
+      ],
+      "shapes": [
+        "rack-lrm-20",
+        "additions-cornice-hipped-brow",
+        "additions-lanternfish-prism-mantle",
+        "additions-tandem-kingfisher",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        17.3755,
+        6.2062,
+        22.2025
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem",
+        "additions-alcove-reeffold",
+        "additions-bridle-skylark",
+        "additions-tandem-kingfisher",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        18.8492,
+        6.7854,
+        23.5233
+      ],
+      "shapes": [
+        "additions-wick-split-quill",
+        "additions-sparrow-kestrel-eye",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "rack-lrm-20",
+        "additions-keystone-split-crown"
+      ]
+    }
+  ]
+}

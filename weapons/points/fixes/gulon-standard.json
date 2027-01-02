@@ -1,0 +1,32 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.1182,
+        6.6688,
+        15.0288
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "rack-srm-4",
+        "flamer-lace-sleeve",
+        "ppc-er-needle"
+      ]
+    },
+    {
+      "at": [
+        -17.191,
+        5.1139,
+        17.2421
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "ac-ac20-inset",
+        "mg-ruff-drum",
+        "rack-lrm-10",
+        "ppc-er-needle",
+        "additions-bastion-tidewall"
+      ]
+    }
+  ]
+}

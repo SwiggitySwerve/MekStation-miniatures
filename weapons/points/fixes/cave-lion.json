@@ -1,0 +1,64 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -8.075,
+        6.761,
+        33.8692
+      ],
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "at": [
+        8.075,
+        6.761,
+        33.8692
+      ],
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "at": [
+        -16.88846,
+        6.44237,
+        22.3179
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    },
+    {
+      "at": [
+        16.0885,
+        4.251,
+        23.0011
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        -6.8968,
+        5.5402,
+        27.6351
+      ],
+      "shapes": [
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        6.8968,
+        5.5402,
+        27.6351
+      ],
+      "shapes": [
+        "additions-arclight-tidal-crescent"
+      ]
+    }
+  ]
+}
