@@ -2,10 +2,10 @@
 // Draws bodies with their weapons as the game would, to be judged by eye.
 //   node harness/run.mjs tool scripts/miniatures/fitting/draw.ts --out DIR
 //     [--from game|DIR] [--show stock|all|swaps] [--jobs 4] [slug ...]
-// `stock` draws the fewest stock designs which together show every point with
-// every shape it gets, `all` draws each design, and `swaps` a mix of heavy guns
-// and launchers on points on a deck or a side. Orange weapons stand on approved
-// points and pink ones on added points.
+// `stock` shows each stock shape at each point it uses. It keeps every
+// incomplete loadout and draws one row for an otherwise unarmed body.
+// `all` draws every design. `swaps` samples heavy guns and launchers on deck
+// and side mounts. Orange marks approved points and pink marks added points.
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
