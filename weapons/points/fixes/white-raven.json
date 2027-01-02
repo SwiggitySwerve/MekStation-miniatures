@@ -1,0 +1,103 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -7.5795,
+        6.5483,
+        34.2217
+      ],
+      "shapes": [
+        "lrm-lrm-10-drum",
+        "additions-alcove-reeffold",
+        "srm-tower",
+        "gauss-long-gauntlet",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        -5.3147,
+        6.5371,
+        35.2615
+      ],
+      "shapes": [
+        "ac-ac2-long-spar",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        -8.4213,
+        6.5156,
+        37.0745
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel",
+        "laser-long-sail",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        7.5795,
+        6.5201,
+        34.2217
+      ],
+      "shapes": [
+        "lrm-lrm-10-drum",
+        "additions-alcove-reeffold",
+        "srm-tower",
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        8.4213,
+        6.5156,
+        37.0745
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel",
+        "laser-long-sail",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        0,
+        7.022,
+        35.66932
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "lrm-lrm-5-fan",
+        "additions-reeds-gullwing",
+        "srm-crossbar",
+        "additions-smile-stepped-jaw",
+        "ac-ac2-chest",
+        "additions-pinhole-kite-eye",
+        "additions-keystone-split-crown"
+      ]
+    },
+    {
+      "at": [
+        -7.5707,
+        6.55,
+        38.9449
+      ],
+      "shapes": [
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        7.5707,
+        6.55,
+        38.9449
+      ],
+      "shapes": [
+        "additions-monocle-dipping-visor"
+      ]
+    }
+  ]
+}

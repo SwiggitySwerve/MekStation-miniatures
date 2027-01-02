@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.90892,
+        4.65156,
+        21.20799
+      ],
+      "shapes": [
+        "laser-split-gauntlet",
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "at": [
+        -12.9915,
+        3.2685,
+        26.0618
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        5.1316,
+        4.3281,
+        34.2185
+      ],
+      "shapes": [
+        "rack-lrm-15"
+      ]
+    }
+  ]
+}

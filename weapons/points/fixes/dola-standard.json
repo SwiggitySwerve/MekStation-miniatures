@@ -1,0 +1,49 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.6844,
+        3.67,
+        27.3665
+      ],
+      "shapes": [
+        "additions-alcove-reeffold",
+        "flamer-lace-sleeve",
+        "additions-lanternfish-prism-mantle",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -11.92206,
+        4.54296,
+        25.96069
+      ],
+      "shapes": [
+        "additions-domino-ac10-parting",
+        "ac-ac20-gauntlet",
+        "rack-lrm-10",
+        "srm-cuff",
+        "additions-bridle-skylark",
+        "ppc-fluted-gauntlet",
+        "flamer-lace-sleeve",
+        "additions-plume-ember-wheel",
+        "ac-lb10-lantern",
+        "ac-lb10-button",
+        "gauss-stepped-mantle",
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket",
+        "additions-lanternfish-prism-mantle",
+        "ppc-er-needle",
+        "laser-hull-comet",
+        "laser-underhand-cuff",
+        "additions-sidelight-offset-mantle",
+        "arrow-gate",
+        "arrow-stack",
+        "artillery-heavy-brake",
+        "artillery-long-cradle",
+        "artillery-mortar-box"
+      ]
+    }
+  ]
+}

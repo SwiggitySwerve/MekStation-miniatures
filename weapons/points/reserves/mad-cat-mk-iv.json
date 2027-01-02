@@ -1,0 +1,90 @@
+{
+  "id": "mad-cat-mk-iv-original",
+  "seats": [
+    {
+      "id": "left-torso-rear-x2",
+      "location": "Left Torso",
+      "rear": true,
+      "face": "front",
+      "origin": [
+        -9.3552,
+        -5.7155,
+        40.5541
+      ],
+      "normal": [
+        0.012400810490412075,
+        -0.9879613658117349,
+        -0.15420298169163996
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "right-torso-rear-x2",
+      "location": "Right Torso",
+      "rear": true,
+      "face": "front",
+      "origin": [
+        7.8738,
+        -4.0553,
+        37.7592
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -13.0914,
+        2.7214,
+        34.9129
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -11.1799,
+        2.8083,
+        34.7103
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        11.9931,
+        2.7214,
+        34.9129
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        14.6173,
+        2.9889,
+        34.2887
+      ],
+      "shapes": [
+        "laser-long-sail"
+      ]
+    }
+  ]
+}

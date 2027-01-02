@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.3358,
+        1.59,
+        30.54853
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    }
+  ]
+}

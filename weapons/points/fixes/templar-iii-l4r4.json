@@ -1,0 +1,54 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.7748,
+        5.1433,
+        32.4751
+      ],
+      "shapes": [
+        "additions-bridle-skylark"
+      ]
+    },
+    {
+      "at": [
+        8.6839,
+        5.6762,
+        33.6845
+      ],
+      "shapes": [
+        "pulse-cheek-plate"
+      ]
+    },
+    {
+      "at": [
+        -8.2943,
+        6.12891,
+        37.01955
+      ],
+      "shapes": [
+        "lrm-lrm-15-roundel",
+        "additions-ribbon-lrm-15-open-fan"
+      ]
+    },
+    {
+      "at": [
+        -8.6839,
+        5.3562,
+        33.6845
+      ],
+      "shapes": [
+        "ac-ac10-ledge",
+        "additions-palisade-ac10-escarpment",
+        "additions-oxbow-ac10-bellwater",
+        "additions-bulwark-ac20-breakwater",
+        "rack-lrm-15",
+        "additions-keelwing-talon",
+        "rack-lrm-20",
+        "ppc-coil-rifle",
+        "additions-north-gauss-deep-keel",
+        "arrow-stack"
+      ]
+    }
+  ]
+}

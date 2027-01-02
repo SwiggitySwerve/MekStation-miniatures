@@ -1,0 +1,51 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -14.6363,
+        3.7451,
+        27.4891
+      ],
+      "shapes": [
+        "additions-minnow-small-laser",
+        "additions-yardarm-twin-spar",
+        "additions-earpiece-signet",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        -12.8814,
+        4.844,
+        25.57817
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        11.3512,
+        2.637,
+        32.82541
+      ],
+      "shapes": [
+        "additions-gatepost-splayed-collar",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        14.9619,
+        4.3707,
+        26.4079
+      ],
+      "shapes": [
+        "additions-minnow-small-laser",
+        "additions-crozier-hooked-keel"
+      ]
+    }
+  ]
+}

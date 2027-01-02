@@ -1,0 +1,53 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.4856,
+        10.94107,
+        25.481
+      ],
+      "shapes": [
+        "additions-bellows-reed-crown",
+        "additions-archcap-lrm-15-vault",
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "at": [
+        -15.2188,
+        10.9758,
+        23.5606
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw",
+        "srm-shoulder",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        14.4,
+        3.61116,
+        36.22511
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "lrm-lrm-10-upright",
+        "additions-hollow-srm-lantern"
+      ]
+    },
+    {
+      "at": [
+        -8.21971,
+        7.656,
+        34.8728
+      ],
+      "shapes": [
+        "lrm-lrm-15-roundel",
+        "lrm-lrm-15-mantle",
+        "lrm-lrm-15-twins",
+        "additions-ribbon-lrm-15-open-fan"
+      ]
+    }
+  ]
+}

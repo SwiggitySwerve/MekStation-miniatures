@@ -2,10 +2,10 @@
 // Draws bodies with their weapons as the game would, to be judged by eye.
 //   node harness/run.mjs tool scripts/miniatures/fitting/draw.ts --out DIR
 //     [--from game|DIR] [--show stock|all|swaps] [--jobs 4] [slug ...]
-// `stock` draws the fewest stock designs which together show every point with
-// every shape it gets, `all` draws each design, and `swaps` a mix of heavy guns
-// and launchers on points on a deck or a side. Orange weapons stand on approved
-// points and pink ones on added points.
+// `stock` shows each stock shape at each point it uses. It keeps every
+// incomplete loadout and draws one row for an otherwise unarmed body.
+// `all` draws every design. `swaps` samples heavy guns and launchers on deck
+// and side mounts. Orange marks approved points and pink marks added points.
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -20,8 +20,9 @@ import { drawSheet, type IRow } from './sheet';
 
 const PAGE = 6;
 
-/** The fewest rows that show each shape on each point. */
-function fewest(rows: readonly IRow[]): IRow[] {
+/** Show each shape on each point and retain every incomplete loadout.
+ * A body without any modelled guns still needs one stock view for review. */
+export function stockRows(rows: readonly IRow[]): IRow[] {
   const seen = new Set<string>();
   const key = (w: IFittedWeapon) => w.seat.id + ' ' + w.shape.id;
   const fresh = (row: IRow) =>
@@ -31,11 +32,11 @@ function fewest(rows: readonly IRow[]): IRow[] {
   while (rest.length) {
     rest.sort((a, b) => fresh(b) - fresh(a));
     const next = rest.shift()!;
-    if (!fresh(next) && !next.leftOff.length) break;
+    if (!fresh(next) && !next.leftOff.length) continue;
     next.weapons.forEach((w) => seen.add(key(w)));
     out.push(next);
   }
-  return out;
+  return out.length ? out : rows.slice(0, 1);
 }
 
 const HEAVY = [
@@ -97,7 +98,7 @@ async function main(): Promise<void> {
       design,
       ...fitted(seats, loadout, body.tonnage),
     }));
-    const drawn = show === 'stock' ? fewest(rows) : rows;
+    const drawn = show === 'stock' ? stockRows(rows) : rows;
     for (let p = 0; p * PAGE < drawn.length; p++) {
       const file = resolve(out, `${slugOf(id)}-${p + 1}.png`);
       await drawSheet(body, drawn.slice(p * PAGE, (p + 1) * PAGE), file);

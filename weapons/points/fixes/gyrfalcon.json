@@ -1,0 +1,42 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -13.33809,
+        6.811,
+        25.02829
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "lrm-lrm-5-fan",
+        "lrm-lrm-5-keel",
+        "additions-bezel-split-crown",
+        "srm-tower",
+        "additions-hollow-srm-lantern",
+        "additions-plume-ember-wheel",
+        "additions-rampart-twist-fin",
+        "additions-arclight-tidal-crescent",
+        "additions-arclight-fanlight"
+      ]
+    },
+    {
+      "at": [
+        13.3381,
+        6.8112,
+        25.0283
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "lrm-lrm-5-fan",
+        "lrm-lrm-5-keel",
+        "additions-bezel-split-crown",
+        "srm-tower",
+        "additions-hollow-srm-lantern",
+        "additions-plume-ember-wheel",
+        "additions-rampart-twist-fin",
+        "additions-arclight-tidal-crescent",
+        "additions-arclight-fanlight"
+      ]
+    }
+  ]
+}

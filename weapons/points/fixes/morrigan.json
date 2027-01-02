@@ -1,0 +1,142 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.9882,
+        3.90888,
+        30.7896
+      ],
+      "shapes": [
+        "gauss-long-gauntlet",
+        "ppc-er-split-visor"
+      ]
+    },
+    {
+      "at": [
+        -4.8724,
+        3.9439,
+        32.6592
+      ],
+      "shapes": [
+        "srm-shoulder",
+        "pulse-sidecar-eye",
+        "additions-binnacle-pole-star",
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        -6.028,
+        -4.2342,
+        41.4833
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        5.9882,
+        3.90888,
+        30.7896
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "srm-shoulder",
+        "gauss-long-gauntlet",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        4.8724,
+        3.9439,
+        32.6592
+      ],
+      "shapes": [
+        "srm-shoulder",
+        "pulse-sidecar-eye",
+        "additions-binnacle-pole-star",
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        6.028,
+        -4.2342,
+        41.4833
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        10.8955,
+        4.815,
+        22.6978
+      ],
+      "shapes": [
+        "ac-ac10-step",
+        "ac-ac20-gauntlet",
+        "laser-handheld-crest",
+        "rack-lrm-10",
+        "additions-reeds-gullwing",
+        "additions-spur-kestrel",
+        "additions-rosette-sunwheel",
+        "additions-bridle-skylark",
+        "ppc-fluted-gauntlet",
+        "ppc-stepped-arm",
+        "ppc-torso-collar",
+        "ac-lb10-lantern",
+        "ac-lb10-button",
+        "gauss-long-gauntlet",
+        "gauss-stepped-mantle",
+        "pulse-swept-sleeve",
+        "additions-foil-night-mask",
+        "ac-ultra20-mantle",
+        "pulse-notched-ridge",
+        "additions-arclight-fanlight",
+        "arrow-battery",
+        "arrow-single",
+        "arrow-gate",
+        "artillery-long-cradle",
+        "artillery-heavy-brake",
+        "artillery-short-cradle",
+        "artillery-mortar-box",
+        "artillery-mortar-plate"
+      ]
+    },
+    {
+      "at": [
+        -0.85,
+        6.89702,
+        31.9529
+      ],
+      "shapes": [
+        "lrm-lrm-5-keel",
+        "lrm-lrm-5-fan",
+        "additions-bezel-split-crown",
+        "srm-cuff",
+        "additions-tuck-srm-swept-square",
+        "srm-shoulder",
+        "srm-cheek",
+        "additions-pennant-narc-sash-socket",
+        "streak-srm2-hourglass",
+        "streak-srm4-roundel",
+        "streak-srm4-kite",
+        "streak-srm4-offset"
+      ]
+    },
+    {
+      "at": [
+        10.6166,
+        -0.2339,
+        29.483
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

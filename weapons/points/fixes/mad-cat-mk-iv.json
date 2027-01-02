@@ -1,0 +1,206 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -14.647,
+        10.7464,
+        28.2456
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright",
+        "additions-quay-fluted-mantle",
+        "lrm-lrm-20-portal"
+      ]
+    },
+    {
+      "at": [
+        -12.7657,
+        10.70706,
+        27.0101
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -13.3134,
+        5.28423,
+        43.8673
+      ],
+      "shapes": [
+        "special-narc-halo",
+        "streak-srm4-offset"
+      ]
+    },
+    {
+      "at": [
+        -12.7532,
+        5.3226,
+        46.3532
+      ],
+      "shapes": [
+        "additions-greave-ridged-case",
+        "ac-ac2-long-spar",
+        "additions-crozier-hooked-keel",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        13.3134,
+        5.20017,
+        43.8673
+      ],
+      "shapes": [
+        "laser-handheld-crest"
+      ]
+    },
+    {
+      "at": [
+        12.7532,
+        5.3226,
+        46.3532
+      ],
+      "shapes": [
+        "additions-greave-ridged-case",
+        "ac-ac2-long-spar",
+        "additions-crozier-hooked-keel",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        14.647,
+        10.7464,
+        28.2456
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright",
+        "additions-quay-fluted-mantle",
+        "lrm-lrm-20-portal"
+      ]
+    },
+    {
+      "at": [
+        12.7657,
+        10.70706,
+        27.0101
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar",
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-escutcheon-oval-cuff",
+        "additions-smile-stepped-jaw",
+        "additions-pinhole-kite-eye",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        -1.92,
+        8.0678,
+        28.85066
+      ],
+      "shapes": [
+        "laser-inset-shield",
+        "lrm-lrm-10-prow",
+        "additions-tuck-srm-swept-square",
+        "additions-meridian-nightjar",
+        "streak-srm2-hourglass",
+        "additions-tuck-streak-sill-row",
+        "arrow-gate"
+      ]
+    },
+    {
+      "at": [
+        2.044,
+        8.1104,
+        29.1125
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-domino-ac20-compass",
+        "additions-parapet-crown-socket",
+        "rack-lrm-10",
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-split-rail",
+        "additions-smile-stepped-jaw",
+        "rack-srm-4",
+        "additions-cornice-hipped-brow",
+        "additions-shoulderblade-srm-shearwing",
+        "srm-cuff",
+        "additions-bezel-split-crown",
+        "additions-tuck-srm-swept-square",
+        "additions-alcove-reeffold",
+        "additions-spur-kestrel",
+        "additions-rosette-sunwheel",
+        "srm-cheek",
+        "srm-shoulder",
+        "ppc-torso-collar",
+        "additions-bridle-skylark",
+        "flamer-split-gauntlet",
+        "additions-plume-ember-wheel",
+        "ac-lb10-button",
+        "additions-bastion-tidewall",
+        "streak-srm2-hourglass",
+        "rack-streak-4",
+        "streak-srm4-zigzag",
+        "streak-srm4-offset",
+        "streak-srm4-kite",
+        "streak-srm4-roundel",
+        "arrow-bay",
+        "arrow-stack",
+        "artillery-light-brake",
+        "artillery-mortar-box"
+      ]
+    },
+    {
+      "at": [
+        -6.30988,
+        -6.1728,
+        34.0366
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-gatepost-splayed-collar",
+        "additions-fascia-folded-sill"
+      ]
+    },
+    {
+      "at": [
+        6.30988,
+        -6.1728,
+        34.0366
+      ],
+      "shapes": [
+        "rack-lrm-15"
+      ]
+    },
+    {
+      "at": [
+        -13.847,
+        5.2006,
+        42.1806
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-keelwing-talon",
+        "additions-escutcheon-oval-cuff"
+      ]
+    },
+    {
+      "at": [
+        13.847,
+        5.2006,
+        42.1806
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-loft-lrm-10-mantle",
+        "additions-keelwing-talon",
+        "additions-escutcheon-oval-cuff"
+      ]
+    }
+  ]
+}

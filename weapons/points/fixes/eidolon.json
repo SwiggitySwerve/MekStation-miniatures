@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.3443,
+        3.979,
+        23.4148
+      ],
+      "shapes": [
+        "additions-spur-kestrel"
+      ]
+    }
+  ]
+}

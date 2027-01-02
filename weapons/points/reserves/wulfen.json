@@ -1,0 +1,36 @@
+{
+  "id": "wulfen-original",
+  "seats": [
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        11.8079,
+        2.6203,
+        39.4234
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "right-arm-x9",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        13.9006,
+        -1.7057,
+        36.0348
+      ],
+      "normal": [
+        0.9061831281401039,
+        0,
+        -0.42288549073504045
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

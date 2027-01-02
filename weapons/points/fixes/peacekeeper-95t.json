@@ -1,0 +1,28 @@
+{
+  "forbid": [
+    {
+      "at": [
+        8.3228,
+        8.0415,
+        37.6897
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "ppc-coil-rifle",
+        "ppc-fluted-gauntlet",
+        "ppc-stepped-arm",
+        "additions-firn-kestrel-mantle"
+      ]
+    },
+    {
+      "at": [
+        9.975,
+        7.9855,
+        35.22
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "kodiak-ii-original",
+  "seats": [
+    {
+      "face": "front",
+      "origin": [
+        -3.61134,
+        10.44871,
+        34.87367
+      ],
+      "normal": [
+        -0.1595693344364049,
+        0.9864286178475303,
+        0.03868086605718024
+      ],
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

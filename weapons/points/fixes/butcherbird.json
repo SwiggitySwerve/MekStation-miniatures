@@ -1,0 +1,113 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.07444,
+        2.58093,
+        36.83364
+      ],
+      "shapes": [
+        "additions-spur-kestrel",
+        "streak-srm4-offset",
+        "arrow-bay"
+      ]
+    },
+    {
+      "at": [
+        -11.7911,
+        7.5216,
+        30.5148
+      ],
+      "shapes": [
+        "additions-browline-horizon",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        -10.2162,
+        7.5596,
+        31.176
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye",
+        "additions-oculus-fluted-diadem",
+        "additions-iris-swept-cheek-collar",
+        "rack-srm-4",
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        9.87044,
+        2.80493,
+        35.41364
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ac5-saddle",
+        "ac-ac5-lower",
+        "laser-arm-spindle",
+        "lrm-lrm-5-keel",
+        "rack-srm-4",
+        "additions-bridle-skylark",
+        "additions-firn-kestrel-mantle",
+        "flamer-split-gauntlet",
+        "additions-north-gauss-deep-keel",
+        "additions-pinhole-kite-eye",
+        "additions-sidelight-offset-mantle",
+        "streak-srm2-hourglass",
+        "laser-keel-socket",
+        "rack-streak-4",
+        "arrow-gate",
+        "artillery-light-cradle"
+      ]
+    },
+    {
+      "at": [
+        10.2877,
+        7.4316,
+        29.4057
+      ],
+      "shapes": [
+        "gauss-long-gauntlet",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        11.7911,
+        7.4096,
+        30.5148
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "mg-kite-ams",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        10.4253,
+        2.54751,
+        36.82409
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "srm-tower"
+      ]
+    },
+    {
+      "at": [
+        -13.1929,
+        5.1669,
+        29.4385
+      ],
+      "shapes": [
+        "mg-shingle-socket",
+        "additions-gorget-open-torc",
+        "laser-keel-socket"
+      ]
+    }
+  ]
+}

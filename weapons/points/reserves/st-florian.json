@@ -1,0 +1,363 @@
+{
+  "id": "st-florian-original",
+  "seats": [
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.593,
+        3.3692,
+        39.2467
+      ],
+      "normal": [
+        0.0951493960463787,
+        0.9941552492727881,
+        0.05100914403682842
+      ],
+      "shapes": [
+        "additions-earpiece-signet"
+      ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.2636,
+        1.4805,
+        29.3418
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
+    },
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        18.3072,
+        3.3585,
+        36.2591
+      ],
+      "normal": [
+        0.09514992262949594,
+        0.9941552027527198,
+        0.05100906844179129
+      ],
+      "shapes": [
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "id": "right-arm-x8",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        18.6188,
+        3.4379,
+        34.13
+      ],
+      "normal": [
+        0.09514992262949594,
+        0.9941552027527198,
+        0.05100906844179129
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    },
+    {
+      "id": "right-arm-x9",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        17.2409,
+        2.3973,
+        31.5735
+      ],
+      "normal": [
+        0.13965058602580274,
+        0.9608223369538953,
+        -0.23941209374863442
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan"
+      ]
+    },
+    {
+      "id": "right-arm-x10",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        19.5679,
+        -0.4668,
+        37.8236
+      ],
+      "normal": [
+        0.9080248311492437,
+        -0.04263840494282956,
+        0.4167407736714982
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle"
+      ]
+    },
+    {
+      "id": "right-arm-x11",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        21.5829,
+        0.8362,
+        23.3491
+      ],
+      "normal": [
+        0.9947237452916213,
+        -0.09588919963871444,
+        0.03646823200617726
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "id": "right-arm-x12",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        18.143,
+        3.1063,
+        38.092
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "id": "right-arm-x13",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        20.3437,
+        -0.6198,
+        36.1175
+      ],
+      "normal": [
+        0.9080248311492437,
+        -0.04263840494282956,
+        0.4167407736714982
+      ],
+      "shapes": [
+        "ac-ac10-step"
+      ]
+    },
+    {
+      "id": "right-arm-x14",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        18.792,
+        -0.3139,
+        39.5297
+      ],
+      "normal": [
+        0.9080248311492437,
+        -0.04263840494282956,
+        0.4167407736714982
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "right-arm-x15",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        18.7249,
+        1.7125,
+        39.5539
+      ],
+      "normal": [
+        0.858195541029704,
+        0.32594201264481776,
+        0.3965630060277675
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "right-arm-x16",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        20.6371,
+        1.5649,
+        35.5371
+      ],
+      "normal": [
+        0.8581934558382509,
+        0.3259494993425502,
+        0.39656136503035827
+      ],
+      "shapes": [
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "id": "right-arm-x17",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        18.073,
+        5.0858,
+        23.5584
+      ],
+      "normal": [
+        0.08184079655997212,
+        0.9953850463504473,
+        -0.05010682109600301
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    },
+    {
+      "id": "right-arm-x18",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.1845,
+        6.845,
+        21.1172
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "id": "right-arm-x19",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        15.112,
+        0.7038,
+        40.628
+      ],
+      "normal": [
+        -0.13834264540936875,
+        0.20751440699067988,
+        0.9684002702149789
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    },
+    {
+      "id": "right-arm-x20",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        19.4439,
+        1.032,
+        29.8922
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye"
+      ]
+    },
+    {
+      "id": "right-arm-x21",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        17.0404,
+        0.5029,
+        40.9465
+      ],
+      "normal": [
+        -0.13834264540936875,
+        0.20751440699067988,
+        0.9684002702149789
+      ],
+      "shapes": [
+        "additions-trestle-sunward"
+      ]
+    },
+    {
+      "id": "right-arm-x22",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        20.3323,
+        -1.0377,
+        32.756
+      ],
+      "normal": [
+        0.9863492828350854,
+        -0.11076594325605237,
+        0.12184415482619558
+      ],
+      "shapes": [
+        "pulse-watchlight"
+      ]
+    },
+    {
+      "id": "right-arm-x23",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        15.6843,
+        -1.1293,
+        41.1025
+      ],
+      "normal": [
+        -0.13834489870383967,
+        0.20751311585914892,
+        0.9684002249839948
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "right-arm-x24",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        19.1688,
+        5.4902,
+        22.7869
+      ],
+      "normal": [
+        -0.01607124111463076,
+        0.027694959170536743,
+        0.9994872207515101
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "right-arm-x25",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        20.6626,
+        5.9157,
+        16.3409
+      ],
+      "normal": [
+        0.9816395658174224,
+        -0.15572450410297745,
+        0.11015281042108871
+      ],
+      "shapes": [
+        "mg-lantern-ams"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.81098,
+        3.80009,
+        23.94616
+      ],
+      "shapes": [
+        "additions-bastion-tidewall",
+        "pulse-notched-ridge"
+      ]
+    }
+  ]
+}

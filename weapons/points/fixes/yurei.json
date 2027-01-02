@@ -1,0 +1,55 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -15.9891,
+        4.8286,
+        23.6038
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-sidelight-low-sling",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -13.0464,
+        4.8286,
+        22.8992
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle"
+      ]
+    },
+    {
+      "at": [
+        15.9891,
+        4.7386,
+        23.7338
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ac10-crown",
+        "ac-ac20-gauntlet",
+        "rack-lrm-5",
+        "rack-srm-2",
+        "ppc-fluted-gauntlet",
+        "additions-sidelight-offset-mantle",
+        "pulse-notched-ridge",
+        "rack-streak-2",
+        "arrow-stack"
+      ]
+    },
+    {
+      "at": [
+        -16.96414,
+        1.4299,
+        23.31285
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

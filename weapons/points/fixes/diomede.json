@@ -1,0 +1,31 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.67921,
+        6.09466,
+        28.19292
+      ],
+      "shapes": [
+        "additions-bulwark-ac20-breakwater",
+        "additions-split-rail",
+        "rack-lrm-15",
+        "rack-lrm-20",
+        "srm-shoulder",
+        "srm-cheek",
+        "ppc-stepped-arm",
+        "arrow-stack"
+      ]
+    },
+    {
+      "at": [
+        15.868,
+        5.7983,
+        28.4066
+      ],
+      "shapes": [
+        "mg-ruff-drum"
+      ]
+    }
+  ]
+}

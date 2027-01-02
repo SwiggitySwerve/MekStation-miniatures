@@ -1,0 +1,31 @@
+{
+  "id": "cuirass-original",
+  "seats": [
+    {
+      "id": "left-arm-x6",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -18.4206,
+        -0.9777,
+        27.5575
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -12.7298,
+        10.0644,
+        25.5828
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

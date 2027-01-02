@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.72219,
+        2.47789,
+        37.99119
+      ],
+      "shapes": [
+        "additions-plume-ember-wheel",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        20.659,
+        2.8071,
+        28.9558
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

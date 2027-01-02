@@ -1,0 +1,39 @@
+{
+  "forbid": [
+    {
+      "at": [
+        3.49947,
+        2.8952,
+        35.85754
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "ppc-fluted-gauntlet",
+        "ppc-er-needle"
+      ]
+    },
+    {
+      "at": [
+        6.0183,
+        8.8901,
+        32.0149
+      ],
+      "shapes": [
+        "laser-handheld-crest"
+      ]
+    },
+    {
+      "at": [
+        7.853,
+        8.8901,
+        30.4662
+      ],
+      "shapes": [
+        "additions-minnow-small-laser",
+        "additions-bezel-split-crown",
+        "additions-browline-horizon",
+        "streak-srm2-hourglass"
+      ]
+    }
+  ]
+}

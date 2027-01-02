@@ -1,0 +1,60 @@
+{
+  "forbid": [
+    {
+      "at": [
+        9.2376,
+        6.5798,
+        37.046
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "srm-cheek",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        -9.2376,
+        6.5858,
+        37.046
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "srm-cheek",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        20.58442,
+        -1.77,
+        38.26484
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -10.0529,
+        6.6198,
+        35.9684
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        10.0529,
+        6.6198,
+        35.9684
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill",
+        "additions-arclight-tidal-crescent"
+      ]
+    }
+  ]
+}

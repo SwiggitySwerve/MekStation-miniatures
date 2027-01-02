@@ -1,0 +1,57 @@
+{
+  "id": "sojourner-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.0549,
+        4.5767,
+        37.96
+      ],
+      "shapes": [
+        "ppc-er-needle"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        -7.0431,
+        6.3,
+        37.5472
+      ],
+      "id": "left-torso-x3",
+      "location": "Left Torso",
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        -8.516,
+        6.3,
+        38.5586
+      ],
+      "id": "left-torso-x4",
+      "location": "Left Torso",
+      "shapes": [
+        "additions-firn-kestrel-mantle"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        -6.4802,
+        5.6359,
+        40.7944
+      ],
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "shapes": [
+        "additions-crozier-hooked-keel"
+      ]
+    }
+  ]
+}

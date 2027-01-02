@@ -1,0 +1,17 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.3213,
+        6.4038,
+        31.3922
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-escutcheon-oval-cuff",
+        "additions-quay-fluted-mantle",
+        "streak-srm4-zigzag"
+      ]
+    }
+  ]
+}

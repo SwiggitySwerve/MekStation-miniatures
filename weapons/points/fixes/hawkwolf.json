@@ -1,0 +1,18 @@
+{
+  "forbid": [
+    {
+      "at": [
+        20.37572,
+        9.32752,
+        25.3668
+      ],
+      "shapes": [
+        "lrm-lrm-15-catapult",
+        "lrm-lrm-15-roundel",
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-15-twins",
+        "additions-quay-fluted-mantle"
+      ]
+    }
+  ]
+}

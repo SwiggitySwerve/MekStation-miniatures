@@ -1,0 +1,45 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -6.9551,
+        5.5859,
+        32.48532
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-ribbon-lrm-15-open-fan"
+      ]
+    },
+    {
+      "at": [
+        -5.71652,
+        5.33378,
+        29.61298
+      ],
+      "shapes": [
+        "pulse-deck-wing"
+      ]
+    },
+    {
+      "at": [
+        6.9551,
+        5.5861,
+        32.3704
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-15-open-fan"
+      ]
+    },
+    {
+      "at": [
+        7.8337,
+        3.6809,
+        39.2909
+      ],
+      "shapes": [
+        "additions-cornice-hipped-brow"
+      ]
+    }
+  ]
+}

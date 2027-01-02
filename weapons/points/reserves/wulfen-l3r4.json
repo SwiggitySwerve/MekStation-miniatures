@@ -1,0 +1,41 @@
+{
+  "id": "wulfen-l3r4-original",
+  "seats": [
+    {
+      "id": "left-torso-x2",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -7.1724,
+        7.2705,
+        33.312
+      ],
+      "normal": [
+        0,
+        0.9910605775773601,
+        0.1334126364780695
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "right-torso-x2",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        4.1992,
+        7.2938,
+        35.5011
+      ],
+      "normal": [
+        5.59463970794635e-7,
+        0.9910606297329109,
+        0.13341224903693585
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

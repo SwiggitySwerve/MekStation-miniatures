@@ -1,0 +1,61 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.81587,
+        7.98703,
+        26.23246
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill",
+        "additions-gatepost-splayed-collar",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        11.4875,
+        2.7183,
+        27.8241
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        -5.4837,
+        4.48374,
+        34.3169
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        5.4837,
+        4.48374,
+        34.3169
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-escutcheon-oval-cuff",
+        "additions-pinhole-kite-eye",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        0,
+        3.0367,
+        44.3766
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    }
+  ]
+}

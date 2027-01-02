@@ -1,0 +1,31 @@
+{
+  "id": "eris-l4r2-original",
+  "seats": [
+    {
+      "id": "right-arm-x15",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        14.1483,
+        4.1095,
+        30.5514
+      ],
+      "shapes": [
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "id": "right-arm-x16",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        12.5474,
+        4.4764,
+        29.9259
+      ],
+      "shapes": [
+        "gauss-long-gauntlet"
+      ]
+    }
+  ]
+}

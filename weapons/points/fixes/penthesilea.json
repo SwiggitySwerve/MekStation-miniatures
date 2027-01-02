@@ -1,0 +1,84 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -15.28937,
+        4.0051,
+        24.72999
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "additions-fascia-folded-sill",
+        "additions-plume-ember-wheel",
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -15.39196,
+        4.04986,
+        22.59969
+      ],
+      "shapes": [
+        "additions-pennant-narc-sash-socket",
+        "additions-pinhole-kite-eye",
+        "additions-arclight-tidal-crescent",
+        "additions-meridian-nightjar",
+        "mg-kite-ams",
+        "additions-arclight-fanlight"
+      ]
+    },
+    {
+      "at": [
+        -0.54,
+        6.14046,
+        38.1343
+      ],
+      "shapes": [
+        "lrm-lrm-10-prow",
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        0,
+        5.756,
+        35.5153
+      ],
+      "shapes": [
+        "laser-hull-comet"
+      ]
+    },
+    {
+      "at": [
+        5.74518,
+        5.27733,
+        35.99183
+      ],
+      "shapes": [
+        "additions-bulwark-ac20-breakwater"
+      ]
+    },
+    {
+      "at": [
+        0,
+        3.0634,
+        48.0106
+      ],
+      "shapes": [
+        "ac-ac2-upper",
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        -13.3662,
+        3.9077,
+        27.8833
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    }
+  ]
+}

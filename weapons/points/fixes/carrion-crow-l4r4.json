@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -16.6531,
+        2.1711,
+        27.4245
+      ],
+      "shapes": [
+        "ac-lb10-button",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        6.3092,
+        6.8351,
+        32.4812
+      ],
+      "shapes": [
+        "streak-srm4-zigzag"
+      ]
+    }
+  ]
+}

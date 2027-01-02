@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.0853,
+        4.2659,
+        22.1714
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "at": [
+        6.55897,
+        5.9197,
+        38.4911
+      ],
+      "shapes": [
+        "additions-domino-ac10-parting",
+        "rack-srm-4"
+      ]
+    }
+  ]
+}

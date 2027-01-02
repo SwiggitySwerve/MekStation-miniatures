@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -14.82006,
+        0.72099,
+        29.05519
+      ],
+      "shapes": [
+        "ac-ac10-ledge",
+        "additions-domino-ac10-parting"
+      ]
+    }
+  ]
+}

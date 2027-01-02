@@ -1,0 +1,46 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.6015,
+        8.5626,
+        35.6166
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        8.3374,
+        8.5298,
+        34.355
+      ],
+      "shapes": [
+        "srm-cuff"
+      ]
+    },
+    {
+      "at": [
+        -16.634,
+        11.6948,
+        29.2128
+      ],
+      "shapes": [
+        "additions-split-rail"
+      ]
+    },
+    {
+      "at": [
+        14.0236,
+        5.8514,
+        30.1444
+      ],
+      "shapes": [
+        "laser-handheld-crest",
+        "laser-long-sail",
+        "mg-kite-ams"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.8625,
+        13.428,
+        34.3688
+      ],
+      "shapes": [
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "at": [
+        -11.4172,
+        13.4998,
+        33.3321
+      ],
+      "shapes": [
+        "ac-ac2-upper",
+        "streak-srm2-hourglass"
+      ]
+    },
+    {
+      "at": [
+        9.8625,
+        13.428,
+        34.3688
+      ],
+      "shapes": [
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "at": [
+        11.4172,
+        13.4998,
+        33.3321
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "additions-sparrow-kestrel-eye"
+      ]
+    },
+    {
+      "at": [
+        13.0865,
+        13.428,
+        32.4107
+      ],
+      "shapes": [
+        "additions-locket-ac2-low-chest"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.96832,
+        4.7056,
+        25.07101
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-bellows-reed-crown",
+        "ppc-coil-rifle",
+        "flamer-lace-sleeve",
+        "additions-plume-ember-wheel",
+        "flamer-flare-bell",
+        "ac-ac2-long-spar",
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket",
+        "additions-meridian-nightjar"
+      ]
+    }
+  ]
+}

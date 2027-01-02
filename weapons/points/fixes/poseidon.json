@@ -1,0 +1,112 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.1359,
+        8.281,
+        35.185
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright",
+        "additions-bezel-split-crown"
+      ]
+    },
+    {
+      "at": [
+        -10.0089,
+        6.32,
+        41.8537
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        -8.5811,
+        7.6977,
+        31.4996
+      ],
+      "shapes": [
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        9.1359,
+        8.281,
+        35.185
+      ],
+      "shapes": [
+        "lrm-lrm-10-upright",
+        "additions-bezel-split-crown",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        10.0089,
+        6.32,
+        41.8537
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        8.5811,
+        7.6977,
+        31.4996
+      ],
+      "shapes": [
+        "srm-crossbar"
+      ]
+    },
+    {
+      "at": [
+        20.92531,
+        8.16399,
+        23.74653
+      ],
+      "shapes": [
+        "additions-loft-lrm-10-mantle",
+        "additions-escutcheon-oval-cuff",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        -8.2943,
+        8.289,
+        36.6746
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw",
+        "srm-crossbar",
+        "additions-reeds-gullwing"
+      ]
+    },
+    {
+      "at": [
+        8.2943,
+        8.289,
+        36.6746
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw",
+        "additions-reeds-gullwing"
+      ]
+    },
+    {
+      "at": [
+        25.52645,
+        2.58062,
+        23.65286
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

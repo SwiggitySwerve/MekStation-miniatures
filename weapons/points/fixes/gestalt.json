@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -13.1164,
+        5.3955,
+        23.6894
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "ac-ac20-inset",
+        "mg-shingle-socket",
+        "additions-smile-stepped-jaw",
+        "additions-rosette-sunwheel",
+        "ppc-stepped-arm",
+        "additions-bridle-skylark",
+        "ppc-er-needle",
+        "ppc-er-split-visor",
+        "arrow-gate",
+        "arrow-stack",
+        "artillery-mortar-plate"
+      ]
+    },
+    {
+      "at": [
+        13.6785,
+        6.0642,
+        24.1135
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    }
+  ]
+}

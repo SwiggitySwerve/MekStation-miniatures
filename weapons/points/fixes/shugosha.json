@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.0331,
+        3.7301,
+        20.3015
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        -6.92,
+        5.68473,
+        33.31
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam"
+      ]
+    }
+  ]
+}

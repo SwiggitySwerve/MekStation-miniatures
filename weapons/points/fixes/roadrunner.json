@@ -1,0 +1,38 @@
+{
+  "forbid": [
+    {
+      "at": [
+        9.6247,
+        4.6427,
+        26.3355
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "mg-kestrel-arm",
+        "rack-lrm-5",
+        "additions-tandem-kingfisher",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -9.0966,
+        3.4653,
+        26.7804
+      ],
+      "shapes": [
+        "additions-trestle-sunward"
+      ]
+    },
+    {
+      "at": [
+        10.1492,
+        1.5423,
+        27.3
+      ],
+      "shapes": [
+        "additions-bulwark-ac20-breakwater"
+      ]
+    }
+  ]
+}

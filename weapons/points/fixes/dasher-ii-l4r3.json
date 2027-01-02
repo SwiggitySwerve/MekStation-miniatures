@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        12.7754,
+        8.0336,
+        23.6567
+      ],
+      "shapes": [
+        "additions-bellows-reed-crown"
+      ]
+    },
+    {
+      "at": [
+        12.3225,
+        7.6905,
+        25.972
+      ],
+      "shapes": [
+        "additions-greave-ridged-case"
+      ]
+    },
+    {
+      "at": [
+        5.7494,
+        7.64718,
+        33.6272
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "ac-ultra20-mantle"
+      ]
+    }
+  ]
+}

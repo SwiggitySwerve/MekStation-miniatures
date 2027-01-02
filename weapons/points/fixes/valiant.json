@@ -1,0 +1,62 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.4837,
+        4.48374,
+        34.3169
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        5.4837,
+        4.48374,
+        34.3169
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-escutcheon-oval-cuff",
+        "additions-pinhole-kite-eye",
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        0,
+        3.0367,
+        44.3766
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    },
+    {
+      "at": [
+        -0.54,
+        5.1776,
+        35.26887
+      ],
+      "shapes": [
+        "lrm-lrm-20-bay",
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        5.42802,
+        33.46674
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-bezel-split-crown",
+        "srm-cheek",
+        "additions-pennant-narc-sash-socket"
+      ]
+    }
+  ]
+}

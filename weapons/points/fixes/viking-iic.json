@@ -1,0 +1,49 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -10.6199,
+        8.461,
+        39.5373
+      ],
+      "shapes": [
+        "lrm-lrm-15-mantle",
+        "lrm-lrm-15-twins",
+        "additions-ribbon-lrm-15-open-fan"
+      ]
+    },
+    {
+      "at": [
+        10.6199,
+        8.5328,
+        39.52251
+      ],
+      "shapes": [
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle"
+      ]
+    },
+    {
+      "at": [
+        -9.699,
+        6.56807,
+        30.88454
+      ],
+      "shapes": [
+        "additions-escutcheon-oval-cuff",
+        "lrm-lrm-15-gauntlet",
+        "lrm-lrm-15-catapult"
+      ]
+    },
+    {
+      "at": [
+        11.1352,
+        7.922,
+        43.0679
+      ],
+      "shapes": [
+        "additions-greave-ridged-case"
+      ]
+    }
+  ]
+}

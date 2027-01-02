@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.0133,
+        6.4305,
+        22.4496
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        -13.0133,
+        6.4305,
+        22.4496
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    }
+  ]
+}

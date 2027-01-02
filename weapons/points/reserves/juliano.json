@@ -1,0 +1,18 @@
+{
+  "id": "juliano-original",
+  "seats": [
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        -0.32152,
+        3.8301,
+        48.27936
+      ],
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "forbid": [
+    {
+      "at": [
+        17.2592,
+        5.0707,
+        38.4942
+      ],
+      "shapes": [
+        "rack-lrm-15"
+      ]
+    },
+    {
+      "at": [
+        0,
+        10.2164,
+        39.0405
+      ],
+      "shapes": [
+        "additions-domino-ac5-pennant",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        -8.37338,
+        3.6932,
+        19.85271
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.052,
+        7.27721,
+        24.16651
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill"
+      ]
+    }
+  ]
+}

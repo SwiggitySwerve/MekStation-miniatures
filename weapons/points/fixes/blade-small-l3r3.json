@@ -1,0 +1,53 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.7629,
+        5.6588,
+        22.9355
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        13.7208,
+        7.8336,
+        25.0603
+      ],
+      "shapes": [
+        "mg-shingle-socket",
+        "additions-smile-stepped-jaw",
+        "ac-ac2-upper",
+        "special-narc-halo",
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        -13.3681,
+        3.9595,
+        22.0964
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        13.2237,
+        1.0172,
+        31.6924
+      ],
+      "shapes": [
+        "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "ac-ac20-inset",
+        "ppc-stepped-arm",
+        "ppc-torso-collar"
+      ]
+    }
+  ]
+}

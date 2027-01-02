@@ -1,0 +1,52 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -7.9976,
+        3.18211,
+        39.5492
+      ],
+      "shapes": [
+        "laser-inset-shield",
+        "mg-shingle-socket",
+        "lrm-lrm-5-keel",
+        "lrm-lrm-5-fan",
+        "srm-crossbar",
+        "additions-reeds-gullwing",
+        "srm-cuff",
+        "additions-plume-ember-wheel",
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket",
+        "additions-pinhole-kite-eye",
+        "additions-meridian-nightjar",
+        "streak-srm2-hourglass",
+        "streak-srm2-sweep",
+        "additions-keystone-split-crown"
+      ]
+    },
+    {
+      "at": [
+        -14.8317,
+        6.9191,
+        27.116
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        7.9976,
+        3.223,
+        39.5492
+      ],
+      "shapes": [
+        "laser-inset-shield",
+        "lrm-lrm-5-keel",
+        "lrm-lrm-5-fan"
+      ]
+    }
+  ]
+}

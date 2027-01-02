@@ -1,0 +1,67 @@
+{
+  "id": "osteon-original",
+  "seats": [
+    {
+      "id": "left-arm-x3",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -18.922,
+        4.2613,
+        43.7416
+      ],
+      "normal": [
+        -0.0033786524655094728,
+        0.9611383807066074,
+        0.2760463690038288
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye"
+      ]
+    },
+    {
+      "id": "right-arm-x3",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        19.2327,
+        2.2736,
+        35.678
+      ],
+      "normal": [
+        0.006787722600791918,
+        0.9971288962562723,
+        -0.07541810838679538
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar"
+      ]
+    },
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        -0.5888,
+        4.3863,
+        49.7727
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        -0.7719,
+        7.7228,
+        37.6628
+      ],
+      "id": "head-x4",
+      "location": "Head",
+      "shapes": [
+        "laser-long-sail"
+      ]
+    }
+  ]
+}

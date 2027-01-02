@@ -1,0 +1,96 @@
+{
+  "id": "doloire-original",
+  "seats": [
+    {
+      "id": "center-torso-x4",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0.8708,
+        11.094,
+        37.5575
+      ],
+      "shapes": [
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "id": "center-torso-x5",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -0.8529,
+        11.2109,
+        37.298
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "id": "center-torso-x6",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0.87,
+        11.104,
+        32.8913
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "id": "center-torso-x7",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        1.6442,
+        11.6565,
+        35.4964
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "center-torso-x8",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -0.8532,
+        11.2129,
+        33.1592
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "id": "center-torso-x9",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -1.6863,
+        11.6565,
+        35.2367
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "center-torso-x10",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0.80929,
+        11.65648,
+        36.61942
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "sarath-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -3.7046,
+        -7.0056,
+        43.4984
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        0.20791,
+        11.97561,
+        31.4353
+      ],
+      "normal": [
+        0,
+        0.8379969432672826,
+        0.5456749243594495
+      ],
+      "shapes": [
+        "additions-split-rail"
+      ]
+    }
+  ]
+}

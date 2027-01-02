@@ -1,0 +1,315 @@
+{
+  "id": "atlas-iii-original",
+  "seats": [
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -15.1683,
+        -0.6323,
+        47.8487
+      ],
+      "normal": [
+        0.33282323214499776,
+        0,
+        0.9429892343736259
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "left-arm-x5",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -22.1473,
+        -0.2525,
+        41.4814
+      ],
+      "shapes": [
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "id": "left-arm-x6",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -14.8058,
+        4.3033,
+        42.2475
+      ],
+      "shapes": [
+        "additions-bridle-skylark"
+      ]
+    },
+    {
+      "id": "left-arm-x7",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -18.5338,
+        3.9939,
+        44.3155
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "id": "left-arm-x8",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -14.6699,
+        4.2553,
+        44.0327
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-arm-x9",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -22.1473,
+        -1.3921,
+        42.7923
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment"
+      ]
+    },
+    {
+      "id": "left-arm-x10",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -19.3668,
+        1.3075,
+        34.531
+      ],
+      "normal": [
+        -0.20603916446761744,
+        0.9711436277811699,
+        -0.12011626420062536
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "left-arm-x11",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -16.0764,
+        4.3505,
+        38.6605
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "left-arm-x12",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -19.849,
+        3.9125,
+        43.1615
+      ],
+      "shapes": [
+        "laser-handheld-crest"
+      ]
+    },
+    {
+      "id": "left-arm-x13",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -22.3957,
+        5.1083,
+        18.3419
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "id": "left-arm-x14",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -14.398,
+        4.1594,
+        39.3895
+      ],
+      "shapes": [
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "id": "left-arm-x15",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -20.0593,
+        3.8159,
+        40.6841
+      ],
+      "shapes": [
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "id": "left-arm-x16",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -21.5405,
+        -0.4439,
+        37.7163
+      ],
+      "normal": [
+        -0.9194072368496039,
+        0,
+        -0.3933069193754111
+      ],
+      "shapes": [
+        "flamer-split-gauntlet"
+      ]
+    },
+    {
+      "id": "left-arm-x17",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -20.0524,
+        -0.1887,
+        46.8956
+      ],
+      "normal": [
+        -0.4796726284472265,
+        0,
+        0.8774475309205269
+      ],
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "id": "left-arm-x18",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -14.4433,
+        -2.2806,
+        47.5928
+      ],
+      "normal": [
+        0.33282323214499776,
+        0,
+        0.9429892343736258
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    },
+    {
+      "id": "left-arm-x19",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -17.1146,
+        -0.4673,
+        48.0136
+      ],
+      "normal": [
+        -0.16139349494674937,
+        -0.029511845317191497,
+        0.9864487775727879
+      ],
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "id": "left-arm-x20",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -19.8482,
+        -1.9481,
+        47.0073
+      ],
+      "normal": [
+        -0.4796726284472265,
+        0,
+        0.8774475309205269
+      ],
+      "shapes": [
+        "additions-spur-kestrel"
+      ]
+    },
+    {
+      "id": "left-arm-x21",
+      "location": "Left Arm",
+      "face": "top",
+      "origin": [
+        -18.5302,
+        1.1348,
+        47.1806
+      ],
+      "normal": [
+        -0.21272924471276308,
+        0.37338123791707456,
+        0.9029577618113984
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "left-arm-x22",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -21.3605,
+        -1.8929,
+        35.3211
+      ],
+      "normal": [
+        -0.9663459861799142,
+        -0.17809010629425043,
+        0.18563229523461636
+      ],
+      "shapes": [
+        "mg-lantern-ams"
+      ]
+    },
+    {
+      "id": "left-arm-x23",
+      "location": "Left Arm",
+      "face": "left",
+      "origin": [
+        -23.7591,
+        -2.6146,
+        27.7081
+      ],
+      "normal": [
+        -0.9780545340734371,
+        -0.18567618635688193,
+        0.09451815803514306
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

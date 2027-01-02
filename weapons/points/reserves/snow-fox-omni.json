@@ -1,0 +1,72 @@
+{
+  "id": "snow-fox-omni-original",
+  "seats": [
+    {
+      "id": "center-torso-x2",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [
+        0,
+        -8.21133,
+        38.32268
+      ],
+      "normal": [
+        0,
+        -0.24145447515420038,
+        0.9704121477125117
+      ],
+      "shapes": [
+        "additions-spur-kestrel"
+      ]
+    },
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -5.2282,
+        5.7479,
+        36.2074
+      ],
+      "normal": [
+        0,
+        0.09950351682795806,
+        0.9950372104292725
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "left",
+      "origin": [
+        -9.207,
+        6.4666,
+        30.2932
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-torso-x8",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -6.16565,
+        11.55704,
+        28.77241
+      ],
+      "normal": [
+        -0.013615121059606345,
+        0.8594044050332388,
+        -0.511115150516982
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    }
+  ]
+}

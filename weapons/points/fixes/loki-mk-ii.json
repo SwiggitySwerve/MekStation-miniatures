@@ -1,0 +1,73 @@
+{
+  "forbid": [
+    {
+      "at": [
+        19.85495,
+        8.9531,
+        28.9946
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "rack-lrm-10",
+        "additions-hollow-srm-lantern",
+        "streak-srm4-offset"
+      ]
+    },
+    {
+      "at": [
+        6.2426,
+        0.4974,
+        43.5114
+      ],
+      "shapes": [
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        7.4173,
+        6.9978,
+        40.1097
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "lrm-lrm-5-fan",
+        "lrm-lrm-5-keel",
+        "srm-shoulder",
+        "srm-cheek",
+        "additions-plume-ember-wheel"
+      ]
+    },
+    {
+      "at": [
+        5.8593,
+        7.8725,
+        33.8271
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "srm-crossbar"
+      ]
+    },
+    {
+      "at": [
+        -16.5128,
+        8.9531,
+        28.1656
+      ],
+      "shapes": [
+        "additions-keystone-split-crown"
+      ]
+    },
+    {
+      "at": [
+        19.1953,
+        9.1073,
+        31.438
+      ],
+      "shapes": [
+        "additions-pennant-narc-sash-socket"
+      ]
+    }
+  ]
+}

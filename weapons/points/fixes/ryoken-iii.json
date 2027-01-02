@@ -1,0 +1,112 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -13.8561,
+        3.77172,
+        38.46364
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail"
+      ]
+    },
+    {
+      "at": [
+        -13.4851,
+        9.7241,
+        30.05387
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "rack-lrm-15",
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        -16.527,
+        6.0946,
+        30.6341
+      ],
+      "shapes": [
+        "additions-iris-hooked-carry",
+        "additions-bridle-skylark",
+        "laser-long-sail",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        13.4851,
+        9.6086,
+        28.7296
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        14.1334,
+        11.073,
+        31.4895
+      ],
+      "shapes": [
+        "ac-ac5-saddle",
+        "additions-dovetail-ac5-broadmantle",
+        "laser-handheld-crest",
+        "mg-kestrel-arm",
+        "mg-ruff-drum",
+        "rack-lrm-5",
+        "ppc-coil-rifle",
+        "additions-locket-ac2-low-chest",
+        "ac-ac2-upper",
+        "additions-crozier-hooked-keel",
+        "additions-tandem-kingfisher",
+        "additions-cufflink-lodestar",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        17.2719,
+        2.4921,
+        28.4664
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -7.9234,
+        1.9852,
+        44.7281
+      ],
+      "shapes": [
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        7.9234,
+        1.9852,
+        44.7281
+      ],
+      "shapes": [
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        0,
+        -2.77913,
+        43.75487
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
+    }
+  ]
+}

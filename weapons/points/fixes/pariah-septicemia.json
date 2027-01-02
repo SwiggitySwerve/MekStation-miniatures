@@ -1,0 +1,87 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -7.4292,
+        6.87118,
+        38.84432
+      ],
+      "shapes": [
+        "lrm-lrm-10-drum",
+        "additions-loft-lrm-10-mantle"
+      ]
+    },
+    {
+      "at": [
+        -4.65356,
+        4.6055,
+        42.2877
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row",
+        "arrow-battery"
+      ]
+    },
+    {
+      "at": [
+        -7.5292,
+        5.84739,
+        31.17172
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-split-rail",
+        "additions-hollow-srm-lantern",
+        "ppc-coil-rifle"
+      ]
+    },
+    {
+      "at": [
+        7.4292,
+        6.79052,
+        38.85272
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "lrm-lrm-15-twins",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        3.8639,
+        4.6505,
+        42.2877
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "additions-shoulderblade-srm-shearwing",
+        "srm-cuff"
+      ]
+    },
+    {
+      "at": [
+        19.66782,
+        4.83772,
+        25.3764
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ppc-fluted-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        -15.5082,
+        3.33051,
+        35.40621
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-keelwing-talon"
+      ]
+    }
+  ]
+}

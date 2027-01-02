@@ -1,0 +1,59 @@
+{
+  "id": "eyleuka-small-original",
+  "seats": [
+    {
+      "face": "top",
+      "origin": [
+        0,
+        0.78457,
+        44.36178
+      ],
+      "normal": [
+        0,
+        0.03747262423467859,
+        0.9992976545719331
+      ],
+      "id": "head-x2",
+      "location": "Head",
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        1.9033,
+        0.7611,
+        44.36553
+      ],
+      "normal": [
+        0.5128348899234711,
+        0.021826895576311848,
+        0.8582097426076459
+      ],
+      "id": "head-x3",
+      "location": "Head",
+      "shapes": [
+        "rack-srm-2"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        -1.5377,
+        1.69339,
+        44.3816
+      ],
+      "normal": [
+        0,
+        0.03747262423467859,
+        0.9992976545719331
+      ],
+      "id": "head-x4",
+      "location": "Head",
+      "shapes": [
+        "rack-streak-2"
+      ]
+    }
+  ]
+}

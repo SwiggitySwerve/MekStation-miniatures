@@ -1,0 +1,129 @@
+{
+  "id": "black-hawk-standard-original",
+  "seats": [
+    {
+      "id": "right-arm-x4",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        19.2899,
+        1.7385,
+        33.3836
+      ],
+      "shapes": [
+        "mg-kestrel-arm"
+      ]
+    },
+    {
+      "id": "right-arm-x5",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        19.9475,
+        2.5108,
+        36.2386
+      ],
+      "normal": [
+        -0.0002998838865282335,
+        0.9641670417264084,
+        0.26529573256688593
+      ],
+      "shapes": [
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        22.0064,
+        2.5813,
+        35.9848
+      ],
+      "normal": [
+        -0.0002998838865282335,
+        0.9641670417264084,
+        0.26529573256688593
+      ],
+      "shapes": [
+        "additions-pennant-narc-sash-socket"
+      ]
+    },
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        17.4871,
+        1.4165,
+        31.9728
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem"
+      ]
+    },
+    {
+      "id": "right-arm-x8",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        21.0412,
+        6.113,
+        22.4109
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "right-arm-x9",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        17.8139,
+        -1.8929,
+        39.1567
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "right-arm-x10",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        21.3181,
+        -3.514,
+        37.6929
+      ],
+      "normal": [
+        0.5619928596779258,
+        -0.033551019923756704,
+        0.8264613449721064
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "right-arm-x11",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        22.0137,
+        -5.407,
+        37.143
+      ],
+      "normal": [
+        0.5619928596779258,
+        -0.033551019923756704,
+        0.8264613449721064
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

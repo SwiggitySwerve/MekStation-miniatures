@@ -1,0 +1,58 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.6956,
+        4.5261,
+        20.2249
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        -16.4229,
+        5.88091,
+        24.8127
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        17.6956,
+        4.5781,
+        20.2249
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-north-gauss-deep-keel",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        14.37081,
+        0.7522,
+        43.38505
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        -9.4242,
+        -7.209,
+        40.3082
+      ],
+      "shapes": [
+        "ac-ac20-inset",
+        "additions-towerline-merlon",
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

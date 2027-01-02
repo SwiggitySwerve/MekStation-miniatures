@@ -1,0 +1,26 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.2448,
+        8.087,
+        30.3634
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        14.88337,
+        7.64239,
+        25.52134
+      ],
+      "shapes": [
+        "additions-split-rail"
+      ]
+    }
+  ]
+}

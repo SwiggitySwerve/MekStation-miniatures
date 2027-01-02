@@ -1,0 +1,19 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.11313,
+        -1.512,
+        43.22551
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-towerline-merlon",
+        "additions-anvil-bell-guard",
+        "ppc-er-split-visor",
+        "arrow-cuff",
+        "arrow-stack"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "pariah-septicemia-l2r2-original",
+  "seats": [
+    {
+      "id": "right-torso-x11",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        7.98,
+        4.6303,
+        41.857
+      ],
+      "shapes": [
+        "mg-shingle-socket"
+      ]
+    },
+    {
+      "id": "left-torso-x12",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -6.7297,
+        -2.7254,
+        45.8891
+      ],
+      "normal": [
+        -0.4247239957486006,
+        0.1775474587855187,
+        0.8877423203352126
+      ],
+      "shapes": [
+        "additions-spur-kestrel"
+      ]
+    },
+    {
+      "id": "left-torso-x13",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -10.75553,
+        2.59534,
+        42.33976
+      ],
+      "normal": [
+        -0.42472326235337177,
+        0.1775489374654394,
+        0.8877423754788336
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    }
+  ]
+}

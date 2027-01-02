@@ -1,0 +1,78 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.43295,
+        0.23863,
+        32.21973
+      ],
+      "shapes": [
+        "additions-hollow-srm-lantern",
+        "ppc-torso-collar"
+      ]
+    },
+    {
+      "at": [
+        11.96781,
+        5.46033,
+        27.60198
+      ],
+      "shapes": [
+        "laser-short-sling",
+        "additions-tandem-kingfisher",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        11.49053,
+        6.1296,
+        26.81604
+      ],
+      "shapes": [
+        "laser-inset-shield",
+        "additions-parapet-crown-socket",
+        "additions-gorget-open-torc",
+        "mg-ruff-drum",
+        "lrm-lrm-5-fan",
+        "additions-alcove-reeffold",
+        "ppc-torso-collar",
+        "flamer-chin-visor",
+        "flamer-flare-bell",
+        "ac-ac2-chest",
+        "special-narc-halo",
+        "additions-pennant-narc-sash-socket",
+        "additions-lanternfish-prism-mantle",
+        "additions-browline-horizon",
+        "additions-trefoil-mantle",
+        "streak-srm2-hourglass",
+        "streak-srm2-sweep",
+        "arrow-bay",
+        "artillery-mortar-plate"
+      ]
+    },
+    {
+      "at": [
+        -12.2518,
+        6.0908,
+        36.5789
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        14.0428,
+        1.9776,
+        28.1349
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "additions-gorget-open-torc",
+        "mg-ruff-drum"
+      ]
+    }
+  ]
+}

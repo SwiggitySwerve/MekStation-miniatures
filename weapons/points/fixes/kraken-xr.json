@@ -1,0 +1,59 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -21.8208,
+        5.4679,
+        16.8949
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "ac-lb10-button",
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        -23.803,
+        5.3676,
+        17.1248
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "at": [
+        21.8208,
+        5.4679,
+        16.8949
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "flamer-lace-sleeve"
+      ]
+    },
+    {
+      "at": [
+        23.803,
+        5.1426,
+        17.1248
+      ],
+      "shapes": [
+        "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "ac-ac20-inset",
+        "rack-lrm-20",
+        "additions-rosette-sunwheel",
+        "ppc-stepped-arm",
+        "ppc-torso-collar",
+        "additions-north-gauss-deep-keel",
+        "ppc-er-needle",
+        "ppc-er-hull-recess",
+        "ppc-er-split-visor",
+        "artillery-long-cradle"
+      ]
+    }
+  ]
+}

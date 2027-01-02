@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0,
+        4.8036,
+        32.5133
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar"
+      ]
+    },
+    {
+      "at": [
+        11.6541,
+        3.6469,
+        25.9875
+      ],
+      "shapes": [
+        "ac-ac5-lower"
+      ]
+    }
+  ]
+}

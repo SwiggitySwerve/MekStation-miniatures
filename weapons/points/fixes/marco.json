@@ -1,0 +1,49 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -11.8368,
+        4.5335,
+        23.2037
+      ],
+      "shapes": [
+        "additions-bridle-skylark",
+        "ac-lb10-lantern"
+      ]
+    },
+    {
+      "at": [
+        5.3528,
+        3.76,
+        28.3786
+      ],
+      "shapes": [
+        "rack-lrm-15"
+      ]
+    },
+    {
+      "at": [
+        5.3528,
+        3.71,
+        31.24
+      ],
+      "shapes": [
+        "additions-cufflink-lodestar"
+      ]
+    },
+    {
+      "at": [
+        5.71,
+        3.5248,
+        35.3753
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-cornice-hipped-brow",
+        "additions-firn-kestrel-mantle",
+        "additions-foil-night-mask",
+        "arrow-cuff"
+      ]
+    }
+  ]
+}

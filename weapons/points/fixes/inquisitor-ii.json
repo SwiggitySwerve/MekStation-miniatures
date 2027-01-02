@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        15.3358,
+        4.8792,
+        23.7897
+      ],
+      "shapes": [
+        "additions-split-rail"
+      ]
+    }
+  ]
+}

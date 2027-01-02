@@ -1,0 +1,104 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -10.7278,
+        6.89592,
+        33.76885
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "lrm-lrm-10-prow",
+        "lrm-lrm-10-drum",
+        "additions-reeds-gullwing",
+        "ac-ac2-chest",
+        "additions-pennant-narc-sash-socket",
+        "additions-pinhole-kite-eye",
+        "additions-bastion-tidewall",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        -9.091,
+        6.72876,
+        35.97807
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -9.091,
+        6.5489,
+        38.35216
+      ],
+      "shapes": [
+        "lrm-lrm-20-nimbus",
+        "lrm-lrm-20-portal",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        10.4128,
+        6.89612,
+        33.76887
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "lrm-lrm-10-prow",
+        "lrm-lrm-10-drum",
+        "additions-reeds-gullwing",
+        "ac-ac2-chest",
+        "additions-pennant-narc-sash-socket",
+        "additions-pinhole-kite-eye",
+        "additions-bastion-tidewall",
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        9.091,
+        6.72876,
+        35.97807
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        10.5248,
+        7.06099,
+        31.59256
+      ],
+      "shapes": [
+        "additions-chancel-high-arc"
+      ]
+    },
+    {
+      "at": [
+        9.091,
+        6.5489,
+        38.35216
+      ],
+      "shapes": [
+        "lrm-lrm-20-nimbus",
+        "lrm-lrm-20-portal",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        0,
+        6.3402,
+        39.4266
+      ],
+      "shapes": [
+        "additions-sidelight-offset-mantle"
+      ]
+    }
+  ]
+}

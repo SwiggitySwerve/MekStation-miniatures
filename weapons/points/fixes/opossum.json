@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        13.4025,
+        5.0783,
+        21.262
+      ],
+      "shapes": [
+        "ac-ac2-chest"
+      ]
+    },
+    {
+      "at": [
+        10.81214,
+        2.00163,
+        31.8728
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "srm-tower"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        17.70075,
+        5.56017,
+        25.95496
+      ],
+      "shapes": [
+        "additions-bridle-skylark"
+      ]
+    },
+    {
+      "at": [
+        21.70063,
+        1.7564,
+        23.79391
+      ],
+      "shapes": [
+        "ppc-fluted-gauntlet",
+        "ac-lb10-button"
+      ]
+    }
+  ]
+}

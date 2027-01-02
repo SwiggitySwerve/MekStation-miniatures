@@ -40,7 +40,7 @@ The GLB and WebP files are release assets. Git contains the model sources and bu
 
 [Pack 11](packs/pack-11/BUILD.md) adds 294 original bodies for 638 more Workshop designs. The 216 new chassis and weight profiles include 78 alternate layouts used by 122 designs. Across all 4,263 stock designs, 172 designs use alternate layouts. MekStation stores weapon placements separately. Players can choose alternate housings at some points. Some earlier models and replacement weapons have limited clearance and can overlap nearby parts. Land-Air Mechs appear in walking form. A complete Pack 10 installation keeps all 4,019 files and downloads 217 bundles (81.5 MB) to add 882 files.
 
-GitHub lists all the assets together. The names identify their contents.
+Check the [published releases](https://github.com/SwiggitySwerve/MekStation-miniatures/releases) for available downloads. A build record can appear here before its upload finishes. MekStation selects the compatible pack using its pin.
 
 - `thumbnails.bin.br`: every gallery `<id>.webp` in manifest order, then every mount `<id>.webp`. Fetch it first; the previews let the app show every model before the meshes arrive.
 - `gallery.<referenceId>.bin.br`: one per gallery profile (754). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. All models and alternate layouts for the same profile share a bundle.
@@ -155,7 +155,7 @@ node tools/build-body.mjs valkyrie --sculta <path to the program> --check
 
 `--check` rebuilds the body in memory and compares it with the committed STL and part list. Ordinary tests check every STL against its part list. They do not require Sculta, Python or the original prints.
 
-MekStation keeps an exact copy of `parts.json` and paints the body by part name. Its tests read the STL from the folder named in `MEKSTATION_MINIATURE_BODIES`, for example `<this repository>/bodies`. The hosted model tests set it themselves.
+MekStation paints the body by part name. For the 294 new Pack 11 bodies, the converter reads `parts.json` next to the STL and checks it against `partsHash` in `armor.json`. The game keeps its own copies of some older part lists. Its tests read the STL from the folder named in `MEKSTATION_MINIATURE_BODIES`, for example `<this repository>/bodies`. The hosted model tests set it themselves.
 
 ### Rebuild an adapted body
 

@@ -1,0 +1,61 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -13.20731,
+        5.57937,
+        22.92734
+      ],
+      "shapes": [
+        "ac-ac5-octave",
+        "rack-lrm-5",
+        "rack-srm-4",
+        "ppc-coil-rifle",
+        "additions-bridle-skylark",
+        "additions-firn-kestrel-mantle",
+        "flamer-split-gauntlet",
+        "pulse-sidecar-eye",
+        "additions-shuttle-prism-mantle",
+        "rack-streak-4"
+      ]
+    },
+    {
+      "at": [
+        -15.30256,
+        5.87961,
+        22.79826
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        -17.5025,
+        4.3927,
+        22.517
+      ],
+      "shapes": [
+        "additions-alcove-reeffold",
+        "flamer-flare-bell",
+        "flamer-lace-sleeve",
+        "additions-north-gauss-deep-keel",
+        "additions-browline-horizon",
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "at": [
+        -18.1091,
+        1.0014,
+        22.6163
+      ],
+      "shapes": [
+        "flamer-split-gauntlet",
+        "ac-lb10-button",
+        "additions-shuttle-prism-mantle"
+      ]
+    }
+  ]
+}

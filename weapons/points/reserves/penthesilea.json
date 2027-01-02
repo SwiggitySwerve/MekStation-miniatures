@@ -1,0 +1,113 @@
+{
+  "id": "penthesilea-original",
+  "seats": [
+    {
+      "face": "top",
+      "origin": [
+        1.0378,
+        -0.2603,
+        49.6207
+      ],
+      "normal": [
+        0.5144935413316422,
+        -5.836517169074713e-7,
+        0.8574942541659887
+      ],
+      "id": "head-x2",
+      "location": "Head",
+      "shapes": [
+        "additions-locket-ac2-low-chest"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        -1.2231,
+        -1.1922,
+        49.50933
+      ],
+      "normal": [
+        -0.5144937736298685,
+        1.2463575576885628e-9,
+        0.8574941147880245
+      ],
+      "id": "head-x3",
+      "location": "Head",
+      "shapes": [
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        1.4945,
+        1.5592,
+        49.2893
+      ],
+      "normal": [
+        0.3260445276265734,
+        0.2435382084133301,
+        0.9134462803293854
+      ],
+      "id": "head-x4",
+      "location": "Head",
+      "shapes": [
+        "flamer-chin-visor"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        0.1552,
+        2.7836,
+        48.4849
+      ],
+      "normal": [
+        0,
+        0.5389351600268657,
+        0.8423472521987689
+      ],
+      "id": "head-x5",
+      "location": "Head",
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        1.4426,
+        -2.1437,
+        49.2642
+      ],
+      "normal": [
+        0.2889632783026214,
+        -0.4105878742529527,
+        0.8648224218352826
+      ],
+      "id": "head-x6",
+      "location": "Head",
+      "shapes": [
+        "additions-shoulderblade-srm-shearwing"
+      ]
+    },
+    {
+      "face": "top",
+      "origin": [
+        -1.0493,
+        0.914,
+        49.5689
+      ],
+      "normal": [
+        -0.2720457302455002,
+        0.23621336954743752,
+        0.9328420899070958
+      ],
+      "id": "head-x7",
+      "location": "Head",
+      "shapes": [
+        "mg-lantern-ams"
+      ]
+    }
+  ]
+}

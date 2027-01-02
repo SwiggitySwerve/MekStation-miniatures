@@ -1,0 +1,56 @@
+{
+  "forbid": [
+    {
+      "at": [
+        15.9803,
+        9.5479,
+        26.3241
+      ],
+      "shapes": [
+        "additions-meridian-nightjar"
+      ]
+    },
+    {
+      "at": [
+        7.8097,
+        6.0124,
+        35.3531
+      ],
+      "shapes": [
+        "additions-chancel-high-arc"
+      ]
+    },
+    {
+      "at": [
+        0.9359,
+        3.78338,
+        43.46487
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        14.85056,
+        1.5632,
+        33.4632
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        0.00119,
+        1.06585,
+        48.42519
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    }
+  ]
+}

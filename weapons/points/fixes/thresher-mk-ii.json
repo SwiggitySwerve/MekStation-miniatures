@@ -1,0 +1,51 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -14.44046,
+        8.91286,
+        26.82792
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "additions-loft-lrm-10-mantle",
+        "additions-keelwing-talon"
+      ]
+    },
+    {
+      "at": [
+        -16.14797,
+        6.33552,
+        30.00015
+      ],
+      "shapes": [
+        "additions-oxbow-ac10-bellwater",
+        "ac-ac20-gauntlet",
+        "additions-yardarm-twin-spar",
+        "ppc-er-needle",
+        "arrow-cuff"
+      ]
+    },
+    {
+      "at": [
+        16.986,
+        2.28638,
+        26.5428
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "pulse-notched-ridge"
+      ]
+    },
+    {
+      "at": [
+        6.61408,
+        6.1573,
+        34.5905
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail"
+      ]
+    }
+  ]
+}

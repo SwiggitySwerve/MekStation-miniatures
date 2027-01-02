@@ -1,0 +1,92 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.0415,
+        7.1332,
+        33.6156
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye",
+        "additions-iris-swept-cheek-collar",
+        "additions-alcove-reeffold",
+        "additions-firn-kestrel-mantle",
+        "additions-pinhole-kite-eye",
+        "additions-cufflink-lodestar",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        -9.08,
+        7.4798,
+        36.61612
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "additions-fascia-folded-sill",
+        "laser-long-sail"
+      ]
+    },
+    {
+      "at": [
+        9.0415,
+        7.1332,
+        33.6156
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye",
+        "additions-iris-swept-cheek-collar",
+        "additions-alcove-reeffold",
+        "additions-spur-kestrel",
+        "additions-firn-kestrel-mantle",
+        "additions-pinhole-kite-eye",
+        "additions-cufflink-lodestar",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        9.08,
+        7.4798,
+        36.61612
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "additions-fascia-folded-sill",
+        "laser-long-sail"
+      ]
+    },
+    {
+      "at": [
+        0,
+        5.0809,
+        30.0097
+      ],
+      "shapes": [
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        -7.8158,
+        7.1346,
+        40.9705
+      ],
+      "shapes": [
+        "rack-srm-4"
+      ]
+    },
+    {
+      "at": [
+        7.8158,
+        7.1346,
+        40.9705
+      ],
+      "shapes": [
+        "rack-srm-4",
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

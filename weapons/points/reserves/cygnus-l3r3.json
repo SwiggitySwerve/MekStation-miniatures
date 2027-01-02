@@ -1,0 +1,106 @@
+{
+  "id": "cygnus-l3r3-original",
+  "seats": [
+    {
+      "id": "left-torso-x5",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -8.4478,
+        3.5748,
+        44.0353
+      ],
+      "shapes": [
+        "additions-oculus-fluted-diadem"
+      ]
+    },
+    {
+      "id": "right-torso-x5",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        4.6933,
+        4.4665,
+        31.0067
+      ],
+      "normal": [
+        0,
+        0.9994716426805187,
+        0.03250285337482993
+      ],
+      "shapes": [
+        "additions-sparrow-kestrel-eye"
+      ]
+    },
+    {
+      "id": "left-torso-x7",
+      "location": "Left Torso",
+      "face": "front",
+      "origin": [
+        -9.28549,
+        7.03582,
+        41.25697
+      ],
+      "normal": [
+        0,
+        0.9453825008500806,
+        0.3259630762624002
+      ],
+      "shapes": [
+        "additions-cornice-hipped-brow"
+      ]
+    },
+    {
+      "id": "left-torso-x8",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.1689,
+        4.7581,
+        43.5969
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "left-torso-x9",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -8.1752,
+        -0.1811,
+        45.0929
+      ],
+      "shapes": [
+        "rack-lrm-10"
+      ]
+    },
+    {
+      "id": "right-torso-x7",
+      "location": "Right Torso",
+      "face": "top",
+      "origin": [
+        8.1548,
+        -0.3664,
+        45.0929
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "id": "left-torso-x10",
+      "location": "Left Torso",
+      "face": "top",
+      "origin": [
+        -7.81545,
+        -1.42029,
+        45.38675
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

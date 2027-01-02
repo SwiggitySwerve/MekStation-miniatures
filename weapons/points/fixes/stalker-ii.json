@@ -1,0 +1,58 @@
+{
+  "forbid": [
+    {
+      "at": [
+        19.5696,
+        9.82285,
+        35.1043
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        0,
+        5.4949,
+        45.8326
+      ],
+      "shapes": [
+        "laser-split-gauntlet",
+        "laser-short-sling",
+        "additions-bellows-reed-crown"
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.7688,
+        51.4855
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        -4.3575,
+        4.4458,
+        48.5051
+      ],
+      "shapes": [
+        "laser-short-sling",
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        -10.553,
+        12.6523,
+        37.9561
+      ],
+      "shapes": [
+        "additions-split-rail"
+      ]
+    }
+  ]
+}

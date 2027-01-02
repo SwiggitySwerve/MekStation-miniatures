@@ -1,0 +1,18 @@
+{
+  "id": "legionnaire-original",
+  "seats": [
+    {
+      "id": "right-torso-x2",
+      "location": "Right Torso",
+      "face": "front",
+      "origin": [
+        6.8606,
+        6.64899,
+        40.1905
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

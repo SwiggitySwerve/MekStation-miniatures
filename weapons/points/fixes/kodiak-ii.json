@@ -1,0 +1,79 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -21.71671,
+        5.63826,
+        22.88495
+      ],
+      "shapes": [
+        "ac-ac2-chest"
+      ]
+    },
+    {
+      "at": [
+        -21.2798,
+        5.6902,
+        19.3045
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "srm-shoulder",
+        "ac-lb10-button",
+        "additions-arclight-fanlight"
+      ]
+    },
+    {
+      "at": [
+        -20.0029,
+        5.6901,
+        22.11627
+      ],
+      "shapes": [
+        "additions-earpiece-signet",
+        "additions-chancel-high-arc"
+      ]
+    },
+    {
+      "at": [
+        20.86784,
+        4.34267,
+        28.42283
+      ],
+      "shapes": [
+        "additions-bastion-tidewall",
+        "rack-streak-4"
+      ]
+    },
+    {
+      "at": [
+        23.38686,
+        0.3283,
+        33.1441
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        18.4713,
+        4.4256,
+        27.34737
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        0,
+        10.39105,
+        35.0143
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0,
+        5.63365,
+        32.0819
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    }
+  ]
+}

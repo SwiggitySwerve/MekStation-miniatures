@@ -1,0 +1,50 @@
+{
+  "forbid": [
+    {
+      "at": [
+        10.7246,
+        4.2307,
+        26.8288
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "additions-bannerman-pennant"
+      ]
+    },
+    {
+      "at": [
+        0,
+        7.705,
+        38.3498
+      ],
+      "shapes": [
+        "additions-shuttle-prism-mantle",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        10.22759,
+        -0.93787,
+        37.04497
+      ],
+      "shapes": [
+        "additions-dovetail-ac5-broadmantle",
+        "ac-ac5-octave",
+        "additions-oxbow-ac10-bellwater",
+        "laser-split-gauntlet",
+        "additions-towerline-merlon",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-trestle-sunward",
+        "additions-firn-kestrel-mantle",
+        "additions-anvil-bell-guard",
+        "flamer-flare-bell",
+        "ac-ac2-long-spar",
+        "additions-locket-ac2-low-chest",
+        "additions-north-gauss-deep-keel",
+        "gauss-stepped-mantle",
+        "gauss-long-gauntlet"
+      ]
+    }
+  ]
+}

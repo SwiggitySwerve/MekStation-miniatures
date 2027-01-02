@@ -1,0 +1,56 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.2193,
+        9.2398,
+        27.0463
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "lrm-lrm-15-mantle"
+      ]
+    },
+    {
+      "at": [
+        -18.5869,
+        9.15111,
+        24.91704
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        17.2193,
+        9.2398,
+        27.0463
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket"
+      ]
+    },
+    {
+      "at": [
+        18.5869,
+        9.19611,
+        25.1038
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        0,
+        6.58799,
+        36.7014
+      ],
+      "shapes": [
+        "lrm-lrm-20-nimbus"
+      ]
+    }
+  ]
+}

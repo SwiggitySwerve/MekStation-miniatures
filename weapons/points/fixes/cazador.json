@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.4228,
+        8.3181,
+        24.2049
+      ],
+      "shapes": [
+        "lrm-lrm-15-catapult",
+        "additions-quay-fluted-mantle"
+      ]
+    }
+  ]
+}

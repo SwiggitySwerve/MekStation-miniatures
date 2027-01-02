@@ -1,0 +1,18 @@
+{
+  "id": "rime-otter-l4r4-original",
+  "seats": [
+    {
+      "id": "left-arm-x4",
+      "location": "Left Arm",
+      "face": "front",
+      "origin": [
+        -16.3766,
+        0.8245,
+        30.8588
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    }
+  ]
+}

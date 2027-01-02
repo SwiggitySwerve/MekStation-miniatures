@@ -1,0 +1,46 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -18.6232,
+        10.8319,
+        34.0497
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-tandem-kingfisher"
+      ]
+    },
+    {
+      "at": [
+        7.7673,
+        8.2725,
+        41.1879
+      ],
+      "shapes": [
+        "ac-ac5-lower",
+        "additions-parapet-crown-socket"
+      ]
+    },
+    {
+      "at": [
+        -22.1443,
+        2.1031,
+        33.2877
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "at": [
+        7.056,
+        8.4441,
+        39.53518
+      ],
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    }
+  ]
+}

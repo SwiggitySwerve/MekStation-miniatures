@@ -1,0 +1,48 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -14.4958,
+        -1.319,
+        36.95996
+      ],
+      "shapes": [
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        -16.42,
+        1.7302,
+        25.8847
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "rack-srm-2",
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        13.94513,
+        4.84069,
+        26.95593
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "additions-sidelight-low-sling",
+        "laser-hull-comet"
+      ]
+    },
+    {
+      "at": [
+        -16.4878,
+        -0.1775,
+        26.1831
+      ],
+      "shapes": [
+        "ppc-er-needle"
+      ]
+    }
+  ]
+}

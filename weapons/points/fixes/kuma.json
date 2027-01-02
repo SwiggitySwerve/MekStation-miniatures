@@ -1,0 +1,29 @@
+{
+  "forbid": [
+    {
+      "at": [
+        18.99494,
+        6.29622,
+        17.3942
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "additions-oculus-fluted-diadem",
+        "additions-sparrow-kestrel-eye",
+        "additions-iris-swept-cheek-collar",
+        "additions-lanternfish-prism-mantle",
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        16.5706,
+        5.8014,
+        19.4176
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    }
+  ]
+}

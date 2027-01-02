@@ -1,0 +1,284 @@
+{
+  "id": "vulture-mk-iii-original",
+  "seats": [
+    {
+      "face": "front",
+      "origin": [
+        0,
+        2.8247,
+        26.6409
+      ],
+      "normal": [
+        0,
+        0.9600002474843029,
+        -0.2799991514809945
+      ],
+      "id": "center-torso-x3",
+      "location": "Center Torso",
+      "shapes": [
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "face": "front",
+      "origin": [
+        -2.983,
+        11.9592,
+        31.7655
+      ],
+      "id": "center-torso-x4",
+      "location": "Center Torso",
+      "shapes": [
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "id": "center-torso-x6",
+      "location": "Center Torso",
+      "face": "top",
+      "origin": [
+        0,
+        2.5854,
+        40.4651
+      ],
+      "normal": [
+        0,
+        0.12834160394942037,
+        0.9917300200637722
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    },
+    {
+      "id": "right-arm-x6",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        16.6343,
+        2.7953,
+        34.931
+      ],
+      "normal": [
+        0,
+        0.05426761046255285,
+        0.9985264275194145
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment"
+      ]
+    },
+    {
+      "id": "right-arm-x7",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        15.3704,
+        -1.7329,
+        43.1963
+      ],
+      "normal": [
+        0,
+        -0.2747228819319645,
+        0.9615234464863538
+      ],
+      "shapes": [
+        "additions-bastion-tidewall"
+      ]
+    },
+    {
+      "id": "right-arm-x8",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        17.4804,
+        2.8643,
+        41.2059
+      ],
+      "shapes": [
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "id": "right-arm-x9",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        15.779,
+        1.4173,
+        36.6935
+      ],
+      "normal": [
+        0,
+        0.9701425741002642,
+        -0.24253532921641296
+      ],
+      "shapes": [
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "id": "right-arm-x10",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        16.5296,
+        -0.2131,
+        43.516
+      ],
+      "normal": [
+        0.3363810888902825,
+        0.06364026445280596,
+        0.939573137002844
+      ],
+      "shapes": [
+        "additions-fairlead-lrm-10-breakwater"
+      ]
+    },
+    {
+      "id": "right-arm-x11",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.8141,
+        11.5314,
+        29.8425
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "id": "right-arm-x12",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        16.0013,
+        6.7099,
+        33.3609
+      ],
+      "normal": [
+        0,
+        0.20952877406026973,
+        0.9778024815067716
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "id": "center-torso-x7",
+      "location": "Center Torso",
+      "face": "front",
+      "origin": [
+        -1.6514,
+        11.9594,
+        29.6607
+      ],
+      "shapes": [
+        "rack-lrm-5"
+      ]
+    },
+    {
+      "id": "right-arm-x13",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        18.5533,
+        2.9954,
+        34.8533
+      ],
+      "normal": [
+        0.44734578995417745,
+        0.03034492121010812,
+        0.8938461444605693
+      ],
+      "shapes": [
+        "additions-trestle-sunward"
+      ]
+    },
+    {
+      "id": "right-arm-x14",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        17.3043,
+        3.1979,
+        39.2238
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    },
+    {
+      "id": "right-arm-x15",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        19.2151,
+        -0.2104,
+        36.3974
+      ],
+      "shapes": [
+        "ac-ac20-inset"
+      ]
+    },
+    {
+      "id": "right-arm-x16",
+      "location": "Right Arm",
+      "face": "top",
+      "origin": [
+        15.4341,
+        1.2785,
+        42.9223
+      ],
+      "normal": [
+        0,
+        0.4338150108263385,
+        0.9010019624738582
+      ],
+      "shapes": [
+        "ac-lb10-button"
+      ]
+    },
+    {
+      "id": "right-arm-x17",
+      "location": "Right Arm",
+      "face": "right",
+      "origin": [
+        20.3159,
+        2.5089,
+        31.4613
+      ],
+      "shapes": [
+        "rack-streak-2"
+      ]
+    },
+    {
+      "id": "right-arm-x18",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        17.35918,
+        2.00157,
+        37.78712
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "id": "right-arm-x19",
+      "location": "Right Arm",
+      "face": "front",
+      "origin": [
+        16.77149,
+        3.04965,
+        40.62931
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

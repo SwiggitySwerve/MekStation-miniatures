@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        16.3077,
+        5.9115,
+        22.3225
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "ppc-fluted-gauntlet"
+      ]
+    }
+  ]
+}

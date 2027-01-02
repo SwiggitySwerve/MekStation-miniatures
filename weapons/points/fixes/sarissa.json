@@ -1,0 +1,30 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -15.42887,
+        5.49207,
+        20.64665
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar",
+        "additions-bellows-reed-crown",
+        "rack-lrm-10",
+        "gauss-long-gauntlet",
+        "ppc-er-needle",
+        "ppc-er-hull-recess"
+      ]
+    },
+    {
+      "at": [
+        15.82467,
+        5.57341,
+        23.4675
+      ],
+      "shapes": [
+        "laser-arm-spindle",
+        "rack-srm-4"
+      ]
+    }
+  ]
+}

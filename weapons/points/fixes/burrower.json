@@ -1,0 +1,26 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.9266,
+        5.8867,
+        20.6769
+      ],
+      "shapes": [
+        "ac-ac10-crown",
+        "mg-shingle-socket",
+        "additions-locket-ac2-low-chest"
+      ]
+    },
+    {
+      "at": [
+        -18.6166,
+        6.5609,
+        19.1295
+      ],
+      "shapes": [
+        "mg-ruff-drum"
+      ]
+    }
+  ]
+}

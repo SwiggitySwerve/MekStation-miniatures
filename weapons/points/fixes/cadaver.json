@@ -1,0 +1,25 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -14.3506,
+        3.2894,
+        22.444
+      ],
+      "shapes": [
+        "laser-long-sail",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        6.2009,
+        5.1136,
+        42.9605
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "forbid": [
+    {
+      "at": [
+        22.3382,
+        6.9424,
+        27.1285
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "additions-firn-kestrel-mantle",
+        "additions-bastion-tidewall"
+      ]
+    }
+  ]
+}

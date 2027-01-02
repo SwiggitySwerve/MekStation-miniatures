@@ -1,0 +1,24 @@
+{
+  "forbid": [
+    {
+      "at": [
+        10.51225,
+        0.06535,
+        32.64526
+      ],
+      "shapes": [
+        "laser-split-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        0,
+        5.1571,
+        35.3433
+      ],
+      "shapes": [
+        "additions-smile-stepped-jaw"
+      ]
+    }
+  ]
+}

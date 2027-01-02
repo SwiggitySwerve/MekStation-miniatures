@@ -1,0 +1,97 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -6.679,
+        6.1963,
+        36.808
+      ],
+      "shapes": [
+        "rack-lrm-15"
+      ]
+    },
+    {
+      "at": [
+        6.679,
+        6.1963,
+        36.808
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "additions-smile-stepped-jaw"
+      ]
+    },
+    {
+      "at": [
+        -13.8716,
+        5.5355,
+        25.9192
+      ],
+      "shapes": [
+        "ac-ac10-step",
+        "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "additions-domino-ac20-compass",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "rack-lrm-10",
+        "rack-lrm-20",
+        "additions-cornice-hipped-brow",
+        "additions-bezel-split-crown",
+        "srm-cuff",
+        "additions-tuck-srm-swept-square",
+        "additions-rosette-sunwheel",
+        "ppc-fluted-gauntlet",
+        "ppc-torso-collar",
+        "ppc-stepped-arm",
+        "ac-lb10-button",
+        "gauss-stepped-mantle",
+        "ppc-er-needle",
+        "ppc-er-hull-recess",
+        "ppc-er-split-visor",
+        "ac-ultra20-mantle",
+        "arrow-stack",
+        "arrow-bay",
+        "artillery-heavy-brake",
+        "artillery-long-cradle",
+        "artillery-mortar-plate"
+      ]
+    },
+    {
+      "at": [
+        13.8716,
+        5.5355,
+        25.9192
+      ],
+      "shapes": [
+        "ac-ac10-step",
+        "ac-ac10-ledge",
+        "ac-ac20-gauntlet",
+        "additions-domino-ac20-compass",
+        "rack-lrm-10",
+        "rack-lrm-20",
+        "additions-smile-stepped-jaw",
+        "additions-cornice-hipped-brow",
+        "additions-bezel-split-crown",
+        "srm-cuff",
+        "additions-tuck-srm-swept-square",
+        "additions-rosette-sunwheel",
+        "ppc-fluted-gauntlet",
+        "ppc-torso-collar",
+        "ppc-stepped-arm",
+        "ac-lb10-button",
+        "gauss-stepped-mantle",
+        "ppc-er-needle",
+        "ppc-er-hull-recess",
+        "ppc-er-split-visor",
+        "ac-ultra20-mantle",
+        "arrow-single",
+        "arrow-gate",
+        "arrow-stack",
+        "arrow-bay",
+        "artillery-heavy-brake",
+        "artillery-long-cradle",
+        "artillery-mortar-plate"
+      ]
+    }
+  ]
+}

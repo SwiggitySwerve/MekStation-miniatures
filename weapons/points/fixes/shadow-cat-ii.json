@@ -1,0 +1,88 @@
+{
+  "forbid": [
+    {
+      "at": [
+        7.46,
+        6.784,
+        34.12
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "rack-lrm-20",
+        "streak-srm4-roundel"
+      ]
+    },
+    {
+      "at": [
+        9.2457,
+        6.8447,
+        36.5244
+      ],
+      "shapes": [
+        "laser-inset-shield",
+        "additions-escutcheon-oval-cuff",
+        "srm-crossbar",
+        "additions-bezel-split-crown",
+        "srm-cuff",
+        "streak-srm2-sweep",
+        "streak-srm4-zigzag",
+        "streak-srm4-roundel",
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        11.16146,
+        6.8597,
+        33.2544
+      ],
+      "shapes": [
+        "rack-lrm-10",
+        "lrm-lrm-10-prow",
+        "srm-tower"
+      ]
+    },
+    {
+      "at": [
+        -7.85645,
+        6.8657,
+        33.2544
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault",
+        "rack-lrm-15",
+        "rack-lrm-20"
+      ]
+    },
+    {
+      "at": [
+        -9.2457,
+        6.87626,
+        36.5244
+      ],
+      "shapes": [
+        "streak-srm4-zigzag"
+      ]
+    },
+    {
+      "at": [
+        8.1825,
+        6.9165,
+        37.5054
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "lrm-lrm-20-portal",
+        "additions-browline-horizon",
+        "additions-arclight-tidal-crescent",
+        "additions-caisson-sunken-halo",
+        "additions-foil-night-mask",
+        "streak-srm4-roundel",
+        "streak-srm4-offset",
+        "streak-srm4-kite",
+        "streak-srm4-zigzag",
+        "additions-tuck-streak-sill-row"
+      ]
+    }
+  ]
+}

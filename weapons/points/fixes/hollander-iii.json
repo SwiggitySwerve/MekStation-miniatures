@@ -1,0 +1,16 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -0.0004,
+        5.17011,
+        38.36132
+      ],
+      "shapes": [
+        "additions-cufflink-lodestar",
+        "additions-tandem-kingfisher",
+        "additions-meridian-nightjar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "forbid": [
+    {
+      "at": [
+        14.5274,
+        6.7,
+        27.775
+      ],
+      "shapes": [
+        "additions-locket-ac2-low-chest"
+      ]
+    },
+    {
+      "at": [
+        17.4083,
+        6.7,
+        30.275
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        -8.53887,
+        6.635,
+        32.89432
+      ],
+      "shapes": [
+        "additions-caisson-sunken-halo"
+      ]
+    },
+    {
+      "at": [
+        -7.1632,
+        6.6998,
+        35.8709
+      ],
+      "shapes": [
+        "additions-split-rail",
+        "additions-fascia-folded-sill",
+        "rack-lrm-20",
+        "additions-cornice-hipped-brow",
+        "additions-plume-ember-wheel",
+        "additions-crozier-hooked-keel"
+      ]
+    },
+    {
+      "at": [
+        -15.5753,
+        3.985,
+        37.25
+      ],
+      "shapes": [
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        -16.5278,
+        10.1646,
+        24.8419
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "additions-monocle-dipping-visor"
+      ]
+    },
+    {
+      "at": [
+        -14.90402,
+        1.16371,
+        32.30154
+      ],
+      "shapes": [
+        "arrow-gate"
+      ]
+    }
+  ]
+}

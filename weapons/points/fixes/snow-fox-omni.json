@@ -1,0 +1,96 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -6.6444,
+        12.29572,
+        30.63407
+      ],
+      "shapes": [
+        "lrm-lrm-10-prow",
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        -5.179,
+        8.4703,
+        26.6544
+      ],
+      "shapes": [
+        "additions-firn-kestrel-mantle",
+        "ppc-coil-rifle",
+        "flamer-flare-bell",
+        "ac-ac2-upper",
+        "additions-locket-ac2-low-chest",
+        "laser-long-sail",
+        "additions-crozier-hooked-keel",
+        "rack-streak-2"
+      ]
+    },
+    {
+      "at": [
+        -7.4666,
+        11.6006,
+        33.1697
+      ],
+      "shapes": [
+        "flamer-flare-bell",
+        "flamer-split-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        6.6444,
+        12.29592,
+        30.7953
+      ],
+      "shapes": [
+        "additions-archcap-lrm-15-vault"
+      ]
+    },
+    {
+      "at": [
+        7.4666,
+        11.6006,
+        33.1697
+      ],
+      "shapes": [
+        "laser-short-sling"
+      ]
+    },
+    {
+      "at": [
+        0,
+        23.6912,
+        29.6209
+      ],
+      "shapes": [
+        "additions-bridle-skylark",
+        "laser-hull-comet",
+        "streak-srm2-hourglass",
+        "artillery-light-cradle"
+      ]
+    },
+    {
+      "at": [
+        0.1688,
+        -6.07558,
+        37.94113
+      ],
+      "shapes": [
+        "additions-spur-kestrel"
+      ]
+    },
+    {
+      "at": [
+        -7.98042,
+        5.8533,
+        34.15477
+      ],
+      "shapes": [
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

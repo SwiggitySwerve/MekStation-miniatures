@@ -1,0 +1,18 @@
+{
+  "id": "pariah-septicemia-original",
+  "seats": [
+    {
+      "id": "head-x2",
+      "location": "Head",
+      "face": "front",
+      "origin": [
+        1.3542,
+        10.7016,
+        36.6305
+      ],
+      "shapes": [
+        "additions-meridian-nightjar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "forbid": [
+    {
+      "at": [
+        6.1364,
+        5.08607,
+        33.0989
+      ],
+      "shapes": [
+        "lrm-lrm-5-fan",
+        "lrm-lrm-5-keel",
+        "lrm-lrm-15-twins",
+        "lrm-lrm-15-mantle",
+        "gauss-long-gauntlet",
+        "additions-pennant-narc-sash-socket"
+      ]
+    }
+  ]
+}

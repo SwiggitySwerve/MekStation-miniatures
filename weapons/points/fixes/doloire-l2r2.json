@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.6127,
+        1.3503,
+        32.9848
+      ],
+      "shapes": [
+        "additions-alcove-reeffold"
+      ]
+    },
+    {
+      "at": [
+        0,
+        11.61194,
+        34.7172
+      ],
+      "shapes": [
+        "special-narc-halo",
+        "additions-pinhole-kite-eye"
+      ]
+    },
+    {
+      "at": [
+        0,
+        10.2134,
+        39.04031
+      ],
+      "shapes": [
+        "additions-pinhole-kite-eye"
+      ]
+    }
+  ]
+}

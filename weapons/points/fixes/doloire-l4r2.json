@@ -1,0 +1,39 @@
+{
+  "forbid": [
+    {
+      "at": [
+        0,
+        10.2164,
+        39.0405
+      ],
+      "shapes": [
+        "additions-domino-ac5-pennant",
+        "additions-ribbon-lrm-5-scalloped-seam",
+        "additions-lanternfish-prism-mantle"
+      ]
+    },
+    {
+      "at": [
+        9.57171,
+        5.35257,
+        9.24403
+      ],
+      "shapes": [
+        "lrm-lrm-15-roundel",
+        "lrm-lrm-20-portal"
+      ]
+    },
+    {
+      "at": [
+        -8.36436,
+        3.54461,
+        19.84635
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "additions-oxbow-ac10-bellwater",
+        "additions-keelwing-talon"
+      ]
+    }
+  ]
+}

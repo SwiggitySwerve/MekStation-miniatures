@@ -1,0 +1,23 @@
+{
+  "id": "regent-l4r4-original",
+  "seats": [
+    {
+      "id": "head-x3",
+      "location": "Head",
+      "face": "top",
+      "origin": [
+        -0.5742,
+        -1.0616,
+        48.1545
+      ],
+      "normal": [
+        0,
+        -0.3532588773859897,
+        0.9355256092422005
+      ],
+      "shapes": [
+        "ac-ac2-pintle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -15.525,
+        6.08721,
+        27.3209
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        -16.6857,
+        4.1741,
+        23.6624
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar",
+        "additions-sparrow-kestrel-eye",
+        "additions-iris-hooked-carry"
+      ]
+    },
+    {
+      "at": [
+        0,
+        -2.7789,
+        43.7563
+      ],
+      "shapes": [
+        "rack-srm-2"
+      ]
+    }
+  ]
+}

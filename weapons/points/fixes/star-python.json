@@ -1,0 +1,35 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -9.7479,
+        6.23817,
+        26.31165
+      ],
+      "shapes": [
+        "additions-parapet-crown-socket",
+        "additions-arclight-tidal-crescent",
+        "laser-keel-socket"
+      ]
+    },
+    {
+      "at": [
+        -10.2975,
+        6.44952,
+        24.6143
+      ],
+      "shapes": [
+        "additions-domino-ac20-compass",
+        "srm-cuff",
+        "ppc-torso-collar",
+        "additions-bridle-skylark",
+        "additions-browline-horizon",
+        "additions-sidelight-low-sling",
+        "streak-srm2-hourglass",
+        "streak-srm4-offset",
+        "arrow-battery",
+        "artillery-short-cradle"
+      ]
+    }
+  ]
+}

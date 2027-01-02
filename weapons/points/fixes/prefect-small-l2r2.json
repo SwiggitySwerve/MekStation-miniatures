@@ -1,0 +1,29 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -17.5281,
+        6.336,
+        27.4103
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        -17.8055,
+        6.69629,
+        27.1863
+      ],
+      "shapes": [
+        "lrm-lrm-15-gauntlet",
+        "additions-ribbon-lrm-15-open-fan",
+        "lrm-lrm-20-bay",
+        "additions-awning-ribbed-hatch",
+        "lrm-lrm-20-portal",
+        "lrm-lrm-20-nimbus"
+      ]
+    }
+  ]
+}

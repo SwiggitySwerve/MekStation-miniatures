@@ -1,0 +1,59 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -18.702,
+        9.2202,
+        35.0909
+      ],
+      "shapes": [
+        "additions-wick-split-quill",
+        "additions-gorget-open-torc"
+      ]
+    },
+    {
+      "at": [
+        18.702,
+        9.2202,
+        35.0909
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "additions-browline-horizon"
+      ]
+    },
+    {
+      "at": [
+        8.4757,
+        -0.4502,
+        42.5543
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "rack-srm-2"
+      ]
+    },
+    {
+      "at": [
+        22.11001,
+        5.4284,
+        33.10494
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "ac-lb10-button",
+        "additions-sidelight-low-sling"
+      ]
+    },
+    {
+      "at": [
+        6.1635,
+        9.6964,
+        36.1051
+      ],
+      "shapes": [
+        "lrm-lrm-15-gauntlet"
+      ]
+    }
+  ]
+}

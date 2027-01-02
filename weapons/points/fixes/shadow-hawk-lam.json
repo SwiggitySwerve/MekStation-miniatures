@@ -1,0 +1,28 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -6.2512,
+        5.841,
+        32.5149
+      ],
+      "shapes": [
+        "mg-kite-ams"
+      ]
+    },
+    {
+      "at": [
+        7.1858,
+        6.705,
+        35.22967
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment",
+        "additions-bulwark-ac20-breakwater",
+        "lrm-lrm-10-drum",
+        "rack-lrm-15",
+        "rack-lrm-20"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -18.7638,
+        6.9455,
+        24.2584
+      ],
+      "shapes": [
+        "ac-ac20-gauntlet",
+        "additions-firn-kestrel-mantle",
+        "ppc-er-hull-recess"
+      ]
+    },
+    {
+      "at": [
+        -16.8134,
+        6.8115,
+        27.0739
+      ],
+      "shapes": [
+        "additions-fascia-folded-sill",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        16.99111,
+        5.46285,
+        26.7667
+      ],
+      "shapes": [
+        "additions-gorget-open-torc",
+        "additions-loft-lrm-10-mantle",
+        "additions-fascia-folded-sill",
+        "additions-awning-ribbed-hatch",
+        "special-narc-halo",
+        "additions-meridian-nightjar",
+        "ac-ultra20-mantle"
+      ]
+    },
+    {
+      "at": [
+        14.73599,
+        5.29576,
+        23.36636
+      ],
+      "shapes": [
+        "rack-lrm-5",
+        "flamer-flare-bell",
+        "flamer-lace-sleeve",
+        "special-narc-halo"
+      ]
+    },
+    {
+      "at": [
+        -8.5563,
+        6.7294,
+        37.942
+      ],
+      "shapes": [
+        "rack-lrm-15",
+        "lrm-lrm-15-twins",
+        "srm-tower"
+      ]
+    },
+    {
+      "at": [
+        -7.4947,
+        6.71562,
+        33.9677
+      ],
+      "shapes": [
+        "additions-ribbon-lrm-10-offset-sail",
+        "additions-fascia-folded-sill"
+      ]
+    },
+    {
+      "at": [
+        8.5563,
+        6.7294,
+        37.942
+      ],
+      "shapes": [
+        "lrm-lrm-15-twins",
+        "srm-tower"
+      ]
+    }
+  ]
+}

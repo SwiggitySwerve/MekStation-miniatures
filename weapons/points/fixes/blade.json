@@ -1,0 +1,43 @@
+{
+  "forbid": [
+    {
+      "at": [
+        11.4624,
+        6.573,
+        22.0369
+      ],
+      "shapes": [
+        "additions-lintel-ac10-belfry",
+        "ac-ac10-crown",
+        "ac-ac20-gauntlet",
+        "rack-lrm-5",
+        "additions-archcap-lrm-15-vault",
+        "rack-srm-4",
+        "additions-alcove-reeffold",
+        "additions-locket-ac2-low-chest",
+        "ac-lb10-lantern",
+        "additions-north-gauss-deep-keel"
+      ]
+    },
+    {
+      "at": [
+        11.8361,
+        0.2974,
+        31.2659
+      ],
+      "shapes": [
+        "additions-palisade-ac10-escarpment"
+      ]
+    },
+    {
+      "at": [
+        12.0397,
+        4.1903,
+        26.3699
+      ],
+      "shapes": [
+        "special-narc-halo"
+      ]
+    }
+  ]
+}

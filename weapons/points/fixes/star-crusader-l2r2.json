@@ -1,0 +1,70 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -20.3698,
+        4.152,
+        29.1306
+      ],
+      "shapes": [
+        "gauss-long-gauntlet",
+        "additions-cufflink-lodestar",
+        "additions-arclight-tidal-crescent"
+      ]
+    },
+    {
+      "at": [
+        20.38261,
+        4.1858,
+        29.1306
+      ],
+      "shapes": [
+        "srm-cheek"
+      ]
+    },
+    {
+      "at": [
+        17.2957,
+        3.9,
+        28.0454
+      ],
+      "shapes": [
+        "ac-ac10-crown",
+        "rack-lrm-15",
+        "ppc-er-needle"
+      ]
+    },
+    {
+      "at": [
+        -8.232,
+        6.05117,
+        34.7771
+      ],
+      "shapes": [
+        "additions-tuck-streak-sill-row"
+      ]
+    },
+    {
+      "at": [
+        -18.00209,
+        3.9,
+        31.6318
+      ],
+      "shapes": [
+        "ac-ac5-saddle",
+        "gauss-long-gauntlet"
+      ]
+    },
+    {
+      "at": [
+        17.6089,
+        3.8998,
+        31.6318
+      ],
+      "shapes": [
+        "additions-loft-lrm-10-mantle",
+        "additions-alcove-reeffold"
+      ]
+    }
+  ]
+}

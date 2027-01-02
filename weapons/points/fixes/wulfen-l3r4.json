@@ -1,0 +1,15 @@
+{
+  "forbid": [
+    {
+      "at": [
+        -5.5355,
+        7.2171,
+        34.485
+      ],
+      "shapes": [
+        "additions-iris-swept-cheek-collar",
+        "laser-chin-collar"
+      ]
+    }
+  ]
+}
