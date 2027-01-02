@@ -1,0 +1,6 @@
+ct_pelvis_wedge = loft([(41.5,ms_oct(0,0,8,9,1.6)),(47,ms_oct(0,0,13,13,1.6)),(52,ms_oct(0,0,14,12.4,1.6))],t=0) | bevel(sharp,0.34)
+ct_pelvis_front = extrude2d([(-3.4,-2.2),(3.4,-2.2),(4.3,-1.3),(4.3,1.3),(3.4,2.2),(-3.4,2.2),(-4.3,1.3),(-4.3,-1.3)],-0.6,1.1) | bevel(top_rim,0.22) | rot(86.5664,0,0) | rot(0,0,180) | move(0,6.374,49.1)
+ct_pelvis_rear = extrude2d([(-3.4,-2.2),(3.4,-2.2),(4.3,-1.3),(4.3,1.3),(3.4,2.2),(-3.4,2.2),(-4.3,1.3),(-4.3,-1.3)],-0.6,0.9) | bevel(top_rim,0.22) | rot(86.5664,0,0) | rot(0,0,0) | move(0,-6.374,49.1)
+ct_pelvis_frame_axle = cyl(3.7,23.2,segs=20,axis=x,at=(0,0,47.4)) | bevel(sharp,0.25)
+ct_waist_frame_column = cyl(6,9,segs=22,axis=z,at=(0,-0.4,54.5)) | bevel(sharp,0.25)
+ct_waist_rim_collar = cyl(7,1.4,segs=22,axis=z,at=(0,-0.4,53.7)) | bevel(sharp,0.2)

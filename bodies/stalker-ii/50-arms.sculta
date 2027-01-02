@@ -1,0 +1,31 @@
+# Shoulder and upper arm only. Closed slab nacelles, flat on the front, outside and rear.
+_frame_pin = cyl(6.2,12,segs=28,axis=x,at=(30,1,73)) | bevel(sharp,0.3)
+ra_upper_frame_pin = _frame_pin
+la_upper_frame_pin = _frame_pin | scale(-1,1,1)
+_collar_rim = cyl(8,1.5,segs=28,axis=x,at=(29.85,1,73)) | bevel(sharp,0.22)
+ra_upper_collar_rim = _collar_rim
+la_upper_collar_rim = _collar_rim | scale(-1,1,1)
+_nacelle = extrude2d([(-13.4,59),(12.4,57.4),(15.6,60),(16.4,77.6),(13,82.6),(-10.4,83.6),(-15,79),(-15.6,62)],31.4,43.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.6)
+ra_upper_nacelle = _nacelle
+la_upper_nacelle = _nacelle | scale(-1,1,1)
+_crown = extrude2d([(-9,82),(10.6,81.4),(9,85.4),(-7.4,86.2)],32.8,42.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36)
+ra_upper_crown = _crown
+la_upper_crown = _crown | scale(-1,1,1)
+_front_seat = extrude2d([(33.9,60.8),(41.1,60.8),(42.8,62.5),(42.8,75.9),(41.1,77.6),(33.9,77.6),(32.2,75.9),(32.2,62.5)],-17.3,-13) | rot(90,0,0) | bevel(sharp,0.28)
+ra_upper_front_seat = _front_seat
+la_upper_front_seat = _front_seat | scale(-1,1,1)
+_front_plate = extrude2d([(34.5,61.8),(40.5,61.8),(41.9,63.2),(41.9,75.2),(40.5,76.6),(34.5,76.6),(33.1,75.2),(33.1,63.2)],-18.8,-15.6) | rot(90,0,0) | bevel(sharp,0.3)
+ra_upper_front_plate = _front_plate
+la_upper_front_plate = _front_plate | scale(-1,1,1)
+_rear_plate = extrude2d([(34.5,64),(40.5,64),(41.8,65.3),(41.8,76.7),(40.5,78),(34.5,78),(33.2,76.7),(33.2,65.3)],13.8,17.2) | rot(90,0,0) | bevel(sharp,0.3)
+ra_upper_rear_plate = _rear_plate
+la_upper_rear_plate = _rear_plate | scale(-1,1,1)
+_keel = extrude2d([(-9.6,54.4),(8.6,53.4),(12,58.6),(-12,60)],33.6,41.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.38)
+ra_upper_keel = _keel
+la_upper_keel = _keel | scale(-1,1,1)
+_hub = cyl(6.4,3.9,segs=16,axis=x,at=(29.95,1,73)) | bevel(sharp,0.3)
+ra_upper_hub = _hub
+la_upper_hub = _hub | scale(-1,1,1)
+# Outer nacelle plates. The left one is an exchangeable panel.
+ra_upper_side_plate = extrude2d([(-10.8,63.4),(-9.6,62),(10.4,61.4),(11.8,62.8),(12.4,76.6),(10,79.4),(-8.6,80),(-11.6,77)],42.4,45.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34)
+la_upper_side_plate = extrude2d([(-10.8,63.4),(-9.6,62),(10.4,61.4),(11.8,62.8),(12.4,76.6),(10,79.4),(-8.6,80),(-11.6,77)],42.4,45.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34) | scale(-1,1,1)

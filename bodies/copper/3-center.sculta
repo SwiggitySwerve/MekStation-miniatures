@@ -1,0 +1,7 @@
+# Upright barrel with a shield plate on the chest and a high collar.
+ct_barrel = loft([(52,ms_oct(0,0,14,14,3.6)),(55.6,ms_oct(0,0.2,16.4,17.6,4.2)),(72,ms_oct(0,0.2,17.2,18.2,4.4)),(76.2,ms_oct(0,0,14.4,14.4,3.8))],t=0) | bevel(sharp,0.5) | scale(1.2,1.14,1)
+ct_badge = ms_front([(0,58.2),(3.4,61.8),(4.2,69),(2.2,71.2),(0,70.2),(-2.2,71.2),(-4.2,69),(-3.4,61.8)],8.4,11) | bevel(sharp,0.3) | scale(1.2,1.14,1)
+ct_collar = loft([(74.4,ms_oct(0,0,17,16.4,4.4)),(78.2,ms_oct(0,-0.2,14.8,14.4,3.8))],t=0) | bevel(sharp,0.4) | scale(1.2,1.14,1)
+ct_back_plate = loft([(55.4,ms_oct(0,-9,9.4,4.4,1.2)),(60,ms_oct(0,-9.8,11,5.4,1.4)),(70,ms_oct(0,-9.8,11,5.4,1.4)),(74.4,ms_oct(0,-8.6,8.6,4,1.1))],t=0) | bevel(sharp,0.35) | scale(1.2,1.14,1)
+ct_frame_back_slot_1 = ms_panel(-2.9,-12.2,65.2,3,1.6,7,0.6,0.15) | scale(1.2,1.14,1)
+ct_frame_back_slot_2 = ms_panel(2.9,-12.2,65.2,3,1.6,7,0.6,0.15) | scale(1.2,1.14,1)

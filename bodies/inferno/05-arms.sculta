@@ -1,0 +1,54 @@
+# Eight-sided pauldrons, gauntlets and closed fists
+_a_upper_pauldron = ms_side([(9.9322,82.7626),(3.7626,88.9322),(-4.9626,88.9322),(-11.1322,82.7626),(-11.1322,74.0374),(-4.9626,67.8678),(3.7626,67.8678),(9.9322,74.0374)],-90,90) | intersect(ms_front([(22.6,69.6),(30.4,66),(35.4,70),(35.4,81),(31,90),(23.6,90)],-90,90)) | bevel(sharp,0.55)
+ra_upper_pauldron = _a_upper_pauldron
+la_upper_pauldron = ms_left(_a_upper_pauldron)
+_a_upper_boss = ms_side([(5.3128,79.4492),(1.8492,82.9128),(-3.0492,82.9128),(-6.5128,79.4492),(-6.5128,74.5508),(-3.0492,71.0872),(1.8492,71.0872),(5.3128,74.5508)],33.6,37.2) | bevel(sharp,0.5)
+ra_upper_boss = _a_upper_boss
+la_upper_boss = ms_left(_a_upper_boss)
+_a_upper_ridge = ms_side([(-12.6,82),(-7,91.8),(6.4,91.8),(11.6,83),(9.6,82),(5.4,89),(-6,89),(-10.6,81)],-90,90) | intersect(ms_front([(24.6,78),(32.4,78),(29.6,93),(24.6,93)],-90,90)) | bevel(sharp,0.35)
+ra_upper_ridge = _a_upper_ridge
+la_upper_ridge = ms_left(_a_upper_ridge)
+_a_upper_arm = box(120,120,120,at=(0,0,-60)) | rot(91.076,0,0) | rot(0,0,270) | move(-3.9,0,-1) | intersect(box(120,120,120,at=(0,0,-60)) | rot(91.076,0,0) | rot(0,0,90) | move(3.9,0,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(92.1512,0,0) | rot(0,0,0) | move(0,-4.2,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(92.1512,0,0) | rot(0,0,180) | move(0,4.2,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0,14.9733)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(92.2815,0,0) | rot(0,0,135) | move(2.7,4.2,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(92.2815,0,0) | rot(0,0,225) | move(-2.7,4.2,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(92.2815,0,0) | rot(0,0,45) | move(2.7,-4.2,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(92.2815,0,0) | rot(0,0,-45) | move(-2.7,-4.2,-1)) | bevel(sharp,0.4) | rot(0,0,0.0000) | rot(-8.9624,0,0) | rot(0,-14.3493,0) | move(31.4000,-3.4000,60.4000)
+ra_upper_arm = _a_upper_arm
+la_upper_arm = ms_left(_a_upper_arm)
+_a_upper_frame_elbow = cyl(4.1,10.4,segs=16,axis=x,at=(31.4,-3.4,60.4)) | bevel(sharp,0.3)
+ra_upper_frame_elbow = _a_upper_frame_elbow
+la_upper_frame_elbow = ms_left(_a_upper_frame_elbow)
+_a_fore_gauntlet = ms_side([(-5,0.6),(4.4,0.6),(5.8,4),(6.2,13.9276),(3.6,17.5276),(-4.6,17.5276),(-7.4,12.9276),(-6.8,4)],-90,90) | intersect(ms_front([(-4.6,0),(4.6,0),(6.6,4),(7,12.9276),(5,18.5276),(-4.4,18.5276),(-5.8,12.9276),(-5.4,4)],-90,90)) | bevel(sharp,0.5) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_fore_gauntlet = _a_fore_gauntlet
+la_fore_gauntlet = ms_left(_a_fore_gauntlet)
+_a_fore_front = ms_side([(5,3),(7.6,3.6),(8,13.3276),(5,14.5276)],-4,4.4) | bevel(sharp,0.35) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_fore_front = _a_fore_front
+la_fore_front = ms_left(_a_fore_front)
+_a_fore_cop = ms_side([(-5,13.9276),(-9.8,14.9276),(-11,20.3276),(-7.4,24.3276),(-4,20.9276)],-90,90) | intersect(ms_front([(-3.6,12.9276),(3.6,12.9276),(4.4,18.9276),(2.6,24.9276),(-2.6,24.9276),(-4.4,18.9276)],-90,90)) | bevel(sharp,0.38) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_fore_cop = _a_fore_cop
+la_fore_cop = ms_left(_a_fore_cop)
+_a_fore_cuff = box(120,120,120,at=(0,0,-60)) | rot(96.009,0,0) | rot(0,0,270) | move(-5.2,0,-1.8) | intersect(box(120,120,120,at=(0,0,-60)) | rot(96.009,0,0) | rot(0,0,90) | move(5.2,0,-1.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(98.9726,0,0) | rot(0,0,0) | move(0,-5.8,-1.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(96.009,0,0) | rot(0,0,180) | move(0,5.2,-1.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,-0.35,-1.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,-0.35,2)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(98.4671,0,0) | rot(0,0,135) | move(3.8,5.2,-1.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(98.4671,0,0) | rot(0,0,225) | move(-3.8,5.2,-1.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(100.5411,0,0) | rot(0,0,45) | move(3.8,-5.8,-1.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(100.5411,0,0) | rot(0,0,-45) | move(-3.8,-5.8,-1.8)) | bevel(sharp,0.38) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_fore_cuff = _a_fore_cuff
+la_fore_cuff = ms_left(_a_fore_cuff)
+la_fore_guard = ms_side([(-4.8,4.4),(4,4.4),(4.6,8),(4.2,11.9276),(2.6,13.5276),(-4.4,13.5276),(-5.6,11.5276),(-5.4,6.4)],5.8,8.6) | bevel(sharp,0.38) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000) | scale(-1,1,1)
+ra_fore_guard = ms_side([(-4.8,4.4),(4,4.4),(4.6,8),(4.2,11.9276),(2.6,13.5276),(-4.4,13.5276),(-5.6,11.5276),(-5.4,6.4)],5.8,8.6) | bevel(sharp,0.38) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+_a_hand_frame_wrist = cyl(3.3,6.4,segs=14,axis=z,at=(0,-0.4,-0.8)) | bevel(sharp,0.25) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_frame_wrist = _a_hand_frame_wrist
+la_hand_frame_wrist = ms_left(_a_hand_frame_wrist)
+_a_hand_palm = box(120,120,120,at=(0,0,-60)) | rot(91.6366,0,0) | rot(0,0,270) | move(-3.8,0,-9.4) | intersect(box(120,120,120,at=(0,0,-60)) | rot(91.6366,0,0) | rot(0,0,90) | move(3.4,0,-9.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(88.3634,0,0) | rot(0,0,0) | move(0,-4.6,-9.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(88.3634,0,0) | rot(0,0,180) | move(0,4,-9.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(-0.2,-0.3,-9.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(-0.2,-0.3,-2.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(2.4,4,-9.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-2.8,4,-9.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(2.4,-4.6,-9.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-2.8,-4.6,-9.4)) | bevel(sharp,0.38) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_palm = _a_hand_palm
+la_hand_palm = ms_left(_a_hand_palm)
+_a_hand_knuckles = ms_side([(-5,-8.8),(4.4,-8.8),(4.8,-4.2),(-5.2,-4.2)],2.4,5.4) | bevel(sharp,0.45) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_knuckles = _a_hand_knuckles
+la_hand_knuckles = ms_left(_a_hand_knuckles)
+_a_hand_finger_1 = ms_front([(4.9,-7.8),(5,-11.4),(3,-13.3),(-2.6,-13.3),(-4.6,-11.6),(-4.4,-9.4),(-2.4,-9.2),(0,-8)],-4.7,-2.62) | bevel(sharp,0.3) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_finger_1 = _a_hand_finger_1
+la_hand_finger_1 = ms_left(_a_hand_finger_1)
+_a_hand_finger_2 = ms_front([(4.9,-7.8),(5,-11.4),(3,-13.3),(-2.6,-13.3),(-4.6,-11.6),(-4.4,-9.4),(-2.4,-9.2),(0,-8)],-2.35,-0.27) | bevel(sharp,0.3) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_finger_2 = _a_hand_finger_2
+la_hand_finger_2 = ms_left(_a_hand_finger_2)
+_a_hand_finger_3 = ms_front([(4.9,-7.8),(5,-11.4),(3,-13.3),(-2.6,-13.3),(-4.6,-11.6),(-4.4,-9.4),(-2.4,-9.2),(0,-8)],0,2.08) | bevel(sharp,0.3) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_finger_3 = _a_hand_finger_3
+la_hand_finger_3 = ms_left(_a_hand_finger_3)
+_a_hand_finger_4 = ms_front([(4.9,-7.8),(5,-11.4),(3,-13.3),(-2.6,-13.3),(-4.6,-11.6),(-4.4,-9.4),(-2.4,-9.2),(0,-8)],2.35,4.43) | bevel(sharp,0.3) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_finger_4 = _a_hand_finger_4
+la_hand_finger_4 = ms_left(_a_hand_finger_4)
+_a_hand_thumb = ms_side([(2.6,-3.4),(6,-4.6),(6.6,-9.4),(4.6,-10.6),(2.6,-9)],-3.7,0.2) | bevel(sharp,0.35) | rot(0,0,0.0000) | rot(33.1370,0,0) | rot(0,-2.2906,0) | move(32.0000,6.4000,45.4000)
+ra_hand_thumb = _a_hand_thumb
+la_hand_thumb = ms_left(_a_hand_thumb)

@@ -1,0 +1,28 @@
+# Tall breast plates, mantle roots and thruster columns.
+_t_frame_rib = box(14.8,15.2,21,at=(13,-0.4,73.5)) | bevel(sharp,0.4)
+rt_frame_rib = _t_frame_rib
+lt_frame_rib = _t_frame_rib | scale(-1,1,1)
+_t_breast = extrude2d([(8.4,59.6),(13.4,57.4),(20.4,62.6),(23,78.6),(21,84.4),(8.4,84.4)],-16,8) | rot(90,0,0) | intersect(extrude2d([(-5,58.6),(8.6,57.4),(13,62.4),(13,79),(8.6,84.4),(-5,84.4)],5.4,26) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.42)
+rt_breast = _t_breast
+lt_breast = _t_breast | scale(-1,1,1)
+_t_flank_scale = extrude2d([(17.4,61.6),(21.6,65),(23.9,76),(23.4,78),(17.4,78)],-10.4,11.6) | rot(90,0,0) | intersect(extrude2d([(-8.6,63.8),(-6.4,61.6),(5.2,61.6),(7.4,63.8),(7.4,76.8),(6.2,78),(-7.4,78),(-8.6,76.8)],14.4,26.9) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.32)
+rt_flank_scale = _t_flank_scale
+lt_flank_scale = _t_flank_scale | scale(-1,1,1)
+_t_frame_socket = cyl(4.8,7.4,segs=16,axis=x,at=(24.3,-0.8,76.4)) | bevel(sharp,0.25)
+rt_frame_socket = _t_frame_socket
+lt_frame_socket = _t_frame_socket | scale(-1,1,1)
+_t_thruster_column = loft([(0,ms_oct(0,0,8.4,8.4,2)),(3.4,ms_oct(0,0,11,11,2.6)),(28,ms_oct(0,0,10.6,10.6,2.5)),(37,ms_oct(0,1.4,6.4,5.6,1.4))],t=0) | bevel(sharp,0.4) | rot(5.8625,0,0) | rot(0,1.2386,0) | move(14.6,-10.8,58.4)
+rt_thruster_column = _t_thruster_column
+lt_thruster_column = _t_thruster_column | scale(-1,1,1)
+_t_thruster_band_low_rim = loft([(5.4,ms_oct(0,0,11.9,11.9,2.8)),(7,ms_oct(0,0,11.9,11.9,2.8))],t=0) | bevel(sharp,0.24) | rot(5.8625,0,0) | rot(0,1.2386,0) | move(14.6,-10.8,58.4)
+rt_thruster_band_low_rim = _t_thruster_band_low_rim
+lt_thruster_band_low_rim = _t_thruster_band_low_rim | scale(-1,1,1)
+_t_thruster_band_high_rim = loft([(25.6,ms_oct(0,0,11.5,11.5,2.7)),(27.4,ms_oct(0,0,11.5,11.5,2.7))],t=0) | bevel(sharp,0.24) | rot(5.8625,0,0) | rot(0,1.2386,0) | move(14.6,-10.8,58.4)
+rt_thruster_band_high_rim = _t_thruster_band_high_rim
+lt_thruster_band_high_rim = _t_thruster_band_high_rim | scale(-1,1,1)
+_t_thruster_frame_bell = loft([(-6.2,ms_oct(0,0,9.6,9.6,2.7)),(-4,ms_oct(0,0,9.4,9.4,2.7)),(1.4,ms_oct(0,0,6.4,6.4,1.8))],t=0) | bevel(sharp,0.26) | cut(loft([(-8,ms_oct(0,0,7.6,7.6,2.1)),(-2.4,ms_oct(0,0,5,5,1.4))],t=0)) | rot(5.8625,0,0) | rot(0,1.2386,0) | move(14.6,-10.8,58.4)
+rt_thruster_frame_bell = _t_thruster_frame_bell
+lt_thruster_frame_bell = _t_thruster_frame_bell | scale(-1,1,1)
+_t_thruster_frame_intake = extrude2d([(-2.3,-1.7),(-1.8,-2.2),(1.8,-2.2),(2.3,-1.7),(2.3,1.7),(1.8,2.2),(-1.8,2.2),(-2.3,1.7)],-0.5,6) | rot(90,0,0) | bevel(sharp,0.14) | rot(32,0,0) | rot(0,0,180) | move(0,2.3,33.8) | rot(5.8625,0,0) | rot(0,1.2386,0) | move(14.6,-10.8,58.4)
+rt_thruster_frame_intake = _t_thruster_frame_intake
+lt_thruster_frame_intake = _t_thruster_frame_intake | scale(-1,1,1)

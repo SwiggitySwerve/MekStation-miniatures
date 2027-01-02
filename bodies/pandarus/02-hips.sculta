@@ -1,0 +1,5 @@
+# Compact turntable with short side cheeks.
+ct_pelvis_core = loft([(39.4,ms_oct(0,0,7.6,10.4,2)),(43.6,ms_oct(0,0,11.6,14,2.6)),(50.2,ms_oct(0,0,13.6,15,2.8))],t=0) | bevel(sharp,0.32)
+ct_groin_plate = ms_side([(5,49.6),(9.4,49.4),(10.4,45),(7,38),(2,36.4),(2,41)],-4.1,4.1) | bevel(sharp,0.45)
+ct_pelvis_tail = ms_side([(-2.4,42),(-2.4,38.6),(-7,39.4),(-10.8,45.4),(-9.6,49.2),(-5,49.4)],-4.7,4.7) | bevel(sharp,0.45)
+ct_waist_frame_ring = cyl(8.6,6.6,segs=28,axis=z,at=(0,-0.2,52.1)) | bevel(sharp,0.35)

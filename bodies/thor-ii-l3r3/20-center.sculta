@@ -1,0 +1,9 @@
+# Center hull. A wedge keel under a flat upper deck, clear below the cockpit.
+ct_hull = ms_side([(-12,55),(7,54.2),(14.5,60),(16,68),(9,78.5),(-8,82),(-13.5,74)],-11.2,11.2) | intersect(ms_front([(-7.5,53),(7.5,53),(10.2,62),(10.2,82),(-10.2,82),(-10.2,62)],-14.5,17)) | bevel(sharp,0.4)
+ct_keel_plate = ms_side([(8,55.2),(15.8,60.6),(17.3,66.4),(12,67.2),(6,60)],-6.6,6.6) | intersect(ms_front([(-3.6,54.5),(3.6,54.5),(5.6,61),(5.6,66.8),(-5.6,66.8),(-5.6,61)],5,18.3)) | bevel(sharp,0.35)
+ct_belly_frame_vent = ms_front(ms_oct(0,0,8.6,3.2,0.7),-2.6,0) | bevel(sharp,0.16) | cut(box(7.1,1.1,0.468,at=(0,0,-0.45))) | cut(box(7.1,1.1,0.468,at=(0,0,0.45))) | rot(-38,0,0) | move(0,10.3,56.6)
+ct_spine_deck = ms_side([(-14.6,66),(-11,58.5),(-7,60),(-5,83.6),(-10,83.6),(-15.4,77)],-5.1,5.1) | bevel(sharp,0.45)
+ct_neck_frame_ring = cyl(6.6,5,segs=24,axis="z") | bevel(sharp,0.22) | move(0,1.6,79.4)
+ct_rear_frame_grille = ms_front(ms_oct(0,0,6.6,8,0.7),-2,0) | bevel(sharp,0.16) | cut(box(5.1,1.1,0.858,at=(0,0,-2.475))) | cut(box(5.1,1.1,0.858,at=(0,0,-0.825))) | cut(box(5.1,1.1,0.858,at=(0,0,0.825))) | cut(box(5.1,1.1,0.858,at=(0,0,2.475))) | rot(3,0,0) | rot(0,0,180) | move(0,-15.2,70.8)
+ct_yoke_r = extrude2d(ms_oct(8.25,-1.9,5.3,17,1.5),76.4,82.6) | bevel(sharp,0.35)
+ct_yoke_l = extrude2d(ms_oct(-8.25,-1.9,5.3,17,1.5),76.4,82.6) | bevel(sharp,0.35)

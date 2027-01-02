@@ -1,0 +1,5 @@
+# Three-way hub below the swivel
+ct_pelvis_hub = extrude2d([(-8,8),(-11.4,2),(-5.4,-10.4),(5.4,-10.4),(11.4,2),(8,8)],52.6,59) | bevel(sharp,0.45)
+ct_waist_frame_drum = cyl(6.2,4.8,segs=24) | bevel(sharp,0.2) | move(0,0,58.6)
+ct_pelvis_keel = extrude2d([(-5,6),(-6.8,1),(-3,-7),(3,-7),(6.8,1),(5,6)],49.4,53.4) | bevel(sharp,0.4)
+ct_groin_plate = extrude2d([(-4.3,-2.3),(4.3,-2.3),(5.2,-1.4),(5.2,1.4),(4.3,2.3),(-4.3,2.3),(-5.2,1.4),(-5.2,-1.4)],-0.6,0.8) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,180) | move(0,8,55.9)

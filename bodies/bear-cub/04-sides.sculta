@@ -1,0 +1,24 @@
+# Rounded flanks with a flat launcher face on each side
+_t_flank = ms_side([(-12,53),(8,53),(12.6,57),(12.6,74),(8.4,81),(-4,87),(-13,85),(-17,76),(-16.4,60)],-90,90) | intersect(ms_front([(8,52),(15,52),(21.4,59),(22.4,72),(20,81.6),(15,88),(8,88)],-90,90)) | bevel(sharp,0.65)
+rt_flank = _t_flank
+lt_flank = ms_left(_t_flank)
+_t_face = ms_front([(13.1,58.8),(18.7,58.8),(20.6,60.7),(20.6,72.5),(18.7,74.4),(13.1,74.4),(11.2,72.5),(11.2,60.7)],11.8,14.2) | bevel(sharp,0.4)
+rt_face = _t_face
+lt_face = ms_left(_t_face)
+_t_chin = ms_front([(11.2,54),(14.6,54),(18.4,58.2),(11.2,58.2)],9.4,13.4) | bevel(sharp,0.35)
+rt_chin = _t_chin
+lt_chin = ms_left(_t_chin)
+_t_frame_socket = cyl(5.8,7.4,segs=16,axis=x,at=(22.7,-1.2,72)) | bevel(sharp,0.3)
+rt_frame_socket = _t_frame_socket
+lt_frame_socket = ms_left(_t_frame_socket)
+_t_rear_scale = extrude2d([(9.9,-7.7979),(18.9209,-7.7979),(15.8122,-1.3943),(9.9,-1.3943)],-0.6,0.8) | bevel(top_rim,0.28) | rot(66.0375,0,0) | rot(0,0,0) | move(0,-13,85)
+rt_rear_scale = _t_rear_scale
+lt_rear_scale = ms_left(_t_rear_scale)
+_t_rear_pack = ms_side([(-13,60),(-19.4,62),(-20.6,66),(-20,73),(-15,76)],-90,90) | intersect(ms_front([(12.6,59.6),(17.8,59.6),(19.4,61.2),(19.4,74.4),(17.8,76),(12.6,76),(11,74.4),(11,61.2)],-90,90)) | bevel(sharp,0.45)
+rt_rear_pack = _t_rear_pack
+lt_rear_pack = ms_left(_t_rear_pack)
+_t_frame_pack_slot = box(4.8,2.4,6.4,at=(15.2,-20.2,67.8)) | bevel(sharp,0.3)
+rt_frame_pack_slot = _t_frame_pack_slot
+lt_frame_pack_slot = ms_left(_t_frame_pack_slot)
+lt_deck = extrude2d([(-10.7,12.1422),(-15.568,12.1422),(-18.2121,1.9664),(-10.7,1.9664)],-0.6,1) | bevel(top_rim,0.3) | rot(25.821,0,0) | rot(0,0,180) | move(0,8.4,81) | scale(-1,1,1)
+rt_deck = extrude2d([(-10.7,12.1422),(-15.568,12.1422),(-18.2121,1.9664),(-10.7,1.9664)],-0.6,1) | bevel(top_rim,0.3) | rot(25.821,0,0) | rot(0,0,180) | move(0,8.4,81)

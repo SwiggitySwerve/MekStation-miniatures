@@ -131,7 +131,11 @@ export async function buildPack({ src, sources, out, tag, format = 3, reuse, con
   mkdirSync(out, { recursive: true });
   let reused = 0;
   const writeBundle = async (b) => {
-    const raw = Buffer.concat(await Promise.all(b.files.map((f) => readChecked(src, f))));
+    // A thumbnail bundle can contain thousands of files. Each bundle worker
+    // reads one member at a time so the worker count also limits open files.
+    const members = [];
+    for (const file of b.files) members.push(await readChecked(src, file));
+    const raw = Buffer.concat(members);
     const kept = format === 1 ? undefined : await published(b);
     if (kept) reused++;
     const asset = kept ?? (format === 1 ? raw : await compress(raw));

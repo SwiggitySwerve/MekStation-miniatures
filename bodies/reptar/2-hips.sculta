@@ -1,0 +1,13 @@
+# Lower body and tail stay together below the swivel at z 53.
+ct_pelvis_block = loft([(39.4,ms_oct(0,-1,9,12,2.2)),(43.6,ms_oct(0,-1.4,12.4,16.6,2.8)),(51.2,ms_oct(0,-1.4,13,15,2.8))],t=0) | bevel(sharp,0.4)
+ct_hip_frame_beam = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-7.6,0,43.4) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(7.6,0,43.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-4.6,43.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,0.6,43.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,-2,43.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,-2,48.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(6.9,0.6,43.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-6.9,0.6,43.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(6.9,-4.6,43.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-6.9,-4.6,43.4)) | bevel(sharp,0.2)
+ct_groin_plate = extrude2d([(4.4,37.6),(8,39),(9.8,44.6),(8.4,50.6),(4.4,50.6)],-3.8,3.8) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.4)
+ct_waist_frame_ring = cyl(6.6,7,segs=24,axis=z,at=(0,-0.6,53.5)) | bevel(sharp,0.25)
+ct_pelvis_tail_1 = loft([(4.2,ms_oct(0,45.6,11.1,10.9,2.508)),(14,ms_oct(0,44.8,11,10.8,2.376))],t=0) | bevel(sharp,0.35) | rot(90,0,0)
+ct_pelvis_tail_2 = loft([(12.2,ms_oct(0,44.8,9.3,9.1,2.112)),(21,ms_oct(0,43.4,9.4,9.2,2.024))],t=0) | bevel(sharp,0.35) | rot(90,0,0)
+ct_pelvis_tail_3 = loft([(19.2,ms_oct(0,43.4,7.7,7.5,1.76)),(27,ms_oct(0,43.2,7.8,7.6,1.672))],t=0) | bevel(sharp,0.35) | rot(90,0,0)
+ct_pelvis_tail_4 = loft([(25.2,ms_oct(0,43.2,6.1,5.9,1.408)),(32.4,ms_oct(0,45,6.2,6,1.32))],t=0) | bevel(sharp,0.35) | rot(90,0,0)
+ct_pelvis_tail_5 = loft([(30.6,ms_oct(0,45,4.5,4.3,1.056)),(38,ms_oct(0,48.8,2.4,2.2,0.484))],t=0) | bevel(sharp,0.35) | rot(90,0,0)
+ct_pelvis_tail_crest_1 = extrude2d([(-7,48),(-11,54),(-13.6,55),(-13,47.4)],-1.1,1.1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ct_pelvis_tail_crest_2 = extrude2d([(-14.4,46.4),(-18.4,51.6),(-21,52.6),(-20.4,45.8)],-1.1,1.1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ct_pelvis_tail_crest_3 = extrude2d([(-21,45),(-25,49.4),(-27.6,50.4),(-27,44.4)],-1.1,1.1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)

@@ -1,0 +1,11 @@
+# Wide pelvis under a pleated apron. Below the swivel.
+ct_pelvis_frame_core = loft([(31,ms_oct(0,0,14,11,2.2)),(35,ms_oct(0,0,21,15,3)),(44,ms_oct(0,0,21,15.6,3))],t=0) | bevel(sharp,0.3)
+ct_hip_frame_axle = cyl(4.6,40.8,segs=16,axis=x,at=(0,0,37.4)) | bevel(sharp,0.25)
+ct_waist_belt = loft([(39.6,ms_oct(0,0,27,19.8,4.4)),(41.6,ms_oct(0,0,28.6,21.2,4.6)),(44.2,ms_oct(0,0,26.6,19.4,4.4))],t=0) | bevel(sharp,0.36)
+ct_waist_bearing = cyl(10.2,4,segs=24,axis=z,at=(0,0,45.6)) | bevel(sharp,0.25)
+ct_groin_apron = extrude2d([(6.4,-8.6),(5,8.4),(-5,8.4),(-6.4,-8.6)],0,4.4) | rot(90,0,0) | bevel(sharp,0.36) | rot(8,0,0) | move(0,11.86,32.6) | cut(extrude2d([(-4.2,-5),(-3,-6.2),(3,-6.2),(4.2,-5),(4.2,5),(3,6.2),(-3,6.2),(-4.2,5)],-1.5,1.2) | rot(90,0,0) | rot(8,0,0) | move(0,11.86,32.6))
+ct_groin_apron_panel = extrude2d([(-4,-4.92),(-2.92,-6),(2.92,-6),(4,-4.92),(4,4.92),(2.92,6),(-2.92,6),(-4,4.92)],0.1,1.55) | rot(90,0,0) | bevel(sharp,0.16) | rot(8,0,0) | move(0,11.86,32.6)
+ct_skirt_pleat_r = extrude2d([(-3,0),(-3.4,-12.6),(3.6,-10.4),(2.8,0)],-1.2,1.4) | rot(90,0,0) | bevel(sharp,0.3) | rot(7,0,0) | rot(0,0,-10) | move(9.4,10.1,41)
+ct_skirt_rear_r = extrude2d([(-4.6,0),(-5,-10.8),(4.4,-12.4),(4.4,0)],-1.2,1.4) | rot(90,0,0) | bevel(sharp,0.3) | rot(6,0,0) | rot(0,0,180) | move(6.4,-10,41)
+ct_skirt_pleat_l = extrude2d([(-3,0),(-3.4,-12.6),(3.6,-10.4),(2.8,0)],-1.2,1.4) | rot(90,0,0) | bevel(sharp,0.3) | rot(7,0,0) | rot(0,0,-10) | move(9.4,10.1,41) | scale(-1,1,1)
+ct_skirt_rear_l = extrude2d([(-4.6,0),(-5,-10.8),(4.4,-12.4),(4.4,0)],-1.2,1.4) | rot(90,0,0) | bevel(sharp,0.3) | rot(6,0,0) | rot(0,0,180) | move(6.4,-10,41) | scale(-1,1,1)

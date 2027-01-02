@@ -1,0 +1,11 @@
+# Right arm: shoulder and one massive blank sleeve. No forearm, no hand.
+ra_upper_frame_ball = cyl(5.4,6.4,segs=24,axis="x") | bevel(sharp,0.22) | move(30.4,-1,72.4)
+ra_upper_pauldron = ms_side([(-10,69),(-9,78),(-3,83.6),(5,82.6),(9.6,76),(8.6,68),(2,65.4),(-6,65.4)],26.9,40) | intersect(ms_front([(27.9,65),(36,65),(39,69.6),(38,77),(32,84.6),(27.9,83)],-11,10.6)) | bevel(sharp,0.45)
+ra_upper_mantle = ms_side([(-13.4,74.4),(-14.6,81.6),(-6,86.6),(3.4,86),(8.4,80.4),(3,79.6),(-5,80)],26,41) | intersect(ms_front([(27,80),(29.2,87.4),(34,86.4),(40,77.4),(39.4,74.4),(34,78)],-15.6,9.4)) | bevel(sharp,0.35)
+ra_upper_link = ms_side([(-7,70),(5.6,70),(6.4,57),(-8,57)],29.4,36.6) | bevel(sharp,0.4)
+ra_upper_sleeve = ms_side([(-15.4,49),(-10,45.4),(14.6,44.4),(18.4,46.4),(18.4,60.8),(14,63),(-9,63),(-15.4,58.6)],26.2,40.7) | intersect(ms_front([(27.2,47.4),(29.8,44.2),(36.9,44.2),(39.7,47.4),(39.7,60),(36.9,63.3),(29.8,63.3),(27.2,60)],-16.4,19.4)) | bevel(sharp,0.5) | cut(ms_front(ms_oct(0,0,18.4,9.4,1.4),-0.5,1) | rot(0,0,-90) | move(39.7,3,53.6))
+ra_upper_sleeve_door = ms_front(ms_oct(0,0,17.9,8.9,1.2),-1.1,0) | bevel(sharp,0.16) | rot(0,0,-90) | move(39.7,3,53.6)
+ra_upper_face = ms_front(ms_oct(0,0,10,13.4,1.7),-2.6,0) | bevel(sharp,0.3) | move(33.45,19.8,53.7)
+ra_upper_saddle = ms_side([(-6.4,62),(11,62),(9.6,65.4),(-4.4,65.4)],29,38) | bevel(sharp,0.35)
+ra_upper_frame_rear = ms_front(ms_oct(0,0,8.2,7.4,0.7),-2.6,0) | bevel(sharp,0.16) | cut(box(6.7,1.1,1.04,at=(0,0,-2))) | cut(box(6.7,1.1,1.04,at=(0,0,0))) | cut(box(6.7,1.1,1.04,at=(0,0,2))) | rot(0,0,180) | move(33.45,-15.9,53.8)
+ra_upper_frame_ram = cyl(1.6,7.324,segs=12) | bevel(sharp,0.15) | rot(0,145.008,0) | rot(0,0,90) | move(33,7.5,66)

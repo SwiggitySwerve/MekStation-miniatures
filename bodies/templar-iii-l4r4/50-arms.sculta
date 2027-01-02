@@ -1,0 +1,79 @@
+# Full arms: couter at the elbow, vambrace, bell cuff and a closed gauntlet around an empty grip line.
+_xa_upper_frame_shoulder = cyl(4.5,10.6,segs=24,axis=x,at=(31.7,0,73)) | bevel(sharp,0.3)
+ra_upper_frame_shoulder = _xa_upper_frame_shoulder
+la_upper_frame_shoulder = _xa_upper_frame_shoulder | scale(-1,1,1)
+_xa_upper_pauldron = loft([(27,[(-10,72),(-7.4,69.4),(7.4,69.4),(10,72),(10,82.4),(7.4,85),(-7.4,85),(-10,82.4)]),(34,[(-11.2,70.2),(-8.4,67.4),(8.4,67.4),(11.2,70.2),(11.2,83.2),(8.4,86),(-8.4,86),(-11.2,83.2)]),(42.6,[(-8.6,69.6),(-6,67),(6,67),(8.6,69.6),(8.6,76.4),(6,79),(-6,79),(-8.6,76.4)])],t=0) | bevel(sharp,0.5) | rot(90,0,0) | rot(0,0,90)
+ra_upper_pauldron = _xa_upper_pauldron
+la_upper_pauldron = _xa_upper_pauldron | scale(-1,1,1)
+_xa_upper_pauldron_ridge = loft([(26.2,[(-8,80),(-6,78),(6,78),(8,80),(8,85.8),(6,87.8),(-6,87.8),(-8,85.8)]),(33,[(-8.6,80.2),(-6.4,78),(6.4,78),(8.6,80.2),(8.6,86.8),(6.4,89),(-6.4,89),(-8.6,86.8)]),(36.8,[(-7,80.4),(-5,78.4),(5,78.4),(7,80.4),(7,84.6),(5,86.6),(-5,86.6),(-7,84.6)])],t=0) | bevel(sharp,0.45) | rot(90,0,0) | rot(0,0,90)
+ra_upper_pauldron_ridge = _xa_upper_pauldron_ridge
+la_upper_pauldron_ridge = _xa_upper_pauldron_ridge | scale(-1,1,1)
+_xa_upper_lame_1 = loft([(29,[(-11.7,66.6),(-10.5,65.4),(10.5,65.4),(11.7,66.6),(11.7,68.7),(10.5,69.9),(-10.5,69.9),(-11.7,68.7)]),(42.4,[(-9.7,65),(-8.5,63.8),(8.5,63.8),(9.7,65),(9.7,67.4),(8.5,68.6),(-8.5,68.6),(-9.7,67.4)])],t=0) | bevel(sharp,0.4) | rot(90,0,0) | rot(0,0,90)
+ra_upper_lame_1 = _xa_upper_lame_1
+la_upper_lame_1 = _xa_upper_lame_1 | scale(-1,1,1)
+_xa_upper_lame_2 = loft([(29.6,[(-11,63.6),(-9.8,62.4),(9.8,62.4),(11,63.6),(11,65.3),(9.8,66.5),(-9.8,66.5),(-11,65.3)]),(41.4,[(-9.1,62.4),(-7.9,61.2),(7.9,61.2),(9.1,62.4),(9.1,64.4),(7.9,65.6),(-7.9,65.6),(-9.1,64.4)])],t=0) | bevel(sharp,0.4) | rot(90,0,0) | rot(0,0,90)
+ra_upper_lame_2 = _xa_upper_lame_2
+la_upper_lame_2 = _xa_upper_lame_2 | scale(-1,1,1)
+_xa_upper_side_face = extrude2d([(-6.2,4.6),(-6.2,-0.4),(-3.6,-3.7),(0,-5.6),(3.6,-3.7),(6.2,-0.4),(6.2,4.6)],-1.8,1.3) | bevel(top_rim,0.4) | rot(90,0,0) | rot(0,0,0) | rot(0,0,90) | move(42.3,0,73.1)
+ra_upper_side_face = _xa_upper_side_face
+la_upper_side_face = _xa_upper_side_face | scale(-1,1,1)
+_xa_upper_frame_arm = loft([(-0.6,[(-3.8,-2.8),(-2.8,-3.8),(2.8,-3.8),(3.8,-2.8),(3.8,2.8),(2.8,3.8),(-2.8,3.8),(-3.8,2.8)]),(15,[(-4.4,-3.4),(-3.2,-4.6),(3.2,-4.6),(4.4,-3.4),(4.4,3.4),(3.2,4.6),(-3.2,4.6),(-4.4,3.4)])],t=0) | bevel(sharp,0.3) | rot(0,0,0) | rot(-16.2257,0,0) | rot(0,-7.4314,0) | move(36,-5.4,54.6)
+ra_upper_frame_arm = _xa_upper_frame_arm
+la_upper_frame_arm = _xa_upper_frame_arm | scale(-1,1,1)
+_xa_upper_rerebrace = loft([(3.8,[(-5.2,-3.7),(-3.7,-5.2),(3.7,-5.2),(5.2,-3.7),(5.2,3.7),(3.7,5.2),(-3.7,5.2),(-5.2,3.7)]),(10.6,[(-5.8,-4.3),(-4.1,-6),(4.1,-6),(5.8,-4.3),(5.8,4.3),(4.1,6),(-4.1,6),(-5.8,4.3)])],t=0) | bevel(sharp,0.4) | rot(0,0,0) | rot(-16.2257,0,0) | rot(0,-7.4314,0) | move(36,-5.4,54.6)
+ra_upper_rerebrace = _xa_upper_rerebrace
+la_upper_rerebrace = _xa_upper_rerebrace | scale(-1,1,1)
+_xa_upper_frame_elbow = cyl(4.2,12.4,segs=22,axis=x,at=(0,0,0)) | bevel(sharp,0.3) | rot(0,0,0) | rot(-16.2257,0,0) | rot(0,-7.4314,0) | move(36,-5.4,54.6)
+ra_upper_frame_elbow = _xa_upper_frame_elbow
+la_upper_frame_elbow = _xa_upper_frame_elbow | scale(-1,1,1)
+_xa_upper_couter_outer = loft([(5.6,[(-5.4,-3),(-3.2,-5.2),(3,-5.2),(5.2,-3),(5.2,3),(3,5.2),(-3.2,5.2),(-5.4,3)]),(8.2,[(-3.2,-1.6),(-1.8,-3),(1.6,-3),(3,-1.6),(3,1.6),(1.6,3),(-1.8,3),(-3.2,1.6)])],t=0) | bevel(sharp,0.4) | rot(90,0,0) | rot(0,0,90) | rot(0,0,0) | rot(-16.2257,0,0) | rot(0,-7.4314,0) | move(36,-5.4,54.6)
+ra_upper_couter_outer = _xa_upper_couter_outer
+la_upper_couter_outer = _xa_upper_couter_outer | scale(-1,1,1)
+_xa_upper_couter_point = loft([(3.2,[(-5,-3.2),(-3.4,-4.8),(3.4,-4.8),(5,-3.2),(5,3.2),(3.4,4.8),(-3.4,4.8),(-5,3.2)]),(9.4,[(-1.6,-1.1),(-1.1,-1.6),(1.1,-1.6),(1.6,-1.1),(1.6,1.1),(1.1,1.6),(-1.1,1.6),(-1.6,1.1)])],t=0) | bevel(sharp,0.4) | rot(90,0,0) | rot(0,0,0) | rot(-16.2257,0,0) | rot(0,-7.4314,0) | move(36,-5.4,54.6)
+ra_upper_couter_point = _xa_upper_couter_point
+la_upper_couter_point = _xa_upper_couter_point | scale(-1,1,1)
+_xa_upper_elbow_bearing = cyl(2.6,2.2,segs=18,axis=x,at=(-6.1,0,0)) | bevel(sharp,0.25) | rot(0,0,0) | rot(-16.2257,0,0) | rot(0,-7.4314,0) | move(36,-5.4,54.6)
+ra_upper_elbow_bearing = _xa_upper_elbow_bearing
+la_upper_elbow_bearing = _xa_upper_elbow_bearing | scale(-1,1,1)
+_xa_fore_frame_core = loft([(0.8,[(-3.2,-2.3),(-2.3,-3.2),(2.3,-3.2),(3.2,-2.3),(3.2,2.3),(2.3,3.2),(-2.3,3.2),(-3.2,2.3)]),(21.8869,[(-3.2,-2.3),(-2.3,-3.2),(2.3,-3.2),(3.2,-2.3),(3.2,2.3),(2.3,3.2),(-2.3,3.2),(-3.2,2.3)])],t=0) | bevel(sharp,0.2) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_fore_frame_core = _xa_fore_frame_core
+la_fore_frame_core = _xa_fore_frame_core | scale(-1,1,1)
+_xa_fore_vambrace = loft([(5,[(-5.8,-4.2),(-4.2,-5.8),(4.2,-5.8),(5.8,-4.2),(5.8,4.2),(4.2,5.8),(-4.2,5.8),(-5.8,4.2)]),(16.6,[(-6.6,-4.9),(-4.7,-6.8),(4.7,-6.8),(6.6,-4.9),(6.6,4.9),(4.7,6.8),(-4.7,6.8),(-6.6,4.9)]),(21.0869,[(-5.2,-3.4),(-3.6,-5),(3.6,-5),(5.2,-3.4),(5.2,3.8),(3.6,5.4),(-3.6,5.4),(-5.2,3.8)])],t=0) | bevel(sharp,0.45) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_fore_vambrace = _xa_fore_vambrace
+la_fore_vambrace = _xa_fore_vambrace | scale(-1,1,1)
+_xa_fore_bell_cuff = loft([(1,[(-4.6,-3.2),(-3.2,-4.6),(3.2,-4.6),(4.6,-3.2),(4.6,3.2),(3.2,4.6),(-3.2,4.6),(-4.6,3.2)]),(6.8,[(-7.2,-5.1),(-5.1,-7.2),(5.1,-7.2),(7.2,-5.1),(7.2,5.1),(5.1,7.2),(-5.1,7.2),(-7.2,5.1)])],t=0) | bevel(sharp,0.42) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_fore_bell_cuff = _xa_fore_bell_cuff
+la_fore_bell_cuff = _xa_fore_bell_cuff | scale(-1,1,1)
+_xa_fore_outer_plate = loft([(6,[(-5.4,7.9),(-3.9,6.4),(3.9,6.4),(5.4,7.9),(5.4,17.1),(3.9,18.6),(-3.9,18.6),(-5.4,17.1)]),(8.4,[(-4.5,8.6),(-3.2,7.3),(3.2,7.3),(4.5,8.6),(4.5,16.4),(3.2,17.7),(-3.2,17.7),(-4.5,16.4)])],t=0) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_fore_outer_plate = _xa_fore_outer_plate
+la_fore_outer_plate = _xa_fore_outer_plate | scale(-1,1,1)
+_xa_fore_inner_plate = loft([(-8.2,[(-4.5,8.6),(-3.2,7.3),(3.2,7.3),(4.5,8.6),(4.5,16.4),(3.2,17.7),(-3.2,17.7),(-4.5,16.4)]),(-6,[(-5.4,7.9),(-3.9,6.4),(3.9,6.4),(5.4,7.9),(5.4,17.1),(3.9,18.6),(-3.9,18.6),(-5.4,17.1)])],t=0) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_fore_inner_plate = _xa_fore_inner_plate
+la_fore_inner_plate = _xa_fore_inner_plate | scale(-1,1,1)
+_xa_fore_top_plate = extrude2d([(-4.7,-4),(-3.5,-5.2),(3.5,-5.2),(4.7,-4),(4.7,4),(3.5,5.2),(-3.5,5.2),(-4.7,4)],-1,1.6) | bevel(top_rim,0.35) | rot(90,0,0) | rot(0,0,0) | rot(0,0,180) | move(0,6.5,12) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_fore_top_plate = _xa_fore_top_plate
+la_fore_top_plate = _xa_fore_top_plate | scale(-1,1,1)
+_xa_hand_frame_wrist = cyl(3.2,6.8,segs=20,axis=z,at=(0,0,1)) | bevel(sharp,0.25) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_frame_wrist = _xa_hand_frame_wrist
+la_hand_frame_wrist = _xa_hand_frame_wrist | scale(-1,1,1)
+_xa_hand_palm = loft([(-8,[(-3.8,-3.8),(-2.7,-4.9),(2.5,-4.9),(3.6,-3.8),(3.6,3.6),(2.5,4.7),(-2.7,4.7),(-3.8,3.6)]),(-0.8,[(-4.2,-3.8),(-3,-5),(3,-5),(4.2,-3.8),(4.2,3.6),(3,4.8),(-3,4.8),(-4.2,3.6)])],t=0) | bevel(sharp,0.38) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_palm = _xa_hand_palm
+la_hand_palm = _xa_hand_palm | scale(-1,1,1)
+_xa_hand_back_plate = loft([(3,[(-4.5,-5.6),(-3.5,-6.6),(3.3,-6.6),(4.3,-5.6),(4.3,-1.9),(3.3,-0.9),(-3.5,-0.9),(-4.5,-1.9)]),(5.5,[(-3.7,-4.9),(-2.8,-5.8),(2.6,-5.8),(3.5,-4.9),(3.5,-2.5),(2.6,-1.6),(-2.8,-1.6),(-3.7,-2.5)])],t=0) | bevel(sharp,0.32) | rot(90,0,0) | rot(0,0,90) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_back_plate = _xa_hand_back_plate
+la_hand_back_plate = _xa_hand_back_plate | scale(-1,1,1)
+_xa_hand_finger_1 = extrude2d([(2.4,-5.6),(5.2,-6),(5.7,-7.9),(4,-10.7),(-2,-11.1),(-5,-9.3),(-5.4,-7),(-3,-6)],2.74,5.06) | bevel(sharp,0.28) | rot(90,0,0) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_finger_1 = _xa_hand_finger_1
+la_hand_finger_1 = _xa_hand_finger_1 | scale(-1,1,1)
+_xa_hand_finger_2 = extrude2d([(2.4,-5.6),(5.2,-6),(5.7,-8.3),(4,-11.1),(-2,-11.5),(-5,-9.7),(-5.4,-7),(-3,-6)],0.18,2.5) | bevel(sharp,0.28) | rot(90,0,0) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_finger_2 = _xa_hand_finger_2
+la_hand_finger_2 = _xa_hand_finger_2 | scale(-1,1,1)
+_xa_hand_finger_3 = extrude2d([(2.4,-5.6),(5.2,-6),(5.7,-8.4),(4,-11.2),(-2,-11.6),(-5,-9.8),(-5.4,-7),(-3,-6)],-2.38,-0.06) | bevel(sharp,0.28) | rot(90,0,0) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_finger_3 = _xa_hand_finger_3
+la_hand_finger_3 = _xa_hand_finger_3 | scale(-1,1,1)
+_xa_hand_finger_4 = extrude2d([(2.4,-5.6),(5.2,-6),(5.7,-8),(4,-10.8),(-2,-11.2),(-5,-9.4),(-5.4,-7),(-3,-6)],-4.94,-2.62) | bevel(sharp,0.28) | rot(90,0,0) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_finger_4 = _xa_hand_finger_4
+la_hand_finger_4 = _xa_hand_finger_4 | scale(-1,1,1)
+_xa_hand_thumb = loft([(-6.2,[(1.6,-7.3),(2.5,-8.2),(4.3,-8.2),(5.2,-7.3),(5.2,-2.7),(4.3,-1.8),(2.5,-1.8),(1.6,-2.7)]),(-1.8,[(2.8,-8.1),(3.7,-9),(5.5,-9),(6.4,-8.1),(6.4,-3.5),(5.5,-2.6),(3.7,-2.6),(2.8,-3.5)])],t=0) | bevel(sharp,0.34) | rot(90,0,0) | rot(0,0,90) | rot(0,0,0) | rot(67.9268,0,0) | rot(0,4.514,0) | move(35.4,13.4,47)
+ra_hand_thumb = _xa_hand_thumb
+la_hand_thumb = _xa_hand_thumb | scale(-1,1,1)

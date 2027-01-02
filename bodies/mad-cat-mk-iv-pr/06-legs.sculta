@@ -1,0 +1,57 @@
+# Back-bent legs with long hocks on three-clawed feet
+_l_thigh_frame_hip = cyl(5.4,9.4,segs=18,axis=x,at=(16.7,-3,53.4)) | bevel(sharp,0.35)
+rl_thigh_frame_hip = _l_thigh_frame_hip
+ll_thigh_frame_hip = ms_left(_l_thigh_frame_hip)
+_l_thigh_core = ms_side([(-4.6,1),(4.4,1),(6.4,6),(7,18.9055),(4,24.9055),(-4.4,24.9055),(-7,17.9055),(-6,6)],-90,90) | intersect(ms_front([(-4.2,0),(4.2,0),(5.4,5),(5.4,20.9055),(3,25.9055),(-2.6,25.9055),(-4.4,20.9055),(-4.6,5)],-90,90)) | bevel(sharp,0.5) | rot(0,0,0.0000) | rot(39.8649,0,0) | rot(0,-10.0493,0) | move(17.0000,10.4000,37.6000)
+rl_thigh_core = _l_thigh_core
+ll_thigh_core = ms_left(_l_thigh_core)
+_l_thigh_top = ms_side([(5.2,5),(8.2,6),(8.8,17.9055),(6,23.5055),(4,20.9055)],-3.4,3.8) | bevel(sharp,0.4) | rot(0,0,0.0000) | rot(39.8649,0,0) | rot(0,-10.0493,0) | move(17.0000,10.4000,37.6000)
+rl_thigh_top = _l_thigh_top
+ll_thigh_top = ms_left(_l_thigh_top)
+_l_thigh_outer = ms_side([(-4.6,4.6),(4.2,4.6),(5,18.9055),(2.4,21.9055),(-3.8,21.9055),(-5.2,16.9055)],4.4,6.7) | bevel(sharp,0.35) | rot(0,0,0.0000) | rot(39.8649,0,0) | rot(0,-10.0493,0) | move(17.0000,10.4000,37.6000)
+rl_thigh_outer = _l_thigh_outer
+ll_thigh_outer = ms_left(_l_thigh_outer)
+_l_thigh_hub = cyl(3.4,2.6,segs=12,axis=x,at=(21.7,-3,53.4)) | bevel(sharp,0.4)
+rl_thigh_hub = _l_thigh_hub
+ll_thigh_hub = ms_left(_l_thigh_hub)
+_l_thigh_frame_knee = cyl(4.4,11.2,segs=16,axis=x,at=(17,10.4,37.6)) | bevel(sharp,0.3)
+rl_thigh_frame_knee = _l_thigh_frame_knee
+ll_thigh_frame_knee = ms_left(_l_thigh_frame_knee)
+_l_shin_frame_core = box(120,120,120,at=(0,0,-60)) | rot(90.408,0,0) | rot(0,0,270) | move(-2.8,0,-0.6) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90.408,0,0) | rot(0,0,90) | move(2.8,0,-0.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90.408,0,0) | rot(0,0,0) | move(0,-2.8,-0.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90.408,0,0) | rot(0,0,180) | move(0,2.8,-0.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0,-0.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0,27.4885)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90.5769,0,0) | rot(0,0,135) | move(2,2.8,-0.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90.5769,0,0) | rot(0,0,225) | move(-2,2.8,-0.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90.5769,0,0) | rot(0,0,45) | move(2,-2.8,-0.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90.5769,0,0) | rot(0,0,-45) | move(-2,-2.8,-0.6)) | bevel(sharp,0.3) | rot(0,0,0.0000) | rot(-50.4106,0,0) | rot(0,-3.1798,0) | move(18.0000,-11.4000,19.6000)
+rl_shin_frame_core = _l_shin_frame_core
+ll_shin_frame_core = ms_left(_l_shin_frame_core)
+_l_shin_shell = ms_side([(-3.6,5),(3.8,5),(5.4,9),(6.4,23.2885),(4,26.6885),(-4,26.6885),(-6.4,21.2885),(-4.8,9)],-90,90) | intersect(ms_front([(-4.2,4),(4.2,4),(5.4,9),(6,22.2885),(4.6,27.2885),(-4.6,27.2885),(-5.6,22.2885),(-4.8,9)],-90,90)) | bevel(sharp,0.5) | rot(0,0,0.0000) | rot(-50.4106,0,0) | rot(0,-3.1798,0) | move(18.0000,-11.4000,19.6000)
+rl_shin_shell = _l_shin_shell
+ll_shin_shell = ms_left(_l_shin_shell)
+_l_shin_knee = ms_side([(2,21.2885),(7.4,20.2885),(9,25.8885),(7.4,32.2885),(3,33.6885)],-90,90) | intersect(ms_front([(-3.2,19.2885),(3.2,19.2885),(4.8,25.2885),(3.2,34.2885),(-3.2,34.2885),(-4.8,25.2885)],-90,90)) | bevel(sharp,0.42) | rot(0,0,0.0000) | rot(-50.4106,0,0) | rot(0,-3.1798,0) | move(18.0000,-11.4000,19.6000)
+rl_shin_knee = _l_shin_knee
+ll_shin_knee = ms_left(_l_shin_knee)
+_l_shin_outer = ms_side([(-3.4,7),(3,7),(4.4,20.2885),(2.6,23.2885),(-3,23.2885),(-4.6,19.2885)],4.8,6.9) | bevel(sharp,0.35) | rot(0,0,0.0000) | rot(-50.4106,0,0) | rot(0,-3.1798,0) | move(18.0000,-11.4000,19.6000)
+rl_shin_outer = _l_shin_outer
+ll_shin_outer = ms_left(_l_shin_outer)
+_l_shin_frame_hock = cyl(3.8,9.8,segs=16,axis=x,at=(18,-11.4,19.6)) | bevel(sharp,0.3)
+rl_shin_frame_hock = _l_shin_frame_hock
+ll_shin_frame_hock = ms_left(_l_shin_frame_hock)
+rl_shin_calf = ms_side([(-4,8.8),(-6.8,9.4),(-8.4,19.6885),(-4,20.6885)],-90,90) | intersect(ms_front([(-3.2,9),(3.2,9),(4,18.8885),(3,20.2885),(-3,20.2885),(-4,18.8885)],-90,90)) | bevel(sharp,0.38) | rot(0,0,0.0000) | rot(-50.4106,0,0) | rot(0,-3.1798,0) | move(18.0000,-11.4000,19.6000)
+ll_shin_calf = ms_side([(-4,8.8),(-6.8,9.4),(-8.4,19.6885),(-4,20.6885)],-90,90) | intersect(ms_front([(-3.2,9),(3.2,9),(4,18.8885),(3,20.2885),(-3,20.2885),(-4,18.8885)],-90,90)) | bevel(sharp,0.38) | rot(0,0,0.0000) | rot(-50.4106,0,0) | rot(0,-3.1798,0) | move(18.0000,-11.4000,19.6000) | scale(-1,1,1)
+_l_foot_metatarsal = ms_side([(-3.8,-1),(4,-1),(4.6,5),(3,17.5957),(-3,17.5957),(-4.4,6)],-90,90) | intersect(ms_front([(-4.6,-2),(4.6,-2),(4,6),(3.6,18.5957),(-3.6,18.5957),(-4,6)],-90,90)) | bevel(sharp,0.45) | rot(0,0,0.0000) | rot(40.1890,0,0) | rot(0,-1.6135,0) | move(18.4000,0.6000,5.4000)
+rl_foot_metatarsal = _l_foot_metatarsal
+ll_foot_metatarsal = ms_left(_l_foot_metatarsal)
+_l_foot_shield = ms_side([(3,1.6),(6.2,2.6),(5.6,15.5957),(2.4,16.9957)],-3,3) | bevel(sharp,0.35) | rot(0,0,0.0000) | rot(40.1890,0,0) | rot(0,-1.6135,0) | move(18.4000,0.6000,5.4000)
+rl_foot_shield = _l_foot_shield
+ll_foot_shield = ms_left(_l_foot_shield)
+_l_foot_hub = ms_side([(-7,0),(6.6,0),(7,4),(3.4,9.4),(-4.4,9.4),(-7.4,5)],-90,90) | intersect(extrude2d([(14.6,-7),(22.2,-7),(24.2,-5),(24.2,5),(22.2,7),(14.6,7),(12.6,5),(12.6,-5)],-90,90)) | bevel(sharp,0.45)
+rl_foot_hub = _l_foot_hub
+ll_foot_hub = ms_left(_l_foot_hub)
+_l_foot_claw_inner = ms_side([(-2,0.22),(12.6,0.22),(15.4,1.6),(12.4,4.4),(4,7.4),(-2,7.4)],-90,90) | intersect(ms_front([(-2.7,0),(2.7,0),(2.8,2),(1.7,8),(-1.7,8),(-2.8,2)],-90,90)) | intersect(extrude2d([(-2.9,-3),(2.9,-3),(2.8,8),(1.2,16),(-1.2,16),(-2.8,8)],-90,90)) | bevel(sharp,0.35) | rot(0,0,14) | move(14.2,2.8,0)
+rl_foot_claw_inner = _l_foot_claw_inner
+ll_foot_claw_inner = ms_left(_l_foot_claw_inner)
+_l_foot_claw_middle = ms_side([(-2,0.22),(12.6,0.22),(15.4,1.6),(12.4,4.4),(4,7.4),(-2,7.4)],-90,90) | intersect(ms_front([(-2.7,0),(2.7,0),(2.8,2),(1.7,8),(-1.7,8),(-2.8,2)],-90,90)) | intersect(extrude2d([(-2.9,-3),(2.9,-3),(2.8,8),(1.2,16),(-1.2,16),(-2.8,8)],-90,90)) | bevel(sharp,0.35) | rot(0,0,-2) | move(18.6,2.8,0)
+rl_foot_claw_middle = _l_foot_claw_middle
+ll_foot_claw_middle = ms_left(_l_foot_claw_middle)
+_l_foot_claw_outer = ms_side([(-2,0.22),(12.6,0.22),(15.4,1.6),(12.4,4.4),(4,7.4),(-2,7.4)],-90,90) | intersect(ms_front([(-2.7,0),(2.7,0),(2.8,2),(1.7,8),(-1.7,8),(-2.8,2)],-90,90)) | intersect(extrude2d([(-2.9,-3),(2.9,-3),(2.8,8),(1.2,16),(-1.2,16),(-2.8,8)],-90,90)) | bevel(sharp,0.35) | rot(0,0,-19) | move(22.8,2.8,0)
+rl_foot_claw_outer = _l_foot_claw_outer
+ll_foot_claw_outer = ms_left(_l_foot_claw_outer)
+_l_foot_spur = ms_side([(-4,0.22),(-13.4,0.22),(-14.6,2.4),(-11,6.4),(-4,7.6)],-90,90) | intersect(extrude2d([(15,-3),(21.8,-3),(20.4,-15),(16.4,-15)],-90,90)) | bevel(sharp,0.4)
+rl_foot_spur = _l_foot_spur
+ll_foot_spur = ms_left(_l_foot_spur)

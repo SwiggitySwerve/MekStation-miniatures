@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import fs from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
 import { join } from 'node:path';
 import { test } from 'node:test';
 
@@ -97,4 +99,27 @@ test('buildPack refuses sources.json that disagrees with the manifest credits', 
 test('buildPack refuses an unsafe tag', async () => {
   const { root, src, sourcesPath } = makeFixture();
   await assert.rejects(buildPack({ src, sources: sourcesPath, out: join(root, 'out'), tag: 'pack 1/..' }), /tag/);
+});
+
+test('buildPack limits concurrent member reads even when thumbnails share one bundle', async (t) => {
+  const { root, src, sourcesPath } = makeFixture();
+  const { readFile } = fs;
+  let open = 0, peak = 0;
+  const spy = t.mock.method(fs, 'readFile', async (...args) => {
+    peak = Math.max(peak, ++open);
+    try {
+      return await readFile(...args);
+    } finally {
+      open--;
+    }
+  });
+  syncBuiltinESMExports();
+  try {
+    const result = await buildPack({ src, sources: sourcesPath, out: join(root, 'out'), tag: 'pack-11', concurrency: 1 });
+    assert.equal(result.files, 22);
+    assert.equal(peak, 1);
+  } finally {
+    spy.mock.restore();
+    syncBuiltinESMExports();
+  }
 });

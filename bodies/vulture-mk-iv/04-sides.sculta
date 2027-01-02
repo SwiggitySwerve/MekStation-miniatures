@@ -1,0 +1,52 @@
+# Side torsos: hunched shoulders with flat launch faces and folded wing plates
+_rt_frame_hunch = extrude2d([(-12.5316,58.3061),(6.3398,56.3805),(11.05,60.7284),(11.05,81.7519),(6.1587,88.3363),(-7.7979,91.7777),(-15.8676,84.6464),(-16.8398,66.1734)],6.15,22.25) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(8.15,57.5564),(13.7451,55.8609),(18.6989,61.7321),(20.25,70.0692),(20.25,84.3859),(15.956,91.2936),(9.4076,92.0016),(8.15,89.8008)],-13.05,18.8398) | rot(90,0,0))
+rt_frame_hunch = _rt_frame_hunch
+lt_frame_hunch = _rt_frame_hunch | scale(-1,1,1)
+_rt_face = extrude2d([(-13,57.6),(6.6,55.6),(11.8,60.4),(11.8,82),(6.6,89),(-8,92.6),(-16.6,85),(-17.6,66)],5.4,23) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(7.4,57),(14,55),(19.4,61.4),(21,70),(21,84.6),(16.4,92),(9,92.8),(7.4,90)],-13.8,19.6) | rot(90,0,0)) | intersect(box(400,191.4,133.8,at=(0,104.3,133.1))) | bevel(sharp,0.3)
+rt_face = _rt_face
+lt_face = _rt_face | scale(-1,1,1)
+_rt_chin = extrude2d([(-13,57.6),(6.6,55.6),(11.8,60.4),(11.8,82),(6.6,89),(-8,92.6),(-16.6,85),(-17.6,66)],5.4,23) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(7.4,57),(14,55),(19.4,61.4),(21,70),(21,84.6),(16.4,92),(9,92.8),(7.4,90)],-13.8,19.6) | rot(90,0,0)) | intersect(box(400,196.2,265.6,at=(0,101.9,-67.2))) | bevel(sharp,0.3)
+rt_chin = _rt_chin
+lt_chin = _rt_chin | scale(-1,1,1)
+_rt_flank_low = extrude2d([(-13,57.6),(6.6,55.6),(11.8,60.4),(11.8,82),(6.6,89),(-8,92.6),(-16.6,85),(-17.6,66)],5.4,23) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(7.4,57),(14,55),(19.4,61.4),(21,70),(21,84.6),(16.4,92),(9,92.8),(7.4,90)],-13.8,19.6) | rot(90,0,0)) | intersect(box(400,10.8,269,at=(0,-2.2,-65.5))) | bevel(sharp,0.3)
+rt_flank_low = _rt_flank_low
+lt_flank_low = _rt_flank_low | scale(-1,1,1)
+_rt_flank_high = extrude2d([(-13,57.6),(6.6,55.6),(11.8,60.4),(11.8,82),(6.6,89),(-8,92.6),(-16.6,85),(-17.6,66)],5.4,23) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(7.4,57),(14,55),(19.4,61.4),(21,70),(21,84.6),(16.4,92),(9,92.8),(7.4,90)],-13.8,19.6) | rot(90,0,0)) | intersect(box(185.2,15.6,16.8,at=(107.4,0.2,78))) | bevel(sharp,0.3)
+rt_flank_high = _rt_flank_high
+lt_flank_high = _rt_flank_high | scale(-1,1,1)
+_rt_crown = extrude2d([(-13,57.6),(6.6,55.6),(11.8,60.4),(11.8,82),(6.6,89),(-8,92.6),(-16.6,85),(-17.6,66)],5.4,23) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(7.4,57),(14,55),(19.4,61.4),(21,70),(21,84.6),(16.4,92),(9,92.8),(7.4,90)],-13.8,19.6) | rot(90,0,0)) | intersect(box(400,15.6,113,at=(0,0.2,143.5))) | bevel(sharp,0.3)
+rt_crown = _rt_crown
+lt_crown = _rt_crown | scale(-1,1,1)
+_rt_rear = extrude2d([(-13,57.6),(6.6,55.6),(11.8,60.4),(11.8,82),(6.6,89),(-8,92.6),(-16.6,85),(-17.6,66)],5.4,23) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(7.4,57),(14,55),(19.4,61.4),(21,70),(21,84.6),(16.4,92),(9,92.8),(7.4,90)],-13.8,19.6) | rot(90,0,0)) | intersect(box(400,191.8,123.6,at=(0,-104.1,138.2))) | bevel(sharp,0.3)
+rt_rear = _rt_rear
+lt_rear = _rt_rear | scale(-1,1,1)
+_rt_rear_low = extrude2d([(-13,57.6),(6.6,55.6),(11.8,60.4),(11.8,82),(6.6,89),(-8,92.6),(-16.6,85),(-17.6,66)],5.4,23) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(7.4,57),(14,55),(19.4,61.4),(21,70),(21,84.6),(16.4,92),(9,92.8),(7.4,90)],-13.8,19.6) | rot(90,0,0)) | intersect(box(400,191.8,275.8,at=(0,-104.1,-62.1))) | bevel(sharp,0.3)
+rt_rear_low = _rt_rear_low
+lt_rear_low = _rt_rear_low | scale(-1,1,1)
+_rt_face_pad = extrude2d([(10.9,67.8),(17.7,67.8),(19,69.1),(19,79.3),(17.7,80.6),(10.9,80.6),(9.6,79.3),(9.6,69.1)],-12.9,-10.6) | rot(90,0,0) | bevel(sharp,0.28)
+rt_face_pad = _rt_face_pad
+lt_face_pad = _rt_face_pad | scale(-1,1,1)
+_rt_frame_vent = box(5.8,4.7,9.2,at=(12.3,-16.35,68.8)) | bevel(sharp,0.2)
+rt_frame_vent = _rt_frame_vent
+lt_frame_vent = _rt_frame_vent | scale(-1,1,1)
+_rt_vent_grille = extrude2d([(-2.5,-5),(2.5,-5),(3.2,-4.3),(3.2,4.3),(2.5,5),(-2.5,5),(-3.2,4.3),(-3.2,-4.3)],-0.5,0.5) | rot(90,0,0) | cut([box(0.625,2,8.2,at=(-1.9875,0,0)),box(0.625,2,8.2,at=(-0.6625,0,0)),box(0.625,2,8.2,at=(0.6625,0,0)),box(0.625,2,8.2,at=(1.9875,0,0))]) | bevel(sharp,0.14) | rot(0,0,180) | move(12.3,-18.9,68.8)
+rt_vent_grille = _rt_vent_grille
+lt_vent_grille = _rt_vent_grille | scale(-1,1,1)
+_rt_frame_shoulder = cyl(4.4,6.4,segs=20,axis=x,at=(21.8,-2,78.6)) | bevel(sharp,0.35)
+rt_frame_shoulder = _rt_frame_shoulder
+lt_frame_shoulder = _rt_frame_shoulder | scale(-1,1,1)
+_rt_wing_outer = extrude2d([(-3,94),(-7,100),(-14,97),(-25,80),(-30,60),(-28.4,51.6),(-24.4,58),(-17,80)],17.6,20.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36) | move(-17.6,12,0) | rot(0,0,27) | move(17.6,-12,0)
+rt_wing_outer = _rt_wing_outer
+lt_wing_outer = _rt_wing_outer | scale(-1,1,1)
+_rt_wing_middle = extrude2d([(-5.2,91.8),(-9.2,96.48),(-14.88,93.04),(-21.6,77.8),(-26.6,63.08),(-25,55.12),(-21,61.08),(-17,77.8)],13.8,16.1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36) | move(-13.8,12,0) | rot(0,0,21) | move(13.8,-12,0)
+rt_wing_middle = _rt_wing_middle
+lt_wing_middle = _rt_wing_middle | scale(-1,1,1)
+_rt_wing_inner = extrude2d([(-7.4,89.6),(-11.4,92.96),(-15.76,89.08),(-18.2,75.6),(-23.2,66.16),(-21.6,58.64),(-17.6,64.16),(-17,75.6)],10.1,12.3) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36) | move(-10.1,12,0) | rot(0,0,14) | move(10.1,-12,0)
+rt_wing_inner = _rt_wing_inner
+lt_wing_inner = _rt_wing_inner | scale(-1,1,1)
+_rt_frame_wing_root = box(9.6,5.6,5.2,at=(14.8,-15.4,85.2)) | bevel(sharp,0.35)
+rt_frame_wing_root = _rt_frame_wing_root
+lt_frame_wing_root = _rt_frame_wing_root | scale(-1,1,1)
+_rt_frame_wing_tie = cyl(1.4,10.4,segs=14,axis=x,at=(16.8,-20.4,74.6)) | bevel(sharp,0.16)
+rt_frame_wing_tie = _rt_frame_wing_tie
+lt_frame_wing_tie = _rt_frame_wing_tie | scale(-1,1,1)

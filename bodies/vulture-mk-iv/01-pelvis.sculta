@@ -1,0 +1,14 @@
+# Pelvis: narrow keel, wide hip drums and a short tail fan
+ct_pelvis_frame_core = extrude2d([(-8.0423,39.1797),(4.7874,38.4138),(7.9353,41.2119),(6.9214,45.6058),(-8.5958,45.795),(-9.9345,42.4481)],-7.7464,7.7464) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(2.7393,37.6),(5.2199,40.2578),(5.7464,46.4),(-5.7464,46.4),(-5.2199,40.2578),(-2.7393,37.6)],-9.9353,11.9345) | rot(90,0,0))
+ct_pelvis_prow = extrude2d([(-8.4,38.6),(5,37.8),(8.6,41),(7.4,46.2),(-9,46.4),(-10.6,42.4)],-8.4,8.4) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(3,37),(5.8,40),(6.4,47),(-6.4,47),(-5.8,40),(-3,37)],-10.6,12.6) | rot(90,0,0)) | intersect(box(400,198.8,400,at=(0,100.6,0))) | bevel(sharp,0.3)
+ct_pelvis_rear = extrude2d([(-8.4,38.6),(5,37.8),(8.6,41),(7.4,46.2),(-9,46.4),(-10.6,42.4)],-8.4,8.4) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(3,37),(5.8,40),(6.4,47),(-6.4,47),(-5.8,40),(-3,37)],-10.6,12.6) | rot(90,0,0)) | intersect(box(400,200.6,400,at=(0,-99.7,0))) | bevel(sharp,0.3)
+ct_pelvis_frame_axle = cyl(3.7,23.2,segs=20,axis=x,at=(0,-2,44.6)) | bevel(sharp,0.3)
+_ct_hip_cheek = extrude2d([(-6.4,41),(2,39.4),(5.6,43),(4.4,48.4),(-4.4,49.6),(-7.4,46.4)],5.6,7.9) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+ct_hip_cheek_r = _ct_hip_cheek
+ct_hip_cheek_l = _ct_hip_cheek | scale(-1,1,1)
+ct_waist_frame_ring = cyl(6.6,7.4,segs=24,axis=z,at=(0,-2,48.3)) | bevel(sharp,0.3)
+ct_waist_rim = cyl(7.6,1.5,segs=24,axis=z,at=(0,-2,47.15)) | bevel(sharp,0.25)
+ct_pelvis_tail_middle = extrude2d([(-1.2,-1),(11.4,-0.3),(11.4,0.4),(-1.2,1.1)],-4.5,4.5) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(-1.9,-1),(1.9,-1),(2.5,6.82),(0,11),(-2.5,6.82)],-3,3.1)) | bevel(sharp,0.26) | rot(-20,0,0) | rot(0,0,180) | move(0,-8.6,43.4)
+_ct_pelvis_tail_side = extrude2d([(-1.2,-1.2),(9.4,-0.5),(9.4,0.1),(-1.2,0.8)],-4.2,4.2) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(-1.7,-1),(1.7,-1),(2.2,5.6),(0,9),(-2.2,5.6)],-3.2,2.8)) | bevel(sharp,0.26) | rot(-20,0,0) | rot(0,0,205) | move(4,-8,43.1)
+ct_pelvis_tail_side_r = _ct_pelvis_tail_side
+ct_pelvis_tail_side_l = _ct_pelvis_tail_side | scale(-1,1,1)

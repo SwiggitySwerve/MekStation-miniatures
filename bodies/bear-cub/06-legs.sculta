@@ -1,0 +1,43 @@
+# Drumstick thighs, short shins and flat paws
+_l_thigh_haunch = ms_side([(5.6,39),(4.0721,43.7023),(0.0721,46.6085),(-4.8721,46.6085),(-8.8721,43.7023),(-10.4,39),(-8.8721,34.2977),(-4.8721,31.3915),(0.0721,31.3915),(4.0721,34.2977)],-90,90) | intersect(ms_front([(9.8,30.6),(17,30.6),(20.4,35),(20.4,43.4),(17,47),(9.8,47)],-90,90)) | bevel(sharp,0.6)
+rl_thigh_haunch = _l_thigh_haunch
+ll_thigh_haunch = ms_left(_l_thigh_haunch)
+_l_thigh_core = ms_side([(-4.8,1.6),(4.6,1.6),(6.4,6),(6.6,17.685),(-6.6,17.685),(-6.2,5)],-90,90) | intersect(ms_front([(-4.6,1),(4.6,1),(5.8,5),(5.6,18.685),(-4.4,18.685),(-4.8,5)],-90,90)) | bevel(sharp,0.5) | rot(0,0,0.0000) | rot(30.5909,0,0) | rot(0,-9.8336,0) | move(14.6000,6.6000,24.6000)
+rl_thigh_core = _l_thigh_core
+ll_thigh_core = ms_left(_l_thigh_core)
+_l_thigh_guard = ms_side([(5,4.4),(8,5),(8.8,14.685),(6,19.085),(4,17.685)],-3.6,3.6) | bevel(sharp,0.42) | rot(0,0,0.0000) | rot(30.5909,0,0) | rot(0,-9.8336,0) | move(14.6000,6.6000,24.6000)
+rl_thigh_guard = _l_thigh_guard
+ll_thigh_guard = ms_left(_l_thigh_guard)
+_l_thigh_frame_knee = cyl(4.3,11.6,segs=14,axis=x,at=(14.6,6.6,24.6)) | bevel(sharp,0.3)
+rl_thigh_frame_knee = _l_thigh_frame_knee
+ll_thigh_frame_knee = ms_left(_l_thigh_frame_knee)
+_l_shin_frame_core = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-3,0,-1) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(3,0,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-3,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,3,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0,17.6569)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(2.2,3,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-2.2,3,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(2.2,-3,-1)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-2.2,-3,-1)) | bevel(sharp,0.3) | rot(0,0,0.0000) | rot(-29.5455,0,0) | rot(0,-3.5323,0) | move(15.6000,-2.6000,8.4000)
+rl_shin_frame_core = _l_shin_frame_core
+ll_shin_frame_core = ms_left(_l_shin_frame_core)
+_l_shin_shell = ms_side([(-5,4),(4.4,4),(6.2,7.4),(6,15.0569),(4,17.6569),(-3.4,17.6569),(-7.4,12.6569),(-7,7.6)],-90,90) | intersect(ms_front([(-5.4,3.4),(5.4,3.4),(6.6,7),(6.4,14.6569),(4.8,18.0569),(-4.8,18.0569),(-6.2,14.6569),(-6.2,7)],-90,90)) | bevel(sharp,0.55) | rot(0,0,0.0000) | rot(-29.5455,0,0) | rot(0,-3.5323,0) | move(15.6000,-2.6000,8.4000)
+rl_shin_shell = _l_shin_shell
+ll_shin_shell = ms_left(_l_shin_shell)
+_l_shin_knee = ms_side([(3,12.6569),(7.6,11.6569),(9.6,16.6569),(8.4,22.2569),(3.6,23.6569)],-90,90) | intersect(ms_front([(-2.6,11.6569),(2.6,11.6569),(4.8,13.8569),(4.8,21.4569),(2.6,23.6569),(-2.6,23.6569),(-4.8,21.4569),(-4.8,13.8569)],-90,90)) | bevel(sharp,0.5) | rot(0,0,0.0000) | rot(-29.5455,0,0) | rot(0,-3.5323,0) | move(15.6000,-2.6000,8.4000)
+rl_shin_knee = _l_shin_knee
+ll_shin_knee = ms_left(_l_shin_knee)
+_l_shin_side = ms_side([(-5.2,6),(3.4,5.4),(4.2,12.6569),(2,15.0569),(-4,14.2569)],5.6,7.7) | bevel(sharp,0.4) | rot(0,0,0.0000) | rot(-29.5455,0,0) | rot(0,-3.5323,0) | move(15.6000,-2.6000,8.4000)
+rl_shin_side = _l_shin_side
+ll_shin_side = ms_left(_l_shin_side)
+_l_shin_frame_ankle = cyl(3.4,10.4,segs=14,axis=x,at=(15.6,-2.6,8.4)) | bevel(sharp,0.28)
+rl_shin_frame_ankle = _l_shin_frame_ankle
+ll_shin_frame_ankle = ms_left(_l_shin_frame_ankle)
+_l_foot_pad = ms_side([(-11.6,0),(8.4,0),(9.6,3),(4,8.2),(-7,8.8),(-12.4,4.6)],-90,90) | intersect(extrude2d([(9.6,-10),(12,-12.8),(19.4,-12.8),(22,-10),(24,3),(22.6,10),(9.2,10),(8.2,3)],-90,90)) | bevel(sharp,0.5)
+rl_foot_pad = _l_foot_pad
+ll_foot_pad = ms_left(_l_foot_pad)
+_l_foot_toe_1 = ms_side([(-2,0.24),(9.4,0.24),(11.2,2.2),(10.4,4.6),(6.6,6.6),(-2,7.4)],-90,90) | intersect(ms_front([(-2.3,0),(2.3,0),(2.5,2),(1.9,8),(-1.9,8),(-2.5,2)],-90,90)) | bevel(sharp,0.5) | rot(0,0,8) | move(10.9,5,0)
+rl_foot_toe_1 = _l_foot_toe_1
+ll_foot_toe_1 = ms_left(_l_foot_toe_1)
+_l_foot_toe_2 = ms_side([(-2,0.24),(9.4,0.24),(11.2,2.2),(10.4,4.6),(6.6,6.6),(-2,7.4)],-90,90) | intersect(ms_front([(-2.3,0),(2.3,0),(2.5,2),(1.9,8),(-1.9,8),(-2.5,2)],-90,90)) | bevel(sharp,0.5) | rot(0,0,0) | move(16,6,0)
+rl_foot_toe_2 = _l_foot_toe_2
+ll_foot_toe_2 = ms_left(_l_foot_toe_2)
+_l_foot_toe_3 = ms_side([(-2,0.24),(9.4,0.24),(11.2,2.2),(10.4,4.6),(6.6,6.6),(-2,7.4)],-90,90) | intersect(ms_front([(-2.3,0),(2.3,0),(2.5,2),(1.9,8),(-1.9,8),(-2.5,2)],-90,90)) | bevel(sharp,0.5) | rot(0,0,-8) | move(21.1,5,0)
+rl_foot_toe_3 = _l_foot_toe_3
+ll_foot_toe_3 = ms_left(_l_foot_toe_3)
+_l_foot_instep = ms_side([(-7,7.4),(5.4,6.4),(2.6,10.6),(-5.6,11.6)],-90,90) | intersect(ms_front([(10.2,6),(21,6),(20.2,12),(11,12)],-90,90)) | bevel(sharp,0.4)
+rl_foot_instep = _l_foot_instep
+ll_foot_instep = ms_left(_l_foot_instep)

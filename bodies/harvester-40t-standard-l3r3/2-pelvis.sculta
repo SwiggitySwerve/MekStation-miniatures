@@ -1,0 +1,6 @@
+# Low axle beam and slew ring. Everything here stays with the legs.
+ct_pelvis_core = ms_side([(-6.4,36),(-3,33),(4,33),(7,36),(7,41),(5,42.6),(-5,42.6),(-6.4,41)],-90,90) | intersect(ms_front([(-3.5,32.7),(3.5,32.7),(6,36.4),(6,42.7),(-6,42.7),(-6,36.4)],-90,90)) | bevel(sharp,0.3)
+ct_hip_frame_axle = cyl(3.1,29.2,segs=24,axis=x,at=(0,0,39)) | bevel(sharp,0.25)
+ct_groin_plate = ms_side([(4,33.8),(7.3,34.2),(8.3,37),(7.8,41.6),(4,41.9)],-90,90) | intersect(ms_front([(-2.2,33.5),(2.2,33.5),(3.9,37),(3.5,42.1),(-3.5,42.1),(-3.9,37)],-90,90)) | bevel(sharp,0.3)
+ct_waist_frame_ring = cyl(7.4,4.5,segs=32,axis=z,at=(0,0,44.05)) | bevel(sharp,0.3)
+ct_waist_bearing = cyl(8.4,1.6,segs=32,axis=z,at=(0,0,43.7)) | bevel(sharp,0.25)

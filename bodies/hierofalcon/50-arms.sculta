@@ -1,0 +1,31 @@
+# Shoulder and upper arm only. A folded-wing cap carries one long blank pod body.
+_xa_upper_frame_shoulder = cyl(3.6,9.8,segs=22,axis=x,at=(26.1,0.4,68.4)) | bevel(sharp,0.3)
+ra_upper_frame_shoulder = _xa_upper_frame_shoulder
+la_upper_frame_shoulder = _xa_upper_frame_shoulder | scale(-1,1,1)
+_xa_upper_cap = loft([(22.4,[(-6.2,65.4),(-4.2,63.4),(4.6,63.4),(6.6,65.4),(6.6,72.6),(4.6,74.6),(-4.2,74.6),(-6.2,72.6)]),(27.6,[(-7.4,64.2),(-5.2,62),(5.4,62),(7.6,64.2),(7.6,73.2),(5.4,75.4),(-5.2,75.4),(-7.4,73.2)]),(33.6,[(-5.8,64),(-3.8,62),(3.8,62),(5.8,64),(5.8,69),(3.8,71),(-3.8,71),(-5.8,69)])],t=0) | bevel(sharp,0.45) | rot(90,0,0) | rot(0,0,90)
+ra_upper_cap = _xa_upper_cap
+la_upper_cap = _xa_upper_cap | scale(-1,1,1)
+_xa_upper_cap_blade = extrude2d([(8.4,68),(6.6,74.4),(0,77.4),(-9,77),(-17.6,72.6),(-13,69),(-6,65)],26.4,29) | bevel(sharp,0.5) | rot(90,0,0) | rot(0,0,90)
+ra_upper_cap_blade = _xa_upper_cap_blade
+la_upper_cap_blade = _xa_upper_cap_blade | scale(-1,1,1)
+_xa_upper_frame_strut = loft([(52,[(25.4,-3.1),(26.5,-4.2),(30.9,-4.2),(32,-3.1),(32,3.1),(30.9,4.2),(26.5,4.2),(25.4,3.1)]),(66,[(25,-2.9),(26.1,-4),(30.5,-4),(31.6,-2.9),(31.6,2.9),(30.5,4),(26.1,4),(25,2.9)])],t=0) | bevel(sharp,0.3)
+ra_upper_frame_strut = _xa_upper_frame_strut
+la_upper_frame_strut = _xa_upper_frame_strut | scale(-1,1,1)
+_xa_upper_body = loft([(-15,[(24.4,49.8),(26.2,48),(31.6,48),(33.4,49.8),(33.4,58),(31.6,59.8),(26.2,59.8),(24.4,58)]),(-11.4,[(23.4,48.8),(25.4,46.8),(32.4,46.8),(34.4,48.8),(34.4,59),(32.4,61),(25.4,61),(23.4,59)]),(8,[(23.4,49),(25.4,47),(32.4,47),(34.4,49),(34.4,59.4),(32.4,61.4),(25.4,61.4),(23.4,59.4)]),(17.4,[(25.6,53),(27,51.6),(30,51.6),(31.4,53),(31.4,57),(30,58.4),(27,58.4),(25.6,57)])],t=0) | bevel(sharp,0.45) | rot(90,0,0)
+ra_upper_body = _xa_upper_body
+la_upper_body = _xa_upper_body | scale(-1,1,1)
+_xa_upper_front_face = extrude2d([(-4,-4.3),(-3,-5.3),(3,-5.3),(4,-4.3),(4,4.3),(3,5.3),(-3,5.3),(-4,4.3)],-0.8,1) | bevel(top_rim,0.35) | rot(90,0,0) | rot(0,0,0) | rot(0,0,180) | move(28.9,14.8,53.9)
+ra_upper_front_face = _xa_upper_front_face
+la_upper_front_face = _xa_upper_front_face | scale(-1,1,1)
+_xa_upper_outer_face = loft([(33.4,[(-7,50.3),(-5.3,48.6),(8.9,48.6),(10.6,50.3),(10.6,57.3),(8.9,59),(-5.3,59),(-7,57.3)]),(35.7,[(-5.6,51.1),(-4.1,49.6),(8.1,49.6),(9.6,51.1),(9.6,56.5),(8.1,58),(-4.1,58),(-5.6,56.5)])],t=0) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90)
+ra_upper_outer_face = _xa_upper_outer_face
+la_upper_outer_face = _xa_upper_outer_face | scale(-1,1,1)
+_xa_upper_inner_face = loft([(22.2,[(-5.4,51.2),(-4,49.8),(7.8,49.8),(9.2,51.2),(9.2,56.4),(7.8,57.8),(-4,57.8),(-5.4,56.4)]),(24,[(-6.6,50.3),(-5.1,48.8),(8.7,48.8),(10.2,50.3),(10.2,57.3),(8.7,58.8),(-5.1,58.8),(-6.6,57.3)])],t=0) | bevel(sharp,0.3) | rot(90,0,0) | rot(0,0,90)
+ra_upper_inner_face = _xa_upper_inner_face
+la_upper_inner_face = _xa_upper_inner_face | scale(-1,1,1)
+_xa_upper_rear_fin = extrude2d([(-10,58.6),(-18.6,59.4),(-22,56),(-18,53.4),(-10,52)],27.5,29.6) | bevel(sharp,0.4) | rot(90,0,0) | rot(0,0,90)
+ra_upper_rear_fin = _xa_upper_rear_fin
+la_upper_rear_fin = _xa_upper_rear_fin | scale(-1,1,1)
+_xa_upper_yoke = loft([(-6,[(24.4,61.5),(25.7,60.2),(31.9,60.2),(33.2,61.5),(33.2,63.3),(31.9,64.6),(25.7,64.6),(24.4,63.3)]),(6.4,[(24.4,61.5),(25.7,60.2),(31.9,60.2),(33.2,61.5),(33.2,63.3),(31.9,64.6),(25.7,64.6),(24.4,63.3)])],t=0) | bevel(sharp,0.35) | rot(90,0,0)
+ra_upper_yoke = _xa_upper_yoke
+la_upper_yoke = _xa_upper_yoke | scale(-1,1,1)

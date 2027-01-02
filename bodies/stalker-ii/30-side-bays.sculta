@@ -1,0 +1,34 @@
+# Launcher-depth side bays with broad flat fronts and raised cooling housings.
+_frame_core = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(9.8,0,58) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(26.6,0,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-17,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,18.4,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(18.2,0.7,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(18.2,0.7,85.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(25.2,18.4,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(11.2,18.4,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(25.2,-17,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(11.2,-17,58)) | bevel(sharp,0.28)
+rt_frame_core = _frame_core
+lt_frame_core = _frame_core | scale(-1,1,1)
+_bay = extrude2d([(-18,60.6),(18.4,60.6),(21.4,63),(21.6,85),(18.6,88.4),(-16.8,88.4),(-20.4,84.6),(-20.6,64)],12.8,28) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.55)
+rt_bay = _bay
+lt_bay = _bay | scale(-1,1,1)
+_bay_keel = extrude2d([(-13.6,54.6),(11,54.2),(17.6,58),(18,61.6),(-17.4,61.6)],11.4,23.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.42)
+rt_bay_keel = _bay_keel
+lt_bay_keel = _bay_keel | scale(-1,1,1)
+_bay_seat = extrude2d([(15.8,62.8),(25.1,62.8),(27.2,64.9),(27.2,84.3),(25.1,86.4),(15.8,86.4),(13.7,84.3),(13.7,64.9)],-22.4,-17) | rot(90,0,0) | bevel(sharp,0.32)
+rt_bay_seat = _bay_seat
+lt_bay_seat = _bay_seat | scale(-1,1,1)
+_top_plate = extrude2d([(14.6,-4.6),(25.4,-4.6),(26.4,-3.6),(26.4,15),(25,16.6),(15,16.6),(14,15),(14,-3.6)],87.4,89.6) | bevel(sharp,0.3)
+rt_top_plate = _top_plate
+lt_top_plate = _top_plate | scale(-1,1,1)
+_rear_plate = extrude2d([(16.1,65),(24.7,65),(26.2,66.5),(26.2,82.1),(24.7,83.6),(16.1,83.6),(14.6,82.1),(14.6,66.5)],19,22.2) | rot(90,0,0) | bevel(sharp,0.32)
+rt_rear_plate = _rear_plate
+lt_rear_plate = _rear_plate | scale(-1,1,1)
+_cooler = extrude2d([(-18.6,87),(-5.8,87),(-7.6,95.4),(-10.8,100),(-17.2,100),(-19.2,95.6)],14,25) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.42)
+rt_cooler = _cooler
+lt_cooler = _cooler | scale(-1,1,1)
+_cooler_plate = extrude2d([(15.8,88.8),(23.2,88.8),(23.2,97),(22,98.4),(17,98.4),(15.8,97)],17.6,20) | rot(90,0,0) | bevel(sharp,0.24)
+rt_cooler_plate = _cooler_plate
+lt_cooler_plate = _cooler_plate | scale(-1,1,1)
+_cooler_rim = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(13.3,0,89.4) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(25.7,0,89.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-19.6,89.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,-6.4,89.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(19.5,-13,89.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(19.5,-13,91)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(24.6,-6.4,89.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(14.4,-6.4,89.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(24.6,-19.6,89.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(14.4,-19.6,89.4)) | bevel(sharp,0.22)
+rt_cooler_rim = _cooler_rim
+lt_cooler_rim = _cooler_rim | scale(-1,1,1)
+_skirt = extrude2d([(-9.4,56.4),(8.4,56.2),(12,63.6),(-12.4,63.6)],21.4,27) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34)
+rt_skirt = _skirt
+lt_skirt = _skirt | scale(-1,1,1)
+# Bay covers. The right one is an exchangeable panel.
+rt_bay_cover = extrude2d([(16.4,64),(24.6,64),(26.4,65.8),(26.4,83.4),(24.6,85.2),(16.4,85.2),(14.6,83.4),(14.6,65.8)],-24.1,-21) | rot(90,0,0) | bevel(sharp,0.36)
+lt_bay_cover = extrude2d([(16.4,64),(24.6,64),(26.4,65.8),(26.4,83.4),(24.6,85.2),(16.4,85.2),(14.6,83.4),(14.6,65.8)],-24.1,-21) | rot(90,0,0) | bevel(sharp,0.36) | scale(-1,1,1)

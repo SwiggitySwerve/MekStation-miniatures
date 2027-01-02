@@ -1,0 +1,37 @@
+# Hunched hull, domed back and high shoulder blocks with flat fronts.
+ct_frame_spine = extrude2d([(-10,47.6),(6,47.6),(12,58),(12,74),(-10,82),(-14,66)],-8,8) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+ct_belly = extrude2d([(-7,48.6),(7.4,48.6),(14.6,55.4),(15.2,60),(-9,60),(-10,53)],-8.8,8.8) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.4)
+ct_belly_scale = extrude2d([(7,50.4),(10.2,50.2),(16.4,56),(16,58.4),(9,58.4)],-5.8,5.8) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ct_chest = extrude2d([(2,58.8),(16.4,58.8),(17.2,60.4),(16.6,70.6),(14.4,72.6),(2,72.6)],-9.6,9.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.42)
+ct_chest_face = extrude2d([(-6.7,60.2),(6.7,60.2),(8,61.5),(8,69.1),(6.7,70.4),(-6.7,70.4),(-8,69.1),(-8,61.5)],-18.4,-16) | rot(90,0,0) | bevel(sharp,0.3)
+ct_neck_cowl = extrude2d([(-6,71.8),(13,71.8),(12,75.4),(4,86),(-6,88)],-8.4,8.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.38)
+ct_hump = extrude2d([(-4,62),(-14.6,62),(-17.6,69),(-17,79),(-11,88.4),(-3,91)],-7.6,7.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.42)
+ct_hump_ridge = extrude2d([(-3,66),(-16.2,66),(-19.2,70),(-18.7,80),(-12.2,90),(-3,92.8)],-2.4,2.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+ct_rear_plate = extrude2d([(-4.9,50.4),(4.9,50.4),(6,51.5),(6,61.5),(4.9,62.6),(-4.9,62.6),(-6,61.5),(-6,51.5)],8,15.2) | rot(90,0,0) | bevel(sharp,0.32)
+_frame_core = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(7.4,0,57) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(24.2,0,57)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-9.4,57)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,9.2,57)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(15.8,-0.1,57)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(15.8,-0.1,80.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(23.1,9.2,57)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(8.5,9.2,57)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(23.1,-9.4,57)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(8.5,-9.4,57)) | bevel(sharp,0.28)
+rt_frame_core = _frame_core
+lt_frame_core = _frame_core | scale(-1,1,1)
+_flank = box(120,120,120,at=(0,0,-60)) | rot(88.2376,0,0) | rot(0,0,-90) | move(7.8,0,51) | intersect(box(120,120,120,at=(0,0,-60)) | rot(125.2867,0,0) | rot(0,0,90) | move(13.4,0,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(101.3099,0,0) | rot(0,0,0) | move(0,-7.4,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(105.4786,0,0) | rot(0,0,180) | move(0,8,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(13,0.55,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(13,0.55,64)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(124.8467,0,0) | rot(0,0,135) | move(12.1,8,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(99.8738,0,0) | rot(0,0,225) | move(8.4,8,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(122.6938,0,0) | rot(0,0,45) | move(12.1,-7.4,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(96.8238,0,0) | rot(0,0,-45) | move(8.4,-7.4,51)) | bevel(sharp,0.38)
+rt_flank = _flank
+lt_flank = _flank | scale(-1,1,1)
+_block = extrude2d([(-10.6,62.4),(11.4,62.4),(12.6,63.6),(12.6,80.4),(10,84),(-7,86.4),(-12.4,82),(-13,66)],10.6,25.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.45)
+rt_block = _block
+lt_block = _block | scale(-1,1,1)
+_block_deck = extrude2d([(8.6,82.8),(9.6,85.6),(-6,88),(-7,85)],12.4,23.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+rt_block_deck = _block_deck
+lt_block_deck = _block_deck | scale(-1,1,1)
+_rear_plate = extrude2d([(13.6,65.6),(22.4,65.6),(23.6,66.8),(23.6,79.2),(22.4,80.4),(13.6,80.4),(12.4,79.2),(12.4,66.8)],11,14.4) | rot(90,0,0) | bevel(sharp,0.3)
+rt_rear_plate = _rear_plate
+lt_rear_plate = _rear_plate | scale(-1,1,1)
+_fin = extrude2d([(-6,84),(-11.8,81.6),(-21.6,92),(-22.4,97.6),(-19.2,98.8),(-8,89.4)],15.6,19.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34)
+rt_fin = _fin
+lt_fin = _fin | scale(-1,1,1)
+_intake = extrude2d([(-8.6,53.4),(4.6,53.4),(7.4,60.4),(-9.4,60.4)],13,20.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+rt_intake = _intake
+lt_intake = _intake | scale(-1,1,1)
+_front_seat = extrude2d([(13,63.3),(23.5,63.3),(25.2,65),(25.2,78.9),(23.5,80.6),(13,80.6),(11.3,78.9),(11.3,65)],-13.4,-9.6) | rot(90,0,0) | bevel(sharp,0.26)
+rt_front_seat = _front_seat
+lt_front_seat = _front_seat | scale(-1,1,1)
+# Shoulder block covers. The left one is an exchangeable panel.
+rt_block_cover = extrude2d([(13.5,64),(23.1,64),(24.6,65.5),(24.6,78.3),(23.1,79.8),(13.5,79.8),(12,78.3),(12,65.5)],-14.7,-11.8) | rot(90,0,0) | bevel(sharp,0.32)
+lt_block_cover = extrude2d([(13.5,64),(23.1,64),(24.6,65.5),(24.6,78.3),(23.1,79.8),(13.5,79.8),(12,78.3),(12,65.5)],-14.7,-11.8) | rot(90,0,0) | bevel(sharp,0.32) | scale(-1,1,1)

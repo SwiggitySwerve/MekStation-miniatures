@@ -1,0 +1,8 @@
+# wendigo-xr: narrow pelvis and waist, below the swivel
+# Original unarmed body. Units: about 100 tall, +X unit right, +Y forward.
+ct_waist_frame_drum = cyl(6.4,11,segs=24,axis=z,at=(0,0,51.5)) | bevel(sharp,0.35)
+ct_waist_rim = cyl(7.6,1.8,segs=24,axis=z,at=(0,0,50.5)) | bevel(sharp,0.35)
+ct_pelvis_block = loft([(41.6,[(-3.2,-5),(3.2,-5),(4.6,-3.6),(4.6,3.2),(3.2,4.6),(-3.2,4.6),(-4.6,3.2),(-4.6,-3.6)]),(45,[(-5.4,-7),(5.4,-7),(7.4,-5),(7.4,4),(5.4,6),(-5.4,6),(-7.4,4),(-7.4,-5)]),(50,[(-5,-6.4),(5,-6.4),(7,-4.4),(7,3.4),(5,5.4),(-5,5.4),(-7,3.4),(-7,-4.4)])],t=0) | bevel(sharp,0.38)
+ct_hip_frame_axle = cyl(3.8,29.2,segs=22,axis=x,at=(0,0,46.6)) | bevel(sharp,0.35)
+ct_groin_blade = loft([(-7,[(-0.8,35.6),(0.8,35.6),(3,41.6),(3,47.6),(-3,47.6),(-3,41.6)]),(-4,[(-1.6,33.6),(1.6,33.6),(4.6,41),(4.6,49),(-4.6,49),(-4.6,41)])],t=0) | bevel(sharp,0.3) | rot(90,0,0)
+ct_skirt_tail = extrude2d([(-5,41),(-12.4,36),(-13.6,37.6),(-7.6,48),(-5,49)],-3.4,3.4) | bevel(sharp,0.4) | rot(90,0,0) | rot(0,0,90)

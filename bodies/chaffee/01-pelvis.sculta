@@ -1,0 +1,9 @@
+# Pelvis: open yoke with two outboard hip hubs
+ct_pelvis_frame_axle = cyl(3.6,26.8,segs=22,axis=x,at=(0,-2,38)) | bevel(sharp,0.35)
+ct_pelvis_saddle = extrude2d([(-8.6,33.4),(3.4,33.4),(6,36.4),(5,41),(-8.4,41),(-10,37.4)],-8.8,8.8) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(4.4,32.6),(6.8,35.4),(6.8,41.6),(-6.8,41.6),(-6.8,35.4),(-4.4,32.6)],-8,12) | rot(90,0,0)) | bevel(sharp,0.45)
+_ct_hip_guard = extrude2d([(-6.8,34.4),(2.4,34.4),(4,38),(2.2,43),(-5.8,43.4),(-7.8,39)],6.4,9) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.35)
+ct_hip_guard_r = _ct_hip_guard
+ct_hip_guard_l = _ct_hip_guard | scale(-1,1,1)
+ct_waist_frame_bellows_low = cyl(7.2,3,segs=26,axis=z,at=(0,-2,41.3)) | bevel(sharp,0.5)
+ct_waist_frame_bellows_high = cyl(6.6,3,segs=26,axis=z,at=(0,-2,43.9)) | bevel(sharp,0.5)
+ct_pelvis_counterweight = extrude2d([(-15,34.6),(-7,33.8),(-7,40.4),(-14,40.4),(-15.4,38.6)],-7.6,7.6) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(5.6,-8),(5.6,-12.4),(3.6,-14.6),(-3.6,-14.6),(-5.6,-12.4),(-5.6,-8)],31.8,42.4)) | bevel(sharp,0.45)

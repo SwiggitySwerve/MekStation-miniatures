@@ -1,0 +1,5 @@
+# Compact pelvis under the swivel.
+ct_pelvis_core = loft([(38.8,ms_oct(0,-0.2,8.4,11,2)),(42.6,ms_oct(0,0,12.6,14.6,2.5)),(48.7,ms_oct(0,0,14,15,2.6))],t=0) | bevel(sharp,0.3)
+ct_groin_plate = loft([(35.4,ms_oct(0,6.2,5.4,4,1.1)),(40.5,ms_oct(0,7.4,8.4,4.8,1.4)),(47.6,ms_oct(0,7.2,10.8,4.6,1.4))],t=0) | bevel(sharp,0.28)
+ct_pelvis_tail = loft([(38,ms_oct(0,-7.2,7,4.4,1.2)),(47.2,ms_oct(0,-8,11.4,4.8,1.4))],t=0) | bevel(sharp,0.28)
+ct_waist_frame_ring = cyl(7.9,6.2,segs=24,axis=z,at=(0,-0.4,50.3)) | bevel(sharp,0.3)

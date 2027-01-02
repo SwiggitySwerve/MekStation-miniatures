@@ -1,0 +1,34 @@
+# Scaled shoulders and level guard forearms. No hands, both ends closed.
+_a_upper_frame_ball = cyl(3.7,6.4,segs=16,axis=x,at=(23.4,-0.6,70)) | bevel(sharp,0.25)
+ra_upper_frame_ball = _a_upper_frame_ball
+la_upper_frame_ball = _a_upper_frame_ball | scale(-1,1,1)
+_a_upper_scale_high = extrude2d([(19.4,70.8),(25.8,69.6),(29.2,71.4),(28,76),(23.6,79),(19.4,78)],-10.2,12) | rot(90,0,0) | intersect(extrude2d([(-8,71),(-5.4,69.6),(4.6,69.6),(7.2,72),(5.4,76.6),(1.2,79),(-5,79),(-9,75.4)],16.4,32.2) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.36)
+ra_upper_scale_high = _a_upper_scale_high
+la_upper_scale_high = _a_upper_scale_high | scale(-1,1,1)
+_a_upper_scale_low = extrude2d([(20.6,64.4),(26.8,63),(30,65),(29.8,69.4),(27,72.6),(20.6,72.6)],-9.4,11) | rot(90,0,0) | intersect(extrude2d([(-7,64.6),(-4.8,63),(4,63),(6.4,65.4),(5.6,72.6),(-7.6,72.6),(-8,68)],17.6,33) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.34)
+ra_upper_scale_low = _a_upper_scale_low
+la_upper_scale_low = _a_upper_scale_low | scale(-1,1,1)
+_a_upper_sleeve = loft([(-0.4,ms_oct(0,0,6.6,7.2,1.5)),(2,ms_oct(0,0,7.8,8.6,1.8)),(11,ms_oct(0,0,7,8,1.7))],t=0) | bevel(sharp,0.32) | rot(-17.7729,0,0) | rot(0,-6.4416,0) | move(25.2,-4.6,56.6)
+ra_upper_sleeve = _a_upper_sleeve
+la_upper_sleeve = _a_upper_sleeve | scale(-1,1,1)
+_a_upper_frame_elbow = cyl(3.7,10,segs=16,axis=x,at=(25.4,-4.8,55.8)) | bevel(sharp,0.25)
+ra_upper_frame_elbow = _a_upper_frame_elbow
+la_upper_frame_elbow = _a_upper_frame_elbow | scale(-1,1,1)
+_a_fore_guard = extrude2d([(-6,-4.2),(-4,-6.2),(4.4,-6.2),(6.4,-4.2),(6.4,3.8),(4.2,6),(-3.8,6),(-6,3.8)],-21.6,8.6) | rot(90,0,0) | intersect(extrude2d([(-5.6,-2.6),(-2.6,-6.2),(15.6,-6.2),(18.6,-4),(18.6,3.8),(15.8,6),(-2.4,6),(-5.6,3)],-9,9.4) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.42) | rot(7,0,0) | move(25.6,-4.8,55.8)
+ra_fore_guard = _a_fore_guard
+la_fore_guard = _a_fore_guard | scale(-1,1,1)
+_a_fore_top_plate = extrude2d([(-3.6,-6),(-2.4,-7.2),(2.4,-7.2),(3.6,-6),(3.6,1.8),(2.4,3),(-2.4,3),(-3.6,1.8)],-0.5,0.7) | rot(90,0,0) | bevel(sharp,0.18) | rot(90,0,0) | move(0.2,7,6) | rot(7,0,0) | move(25.6,-4.8,55.8)
+ra_fore_top_plate = _a_fore_top_plate
+la_fore_top_plate = _a_fore_top_plate | scale(-1,1,1)
+_a_fore_front_plate = extrude2d([(-4.4,-2.6),(-3.3,-3.7),(3.3,-3.7),(4.4,-2.6),(4.4,2.6),(3.3,3.7),(-3.3,3.7),(-4.4,2.6)],-0.6,0.7) | rot(90,0,0) | bevel(sharp,0.2) | move(0.2,18.6,-0.1) | rot(7,0,0) | move(25.6,-4.8,55.8)
+ra_fore_front_plate = _a_fore_front_plate
+la_fore_front_plate = _a_fore_front_plate | scale(-1,1,1)
+_a_fore_outer_plate = extrude2d([(-6.8,-2.5),(-5.7,-3.6),(5.7,-3.6),(6.8,-2.5),(6.8,2.5),(5.7,3.6),(-5.7,3.6),(-6.8,2.5)],-0.6,0.7) | rot(90,0,0) | bevel(sharp,0.2) | rot(0,0,-90) | move(6.4,8.4,-0.1) | rot(7,0,0) | move(25.6,-4.8,55.8)
+ra_fore_outer_plate = _a_fore_outer_plate
+la_fore_outer_plate = _a_fore_outer_plate | scale(-1,1,1)
+_a_fore_fang_keel = extrude2d([(-2.2,-8.1),(-0.9,-9.4),(1.3,-9.4),(2.6,-8.1),(2.6,-4),(-2.2,-4)],-20.4,3) | rot(90,0,0) | intersect(extrude2d([(0,-4),(2,-8.2),(6,-9.4),(16.4,-7.6),(17.4,-6.6),(15,-4)],-5.2,5.6) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.28) | rot(7,0,0) | move(25.6,-4.8,55.8)
+ra_fore_fang_keel = _a_fore_fang_keel
+la_fore_fang_keel = _a_fore_fang_keel | scale(-1,1,1)
+_a_fore_band_rim = extrude2d([(-6.6,-4.4),(-4.2,-6.8),(4.6,-6.8),(7,-4.4),(7,4.2),(4.6,6.6),(-4.2,6.6),(-6.6,4.2)],-3.4,4.6) | rot(90,0,0) | intersect(extrude2d([(-1.6,-8),(0.4,-8),(0.4,8),(-1.6,8)],-9.6,10) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.24) | cut(box(10.4,5,10.2,at=(0.2,-0.5,-0.1))) | rot(7,0,0) | move(25.6,-4.8,55.8)
+ra_fore_band_rim = _a_fore_band_rim
+la_fore_band_rim = _a_fore_band_rim | scale(-1,1,1)

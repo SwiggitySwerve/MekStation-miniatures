@@ -1,0 +1,8 @@
+# Slim pelvis with overlapping scutes.
+ct_pelvis_core = loft([(40,ms_oct(0,-0.2,5.4,8,1.6)),(43.6,ms_oct(0,0,8.4,11,2)),(49.4,ms_oct(0,0,10.6,12,2.3))],t=0) | bevel(sharp,0.28)
+ct_groin_scute_1 = loft([(44.4,ms_oct(0,5.4,7,3.4,1)),(49,ms_oct(0,5.8,9,3.6,1.1))],t=0) | bevel(sharp,0.25)
+ct_groin_scute_2 = loft([(38.4,ms_oct(0,3.8,4,3.4,0.9)),(45.2,ms_oct(0,4.7,6.4,3.8,1.1))],t=0) | bevel(sharp,0.25)
+ct_pelvis_back = loft([(39.6,ms_oct(0,-4.6,5,3.4,1)),(48.4,ms_oct(0,-6,8.4,3.8,1.2))],t=0) | bevel(sharp,0.25)
+ct_hip_blade_r = ms_side([(-6,50),(4.4,50),(6,46.8),(-1,43.4),(-9,46)],4.4,7.2) | bevel(sharp,0.35)
+ct_hip_blade_l = ms_side([(-6,50),(4.4,50),(6,46.8),(-1,43.4),(-9,46)],-7.2,-4.4) | bevel(sharp,0.35)
+ct_waist_frame_ring = cyl(5.2,6.8,segs=24,axis=z,at=(0,-0.3,51.6)) | bevel(sharp,0.28)

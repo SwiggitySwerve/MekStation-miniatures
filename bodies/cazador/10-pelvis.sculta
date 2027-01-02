@@ -1,0 +1,8 @@
+# Narrow hips with a split coat hem. Swivel at z 57.
+ct_pelvis_core = ms_side([(-6.6,55.4),(5.6,55.4),(7,51),(3.6,45),(-3.6,45),(-8,50)],-8,8) | intersect(ms_front([(-5.4,56),(5.4,56),(7,51),(3.4,44.6),(-3.4,44.6),(-7,51)],-9,8)) | bevel(sharp,0.4)
+ct_groin_plate = ms_side([(4,54.8),(8,54.4),(9.4,50),(6,41.6),(2,43)],-4.2,4.2) | intersect(ms_front([(-2.6,55),(2.6,55),(3.2,50),(1.2,41),(-1.2,41),(-3.2,50)],1,10.4)) | bevel(sharp,0.3)
+ct_hip_frame_axle = cyl(3.3,21,segs=20,axis="x") | bevel(sharp,0.22) | move(0,-0.6,51)
+ct_waist_frame_drum = cyl(4.8,7,segs=24,axis="z") | bevel(sharp,0.22) | move(0,-0.6,57)
+ct_waist_rim_ring = cyl(6.1,1.6,segs=24,axis="z") | bevel(sharp,0.28) | move(0,-0.6,55.9)
+ct_skirt_hem_r = ms_side([(-5,55),(-9,54.6),(-15.6,40.4),(-13.4,38.4),(-6.6,46.4)],-0.4,11.6) | intersect(ms_front([(0.6,55),(6.8,55),(10.6,42),(8.2,37.6),(2,41)],-16.6,-4)) | bevel(sharp,0.3)
+ct_skirt_hem_l = ms_side([(-5,55),(-9,54.6),(-15.6,40.4),(-13.4,38.4),(-6.6,46.4)],-11.6,0.4) | intersect(ms_front([(-0.6,55),(-6.8,55),(-10.6,42),(-8.2,37.6),(-2,41)],-16.6,-4)) | bevel(sharp,0.3)

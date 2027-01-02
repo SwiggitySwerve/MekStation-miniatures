@@ -1,0 +1,49 @@
+# Broad flat breast blocks, yokes, side ribs and closed rear lockers.
+_t_frame_rib = box(15.2,15.2,22.8,at=(14,-0.4,72)) | bevel(sharp,0.4)
+rt_frame_rib = _t_frame_rib
+lt_frame_rib = _t_frame_rib | scale(-1,1,1)
+_t_breast_block = extrude2d([(10,63.4),(11.6,61.4),(19.4,61.4),(24.4,66.6),(24.4,81.8),(22.6,84),(10,84)],-13.4,6) | rot(90,0,0) | intersect(extrude2d([(-3,61.4),(8,61.4),(10.4,63.8),(10.4,80.6),(7.6,84),(-3,84)],7,27.4) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.42)
+rt_breast_block = _t_breast_block
+lt_breast_block = _t_breast_block | scale(-1,1,1)
+_t_frame_breast = box(12.2,3,6.4,at=(17.3,9.5,67.8))
+rt_frame_breast = _t_frame_breast
+lt_frame_breast = _t_frame_breast | scale(-1,1,1)
+_t_pectoral = extrude2d([(10.5,71.6),(13.6,68.4),(20.8,68.4),(25,72.4),(25,80),(22.4,82.6),(12,82.6),(10.5,81)],-15.9,-2) | rot(90,0,0) | intersect(extrude2d([(5,68.4),(12,68.4),(12.9,69.4),(12.9,80.2),(10.4,82.6),(5,82.6)],7.5,28) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.36)
+rt_pectoral = _t_pectoral
+lt_pectoral = _t_pectoral | scale(-1,1,1)
+_t_pectoral_field = extrude2d([(11.5,72.2),(14.1,69.5),(20.4,69.5),(24,72.9),(24,79),(22.4,80.6),(11.5,80.6)],-0.75,0.8) | rot(90,0,0) | bevel(sharp,0.25) | move(0,12.9,0)
+rt_pectoral_field = _t_pectoral_field
+lt_pectoral_field = _t_pectoral_field | scale(-1,1,1)
+_t_breast_band_a = extrude2d([(10.6,64.3),(22.1,64.3),(24.2,66.4),(24.2,69.4),(10.6,69.4)],-15.5,-2) | rot(90,0,0) | intersect(extrude2d([(5,64.3),(11.9,64.3),(12.5,65.3),(11.3,69.4),(5,69.4)],7.6,27.2) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.25)
+rt_breast_band_a = _t_breast_band_a
+lt_breast_band_a = _t_breast_band_a | scale(-1,1,1)
+_t_breast_band_b = extrude2d([(11.4,60.8),(18.8,60.8),(22,63.8),(22,65.2),(11.4,65.2)],-14.4,-2) | rot(90,0,0) | intersect(extrude2d([(5,60.8),(10.8,60.8),(11.4,61.8),(10.4,65.2),(5,65.2)],8.4,25) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.25)
+rt_breast_band_b = _t_breast_band_b
+lt_breast_band_b = _t_breast_band_b | scale(-1,1,1)
+_t_yoke = extrude2d([(8.8,82.2),(25.4,81.4),(25.4,84.2),(20.8,87),(8.8,87.8)],-10.8,13.6) | rot(90,0,0) | intersect(extrude2d([(-10.6,81),(7.8,81),(7.8,85.6),(5.4,88),(-9,88),(-10.6,86.4)],5.8,28.4) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.36)
+rt_yoke = _t_yoke
+lt_yoke = _t_yoke | scale(-1,1,1)
+_t_yoke_frame_vent = extrude2d([(-3.4,-3),(-2.8,-3.6),(2.8,-3.6),(3.4,-3),(3.4,3),(2.8,3.6),(-2.8,3.6),(-3.4,3)],-0.7,0.9) | rot(90,0,0) | bevel(sharp,0.15) | cut(box(5.4,1.8,0.7,at=(0,1.1,-2.6))) | cut(box(5.4,1.8,0.7,at=(0,1.1,-0.9))) | cut(box(5.4,1.8,0.7,at=(0,1.1,0.8))) | cut(box(5.4,1.8,0.7,at=(0,1.1,2.5))) | rot(90,0,0) | move(16.8,-1.8,86.9)
+rt_yoke_frame_vent = _t_yoke_frame_vent
+lt_yoke_frame_vent = _t_yoke_frame_vent | scale(-1,1,1)
+_t_strap = extrude2d([(14.8,80),(19.6,80),(20.2,90),(14.2,90)],-16.5,0.4) | rot(90,0,0) | intersect(extrude2d([(2.6,84),(2.6,88.5),(6.3,88.3),(13.5,82.8),(13.5,81),(9,81),(6,84)],11.2,23.2) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.25)
+rt_strap = _t_strap
+lt_strap = _t_strap | scale(-1,1,1)
+_t_strap_buckle_rim = extrude2d([(-1.7,-1),(-1.2,-1.5),(1.2,-1.5),(1.7,-1),(1.7,1),(1.2,1.5),(-1.2,1.5),(-1.7,1)],-0.65,0.6) | rot(90,0,0) | bevel(sharp,0.18) | rot(50.5,0,0) | move(17.2,10,85.25)
+rt_strap_buckle_rim = _t_strap_buckle_rim
+lt_strap_buckle_rim = _t_strap_buckle_rim | scale(-1,1,1)
+_t_flank_rib_a = extrude2d([(20.4,59.2),(22,57.6),(22.6,57.6),(23.4,58.4),(23.4,66),(20.4,66)],-9.2,9.4) | rot(90,0,0) | intersect(extrude2d([(-6.4,59),(-5,57.6),(4.8,57.6),(6.2,59),(6.2,64.6),(4.8,66),(-5,66),(-6.4,64.6)],17.4,26.4) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+rt_flank_rib_a = _t_flank_rib_a
+lt_flank_rib_a = _t_flank_rib_a | scale(-1,1,1)
+_t_flank_rib_b = extrude2d([(11,56.6),(18.4,56.6),(21.4,59.6),(21.4,63),(11,63)],-11.6,10.4) | rot(90,0,0) | intersect(extrude2d([(-7.4,58.4),(-5.6,56.6),(6.8,56.6),(8.6,58.4),(8.6,61.2),(6.8,63),(-5.6,63),(-7.4,61.2)],8,24.4) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+rt_flank_rib_b = _t_flank_rib_b
+lt_flank_rib_b = _t_flank_rib_b | scale(-1,1,1)
+_t_rear_locker = extrude2d([(8.1,65.2),(10.1,63.2),(20.6,63.2),(22.6,65.2),(22.6,82.8),(20,85.4),(8.7,85.4),(8.1,84.8)],2,16.4) | rot(90,0,0) | intersect(extrude2d([(-5,63.2),(-10.8,63.2),(-13.4,66),(-13.4,81.6),(-9.8,85.4),(-5,85.4)],5.1,25.6) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.4) | cut(box(11.4,3.3,0.6,at=(15.3,-14.35,80.2)))
+rt_rear_locker = _t_rear_locker
+lt_rear_locker = _t_rear_locker | scale(-1,1,1)
+_t_rear_lug_rim = cyl(1,1.5,segs=10,axis=y,at=(19.7,-13.35,68.3)) | bevel(sharp,0.15)
+rt_rear_lug_rim = _t_rear_lug_rim
+lt_rear_lug_rim = _t_rear_lug_rim | scale(-1,1,1)
+_t_frame_socket = cyl(5.4,6.8,segs=16,axis=x,at=(24,-0.4,76.2)) | bevel(sharp,0.25)
+rt_frame_socket = _t_frame_socket
+lt_frame_socket = _t_frame_socket | scale(-1,1,1)

@@ -1,0 +1,9 @@
+# Oversized dome with one wraparound window under a brim.
+hd_frame_neck = cyl(5.4,4.4,segs=22,axis=z,at=(0,0,78.6)) | bevel(sharp,0.25) | scale(1.2,1.14,1)
+hd_dome = loft([(79,ms_oct(0,0.4,13.4,13.4,3.6)),(82,ms_oct(0,0.6,16.6,17,4.6)),(90,ms_oct(0,0.4,16.8,17,4.6)),(95.4,ms_oct(0,-0.2,13,13.2,3.7)),(98.6,ms_oct(0,-0.6,7.6,8,2.1))],t=0) | bevel(sharp,0.4) | scale(1.2,1.14,1)
+hd_glass_window = extrude2d([(-8.9,0.6),(8.9,0.6),(8.9,5),(4.5,9.7),(-4.5,9.7),(-8.9,5)],83.4,88.4) | bevel(sharp,0.25) | scale(1.2,1.14,1)
+hd_brim = extrude2d([(-9.5,-0.4),(9.5,-0.4),(9.5,5.4),(4.9,11.3),(-4.9,11.3),(-9.5,5.4)],88,90.4) | bevel(sharp,0.35) | scale(1.2,1.14,1)
+hd_chin = extrude2d([(-9,0.8),(9,0.8),(9,5.1),(4.6,10.1),(-4.6,10.1),(-9,5.1)],80.6,83.7) | bevel(sharp,0.35) | scale(1.2,1.14,1)
+hd_crest = extrude2d([(7.6,90),(10.2,90.6),(8,95.6),(2.4,100),(-3.6,100),(-8.4,95.8),(-9.6,88.4),(-7.4,87)],-1.5,1.5) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.4) | scale(1.2,1.14,1)
+hd_ear_r = cyl(3,2.4,segs=16,axis=x,at=(8.8,-3.6,85.6)) | bevel(sharp,0.45) | scale(1.2,1.14,1)
+hd_ear_l = cyl(3,2.4,segs=16,axis=x,at=(8.8,-3.6,85.6)) | bevel(sharp,0.45) | scale(-1,1,1) | scale(1.2,1.14,1)

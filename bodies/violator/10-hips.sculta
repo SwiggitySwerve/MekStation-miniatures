@@ -1,0 +1,11 @@
+# Wedge pelvis set back under the hunched torso. Swivel at z 46.5.
+ct_pelvis_frame_core = extrude2d([(-8,36),(5,36),(7,41),(6,45.4),(-8.4,45.4),(-9.4,41)],-7.4,7.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ct_hip_frame_axle = cyl(4,29.2,segs=24,axis=x,at=(0,-2,41)) | bevel(sharp,0.22)
+_cheek = extrude2d([(-7.4,38),(3.4,37),(5.8,41),(3.6,44.8),(-6.8,44.8),(-8.8,41.4)],6.6,10.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.32)
+ct_hip_rcheek = _cheek
+ct_hip_lcheek = _cheek | scale(-1,1,1)
+ct_groin_blade = extrude2d([(4,31.4),(6,30.6),(10,40.6),(8.6,45.2),(4,45.2)],-4.4,4.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.32)
+ct_groin_keel = extrude2d([(7,34),(8.9,33.6),(11.3,40.8),(10,43.6),(7,43.6)],-1.7,1.7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.22)
+ct_pelvis_tail = extrude2d([(-8,35),(-12.6,37.6),(-14,42),(-11.6,45),(-8,45)],-4.8,4.8) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.32)
+ct_waist_frame_ring = cyl(8.2,4.4,segs=28,axis=z,at=(-1,0,46.8)) | bevel(sharp,0.22)
+ct_waist_bearing = cyl(9.2,1.1,segs=28,axis=z,at=(-1,0,46.35)) | bevel(sharp,0.17)

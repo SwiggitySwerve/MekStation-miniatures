@@ -1,0 +1,8 @@
+# Small saddle between two large hip bearings.
+ct_pelvis_saddle = box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,-6.6,52.6) | intersect(box(120,120,120,at=(0,0,-60)) | rot(56.3099,0,0) | rot(0,0,180) | move(0,5.6,52.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(117.4744,0,0) | rot(0,0,180) | move(0,8,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(173.6598,0,0) | rot(0,0,180) | move(0,5.4,44)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(135,0,0) | rot(0,0,0) | move(0,-3.6,43)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(79.8753,0,0) | rot(0,0,0) | move(0,-7.6,47)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(5.6,0.2,48.0333)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-5.6,0.2,48.0333)) | bevel(sharp,0.36)
+ct_pelvis_front = extrude2d([(4.8,-1.4),(4.2,-0.8),(-4.2,-0.8),(-4.8,-1.4),(-4.8,-2.9267),(-4.2,-3.5267),(4.2,-3.5267),(4.8,-2.9267)],-0.7,0.4) | bevel(top_rim,0.18) | rot(56.3099,0,0) | rot(0,0,180) | move(0,5.6,52.6)
+ct_pelvis_under = extrude2d([(4.7,-1.8),(3.8,-0.9),(-3.8,-0.9),(-4.7,-1.8),(-4.7,-3.8356),(-3.8,-4.7356),(3.8,-4.7356),(4.7,-3.8356)],-0.7,0.5) | bevel(top_rim,0.18) | rot(117.4744,0,0) | rot(0,0,180) | move(0,8,49)
+ct_pelvis_tail = extrude2d([(4.8,4.2569),(4.2,4.8569),(-4.2,4.8569),(-4.8,4.2569),(-4.8,1.4),(-4.2,0.8),(4.2,0.8),(4.8,1.4)],-0.7,0.4) | bevel(top_rim,0.18) | rot(135,0,0) | rot(0,0,0) | move(0,-3.6,43)
+ct_pelvis_frame_axle = cyl(3.9,18.8,segs=22,axis=x,at=(0,-0.6,48.2)) | bevel(sharp,0.2)
+ct_waist_frame_ring = cyl(5.6,5.4,segs=24,axis=z,at=(0,-0.4,54.7)) | bevel(sharp,0.22)
+ct_waist_bearing = cyl(6.5,1.4,segs=24,axis=z,at=(0,-0.4,54.1)) | bevel(sharp,0.2)

@@ -1,0 +1,34 @@
+# Flat breast blocks, jet nacelles and feather fins.
+_t_frame_rib = box(13.2,14.6,18,at=(11,0.3,71.8)) | bevel(sharp,0.4)
+rt_frame_rib = _t_frame_rib
+lt_frame_rib = _t_frame_rib | scale(-1,1,1)
+_t_breast = extrude2d([(7.1,62.4),(13,60.4),(18.8,65),(19.9,77.6),(17,82.2),(7.1,82.2)],-15.6,7.6) | rot(90,0,0) | intersect(extrude2d([(-4.6,61),(8.2,60.4),(12.6,64.2),(12.6,77.6),(8,82.2),(-4.6,82.2)],4.1,22.9) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.4)
+rt_breast = _t_breast
+lt_breast = _t_breast | scale(-1,1,1)
+_t_flank_plate = extrude2d([(12,57.8),(15.4,58.4),(18.6,62.6),(18.2,67),(12,67)],-11,8.6) | rot(90,0,0) | intersect(extrude2d([(-5.6,58.6),(6.4,57.8),(8,61),(6,67),(-5.6,67)],9,21.6) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+rt_flank_plate = _t_flank_plate
+lt_flank_plate = _t_flank_plate | scale(-1,1,1)
+_t_frame_intake = extrude2d([(-3.2,-3.6),(-2.4,-4.4),(2.4,-4.4),(3.2,-3.6),(3.2,2.4),(2.4,3.2),(-2.4,3.2),(-3.2,2.4)],-0.6,0.9) | rot(90,0,0) | bevel(sharp,0.15) | cut(box(4.8,1.85,0.8,at=(0,1.075,-3))) | cut(box(4.8,1.85,0.8,at=(0,1.075,-1.3))) | cut(box(4.8,1.85,0.8,at=(0,1.075,0.4))) | cut(box(4.8,1.85,0.8,at=(0,1.075,2.1))) | rot(90,0,0) | move(13.2,1.6,82.2)
+rt_frame_intake = _t_frame_intake
+lt_frame_intake = _t_frame_intake | scale(-1,1,1)
+_t_frame_socket = cyl(4.4,6.2,segs=16,axis=x,at=(20.1,0,75.4)) | bevel(sharp,0.25)
+rt_frame_socket = _t_frame_socket
+lt_frame_socket = _t_frame_socket | scale(-1,1,1)
+_t_nacelle = loft([(0,ms_oct(0,0,7.4,7.6,1.8)),(4.4,ms_oct(0,-0.4,10.6,10.6,2.4)),(15,ms_oct(0,0,10.8,10.8,2.4)),(22.6,ms_oct(0,1.4,7.4,6.6,1.7))],t=0) | bevel(sharp,0.4) | rot(11.9455,0,0) | rot(0,5.0572,0) | move(10.6,-8.4,60.8)
+rt_nacelle = _t_nacelle
+lt_nacelle = _t_nacelle | scale(-1,1,1)
+_t_nacelle_band_rim = loft([(6.4,ms_oct(0,-0.3,11.6,11.6,2.6)),(8.2,ms_oct(0,-0.3,11.7,11.7,2.6))],t=0) | bevel(sharp,0.25) | rot(11.9455,0,0) | rot(0,5.0572,0) | move(10.6,-8.4,60.8)
+rt_nacelle_band_rim = _t_nacelle_band_rim
+lt_nacelle_band_rim = _t_nacelle_band_rim | scale(-1,1,1)
+_t_nacelle_frame_bell = loft([(-6.6,ms_oct(0,0,8.4,8.4,2.4)),(-4.8,ms_oct(0,0,8.4,8.4,2.4)),(1,ms_oct(0,0,5.8,5.8,1.6))],t=0) | bevel(sharp,0.25) | cut(loft([(-8,ms_oct(0,0,6.4,6.4,1.8)),(-3,ms_oct(0,0,4.4,4.4,1.2))],t=0)) | rot(11.9455,0,0) | rot(0,5.0572,0) | move(10.6,-8.4,60.8)
+rt_nacelle_frame_bell = _t_nacelle_frame_bell
+lt_nacelle_frame_bell = _t_nacelle_frame_bell | scale(-1,1,1)
+_t_feather_1 = extrude2d([(-9,76),(-15.4,72.6),(-31.6,93.4),(-31.4,98.4),(-27.6,98.6),(-13,84.6)],-1,1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36) | move(0,12,-78) | rot(0,5,0) | rot(0,0,4) | move(12.4,-12,78)
+rt_feather_1 = _t_feather_1
+lt_feather_1 = _t_feather_1 | scale(-1,1,1)
+_t_feather_2 = extrude2d([(-9,72.4),(-15.4,69.2),(-30.4,88),(-30.2,93),(-26.4,93.2),(-13,81)],-1,1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36) | move(0,12,-74.4) | rot(0,17,0) | rot(0,0,10) | move(14.2,-12,74.4)
+rt_feather_2 = _t_feather_2
+lt_feather_2 = _t_feather_2 | scale(-1,1,1)
+_t_feather_3 = extrude2d([(-9,68.8),(-15.4,65.8),(-29.2,82.6),(-29,87.6),(-25.2,87.8),(-13,77.4)],-1,1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36) | move(0,12,-70.8) | rot(0,30,0) | rot(0,0,16) | move(15.6,-12,70.8)
+rt_feather_3 = _t_feather_3
+lt_feather_3 = _t_feather_3 | scale(-1,1,1)

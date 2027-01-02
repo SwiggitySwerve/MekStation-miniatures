@@ -1,0 +1,9 @@
+# Handless upper arm: a long blank gun block on a trunnion
+ra_upper_frame_trunnion = cyl(5,9.4,segs=22,axis="x",at=(28.3,-1,71.4)) | bevel(sharp,0.3)
+ra_upper_bearing_collar = cyl(6.8,3.2,segs=22,axis="x",at=(28.6,-1,71.4)) | bevel(sharp,0.35)
+ra_upper_block = loft([(-13.4,ms_oct(36.6,69.6,12,14,2.4)),(-11,ms_oct(36.6,69.6,13.4,15.4,2.6)),(10,ms_oct(36.6,70.6,13.4,15.4,2.6)),(16,ms_oct(36.6,71,9.6,11,2.4))],t=0) | bevel(sharp,0.45) | rot(90,0,0) | cut(box(16,0.5,12.2,at=(37,-4.95,83.9)) | bevel(sharp,0.35)) | cut(box(2.2,0.5,40,at=(43.9,-4.95,70)) | bevel(sharp,0.35))
+ra_upper_frame_throat = loft([(-15.6,ms_oct(36.6,69.6,10.4,12.4,2.2)),(-12.6,ms_oct(36.6,69.6,10.4,12.4,2.2))],t=0) | bevel(sharp,0.3) | rot(90,0,0)
+ra_upper_blank = loft([(-18,ms_oct(36.6,69.6,11.2,13.2,2.4)),(-15,ms_oct(36.6,69.6,12.2,14.2,2.4))],t=0) | bevel(sharp,0.4) | rot(90,0,0)
+ra_upper_hood = ms_side([(-13,76.6),(6,76.4),(3,81.6),(-9,83),(-15.4,80)],28.4,43.6) | intersect(ms_front([(29.4,75),(42.6,75),(40.4,84),(32,84)],-16.4,7)) | bevel(sharp,0.38)
+ra_upper_side_plate = ms_side([(-9.4,65),(8.6,64),(9.8,65.4),(9.8,73.4),(8.6,74.6),(-9.4,75.4),(-11,73.6),(-11,66.6)],42.6,44.5) | bevel(sharp,0.35)
+ra_upper_keel = ms_side([(-10,64),(9,63.4),(6,59.8),(-6,60.4)],30.4,42.6) | intersect(ms_front([(33,59),(40,59),(41.6,65),(31.4,65)],-11,10)) | bevel(sharp,0.32)
