@@ -3,21 +3,22 @@
 import sharp, { type OverlayOptions } from 'sharp';
 import { BufferAttribute, BufferGeometry } from 'three';
 
+import type { IMiniatureSurface } from '@/components/gameplay/miniatureAssets/format';
 import type { IWeaponShape } from '@/components/gameplay/miniatureSwaps/fittings';
 import type {
   IFittedWeapon,
   IWeaponFit,
 } from '@/components/gameplay/miniatureSwaps/fitWeapons';
-import type {
-  IGroundPart,
-  V3,
-} from '@/components/gameplay/tabletop/mechMeshGround';
+import type { IMechPart } from '@/components/gameplay/tabletop/mechKitParts';
 
+import { rotateMapPoint } from '@/components/gameplay/HexMapDisplay/projection';
 import { applyFrameToAll } from '@/components/gameplay/miniatureHierarchy/frames';
 import { MechPartMaterial as M } from '@/components/gameplay/tabletop/mechKitParts';
+import {
+  MechPosture,
+  placeOnGround,
+} from '@/components/gameplay/tabletop/mechMeshGround';
 import { paintMiniature } from '@/components/gameplay/tabletop/miniatureRendering/paintMiniature';
-
-import type { IShell } from './solid';
 
 import { loadShape, type IBody } from './models';
 
@@ -68,7 +69,7 @@ const palette = Object.fromEntries(
   ),
 ) as Paint;
 
-const VIEWS = (
+export const sheetViews = (
   [
     [38, 16],
     [-38, 16],
@@ -77,18 +78,25 @@ const VIEWS = (
     [205, 22],
   ] as const
 ).map(([yaw, pitch]) => {
-  const [a, b] = [yaw, pitch].map((v) => (v * Math.PI) / 180);
-  const [c, s] = [Math.cos(a), Math.sin(a)];
-  const axes: readonly [V3, V3, V3] = [
-    [-c, s, 0],
-    [s, c, 0],
-    [0, 0, 1],
-  ];
-  return { axes, camera: [0, Math.cos(b), Math.sin(b)] as V3 };
+  // The sheet measures yaw from the front. The map turns from the back
+  // in 60-degree steps and accounts for the model's forward axis.
+  const pose = {
+    headingSteps: (180 - yaw) / 60,
+    twistSteps: 0,
+    posture: MechPosture.Standing,
+  };
+  const inclination = (pitch * Math.PI) / 180;
+  const depth = Math.sin(inclination);
+  const vertical = Math.cos(inclination);
+  return (parts: readonly IMechPart[]) =>
+    placeOnGround(parts, pose, (x, y, z, steps) => {
+      const p = rotateMapPoint({ x, y }, steps);
+      return { x: p.x, y: p.y * depth - z * vertical };
+    });
 });
 
 /** A surface with a flat normal per triangle. */
-function skin(s: IShell, name: PaintName): IGroundPart {
+function skin(s: IMiniatureSurface, name: PaintName): IMechPart {
   const indexed = new BufferGeometry();
   indexed.setAttribute(
     'position',
@@ -101,20 +109,26 @@ function skin(s: IShell, name: PaintName): IGroundPart {
   const indices = new Uint32Array(positions.length / 3);
   for (let i = 0; i < indices.length; i += 3) indices.set([i, i + 2, i + 1], i);
   const normals = flat.attributes.normal.array as Float32Array;
-  const material = name + s.material;
+  const material = (name + s.material) as M;
   return {
-    part: { id: material, material, skin: { positions, indices, normals } },
-    centre: [0, 0, 0],
-  } as unknown as IGroundPart;
+    id: material,
+    material,
+    group: s.group,
+    // Vertices are already in model space.
+    center: [0, 0, 0],
+    size: [1, 1, 1],
+    bevel: 0,
+    skin: { positions, indices, normals },
+  };
 }
 
-const meshes = new Map<string, readonly IShell[]>();
-function meshOf(shape: IWeaponShape): readonly IShell[] {
+const meshes = new Map<string, readonly IMiniatureSurface[]>();
+function meshOf(shape: IWeaponShape): readonly IMiniatureSurface[] {
   const mesh = meshes.get(shape.id) ?? loadShape(shape);
   meshes.set(shape.id, mesh);
   return mesh;
 }
-const worn = ({ shape, frame, seat }: IFittedWeapon): IGroundPart[] =>
+const worn = ({ shape, frame, seat }: IFittedWeapon): IMechPart[] =>
   meshOf(shape).map((s) => {
     const positions = applyFrameToAll(frame, s.positions, 'points');
     return skin({ ...s, positions }, seat.style ? 'approved' : 'added');
@@ -144,7 +158,7 @@ function words({ design, weapons, leftOff }: IRow, top: number): string {
   ];
   const many = lines.length > 16;
   const step = many ? 280 / lines.length : 17;
-  const x = W * VIEWS.length + 4;
+  const x = W * sheetViews.length + 4;
   return [
     label(8, top + 19, 17, 'white', design),
     ...lines.map(([line, color], i) =>
@@ -163,9 +177,9 @@ export async function drawSheet(
   for (const [r, row] of rows.entries()) {
     const top = r * (H + HEAD) + HEAD;
     const parts = [...bare, ...row.weapons.flatMap(worn)];
-    for (const [i, { axes, camera }] of VIEWS.entries()) {
+    for (const [i, view] of sheetViews.entries()) {
       const { rgba, width, height } = paintMiniature(
-        { camera, axesOf: () => axes, parts, toScreen: () => [0, 0] },
+        view(parts),
         palette,
         SCALE * 2,
       );
@@ -181,7 +195,7 @@ export async function drawSheet(
       layers.push({ input, left, top: Math.round(top + (H - h) / 2) });
     }
   }
-  const width = W * VIEWS.length + LIST;
+  const width = W * sheetViews.length + LIST;
   const height = rows.length * (H + HEAD) + 30;
   const text = rows.map((row, r) => words(row, r * (H + HEAD))).join('');
   const page =
