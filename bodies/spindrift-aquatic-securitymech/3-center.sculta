@@ -1,0 +1,9 @@
+# Rounded pressure hull with a round chest hatch and two air tanks behind.
+ct_hull = loft([(51.4,ms_oct(0,0,12,12,3.4)),(56,ms_oct(0,0.6,17,18,5)),(62,ms_oct(0,1,19.6,21.4,5.8)),(70,ms_oct(0,1,19.6,21.4,5.8)),(76,ms_oct(0,0.4,15.4,16.6,4.6)),(79,ms_oct(0,-0.2,11,11.6,3.3))],t=0) | bevel(sharp,0.45)
+ct_hatch = cyl(5.6,4.4,segs=20,axis=y,at=(0,10.8,65.6)) | bevel(sharp,0.45)
+ct_collar = loft([(76.6,ms_oct(0,0,14.4,14.4,4)),(79.6,ms_oct(0,0,13,13,3.6))],t=0) | bevel(sharp,0.35)
+ct_frame_tank_cradle = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-5.6,0,58) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(5.6,0,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-12.4,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,-6,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,-9.2,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,-9.2,74)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(4.8,-6,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-4.8,-6,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(4.8,-12.4,58)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-4.8,-12.4,58)) | bevel(sharp,0.2)
+ct_tank_r = cyl(4,22.4,segs=16,axis=z,at=(4.4,-12.8,66.8)) | bevel(sharp,1.1)
+ct_tank_rim_r = cyl(4.5,2,segs=16,axis=z,at=(4.4,-12.8,61)) | bevel(sharp,0.3)
+ct_tank_l = cyl(4,22.4,segs=16,axis=z,at=(4.4,-12.8,66.8)) | bevel(sharp,1.1) | scale(-1,1,1)
+ct_tank_rim_l = cyl(4.5,2,segs=16,axis=z,at=(4.4,-12.8,61)) | bevel(sharp,0.3) | scale(-1,1,1)

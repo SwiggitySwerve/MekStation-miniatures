@@ -1,0 +1,38 @@
+_rt_block = loft([(58.5,ms_oct(13,0,8,12,1.8)),(62.5,ms_oct(14.6,0.6,13.6,18.6,1.8)),(77.5,ms_oct(14.6,0.6,13.6,18.6,1.8)),(81,ms_oct(14,0,11,14,1.8))],t=0) | bevel(sharp,0.4) | cut(extrude2d([(-3.9,-6),(3.9,-6),(5.3,-4.6),(5.3,4.6),(3.9,6),(-3.9,6),(-5.3,4.6),(-5.3,-4.6)],-1.1,2) | rot(90,0,0) | rot(0,0,180) | move(14.6,9.9,70))
+rt_block = _rt_block
+lt_block = _rt_block | scale(-1,1,1)
+rt_front_panel = extrude2d([(-3.816,-5.8),(3.816,-5.8),(5.1,-4.516),(5.1,4.516),(3.816,5.8),(-3.816,5.8),(-5.1,4.516),(-5.1,-4.516)],-1.4,-0.12) | bevel(top_rim,0.16) | rot(90,0,0) | rot(0,0,180) | move(14.6,9.9,70)
+lt_front_panel = extrude2d([(-3.816,-5.8),(3.816,-5.8),(5.1,-4.516),(5.1,4.516),(3.816,5.8),(-3.816,5.8),(-5.1,4.516),(-5.1,-4.516)],-1.4,-0.12) | bevel(top_rim,0.16) | rot(90,0,0) | rot(0,0,180) | move(14.6,9.9,70) | scale(-1,1,1)
+_rt_under_plate = extrude2d([(-2.7,-1.8),(2.7,-1.8),(3.5,-1),(3.5,1),(2.7,1.8),(-2.7,1.8),(-3.5,1),(-3.5,-1)],-0.6,0.7) | bevel(top_rim,0.22) | rot(134.2748,0,0) | rot(0,0,180) | move(13.8,7.95,60.5)
+rt_under_plate = _rt_under_plate
+lt_under_plate = _rt_under_plate | scale(-1,1,1)
+_rt_rear_plate = extrude2d([(-3.6,-5.5),(3.6,-5.5),(5,-4.1),(5,4.1),(3.6,5.5),(-3.6,5.5),(-5,4.1),(-5,-4.1)],-0.6,0.8) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,0) | move(14.6,-8.7,70)
+rt_rear_plate = _rt_rear_plate
+lt_rear_plate = _rt_rear_plate | scale(-1,1,1)
+_rt_frame_shoulder = cyl(4.8,6.4,segs=22,axis=x,at=(21.8,0,71.4)) | bevel(sharp,0.28)
+rt_frame_shoulder = _rt_frame_shoulder
+lt_frame_shoulder = _rt_frame_shoulder | scale(-1,1,1)
+_rt_yoke_root = extrude2d([(5.4,-6),(14,-7.2),(21.6,-7.4),(25.4,0.4),(22.4,5.4),(14,8.4),(5.4,7)],80,86) | bevel(sharp,0.5)
+rt_yoke_root = _rt_yoke_root
+lt_yoke_root = _rt_yoke_root | scale(-1,1,1)
+_rt_yoke_root_plate = extrude2d([(9.4,-4.2),(18.6,-4.6),(21.4,0.8),(20,3.6),(14,5.8),(9.4,5)],85.6,87.4) | bevel(sharp,0.4)
+rt_yoke_root_plate = _rt_yoke_root_plate
+lt_yoke_root_plate = _rt_yoke_root_plate | scale(-1,1,1)
+_rt_rim_yoke_hinge = cyl(3.7,8.8,segs=20,axis=z,at=(24.2,-2.8,83.2)) | bevel(sharp,0.4)
+rt_rim_yoke_hinge = _rt_rim_yoke_hinge
+lt_rim_yoke_hinge = _rt_rim_yoke_hinge | scale(-1,1,1)
+_rt_yoke_wing = extrude2d([(20.8,-7.6),(25.4,-16.6),(32,-24.8),(39.8,-26.4),(41,-17.4),(37.4,-8.6),(28.6,0.4),(23.6,1.8)],80.8,84.8) | bevel(sharp,0.44)
+rt_yoke_wing = _rt_yoke_wing
+lt_yoke_wing = _rt_yoke_wing | scale(-1,1,1)
+_rt_yoke_wing_cover = extrude2d([(25.4,-8),(27.6,-14.6),(33.2,-21.6),(37.4,-22.2),(38.2,-17),(35.2,-9.6),(28.4,-2.6)],84.4,86) | bevel(sharp,0.36)
+rt_yoke_wing_cover = _rt_yoke_wing_cover
+lt_yoke_wing_cover = _rt_yoke_wing_cover | scale(-1,1,1)
+_rt_frame_yoke_spar = extrude2d([(18.8,-8),(23.2,-16.8),(30.2,-25.4),(34,-26.6),(35.6,-23),(32,-21),(26,-13),(22,-6.6)],81.6,83.8) | bevel(sharp,0.26)
+rt_frame_yoke_spar = _rt_frame_yoke_spar
+lt_frame_yoke_spar = _rt_frame_yoke_spar | scale(-1,1,1)
+_rt_yoke_end_plate = extrude2d([(-12.6,83.2),(-15.4,87.6),(-23.4,91),(-28.4,90.2),(-26.4,82),(-22,75.6),(-16.6,77)],38.4,41.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.5)
+rt_yoke_end_plate = _rt_yoke_end_plate
+lt_yoke_end_plate = _rt_yoke_end_plate | scale(-1,1,1)
+_rt_yoke_riser = loft([(76.8,ms_oct(15,-1,10,11,1.4)),(81.4,ms_oct(15,0,12,11.6,1.4))],t=0) | bevel(sharp,0.3)
+rt_yoke_riser = _rt_yoke_riser
+lt_yoke_riser = _rt_yoke_riser | scale(-1,1,1)

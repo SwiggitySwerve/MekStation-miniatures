@@ -1,0 +1,14 @@
+# Crane cab: tall sloping screen, a chin window and side glass, hung clear of the arch.
+hd_frame_floor = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-6.4,0,69.8) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(6.4,0,69.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-4.4,69.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,11.6,69.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,3.6,69.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,3.6,72.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(5.2,11.6,69.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-5.2,11.6,69.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(5.2,-4.4,69.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-5.2,-4.4,69.8)) | bevel(sharp,0.28)
+hd_pan = extrude2d([(-5,70.9),(12.4,70.9),(15.4,74.6),(15,76.4),(-5.8,76.4),(-6,72)],-7.6,7.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34)
+hd_glass_shell = extrude2d([(-3.4,75.6),(14.2,75.6),(15.2,78.6),(10.4,88.8),(-3.4,88.8)],-7,7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.2)
+hd_back = extrude2d([(-7,73),(-2.4,73),(-1.4,89),(-6,89),(-7.4,86)],-7.5,7.5) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+_pillar = extrude2d([(13.2,75.9),(15.1,75.9),(16.1,78.8),(11.5,89),(9.4,89),(13.9,78.8)],5.5,7.7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.2)
+hd_rpillar = _pillar
+hd_lpillar = _pillar | scale(-1,1,1)
+_door_bar = extrude2d([(3.4,75.8),(5.2,75.8),(4.2,89),(2.4,89)],6.2,7.76) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.18)
+hd_rdoor_bar = _door_bar
+hd_ldoor_bar = _door_bar | scale(-1,1,1)
+hd_cross_bar = extrude2d([(14.4,77.6),(16,77.8),(15.6,79.7),(14,79.4)],-6,6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.16)
+hd_roof = extrude2d([(-6.4,88.2),(11.8,88.2),(12.6,89.2),(9.6,91),(-4.8,91),(-6.6,90)],-7.9,7.9) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+hd_roof_plate = extrude2d([(-4.6,-3),(4.6,-3),(5.4,-2),(5.4,6),(4,7.6),(-4,7.6),(-5.4,6),(-5.4,-2)],90.6,92) | bevel(sharp,0.24)

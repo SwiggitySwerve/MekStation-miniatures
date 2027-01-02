@@ -1,0 +1,10 @@
+# Small keel pelvis between two round hip housings. Swivel at z 48.5.
+ct_pelvis_frame_keel = extrude2d([(-5.4,38),(4.6,38),(6.4,43),(5.6,47.6),(-6,47.6),(-7.2,43)],-5.6,5.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ct_hip_frame_axle = cyl(3.1,22.8,segs=24,axis=x,at=(0,-0.6,43)) | bevel(sharp,0.2)
+_drum = cyl(5,3.2,segs=20,axis=x,at=(6.6,-0.6,43)) | bevel(sharp,0.3)
+ct_hip_rdrum = _drum
+ct_hip_ldrum = _drum | scale(-1,1,1)
+ct_groin_plate = extrude2d([(4,36.6),(6,36),(8.2,43.4),(7.2,47.2),(4,47.2)],-4.2,4.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ct_pelvis_tail = extrude2d([(-6,37),(-9.4,40.6),(-9.6,45),(-7.6,47),(-5,47)],-3.8,3.8) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ct_waist_frame_post = cyl(6,4.4,segs=28,axis=z,at=(-0.8,0,48.2)) | bevel(sharp,0.2)
+ct_waist_bearing = cyl(7.4,1.2,segs=28,axis=z,at=(-0.8,0,47.8)) | bevel(sharp,0.18)

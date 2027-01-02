@@ -1,0 +1,5 @@
+ct_pelvis_beam = ms_front([(-7.4,45.2),(7.4,45.2),(9,48),(7.2,51.4),(-7.2,51.4),(-9,48)],-6,5) | bevel(sharp,0.45)
+ct_hip_frame_axle = cyl(3.4,25.2,segs=16,axis=x,at=(0,-1,49)) | bevel(sharp,0.25)
+ct_waist_frame_drum = cyl(6.4,3.6,segs=28,axis=z,at=(0,-0.6,51.8)) | bevel(sharp,0.3)
+ct_groin_prow = ms_side([(2.8,51.1),(8.8,49.6),(9.6,46),(5.4,39.4),(2.4,40.6)],-3.7,3.7) | bevel(sharp,0.45)
+ct_skirt_tail = ms_side([(-4.2,50.9),(-11.8,49.2),(-13.2,45.4),(-9,42.6),(-4.4,44.2)],-4.9,4.9) | bevel(sharp,0.45)

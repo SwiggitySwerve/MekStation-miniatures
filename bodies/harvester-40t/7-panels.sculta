@@ -1,0 +1,2 @@
+# Replaceable chest door. The forearm door is with its arm.
+ct_chest_door = ms_front([(-5,56),(5,56),(6,57.2),(6,66),(5,67.2),(-5,67.2),(-6,66),(-6,57.2)],10.6,13) | bevel(sharp,0.25)

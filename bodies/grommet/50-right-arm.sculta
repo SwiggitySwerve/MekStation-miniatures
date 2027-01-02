@@ -1,0 +1,13 @@
+# Right arm: drum shoulder, twin beams and a tall narrow forearm box. No hand.
+ra_upper_drum = cyl(8.7,6.8,segs=16,axis="x") | bevel(sharp,0.6) | move(30.9,0,69.6)
+ra_upper_rim_hub = cyl(4.6,2.4,segs=16,axis="x") | bevel(sharp,0.35) | move(34.6,0,69.6)
+ra_upper_guard = ms_side([(-10.2,70),(-8.4,77.6),(-3,81),(3,81),(8.4,77.6),(10.2,70),(7.6,70),(5,76),(-5,76),(-7.6,70)],28.2,36.9) | bevel(sharp,0.3)
+ra_upper_beam_in = ms_side([(-4.6,66),(4.6,66),(3.6,48),(-5.6,48)],27.9,30.3) | bevel(sharp,0.35)
+ra_upper_beam_out = ms_side([(-4.6,66),(4.6,66),(3.6,48),(-5.6,48)],33.2,35.6) | bevel(sharp,0.35)
+ra_upper_frame_cylinder = cyl(1.8,14.051,segs=12) | bevel(sharp,0.15) | rot(0,175.101,0) | rot(0,0,-90) | move(31.75,0,58)
+ra_fore_frame_elbow = cyl(4.4,9.7,segs=22,axis="x") | bevel(sharp,0.22) | move(31.75,-1,51.4)
+ra_fore_box = ms_side([(-13,46),(-9,41.6),(14,41.6),(18.4,44),(18.4,55.6),(15,57.6),(6,57.6),(4,54),(-6,54),(-13,51)],25.4,38.4) | intersect(ms_front([(26.4,43),(28.4,41),(35.4,41),(37.4,43),(37.4,56.4),(35.4,58.4),(28.4,58.4),(26.4,56.4)],-14,19.4)) | bevel(sharp,0.45)
+ra_fore_face = ms_front(ms_oct(0,0,9.2,13.2,1.2),-3.2,0) | bevel(sharp,0.3) | move(31.9,20,49.6)
+ra_fore_side_rail = ms_side([(-9.6,43.4),(14.4,43.4),(15.8,45),(15.8,50.6),(14,52),(-8,52),(-10.8,49)],36.2,39.2) | bevel(sharp,0.35)
+ra_fore_top_plate = ms_side([(7,56.6),(15.2,56.6),(14.6,59),(7.8,59)],27.9,35.9) | bevel(sharp,0.3)
+ra_fore_frame_rear = ms_front(ms_oct(0,0,8,6.6,0.7),-2.4,0) | bevel(sharp,0.16) | cut(box(6.5,1.1,0.901,at=(0,0,-1.733))) | cut(box(6.5,1.1,0.901,at=(0,0,0))) | cut(box(6.5,1.1,0.901,at=(0,0,1.733))) | rot(0,0,180) | move(31.9,-13.5,47.2)

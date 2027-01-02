@@ -1,0 +1,6 @@
+# Wide yoke with a hanging blade plate.
+ct_pelvis_yoke = ms_side([(-7.4,38),(-3.4,34),(4,34),(8,38),(8,43.4),(-7.4,43.4)],-90,90) | intersect(ms_front([(-4,33.8),(4,33.8),(7,38),(7,43.6),(-7,43.6),(-7,38)],-90,90)) | bevel(sharp,0.35)
+ct_hip_frame_axle = cyl(3.4,32,segs=24,axis=x,at=(0,0,41)) | bevel(sharp,0.25)
+ct_groin_blade = ms_side([(4,31),(7,29.6),(10,37),(9.6,43),(4,43)],-90,90) | intersect(ms_front([(0,29.4),(4.4,36.6),(4.8,43.2),(-4.8,43.2),(-4.4,36.6)],-90,90)) | bevel(sharp,0.3)
+ct_waist_frame_ring = cyl(8.2,5.4,segs=32,axis=z,at=(0,0,45.3)) | bevel(sharp,0.3)
+ct_waist_rim = cyl(9.6,1.7,segs=32,axis=z,at=(0,0,44.75)) | bevel(sharp,0.25)

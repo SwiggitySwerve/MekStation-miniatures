@@ -1,0 +1,9 @@
+# Double-domed forehead over a deep recessed windscreen.
+hd_frame_neck = loft([(72,ms_oct(0,4.6,12,10,2.4)),(80,ms_oct(0,4.8,12,10,2.4))],t=0) | bevel(sharp,0.3)
+hd_skull = loft([(74.4,ms_oct(0,8.2,12.4,13,2.8)),(78,ms_oct(0,8.4,14.6,14.8,3.2)),(85,ms_oct(0,7.2,14.8,14,3.2)),(91,ms_oct(0,5,9.6,9,2.6))],t=0) | bevel(sharp,0.38)
+hd_glass_visor = loft([(78.35,ms_oct(0,13.6,11.4,5,1.5)),(82.8,ms_oct(0,12.5,12,5,1.5))],t=0) | bevel(sharp,0.18)
+hd_dome_r = loft([(82.5,ms_oct(3.55,11.4,6.6,9.6,2)),(86.5,ms_oct(3.5,10,6.6,9.6,2)),(92.6,ms_oct(3.1,6.4,4.4,6.4,1.6))],t=0) | bevel(sharp,0.3)
+hd_jowl_r = loft([(73.6,ms_oct(6.5,9.4,3,8.4,1)),(78.2,ms_oct(7,10.4,3,9.6,1)),(82,ms_oct(7.1,9.6,2.6,9,0.9))],t=0) | bevel(sharp,0.25)
+hd_dome_l = loft([(82.5,ms_oct(-3.55,11.4,6.6,9.6,2)),(86.5,ms_oct(-3.5,10,6.6,9.6,2)),(92.6,ms_oct(-3.1,6.4,4.4,6.4,1.6))],t=0) | bevel(sharp,0.3)
+hd_jowl_l = loft([(73.6,ms_oct(-6.5,9.4,3,8.4,1)),(78.2,ms_oct(-7,10.4,3,9.6,1)),(82,ms_oct(-7.1,9.6,2.6,9,0.9))],t=0) | bevel(sharp,0.25)
+hd_chin = loft([(73,ms_oct(0,13.4,7.8,5.2,1.5)),(78,ms_oct(0,13.2,10.4,6,1.8))],t=0) | bevel(sharp,0.28)

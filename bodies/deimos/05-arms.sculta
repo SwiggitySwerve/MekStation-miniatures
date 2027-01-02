@@ -1,0 +1,39 @@
+# Gun cradles on shoulder trunnions, closed at both ends
+_a_upper_frame_trunnion = cyl(5.8,7.2,segs=18,axis=x,at=(27.8,-0.4,71.6)) | bevel(sharp,0.35)
+ra_upper_frame_trunnion = _a_upper_frame_trunnion
+la_upper_frame_trunnion = ms_left(_a_upper_frame_trunnion)
+_a_upper_bearing = cyl(7.1,2,segs=20,axis=x,at=(27.6,-0.4,71.6)) | bevel(sharp,0.3)
+ra_upper_bearing = _a_upper_bearing
+la_upper_bearing = ms_left(_a_upper_bearing)
+_a_upper_cradle = ms_side([(-17,67),(-13.4,60.6),(13,60.6),(16.8,63.4),(16.8,78.2),(13.6,81),(-8,82),(-17,78)],-90,90) | intersect(ms_front([(30.4,60),(38.4,60),(41.8,64),(41.8,77),(38,82.6),(31,82.6),(27.6,79),(27.6,63.4)],-90,90)) | intersect(extrude2d([(28,-14),(30,-18),(37.4,-18),(41.2,-12.4),(41.2,13.4),(39,17.6),(30,17.6),(28,15.4)],-90,90)) | bevel(sharp,0.5)
+ra_upper_cradle = _a_upper_cradle
+la_upper_cradle = ms_left(_a_upper_cradle)
+_a_upper_muzzle_plate = ms_front([(31.7,63.2),(37.9,63.2),(39.4,64.7),(39.4,76.1),(37.9,77.6),(31.7,77.6),(30.2,76.1),(30.2,64.7)],15.8,17.9) | bevel(sharp,0.32)
+ra_upper_muzzle_plate = _a_upper_muzzle_plate
+la_upper_muzzle_plate = ms_left(_a_upper_muzzle_plate)
+_a_upper_frame_yoke = ms_side([(-6.6,62),(7,62),(5.4,58),(-5,58)],31,38) | bevel(sharp,0.3)
+ra_upper_frame_yoke = _a_upper_frame_yoke
+la_upper_frame_yoke = ms_left(_a_upper_frame_yoke)
+_a_upper_belly = ms_side([(-11,61.6),(-9,58.8),(-6.2,58.8),(-6.2,61.6)],30,38.8) | bevel(sharp,0.3)
+ra_upper_belly = _a_upper_belly
+la_upper_belly = ms_left(_a_upper_belly)
+_a_upper_chin = ms_side([(6.6,61.6),(6.6,58.6),(12.4,58.8),(15,61.6)],30,38.8) | bevel(sharp,0.3)
+ra_upper_chin = _a_upper_chin
+la_upper_chin = ms_left(_a_upper_chin)
+_a_upper_crest = ms_side([(9.6,80),(10.6,81.6),(2,85.4),(-12.4,88.8),(-19.4,88.8),(-15,79),(-8,80)],-90,90) | intersect(ms_front([(29.4,78),(39.4,78),(38.4,84),(36.8,89.6),(32,89.6),(30,84)],-90,90)) | bevel(sharp,0.42)
+ra_upper_crest = _a_upper_crest
+la_upper_crest = ms_left(_a_upper_crest)
+_a_upper_heel = ms_side([(-14,65.4),(-20.4,68),(-20.4,76.2),(-14,78.6)],-90,90) | intersect(ms_front([(31.9,64.6),(36.9,64.6),(38.4,66.1),(38.4,77.5),(36.9,79),(31.9,79),(30.4,77.5),(30.4,66.1)],-90,90)) | bevel(sharp,0.4)
+ra_upper_heel = _a_upper_heel
+la_upper_heel = ms_left(_a_upper_heel)
+_a_upper_frame_heel = box(4.8,5.2,5.8,at=(34.4,-18.6,72.1)) | bevel(sharp,0.35)
+ra_upper_frame_heel = _a_upper_frame_heel
+la_upper_frame_heel = ms_left(_a_upper_frame_heel)
+_a_upper_flank_low = extrude2d([(-9.5514,1.2187),(10.1514,1.2187),(10.7,1.9387),(10.7,3.7048),(10.1514,4.4248),(-9.5514,4.4248),(-10.1,3.7048),(-10.1,1.9387)],-0.6,0.55) | bevel(top_rim,0.22) | rot(130.3645,0,0) | rot(0,0,90) | move(38.4,0,60)
+ra_upper_flank_low = _a_upper_flank_low
+la_upper_flank_low = ms_left(_a_upper_flank_low)
+_a_upper_flank_rear = ms_side([(-10.2,65),(-3.4,65),(-2.2,66.2),(-2.2,75),(-3.4,76.2),(-10.2,76.2),(-11.4,75),(-11.4,66.2)],40.2,42.1) | bevel(sharp,0.3)
+ra_upper_flank_rear = _a_upper_flank_rear
+la_upper_flank_rear = ms_left(_a_upper_flank_rear)
+ra_upper_flank = ms_side([(-0.4,65),(10.6,65),(11.8,66.2),(11.8,75),(10.6,76.2),(-0.4,76.2),(-1.6,75),(-1.6,66.2)],40.2,42.1) | bevel(sharp,0.3)
+la_upper_flank = ms_side([(-0.4,65),(10.6,65),(11.8,66.2),(11.8,75),(10.6,76.2),(-0.4,76.2),(-1.6,75),(-1.6,66.2)],40.2,42.1) | bevel(sharp,0.3) | scale(-1,1,1)

@@ -1,0 +1,9 @@
+# Projecting nose with a sloping canopy and one armored bow frame.
+hd_frame_neck = loft([(70.4,ms_oct(0,6,10.4,11,2.2)),(77,ms_oct(0,6,10.4,11,2.2))],t=0) | bevel(sharp,0.26)
+hd_nose = loft([(-23.4,ms_oct(0,73.6,7.2,5.4,1.6)),(-13.6,ms_oct(0,75.2,12,9.2,2.4)),(-4,ms_oct(0,76,12,10,2.4))],t=0) | bevel(sharp,0.36) | rot(90,0,0)
+hd_glass_canopy = loft([(-20.6,ms_oct(0,76.6,5,3,1)),(-14,ms_oct(0,79.4,8,4.8,1.6)),(-7,ms_oct(0,80.4,8.6,5.6,1.8))],t=0) | bevel(sharp,0.2) | rot(90,0,0)
+hd_canopy_frame = loft([(-13.2,ms_oct(0,79.4,9.4,5.8,1.9)),(-11.6,ms_oct(0,79.6,9.6,6.2,2))],t=0) | bevel(sharp,0.22) | rot(90,0,0)
+hd_canopy_back = loft([(-8.4,ms_oct(0,80.6,10,6.8,2.1)),(0.6,ms_oct(0,80.2,8.4,6,1.8))],t=0) | bevel(sharp,0.32) | rot(90,0,0)
+hd_cheek_r = loft([(-19.4,ms_oct(4.6,73.4,2,3.2,0.6)),(-13.6,ms_oct(6,74.2,2.6,5,0.8)),(-6,ms_oct(5.9,74.6,2.6,5,0.8))],t=0) | bevel(sharp,0.22) | rot(90,0,0)
+hd_cheek_l = loft([(-19.4,ms_oct(-4.6,73.4,2,3.2,0.6)),(-13.6,ms_oct(-6,74.2,2.6,5,0.8)),(-6,ms_oct(-5.9,74.6,2.6,5,0.8))],t=0) | bevel(sharp,0.22) | rot(90,0,0)
+hd_chin = loft([(-19.8,ms_oct(0,71,4.6,2.6,0.8)),(-8,ms_oct(0,70.6,6.8,3.6,1.1))],t=0) | bevel(sharp,0.25) | rot(90,0,0)

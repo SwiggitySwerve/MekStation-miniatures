@@ -1,0 +1,54 @@
+_rl_thigh_mass = loft([(1.4,ms_oct(0,0,13,14,2)),(11.9395,ms_oct(0,0,15.6,18.6,2)),(22.0564,ms_oct(0,0,12,13.4,2))],t=0) | bevel(sharp,0.46) | rot(0,0,0.0000) | rot(18.4573,0,0) | rot(0,-8.5308,0) | move(19.8000,5.4000,25.0000)
+rl_thigh_mass = _rl_thigh_mass
+ll_thigh_mass = _rl_thigh_mass | scale(-1,1,1)
+_rl_thigh_front = extrude2d([(-3.9,-4.3),(3.9,-4.3),(5.3,-2.9),(5.3,2.9),(3.9,4.3),(-3.9,4.3),(-5.3,2.9),(-5.3,-2.9)],-0.6,1.1) | bevel(top_rim,0.22) | rot(102.3105,0,0) | rot(0,0,180) | move(0,8.288,7.3021) | rot(0,0,0.0000) | rot(18.4573,0,0) | rot(0,-8.5308,0) | move(19.8000,5.4000,25.0000)
+rl_thigh_front = _rl_thigh_front
+ll_thigh_front = _rl_thigh_front | scale(-1,1,1)
+_rl_thigh_skirt = extrude2d([(-4.7,-5.7),(4.7,-5.7),(6.7,-3.7),(6.7,3.7),(4.7,5.7),(-4.7,5.7),(-6.7,3.7),(-6.7,-3.7)],-0.6,1.8) | bevel(top_rim,0.22) | rot(97.0317,0,0) | rot(0,0,90) | move(7.436,0,8.9884) | rot(0,0,0.0000) | rot(18.4573,0,0) | rot(0,-8.5308,0) | move(19.8000,5.4000,25.0000)
+rl_thigh_skirt = _rl_thigh_skirt
+ll_thigh_skirt = _rl_thigh_skirt | scale(-1,1,1)
+_rl_thigh_rear = extrude2d([(-3.8,-4),(3.8,-4),(5.2,-2.6),(5.2,2.6),(3.8,4),(-3.8,4),(-5.2,2.6),(-5.2,-2.6)],-0.6,0.9) | bevel(top_rim,0.22) | rot(102.3105,0,0) | rot(0,0,0) | move(0,-8.288,7.3021) | rot(0,0,0.0000) | rot(18.4573,0,0) | rot(0,-8.5308,0) | move(19.8000,5.4000,25.0000)
+rl_thigh_rear = _rl_thigh_rear
+ll_thigh_rear = _rl_thigh_rear | scale(-1,1,1)
+_rl_shin_frame_knee = cyl(5.8,16,segs=24,axis=x,at=(19.8,5.4,25)) | bevel(sharp,0.36)
+rl_shin_frame_knee = _rl_shin_frame_knee
+ll_shin_frame_knee = _rl_shin_frame_knee | scale(-1,1,1)
+_rl_shin_greave = loft([(1.6,ms_oct(0,0,14.4,14.4,2.2)),(5.4,ms_oct(0,0,18,19,2.2)),(14.818,ms_oct(0,-0.6,16.4,17,2.2)),(18.618,ms_oct(0,-2.4,12.4,10,2.2))],t=0) | bevel(sharp,0.48) | rot(0,0,0.0000) | rot(-25.9611,0,0) | rot(0,-2.8624,0) | move(20.6000,-2.4000,9.0000)
+rl_shin_greave = _rl_shin_greave
+ll_shin_greave = _rl_shin_greave | scale(-1,1,1)
+_rl_shin_front = extrude2d([(-4.5,-3.7),(4.5,-3.7),(6,-2.2),(6,2.2),(4.5,3.7),(-4.5,3.7),(-6,2.2),(-6,-2.2)],-0.6,1.2) | bevel(top_rim,0.22) | rot(80.3582,0,0) | rot(0,0,180) | move(0,8.796,9.5439) | rot(0,0,0.0000) | rot(-25.9611,0,0) | rot(0,-2.8624,0) | move(20.6000,-2.4000,9.0000)
+rl_shin_front = _rl_shin_front
+ll_shin_front = _rl_shin_front | scale(-1,1,1)
+_rl_shin_side = extrude2d([(-4.8,-3.5),(4.8,-3.5),(6.3,-2),(6.3,2),(4.8,3.5),(-4.8,3.5),(-6.3,2),(-6.3,-2)],-0.6,0.9) | bevel(top_rim,0.22) | rot(85.1447,0,0) | rot(0,0,90) | move(8.648,-0.264,9.5439) | rot(0,0,0.0000) | rot(-25.9611,0,0) | rot(0,-2.8624,0) | move(20.6000,-2.4000,9.0000)
+rl_shin_side = _rl_shin_side
+ll_shin_side = _rl_shin_side | scale(-1,1,1)
+_rl_shin_calf = extrude2d([(-4.5,-3.5),(4.5,-3.5),(6,-2),(6,2),(4.5,3.5),(-4.5,3.5),(-6,2),(-6,-2)],-0.6,1.1) | bevel(top_rim,0.22) | rot(87.568,0,0) | rot(0,0,0) | move(0,-9.324,9.5439) | rot(0,0,0.0000) | rot(-25.9611,0,0) | rot(0,-2.8624,0) | move(20.6000,-2.4000,9.0000)
+rl_shin_calf = _rl_shin_calf
+ll_shin_calf = _rl_shin_calf | scale(-1,1,1)
+_rl_shin_knee_shield = extrude2d([(-6.6,-3.6),(-3,-6.4),(3,-6.4),(6.6,-3.6),(6,4),(2.6,6.6),(-2.6,6.6),(-6,4)],2,7.2) | rot(90,0,0) | bevel(sharp,0.42) | rot(-6,0,0) | move(19.8,15.8,25)
+rl_shin_knee_shield = _rl_shin_knee_shield
+ll_shin_knee_shield = _rl_shin_knee_shield | scale(-1,1,1)
+_rl_shin_frame_ram = cyl(2.3,13.7899,segs=14,axis=z,at=(0,0,6.8949)) | bevel(sharp,0.2) | rot(0,0,0.0000) | rot(-13.4181,0,0) | rot(0,-2.5638,0) | move(20.4000,-9.6000,13.6000)
+rl_shin_frame_ram = _rl_shin_frame_ram
+ll_shin_frame_ram = _rl_shin_frame_ram | scale(-1,1,1)
+_rl_shin_rim_ram_rod = cyl(1.4,7.1162,segs=14,axis=z,at=(0,0,3.5581)) | rot(0,0,0.0000) | rot(-8.0782,0,0) | rot(0,-6.5198,0) | move(19.8000,-6.6000,26.0000)
+rl_shin_rim_ram_rod = _rl_shin_rim_ram_rod
+ll_shin_rim_ram_rod = _rl_shin_rim_ram_rod | scale(-1,1,1)
+_rl_foot_frame_ankle = cyl(4.4,15,segs=22,axis=x,at=(20.5,-2.4,9)) | bevel(sharp,0.3)
+rl_foot_frame_ankle = _rl_foot_frame_ankle
+ll_foot_frame_ankle = _rl_foot_frame_ankle | scale(-1,1,1)
+_rl_foot_pad = loft([(0,ms_oct(21,-0.4,22,23,3)),(3.6,ms_oct(21,-0.4,22,23,3)),(9.2,ms_oct(20.8,-2.4,15.4,14,3))],t=0) | bevel(sharp,0.42)
+rl_foot_pad = _rl_foot_pad
+ll_foot_pad = _rl_foot_pad | scale(-1,1,1)
+_rl_foot_claw_inner = extrude2d([(0,0.3),(10.4,0.3),(12.2,1.6),(5,5.8),(0,6.6)],-2.7,2.7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34) | rot(0,0,6) | move(14.2,6.2,0)
+rl_foot_claw_inner = _rl_foot_claw_inner
+ll_foot_claw_inner = _rl_foot_claw_inner | scale(-1,1,1)
+_rl_foot_claw_middle = extrude2d([(0,0.3),(10.4,0.3),(12.2,1.6),(5,5.8),(0,6.6)],-2.7,2.7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34) | rot(0,0,0) | move(21,7.4,0)
+rl_foot_claw_middle = _rl_foot_claw_middle
+ll_foot_claw_middle = _rl_foot_claw_middle | scale(-1,1,1)
+_rl_foot_claw_outer = extrude2d([(0,0.3),(10.4,0.3),(12.2,1.6),(5,5.8),(0,6.6)],-2.7,2.7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34) | rot(0,0,-6) | move(27.8,6.2,0)
+rl_foot_claw_outer = _rl_foot_claw_outer
+ll_foot_claw_outer = _rl_foot_claw_outer | scale(-1,1,1)
+_rl_foot_heel = extrude2d([(-8,7.6),(-11,7),(-15.6,1.8),(-15,0.3),(-8,0.3)],15.4,26.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.34)
+rl_foot_heel = _rl_foot_heel
+ll_foot_heel = _rl_foot_heel | scale(-1,1,1)

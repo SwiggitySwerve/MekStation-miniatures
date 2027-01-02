@@ -1,0 +1,7 @@
+# Short hips with a wide swivel for the extended twist
+ct_pelvis_core = ms_side([(-9,34),(5,34),(9,38),(8.6,44),(-10,44),(-12,39)],-90,90) | intersect(ms_front([(-5,33),(5,33),(8,38),(8,45),(-8,45),(-8,38)],-90,90)) | bevel(sharp,0.55)
+ct_hip_frame_axle = cyl(4.2,27.2,segs=16,axis=x,at=(0,-2.4,39.6)) | bevel(sharp,0.3)
+ct_groin_plate = ms_side([(5,30),(9,31),(11.6,37),(10.8,43),(5,43)],-90,90) | intersect(ms_front([(-2.6,29),(2.6,29),(5,35),(5,43.6),(-5,43.6),(-5,35)],-90,90)) | bevel(sharp,0.45)
+ct_skirt_rump = ms_side([(-8,32),(-12.6,33.4),(-15.4,38),(-14,43),(-8,43)],-90,90) | intersect(ms_front([(-4.4,31),(4.4,31),(7,37),(7,43.6),(-7,43.6),(-7,37)],-90,90)) | bevel(sharp,0.5)
+ct_waist_frame_ring = cyl(9.4,7.4,segs=20,axis=z,at=(0,-2,46.3)) | bevel(sharp,0.3)
+ct_waist_bearing = cyl(11.2,2.4,segs=24,axis=z,at=(0,-2,45.8)) | bevel(sharp,0.35)

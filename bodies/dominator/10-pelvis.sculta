@@ -1,0 +1,6 @@
+ct_pelvis_cup = loft([(41,ms_oct(0,0,9,11,1.8)),(48,ms_oct(0,0,17,16,1.8)),(54,ms_oct(0,0,18.4,15.4,1.8))],t=0) | bevel(sharp,0.38)
+ct_skirt_front = extrude2d([(-6,47),(-3.4,38.6),(0,36.4),(3.4,38.6),(6,47),(5.4,53.6),(-5.4,53.6)],-10.2,-5.6) | rot(90,0,0) | bevel(sharp,0.4)
+ct_skirt_rear = extrude2d([(-6.4,46.4),(-4,41),(4,41),(6.4,46.4),(5.6,53.2),(-5.6,53.2)],5.8,10) | rot(90,0,0) | bevel(sharp,0.38)
+ct_pelvis_frame_axle = cyl(4.8,28.8,segs=22,axis=x,at=(0,0,48.6)) | bevel(sharp,0.28)
+ct_waist_frame_column = cyl(7.4,10,segs=24,axis=z,at=(0,0,57)) | bevel(sharp,0.28)
+ct_waist_rim_band = cyl(8.4,1.6,segs=24,axis=z,at=(0,0,56)) | bevel(sharp,0.22)

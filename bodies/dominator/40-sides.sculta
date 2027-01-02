@@ -1,0 +1,32 @@
+_rt_hull = extrude2d([(9,62.4),(14,60.6),(25.6,69.4),(27.4,82),(22.4,88),(9,86.4)],-11.4,9.4) | rot(90,0,0) | bevel(sharp,0.48) | cut(extrude2d([(-5.4,-7),(5.4,-7),(7.2,-5.2),(7.2,5.2),(5.4,7),(-5.4,7),(-7.2,5.2),(-7.2,-5.2)],-1.1,2) | rot(90,0,0) | rot(0,0,180) | move(17.6,11.4,76.4))
+rt_hull = _rt_hull
+lt_hull = _rt_hull | scale(-1,1,1)
+rt_front_panel = extrude2d([(-5.316,-6.8),(5.316,-6.8),(7,-5.116),(7,5.116),(5.316,6.8),(-5.316,6.8),(-7,5.116),(-7,-5.116)],-1.4,-0.12) | bevel(top_rim,0.16) | rot(90,0,0) | rot(0,0,180) | move(17.6,11.4,76.4)
+lt_front_panel = extrude2d([(-5.316,-6.8),(5.316,-6.8),(7,-5.116),(7,5.116),(5.316,6.8),(-5.316,6.8),(-7,5.116),(-7,-5.116)],-1.4,-0.12) | bevel(top_rim,0.16) | rot(90,0,0) | rot(0,0,180) | move(17.6,11.4,76.4) | scale(-1,1,1)
+_rt_rib = extrude2d([(4.6,-0.6),(2.4,-3.2),(-5,1.9),(-5,2.9),(4.6,2.9)],-0.6,0.8) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,180) | move(15.6,11.4,65.4)
+rt_rib = _rt_rib
+lt_rib = _rt_rib | scale(-1,1,1)
+_rt_collar = loft([(85,ms_oct(16.6,0.6,13.6,15,1.8)),(89.4,ms_oct(15.6,0,10.4,11.4,1.8))],t=0) | bevel(sharp,0.36)
+rt_collar = _rt_collar
+lt_collar = _rt_collar | scale(-1,1,1)
+_rt_nacelle = loft([(62,ms_oct(13.6,-15.4,9.4,9.4,2.2)),(67,ms_oct(13.8,-15.8,13,13.6,2.2)),(86,ms_oct(13.8,-15.8,13,13.6,2.2)),(94,ms_oct(13.4,-14.6,8.4,8.6,2.2))],t=0) | bevel(sharp,0.42)
+rt_nacelle = _rt_nacelle
+lt_nacelle = _rt_nacelle | scale(-1,1,1)
+_rt_nacelle_plate = extrude2d([(-3.2,-6.2),(3.2,-6.2),(4.7,-4.7),(4.7,4.7),(3.2,6.2),(-3.2,6.2),(-4.7,4.7),(-4.7,-4.7)],-0.6,0.9) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,0) | move(13.8,-22.6,78.02)
+rt_nacelle_plate = _rt_nacelle_plate
+lt_nacelle_plate = _rt_nacelle_plate | scale(-1,1,1)
+_rt_rim_nacelle_band = loft([(67.6,ms_oct(13.8,-15.8,13.9,14.5,2.4)),(69.2,ms_oct(13.8,-15.8,13.9,14.5,2.4))],t=0) | bevel(sharp,0.22)
+rt_rim_nacelle_band = _rt_rim_nacelle_band
+lt_rim_nacelle_band = _rt_rim_nacelle_band | scale(-1,1,1)
+_rt_frame_intake = extrude2d([(-2.7,-2.5),(2.7,-2.5),(3.3,-1.9),(3.3,1.9),(2.7,2.5),(-2.7,2.5),(-3.3,1.9),(-3.3,-1.9)],-0.8,0.45) | bevel(top_rim,0.16) | rot(65.1795,0,0) | rot(0,0,0) | move(13.608,-20.824,89.84) | cut(extrude2d([(-2.2,-1.775),(2.2,-1.775),(2.2,-0.725),(-2.2,-0.725)],-0.05,1.45) | rot(65.1795,0,0) | rot(0,0,0) | move(13.608,-20.824,89.84)) | cut(extrude2d([(-2.2,0.725),(2.2,0.725),(2.2,1.775),(-2.2,1.775)],-0.05,1.45) | rot(65.1795,0,0) | rot(0,0,0) | move(13.608,-20.824,89.84))
+rt_frame_intake = _rt_frame_intake
+lt_frame_intake = _rt_frame_intake | scale(-1,1,1)
+_rt_rim_bell = cyl(5.2,7,segs=22,axis=z,at=(13.6,-15.6,59.9)) | bevel(sharp,0.28) | cut(cyl(3.9000000000000004,4,segs=22,at=(13.6,-15.6,56.4)))
+rt_rim_bell = _rt_rim_bell
+lt_rim_bell = _rt_rim_bell | scale(-1,1,1)
+_rt_frame_bell_core = cyl(3.5,5.2,segs=18,axis=z,at=(13.6,-15.6,60))
+rt_frame_bell_core = _rt_frame_bell_core
+lt_frame_bell_core = _rt_frame_bell_core | scale(-1,1,1)
+_rt_frame_shoulder = cyl(6.4,7,segs=24,axis=x,at=(27.5,0,77)) | bevel(sharp,0.3)
+rt_frame_shoulder = _rt_frame_shoulder
+lt_frame_shoulder = _rt_frame_shoulder | scale(-1,1,1)

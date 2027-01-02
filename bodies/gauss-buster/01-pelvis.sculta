@@ -1,0 +1,6 @@
+ct_pelvis_girder = ms_side([(-7,35.4),(6.4,35.4),(8,37.2),(8,43),(6.6,44.4),(-7,44.4),(-8.4,42.8),(-8.4,37)],-8.6,8.6) | bevel(sharp,0.45)
+ct_hip_frame_axle = cyl(3.9,26.8,segs=14,axis=x,at=(0,0,40)) | bevel(sharp,0.3)
+ct_waist_frame_turntable = cyl(10.4,3.6,segs=32,axis=z,at=(0,0,45)) | bevel(sharp,0.35)
+ct_groin_bumper = ms_panel(0,8.6,39.8,14.4,4,7.2,1.2,0.4)
+ct_groin_flap = ms_front([(-4.4,38),(4.4,38),(3.8,30.6),(2.8,29.6),(-2.8,29.6),(-3.8,30.6)],5.6,8.8) | bevel(sharp,0.4)
+ct_skirt_hitch = ms_panel(0,-9,39.6,12.2,4.4,6.6,1.2,0.4)

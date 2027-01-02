@@ -1,0 +1,50 @@
+# Back-bent legs: heavy drumstick thigh, forward knee, hock and raking shank, three-toed foot.
+rl_thigh_drum = loft([(0.6,ms_oct(0,0,7,8.4,1.8)),(5,ms_oct(0,0,10,12,2.4)),(13.6,ms_oct(0,-0.2,11.4,13.6,2.6)),(18.4,ms_oct(0,-0.4,8.4,10,2))],t=0) | bevel(sharp,0.4) | rot(31.8003,0,0) | rot(0,-8.3439,0) | move(14.6,9.4,33)
+rl_thigh_outer_plate = extrude2d([(-3.7,-2.6),(-2.6,-3.7),(2.6,-3.7),(3.7,-2.6),(3.7,2.6),(2.6,3.7),(-2.6,3.7),(-3.7,2.6)],-0.6,0.8) | rot(90,0,0) | bevel(sharp,0.2) | rot(-4.6,0,0) | rot(0,0,-90) | move(5.35,0.2,9.6) | rot(31.8003,0,0) | rot(0,-8.3439,0) | move(14.6,9.4,33)
+ll_thigh_drum = loft([(0.6,ms_oct(0,0,7,8.4,1.8)),(5,ms_oct(0,0,10,12,2.4)),(13.6,ms_oct(0,-0.2,11.4,13.6,2.6)),(18.4,ms_oct(0,-0.4,8.4,10,2))],t=0) | bevel(sharp,0.4) | add(extrude2d([(-4.9,-3.3),(-3.3,-4.9),(3.3,-4.9),(4.9,-3.3),(4.9,3.3),(3.3,4.9),(-3.3,4.9),(-4.9,3.3)],-0.5,2.4) | rot(90,0,0) | bevel(sharp,0.25) | rot(0,0,-90) | move(5.2,0.2,10)) | cut(extrude2d([(-3.6,-2.4),(-2.4,-3.6),(2.4,-3.6),(3.6,-2.4),(3.6,2.4),(2.4,3.6),(-2.4,3.6),(-3.6,2.4)],-1.5,1.2) | rot(90,0,0) | rot(0,0,-90) | move(5.7,0.2,10)) | rot(31.8003,0,0) | rot(0,-8.3439,0) | move(14.6,9.4,33) | scale(-1,1,1)
+ll_thigh_panel = extrude2d([(-3.4,-2.32),(-2.32,-3.4),(2.32,-3.4),(3.4,-2.32),(3.4,2.32),(2.32,3.4),(-2.32,3.4),(-3.4,2.32)],0.1,1.55) | rot(90,0,0) | bevel(sharp,0.16) | rot(0,0,-90) | move(5.7,0.2,10) | rot(31.8003,0,0) | rot(0,-8.3439,0) | move(14.6,9.4,33) | scale(-1,1,1)
+_l_thigh_front_plate = extrude2d([(-3.3,-3),(-2.3,-4),(2.3,-4),(3.3,-3),(3.3,3),(2.3,4),(-2.3,4),(-3.3,3)],-0.65,0.8) | rot(90,0,0) | bevel(sharp,0.2) | rot(-4,0,0) | move(0,6.35,9.6) | rot(31.8003,0,0) | rot(0,-8.3439,0) | move(14.6,9.4,33)
+rl_thigh_front_plate = _l_thigh_front_plate
+ll_thigh_front_plate = _l_thigh_front_plate | scale(-1,1,1)
+_l_shin_frame_knee = cyl(3.5,10.4,segs=16,axis=x,at=(14.6,9.2,33)) | bevel(sharp,0.25)
+rl_shin_frame_knee = _l_shin_frame_knee
+ll_shin_frame_knee = _l_shin_frame_knee | scale(-1,1,1)
+_l_shin_knee_guard = extrude2d([(10.4,29.4),(12.4,27.4),(16.8,27.4),(18.8,29.4),(18.8,36.2),(17,38),(12.2,38),(10.4,36.2)],-18.4,-5.6) | rot(90,0,0) | intersect(extrude2d([(8.6,27.4),(11.6,27.4),(15.4,32),(14.8,35.4),(11.6,38),(10,38),(10.8,33)],7.4,21.8) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+rl_shin_knee_guard = _l_shin_knee_guard
+ll_shin_knee_guard = _l_shin_knee_guard | scale(-1,1,1)
+_l_shin_drum = loft([(1,ms_oct(0,0,6.4,7,1.5)),(6,ms_oct(0,0.6,8.2,9,1.9)),(17,ms_oct(0,0.8,9.4,10,2.1)),(22,ms_oct(0,0.4,7,7.6,1.6))],t=0) | bevel(sharp,0.36) | rot(-45.6302,0,0) | rot(0,-3.4474,0) | move(15.6,-7.6,16.4)
+rl_shin_drum = _l_shin_drum
+ll_shin_drum = _l_shin_drum | scale(-1,1,1)
+_l_shin_front_plate = extrude2d([(-3,-4),(-2,-5),(2,-5),(3,-4),(3,4),(2,5),(-2,5),(-3,4)],-0.65,0.8) | rot(90,0,0) | bevel(sharp,0.2) | rot(-2.6,0,0) | move(0,5.5,11.6) | rot(-45.6302,0,0) | rot(0,-3.4474,0) | move(15.6,-7.6,16.4)
+rl_shin_front_plate = _l_shin_front_plate
+ll_shin_front_plate = _l_shin_front_plate | scale(-1,1,1)
+_l_shin_frame_piston = cyl(1.2,19,segs=10,axis=z,at=(0,-5.2,11.5)) | bevel(sharp,0.15) | rot(-45.6302,0,0) | rot(0,-3.4474,0) | move(15.6,-7.6,16.4)
+rl_shin_frame_piston = _l_shin_frame_piston
+ll_shin_frame_piston = _l_shin_frame_piston | scale(-1,1,1)
+_l_shin_frame_hock = cyl(3.2,9.2,segs=16,axis=x,at=(15.6,-7.6,16.4)) | bevel(sharp,0.25)
+rl_shin_frame_hock = _l_shin_frame_hock
+ll_shin_frame_hock = _l_shin_frame_hock | scale(-1,1,1)
+_l_shin_hock_spur = extrude2d([(13.2,14.4),(14.2,13.4),(17,13.4),(18,14.4),(18,22.6),(17,23.6),(14.2,23.6),(13.2,22.6)],5,18) | rot(90,0,0) | intersect(extrude2d([(-8,13.4),(-11.4,14.6),(-15,23.6),(-12.4,22.8),(-8,19.4)],10.2,21) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.28)
+rl_shin_hock_spur = _l_shin_hock_spur
+ll_shin_hock_spur = _l_shin_hock_spur | scale(-1,1,1)
+_l_shin_shank = loft([(0,ms_oct(0,0,6,6,1.3)),(3,ms_oct(0,0.3,7.6,7.2,1.6)),(9.6,ms_oct(0,0.3,7.4,7,1.6)),(12.4,ms_oct(0,0,5.6,5.6,1.2))],t=0) | bevel(sharp,0.3) | rot(30.9471,0,0) | rot(0,-2.0826,0) | move(16,-1,5.4)
+rl_shin_shank = _l_shin_shank
+ll_shin_shank = _l_shin_shank | scale(-1,1,1)
+_l_foot_frame_ankle = cyl(2.8,8.4,segs=14,axis=x,at=(16,-1,5)) | bevel(sharp,0.25)
+rl_foot_frame_ankle = _l_foot_frame_ankle
+ll_foot_frame_ankle = _l_foot_frame_ankle | scale(-1,1,1)
+_l_foot_pad = extrude2d([(10.8,0),(21.2,0),(21.2,2.2),(19,5.6),(13,5.6),(10.8,2.2)],-10.4,10) | rot(90,0,0) | intersect(extrude2d([(-7,0),(5.6,0),(7.4,2.2),(3,5.6),(-4.6,5.6),(-7,3)],7.8,24.2) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+rl_foot_pad = _l_foot_pad
+ll_foot_pad = _l_foot_pad | scale(-1,1,1)
+_l_foot_toe_inner = extrude2d([(2.1,0),(2.1,1.6),(1.155,4.6),(-1.155,4.6),(-2.1,1.6),(-2.1,0)],-13.8,6) | rot(90,0,0) | intersect(extrude2d([(-3,0.15),(10,0.15),(10.8,1.1),(5,4.4),(-3,4.6)],-5.1,5.1) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.26) | rot(0,0,17) | move(13,5,0.12)
+rl_foot_toe_inner = _l_foot_toe_inner
+ll_foot_toe_inner = _l_foot_toe_inner | scale(-1,1,1)
+_l_foot_toe_middle = extrude2d([(2.2,0),(2.2,1.6),(1.21,4.6),(-1.21,4.6),(-2.2,1.6),(-2.2,0)],-16.4,6) | rot(90,0,0) | intersect(extrude2d([(-3,0.15),(12.6,0.15),(13.4,1.1),(6.3,4.4),(-3,4.6)],-5.2,5.2) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.26) | move(16,5.2,0)
+rl_foot_toe_middle = _l_foot_toe_middle
+ll_foot_toe_middle = _l_foot_toe_middle | scale(-1,1,1)
+_l_foot_toe_outer = extrude2d([(2.1,0),(2.1,1.6),(1.155,4.6),(-1.155,4.6),(-2.1,1.6),(-2.1,0)],-13.8,6) | rot(90,0,0) | intersect(extrude2d([(-3,0.15),(10,0.15),(10.8,1.1),(5,4.4),(-3,4.6)],-5.1,5.1) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.26) | rot(0,0,-17) | move(19,5,0.24)
+rl_foot_toe_outer = _l_foot_toe_outer
+ll_foot_toe_outer = _l_foot_toe_outer | scale(-1,1,1)
+_l_foot_heel_toe = extrude2d([(2.3,0),(2.3,1.6),(1.265,4.6),(-1.265,4.6),(-2.3,1.6),(-2.3,0)],-12.8,6) | rot(90,0,0) | intersect(extrude2d([(-3,0.15),(9,0.15),(9.8,1.1),(4.5,4.4),(-3,4.6)],-5.3,5.3) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.26) | rot(0,0,180) | move(16,-4,0.06)
+rl_foot_heel_toe = _l_foot_heel_toe
+ll_foot_heel_toe = _l_foot_heel_toe | scale(-1,1,1)

@@ -1,0 +1,44 @@
+_ra_upper_cap = loft([(65.6,ms_oct(27.6,0,7.4,10.4,1.5)),(70,ms_oct(27.8,0,9,13,1.5)),(76,ms_oct(27.6,0,7.8,11,1.5)),(78.2,ms_oct(27.2,0,5,7.4,1.4))],t=0) | bevel(sharp,0.34)
+ra_upper_cap = _ra_upper_cap
+la_upper_cap = _ra_upper_cap | scale(-1,1,1)
+_ra_upper_frame_pin = cyl(3.2,9.8,segs=18,axis=x,at=(28.5,0,71.4)) | bevel(sharp,0.25)
+ra_upper_frame_pin = _ra_upper_frame_pin
+la_upper_frame_pin = _ra_upper_frame_pin | scale(-1,1,1)
+_ra_upper_bone = loft([(0.6,ms_oct(0,0,6,7,1.1)),(14.6661,ms_oct(0,0,6.8,8.6,1.1))],t=0) | bevel(sharp,0.28) | rot(0,0,0.0000) | rot(-13.8870,0,0) | rot(0,-8.5308,0) | move(29.6000,-4.0000,55.4000)
+ra_upper_bone = _ra_upper_bone
+la_upper_bone = _ra_upper_bone | scale(-1,1,1)
+_ra_upper_plate = extrude2d([(-1.9,-3.5),(1.9,-3.5),(2.7,-2.7),(2.7,2.7),(1.9,3.5),(-1.9,3.5),(-2.7,2.7),(-2.7,-2.7)],-0.6,0.7) | bevel(top_rim,0.22) | rot(91.6289,0,0) | rot(0,0,90) | move(3.168,0,6.5078) | rot(0,0,0.0000) | rot(-13.8870,0,0) | rot(0,-8.5308,0) | move(29.6000,-4.0000,55.4000)
+ra_upper_plate = _ra_upper_plate
+la_upper_plate = _ra_upper_plate | scale(-1,1,1)
+_ra_fore_frame_elbow = cyl(3.9,9.2,segs=20,axis=x,at=(29.6,-4,55.4)) | bevel(sharp,0.28)
+ra_fore_frame_elbow = _ra_fore_frame_elbow
+la_fore_frame_elbow = _ra_fore_frame_elbow | scale(-1,1,1)
+_ra_fore_bracer = loft([(1,ms_oct(0,0,7.2,7.4,1.3)),(5,ms_oct(0,0.4,9.4,9.8,1.3)),(18.0152,ms_oct(0,0.6,10.2,11,1.3)),(24.6152,ms_oct(0,1.6,6.6,7,1.3))],t=0) | bevel(sharp,0.34) | cut(extrude2d([(-2.5,-4.8),(2.5,-4.8),(3.6,-3.7),(3.6,3.7),(2.5,4.8),(-2.5,4.8),(-3.6,3.7),(-3.6,-3.7)],-1,2) | rot(93.5173,0,0) | rot(0,0,180) | move(0,5.7,11.5076)) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_fore_bracer = _ra_fore_bracer
+la_fore_bracer = _ra_fore_bracer | scale(-1,1,1)
+la_fore_top_panel = extrude2d([(-2.416,-4.6),(2.416,-4.6),(3.4,-3.616),(3.4,3.616),(2.416,4.6),(-2.416,4.6),(-3.4,3.616),(-3.4,-3.616)],-1.3,-0.12) | bevel(top_rim,0.16) | rot(93.5173,0,0) | rot(0,0,180) | move(0,5.7,11.5076) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000) | scale(-1,1,1)
+ra_fore_top_panel = extrude2d([(-2.416,-4.6),(2.416,-4.6),(3.4,-3.616),(3.4,3.616),(2.416,4.6),(-2.416,4.6),(-3.4,3.616),(-3.4,-3.616)],-1.3,-0.12) | bevel(top_rim,0.16) | rot(93.5173,0,0) | rot(0,0,180) | move(0,5.7,11.5076) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+_ra_fore_outer_plate = extrude2d([(-2.7,-4.7),(2.7,-4.7),(3.9,-3.5),(3.9,3.5),(2.7,4.7),(-2.7,4.7),(-3.9,3.5),(-3.9,-3.5)],-0.6,0.8) | bevel(top_rim,0.22) | rot(91.7603,0,0) | rot(0,0,90) | move(4.9,0.5,11.5076) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_fore_outer_plate = _ra_fore_outer_plate
+la_fore_outer_plate = _ra_fore_outer_plate | scale(-1,1,1)
+_ra_fore_inner_plate = extrude2d([(-2.6,-4.5),(2.6,-4.5),(3.7,-3.4),(3.7,3.4),(2.6,4.5),(-2.6,4.5),(-3.7,3.4),(-3.7,-3.4)],-0.6,0.6) | bevel(top_rim,0.22) | rot(91.7603,0,0) | rot(0,0,270) | move(-4.9,0.5,11.5076) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_fore_inner_plate = _ra_fore_inner_plate
+la_fore_inner_plate = _ra_fore_inner_plate | scale(-1,1,1)
+_ra_hand_frame_wrist = cyl(2.7,5,segs=18,axis=z,at=(0,0,-0.1)) | bevel(sharp,0.2) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_hand_frame_wrist = _ra_hand_frame_wrist
+la_hand_frame_wrist = _ra_hand_frame_wrist | scale(-1,1,1)
+_ra_hand_palm = loft([(-6,ms_oct(0,0,5.6,7.2,1)),(-1.4,ms_oct(0,0,5.2,6.4,1))],t=0) | bevel(sharp,0.25) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_hand_palm = _ra_hand_palm
+la_hand_palm = _ra_hand_palm | scale(-1,1,1)
+_ra_hand_finger_1 = extrude2d([(0.8,-6),(0.8,-9),(-1.2,-10.6),(-0.4,-12),(2,-11),(3.4,-7.6),(2.8,-5),(1.6,-5)],1.38,3.42) | rot(90,0,0) | bevel(sharp,0.18) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_hand_finger_1 = _ra_hand_finger_1
+la_hand_finger_1 = _ra_hand_finger_1 | scale(-1,1,1)
+_ra_hand_finger_2 = extrude2d([(0.8,-6.5),(0.8,-9.5),(-1.2,-11.1),(-0.4,-12.5),(2,-11.5),(3.4,-8.1),(2.8,-5.5),(1.6,-5.5)],-1.02,1.02) | rot(90,0,0) | bevel(sharp,0.18) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_hand_finger_2 = _ra_hand_finger_2
+la_hand_finger_2 = _ra_hand_finger_2 | scale(-1,1,1)
+_ra_hand_finger_3 = extrude2d([(0.8,-6),(0.8,-9),(-1.2,-10.6),(-0.4,-12),(2,-11),(3.4,-7.6),(2.8,-5),(1.6,-5)],-3.42,-1.38) | rot(90,0,0) | bevel(sharp,0.18) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_hand_finger_3 = _ra_hand_finger_3
+la_hand_finger_3 = _ra_hand_finger_3 | scale(-1,1,1)
+_ra_hand_thumb = extrude2d([(-4,-4),(-4.1,-7.6),(-3,-9.4),(-1.8,-7.6),(-1.6,-3.4),(-2.9,-2.6)],-3,-0.4) | rot(90,0,0) | bevel(sharp,0.18) | rot(0,0,0.0000) | rot(58.9282,0,0) | rot(0,5.2901,0) | move(28.6000,14.0000,44.6000)
+ra_hand_thumb = _ra_hand_thumb
+la_hand_thumb = _ra_hand_thumb | scale(-1,1,1)

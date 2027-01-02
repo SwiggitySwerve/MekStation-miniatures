@@ -1,0 +1,5 @@
+# Narrow yoke with a rear counterweight.
+ct_pelvis_yoke = ms_side([(-8.6,48.6),(-4,45),(2.6,45),(5,48),(5,52.4),(-8.6,52.4)],-90,90) | intersect(ms_front([(-3,44.8),(3,44.8),(4.6,48),(4.6,52.6),(-4.6,52.6),(-4.6,48)],-90,90)) | bevel(sharp,0.3)
+ct_hip_frame_axle = cyl(2.6,26,segs=20,axis=x,at=(0,-2,50)) | bevel(sharp,0.22)
+ct_waist_frame_ring = cyl(5.8,6,segs=26,axis=z,at=(0,-2,54.6)) | bevel(sharp,0.25)
+ct_waist_rim = cyl(6.9,1.6,segs=26,axis=z,at=(0,-2,53.8)) | bevel(sharp,0.22)

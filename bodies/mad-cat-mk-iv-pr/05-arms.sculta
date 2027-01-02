@@ -1,0 +1,33 @@
+# Drop shoulders and low flat-nosed pods
+_a_upper_shoulder = ms_side([(-11,68),(-6,64),(2,64),(6,68),(5,76.4),(0,79.4),(-8,79.4),(-12,75)],-90,90) | intersect(ms_front([(28,64),(34,63),(38.4,66.4),(37.8,72.6),(33.4,80.2),(28,80.2)],-90,90)) | bevel(sharp,0.5)
+ra_upper_shoulder = _a_upper_shoulder
+la_upper_shoulder = ms_left(_a_upper_shoulder)
+_a_upper_pad = extrude2d([(-7.4629,1.2244),(1.4629,1.2244),(2.3,2.1917),(2.3,5.6657),(1.4629,6.633),(-7.4629,6.633),(-8.3,5.6657),(-8.3,2.1917)],-0.6,1) | bevel(top_rim,0.3) | rot(59.9314,0,0) | rot(0,0,90) | move(37.8,0,72.6)
+ra_upper_pad = _a_upper_pad
+la_upper_pad = ms_left(_a_upper_pad)
+_a_upper_frame_drop = ms_side([(-8,56),(1.4,56),(3,67),(-9,67)],30.6,35.8) | bevel(sharp,0.35)
+ra_upper_frame_drop = _a_upper_frame_drop
+la_upper_frame_drop = ms_left(_a_upper_frame_drop)
+_a_upper_pod = ms_side([(-18,53),(-12,48.4),(11,48.4),(16.6,51),(16.6,61),(13,63.4),(-9,63.4),(-18,60)],-90,90) | intersect(ms_front([(29.2,47.6),(36.6,47.6),(40.2,51.6),(40.2,60.6),(36.6,64.2),(30,64.2),(27,60.6),(27,50.6)],-90,90)) | intersect(extrude2d([(27,-13),(29.6,-19),(37,-19),(41,-12),(41,12.6),(38.6,17.4),(29.4,17.4),(26,14)],-90,90)) | bevel(sharp,0.5)
+ra_upper_pod = _a_upper_pod
+la_upper_pod = ms_left(_a_upper_pod)
+_a_upper_nose_plate = ms_front([(30.8,50.8),(36.6,50.8),(38,52.2),(38,59.8),(36.6,61.2),(30.8,61.2),(29.4,59.8),(29.4,52.2)],15.6,17.7) | bevel(sharp,0.32)
+ra_upper_nose_plate = _a_upper_nose_plate
+la_upper_nose_plate = ms_left(_a_upper_nose_plate)
+_a_upper_spine = ms_side([(9.4,62.6),(6.4,66),(-13,66.6),(-20.4,63.4),(-17,59)],31.4,36.2) | bevel(sharp,0.38)
+ra_upper_spine = _a_upper_spine
+la_upper_spine = ms_left(_a_upper_spine)
+_a_upper_tail = ms_side([(-15,51.4),(-22,53.4),(-22.4,58.6),(-15,61)],-90,90) | intersect(ms_front([(30.8,50.8),(36.2,50.8),(37.6,52.2),(37.6,60),(36.2,61.4),(30.8,61.4),(29.4,60),(29.4,52.2)],-90,90)) | bevel(sharp,0.4)
+ra_upper_tail = _a_upper_tail
+la_upper_tail = ms_left(_a_upper_tail)
+_a_upper_frame_tail = box(4.6,4.6,4,at=(33.5,-20.9,56)) | bevel(sharp,0.3)
+ra_upper_frame_tail = _a_upper_frame_tail
+la_upper_frame_tail = ms_left(_a_upper_frame_tail)
+_a_upper_belly = ms_side([(-10,49.6),(-8,46.8),(7,46.8),(10,49.6)],30.6,36.2) | bevel(sharp,0.35)
+ra_upper_belly = _a_upper_belly
+la_upper_belly = ms_left(_a_upper_belly)
+_a_upper_flank_rear = ms_side([(-10.8,51.8),(-2.8,51.8),(-1.6,53),(-1.6,59.2),(-2.8,60.4),(-10.8,60.4),(-12,59.2),(-12,53)],39.2,41.4) | bevel(sharp,0.3)
+ra_upper_flank_rear = _a_upper_flank_rear
+la_upper_flank_rear = ms_left(_a_upper_flank_rear)
+la_upper_flank = ms_side([(0.4,51.8),(10.2,51.8),(11.4,53),(11.4,59.2),(10.2,60.4),(0.4,60.4),(-0.8,59.2),(-0.8,53)],39.2,41.4) | bevel(sharp,0.3) | scale(-1,1,1)
+ra_upper_flank = ms_side([(0.4,51.8),(10.2,51.8),(11.4,53),(11.4,59.2),(10.2,60.4),(0.4,60.4),(-0.8,59.2),(-0.8,53)],39.2,41.4) | bevel(sharp,0.3)

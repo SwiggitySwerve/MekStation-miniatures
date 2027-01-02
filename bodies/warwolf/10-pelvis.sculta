@@ -1,0 +1,9 @@
+# Wide pelvis with an apron. Swivel at z 51.
+ct_pelvis_core = ms_side([(-10,48.6),(8.6,48.6),(10.6,43),(5,35.4),(-5,35.4),(-12,42)],-12.4,12.4) | intersect(ms_front([(-10,49.4),(10,49.4),(11.4,43.5),(6,35),(-6,35),(-11.4,43.5)],-13,11.6)) | bevel(sharp,0.45)
+ct_skirt_apron = ms_side([(6,48),(11.6,47.4),(13.9,42),(9.4,31.6),(5,33)],-7.4,7.4) | intersect(ms_front([(-5.4,48.4),(5.4,48.4),(6.4,42),(3.6,34),(0,31),(-3.6,34),(-6.4,42)],4,14.9)) | bevel(sharp,0.4)
+ct_skirt_plate_r = ms_side([(5,47.4),(10.3,46.6),(11.7,42.4),(8,36.4),(4,38)],5.9,13.7) | intersect(ms_front([(6.9,48),(11.7,47),(12.7,42),(10.4,37),(7.4,36)],3,12.7)) | bevel(sharp,0.35)
+ct_skirt_plate_l = ms_side([(5,47.4),(10.3,46.6),(11.7,42.4),(8,36.4),(4,38)],-13.7,-5.9) | intersect(ms_front([(-6.9,48),(-11.7,47),(-12.7,42),(-10.4,37),(-7.4,36)],3,12.7)) | bevel(sharp,0.35)
+ct_pelvis_rump = ms_side([(-8,48),(-13.4,47),(-15.4,42.4),(-11,36.6),(-6,37)],-8.4,8.4) | intersect(ms_front([(-7.4,48.6),(7.4,48.6),(6,36),(-6,36)],-16.4,-5)) | bevel(sharp,0.4)
+ct_hip_frame_axle = cyl(4.7,31,segs=24,axis="x") | bevel(sharp,0.22) | move(0,-1.6,43.2)
+ct_waist_frame_drum = cyl(8.4,7,segs=28,axis="z") | bevel(sharp,0.22) | move(0,-1,50.4)
+ct_waist_rim_collar = cyl(9.7,1.8,segs=28,axis="z") | bevel(sharp,0.3) | move(0,-1,49.4)

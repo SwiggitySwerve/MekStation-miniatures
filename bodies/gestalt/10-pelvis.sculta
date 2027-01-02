@@ -1,0 +1,6 @@
+ct_pelvis_keel = extrude2d([(-6,53.6),(-6.4,46),(-2,40.4),(4.6,41.6),(8,49),(6.6,53.6)],-4.8,4.8) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.4)
+ct_pelvis_yoke = loft([(46.4,ms_oct(0,0,11,9,1.5)),(50,ms_oct(0,0,14,11,1.5)),(54.4,ms_oct(0,0,12,9.4,1.5))],t=0) | bevel(sharp,0.34)
+ct_pelvis_frame_axle = cyl(3.6,23.2,segs=20,axis=x,at=(0,0,49.4)) | bevel(sharp,0.25)
+ct_hip_crest_r = extrude2d([(8.6,52.4),(11.6,49.6),(13.8,50.4),(11.6,55.6),(6,57.4),(4,53)],-4.4,4.4) | rot(90,0,0) | bevel(sharp,0.34)
+ct_hip_crest_l = extrude2d([(-4,53),(-6,57.4),(-11.6,55.6),(-13.8,50.4),(-11.6,49.6),(-8.6,52.4)],-4.4,4.4) | rot(90,0,0) | bevel(sharp,0.34)
+ct_waist_frame_spine = cyl(4.4,16,segs=20,axis=z,at=(0,-0.6,60)) | bevel(sharp,0.24)

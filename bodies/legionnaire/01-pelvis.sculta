@@ -1,0 +1,20 @@
+# Pelvis, swivel and the hanging hip strips
+ct_pelvis_block = extrude2d([(-5.6,43.2),(4.6,43.2),(6.6,46.4),(6.2,51.4),(-5.8,51.4),(-7,47)],-8.9,8.9) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(3.4,41.4),(6.2,44.6),(6.9,48),(5.4,52),(-5.4,52),(-6.9,48),(-6.2,44.6),(-3.4,41.4)],-8.6,9) | rot(90,0,0)) | bevel(sharp,0.35)
+ct_pelvis_frame_hips = cyl(3.5,20.8,segs=20,axis=x,at=(0,0,49.5)) | bevel(sharp,0.3)
+_ct_hip_cap_bearing = cyl(2.3,4.15,segs=16,axis=x,at=(11.875,0,49.5)) | bevel(sharp,0.3)
+ct_hip_cap_bearing_r = _ct_hip_cap_bearing
+ct_hip_cap_bearing_l = _ct_hip_cap_bearing | scale(-1,1,1)
+ct_waist_frame_ring = cyl(5.6,7.4,segs=24,axis=z,at=(0,-0.4,54.3)) | bevel(sharp,0.3)
+ct_waist_rim = cyl(6.5,1.4,segs=24,axis=z,at=(0,-0.4,52.8)) | bevel(sharp,0.25)
+ct_skirt_belt = extrude2d([(7.9,-6.6),(9.2,-4.6),(9.2,4.8),(6.7,8.1),(-6.7,8.1),(-9.2,4.8),(-9.2,-4.6),(-7.9,-6.6)],48.2,51.8) | bevel(sharp,0.4)
+ct_skirt_front_middle = extrude2d([(7.6,35.1),(9.4,35.1),(8.95,51.6),(7.3,51.6)],-3.75,3.75) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(0,35.8),(1.75,37.6),(1.75,50.6),(-1.75,50.6),(-1.75,37.6)],-11.4,-5.3) | rot(90,0,0)) | bevel(sharp,0.26)
+_ct_skirt_front_side = extrude2d([(6.9,37.7),(8.7,37.7),(8.25,51.4),(6.6,51.4)],0.15,7.5) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(3.825,38.4),(5.5,40.2),(5.5,50.4),(2.15,50.4),(2.15,40.2)],-10.7,-4.6) | rot(90,0,0)) | bevel(sharp,0.26)
+ct_skirt_front_side_r = _ct_skirt_front_side
+ct_skirt_front_side_l = _ct_skirt_front_side | scale(-1,1,1)
+_ct_skirt_hip = extrude2d([(-3.4,40.8),(2.8,40.8),(3.9,44),(3.4,54),(-3.8,54),(-4.3,44)],11.2,17.5) | rot(90,0,0) | rot(0,0,90) | intersect(extrude2d([(13.2,43.2),(14.7,41.8),(15.5,43),(14.9,51.6),(13.2,53)],-5.9,6.3) | rot(90,0,0)) | bevel(sharp,0.3)
+ct_skirt_hip_r = _ct_skirt_hip
+ct_skirt_hip_l = _ct_skirt_hip | scale(-1,1,1)
+ct_skirt_rear_middle = extrude2d([(0,-13.6),(3.3,-11.4),(3.6,0.8),(-3.6,0.8),(-3.3,-11.4)],-0.9,0.9) | rot(90,0,0) | bevel(sharp,0.28) | rot(5,0,0) | rot(0,0,180) | move(0,-7.3,50)
+_ct_skirt_rear_side = extrude2d([(-1.1,-9.4),(1.1,-9.4),(1.7,-8.8),(1.7,0.2),(1.1,0.8),(-1.1,0.8),(-1.7,0.2),(-1.7,-8.8)],-0.85,0.85) | rot(90,0,0) | bevel(sharp,0.26) | rot(7,0,0) | rot(0,0,208) | move(6.3,-6.4,49.9)
+ct_skirt_rear_side_r = _ct_skirt_rear_side
+ct_skirt_rear_side_l = _ct_skirt_rear_side | scale(-1,1,1)

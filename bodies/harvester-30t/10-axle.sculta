@@ -1,0 +1,8 @@
+# Slim gearbox pelvis with a visible drive drum and short mud flaps.
+ct_pelvis_gearbox = ms_front([(-5.4,45),(-3.4,42.4),(3.4,42.4),(5.4,45),(5.4,53.4),(-5.4,53.4)],-8.4,9.4) | intersect(ms_side([(-6.4,45.4),(-3.4,42.4),(3.4,42.4),(7.4,46),(7.4,53.4),(-6.4,53.4)],-7.4,7.4)) | bevel(sharp,0.32) | cut(box(260,260,0.5,at=(0,0,47.45)) | cut(ms_front([(-5,45.136),(-3.203,42.8),(3.203,42.8),(5,45.136),(5,53),(-5,53)],-8,9) | intersect(ms_side([(-6,45.5657),(-3.2343,42.8),(3.2465,42.8),(7,46.1781),(7,53),(-6,53)],-7,7))))
+ct_hip_frame_axle = cyl(4.4,22.8,segs=22,axis="x",at=(0,0,50)) | bevel(sharp,0.25)
+ct_hip_bearing_r = cyl(5.3,1.8,segs=24,axis="x",at=(5.7,0,50)) | bevel(sharp,0.35)
+ct_hip_bearing_l = ct_hip_bearing_r | scale(-1,1,1)
+ct_waist_frame_drum = cyl(6.6,3.8,segs=26,axis="z",at=(0,0,54.5)) | bevel(sharp,0.25)
+ct_waist_bearing = cyl(7.6,1.4,segs=28,axis="z",at=(0,0,54.5)) | bevel(sharp,0.3)
+ct_pelvis_drawbar = ms_front([(-2.2,44),(2.2,44),(2.2,48.4),(-2.2,48.4)],-14.6,-3) | intersect(ms_side([(-5,48.8),(-11,48.4),(-12.6,47.2),(-12.6,45.4),(-11.6,44.4),(-5,44.4)],-4.2,4.2)) | bevel(sharp,0.26)

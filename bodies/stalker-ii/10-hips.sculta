@@ -1,0 +1,9 @@
+# Broad bridge pelvis under the hull. Swivel at z 51.
+ct_pelvis_frame_core = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-11,0,39) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(11,0,39)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-8,39)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,9,39)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0.5,39)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0.5,49.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(9.3,9,39)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-9.3,9,39)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(9.3,-8,39)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-9.3,-8,39)) | bevel(sharp,0.28)
+ct_hip_frame_axle = cyl(5,36.8,segs=24,axis=x,at=(0,0.6,44.5)) | bevel(sharp,0.24)
+ct_pelvis_bridge = extrude2d([(-9.4,42),(10,42),(12.4,45),(11,49.2),(-10.4,49.2),(-11.8,45.6)],-13.6,13.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.42)
+ct_groin_wedge = extrude2d([(5,34.6),(8.4,34),(13.4,43.4),(12,47.6),(5,47.6)],-6,6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36)
+ct_groin_cap = extrude2d([(8,37.2),(10.4,36.9),(14.4,43.6),(13.2,46),(8,46)],-3.6,3.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.26)
+ct_pelvis_rear = extrude2d([(-6,36),(-9.4,36.6),(-13.4,44),(-12.4,47.8),(-6,47.8)],-7,7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.36)
+ct_waist_frame_ring = cyl(12,5.2,segs=32,axis=z,at=(0,0,51)) | bevel(sharp,0.24)
+ct_waist_bearing = cyl(13.4,1.4,segs=32,axis=z,at=(0,0,50.6)) | bevel(sharp,0.2)

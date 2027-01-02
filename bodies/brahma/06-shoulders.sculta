@@ -1,0 +1,13 @@
+# Caps over pointed outer petals. The left petal is selectable.
+ra_upper_frame_shoulder = cyl(3.8,10.8,segs=22,axis=x,at=(23.6,-0.6,77.6)) | bevel(sharp,0.16)
+la_upper_frame_shoulder = ra_upper_frame_shoulder | scale(-1,1,1)
+ra_upper_cap = loft([(73.4,ms_oct(27.4,-0.6,10,12.6,2.4)),(78.4,ms_oct(27.4,-0.6,12,15,3)),(84.6,ms_oct(25.4,-0.8,8.4,10.4,2.4)),(86.6,ms_oct(24.6,-0.9,5.4,7,1.6))],t=0) | bevel(sharp,0.36)
+la_upper_cap = ra_upper_cap | scale(-1,1,1)
+ra_upper_petal = ms_side([(-5.64,82.4),(4.44,82.4),(5.4,79.456),(5.4,71.728),(-0.6,64),(-6.6,71.728),(-6.6,79.456)],31.8,35.2) | bevel(sharp,0.45)
+la_upper_petal = ra_upper_petal | scale(-1,1,1)
+ra_upper_petal_cover = extrude2d([(-2.5,-4.7),(2.5,-4.7),(4.2,-3),(4.2,3),(2.5,4.7),(-2.5,4.7),(-4.2,3),(-4.2,-3)],-1.8,0) | bevel(top_rim,0.16) | rot(90,0,0) | rot(0,0,0) | rot(0,0,-90) | move(-36,-0.6,75.6) | scale(-1,1,1)
+la_upper_petal_cover = extrude2d([(-2.5,-4.7),(2.5,-4.7),(4.2,-3),(4.2,3),(2.5,4.7),(-2.5,4.7),(-4.2,3),(-4.2,-3)],-1.8,0) | bevel(top_rim,0.16) | rot(90,0,0) | rot(0,0,0) | rot(0,0,-90) | move(-36,-0.6,75.6)
+ra_upper_frame_arm = loft([(57.4,ms_oct(28.8,-1.8,5.2,6.2,1.2)),(75,ms_oct(28,-0.8,6.4,7.6,1.4))],t=0) | bevel(sharp,0.24)
+la_upper_frame_arm = ra_upper_frame_arm | scale(-1,1,1)
+ra_upper_sleeve = loft([(61.4,ms_oct(28.8,-1.5,7.8,8.8,1.8)),(72.4,ms_oct(28.2,-0.9,9,10.4,2))],t=0) | bevel(sharp,0.3)
+la_upper_sleeve = ra_upper_sleeve | scale(-1,1,1)

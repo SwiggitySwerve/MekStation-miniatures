@@ -1,0 +1,15 @@
+_ra_upper_joint = loft([(71.4,ms_oct(26.4,0,6.6,9,1.4)),(77,ms_oct(26.6,0,8,11,1.4)),(82,ms_oct(26,0,6,8.6,1.4))],t=0) | bevel(sharp,0.32)
+ra_upper_joint = _ra_upper_joint
+la_upper_joint = _ra_upper_joint | scale(-1,1,1)
+_ra_upper_spike = extrude2d([(26,82.8),(30.4,79.6),(31.8,70.4),(34.6,71.6),(35.4,82.6),(41,92.6),(31,89.4),(24.4,88),(21.4,83)],-6.6,6.6) | rot(90,0,0) | bevel(sharp,0.4)
+ra_upper_spike = _ra_upper_spike
+la_upper_spike = _ra_upper_spike | scale(-1,1,1)
+_ra_upper_bone = loft([(0.2,ms_oct(0,0,5.4,6,1.1)),(10.487,ms_oct(0,0,7,8.4,1.1)),(18.0672,ms_oct(0,0,5.6,7,1.1))],t=0) | bevel(sharp,0.28) | rot(0,0,0.0000) | rot(-13.3419,0,0) | rot(0,-11.1888,0) | move(30.0000,-4.4000,59.4000)
+ra_upper_bone = _ra_upper_bone
+la_upper_bone = _ra_upper_bone | scale(-1,1,1)
+_ra_fore_frame_elbow = cyl(3.5,8,segs=20,axis=x,at=(30,-4.4,59.4)) | bevel(sharp,0.25)
+ra_fore_frame_elbow = _ra_fore_frame_elbow
+la_fore_frame_elbow = _ra_fore_frame_elbow | scale(-1,1,1)
+_ra_fore_elbow_fin = extrude2d([(-5,63.6),(-9.4,67.4),(-15.4,69.6),(-11.4,61.4),(-7,55.6),(-3.4,57)],28.8,31.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.28)
+ra_fore_elbow_fin = _ra_fore_elbow_fin
+la_fore_elbow_fin = _ra_fore_elbow_fin | scale(-1,1,1)

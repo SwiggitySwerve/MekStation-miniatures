@@ -1,0 +1,53 @@
+# Two-step pyramid shoulders, cuffed bracers and closed fists.
+_a_upper_frame_ball = cyl(5,7.2,segs=16,axis=x,at=(32.4,-0.4,71.4)) | bevel(sharp,0.25)
+ra_upper_frame_ball = _a_upper_frame_ball
+la_upper_frame_ball = _a_upper_frame_ball | scale(-1,1,1)
+ra_upper_step_low = loft([(62.4,ms_oct(33.4,-0.4,18,20.6,3)),(64.4,ms_oct(33.4,-0.4,19.4,22,3.2)),(75.4,ms_oct(32.6,-0.4,13.4,16,2.6))],t=0) | bevel(sharp,0.42)
+ra_upper_outer_plate = extrude2d([(-5,-2.4),(-3.9,-3.5),(3.9,-3.5),(5,-2.4),(5,2.4),(3.9,3.5),(-3.9,3.5),(-5,2.4)],-0.55,0.8) | rot(90,0,0) | bevel(sharp,0.2) | rot(19.0577,0,0) | rot(0,0,-90) | move(41.2,-0.4,69.9)
+la_upper_step_low = loft([(62.4,ms_oct(33.4,-0.4,18,20.6,3)),(64.4,ms_oct(33.4,-0.4,19.4,22,3.2)),(75.4,ms_oct(32.6,-0.4,13.4,16,2.6))],t=0) | bevel(sharp,0.42) | cut(extrude2d([(-5,-2.3),(-3.8,-3.5),(3.8,-3.5),(5,-2.3),(5,2.3),(3.8,3.5),(-3.8,3.5),(-5,2.3)],-1.5,1.3) | rot(90,0,0) | rot(19.0577,0,0) | rot(0,0,-90) | move(41.2,-0.4,69.9)) | scale(-1,1,1)
+la_upper_step_panel = extrude2d([(-4.8,-2.22),(-3.72,-3.3),(3.72,-3.3),(4.8,-2.22),(4.8,2.22),(3.72,3.3),(-3.72,3.3),(-4.8,2.22)],0.1,1.65) | rot(90,0,0) | bevel(sharp,0.16) | rot(19.0577,0,0) | rot(0,0,-90) | move(41.2,-0.4,69.9) | scale(-1,1,1)
+_a_upper_step_high = loft([(74.6,ms_oct(32.4,-0.4,14.2,16.8,2.6)),(77,ms_oct(32.2,-0.4,14.2,16.8,2.6)),(83,ms_oct(31.2,-0.4,8.2,10.6,1.8))],t=0) | bevel(sharp,0.38)
+ra_upper_step_high = _a_upper_step_high
+la_upper_step_high = _a_upper_step_high | scale(-1,1,1)
+_a_upper_sleeve = loft([(-0.6,ms_oct(0,0,8.8,9.6,2)),(2.6,ms_oct(0,0,11.2,12,2.4)),(12,ms_oct(0,0,10.4,11.4,2.2))],t=0) | bevel(sharp,0.36) | rot(-3.6216,0,0) | rot(0,-4.5378,0) | move(34.4,-1.2,53.4)
+ra_upper_sleeve = _a_upper_sleeve
+la_upper_sleeve = _a_upper_sleeve | scale(-1,1,1)
+_a_upper_frame_elbow = cyl(4.3,12,segs=16,axis=x,at=(34.6,-1.2,52.4)) | bevel(sharp,0.25)
+ra_upper_frame_elbow = _a_upper_frame_elbow
+la_upper_frame_elbow = _a_upper_frame_elbow | scale(-1,1,1)
+_a_fore_frame_core = loft([(-1.6,ms_oct(0,0,7.4,7.6,1.6)),(22,ms_oct(0,0,7,7,1.6))],t=0) | bevel(sharp,0.3) | scale(-1,1,1) | rot(-13.3568,0,0) | rot(0,177.732,0) | move(34.4,-1.2,52.6)
+ra_fore_frame_core = _a_fore_frame_core
+la_fore_frame_core = _a_fore_frame_core | scale(-1,1,1)
+_a_fore_bracer = loft([(1.4,ms_oct(0,0,10,10.4,2.2)),(3.4,ms_oct(0,0.4,11.6,12.2,2.4)),(16.6,ms_oct(0.3,0.6,12.8,13.2,2.6))],t=0) | bevel(sharp,0.42) | scale(-1,1,1) | rot(-13.3568,0,0) | rot(0,177.732,0) | move(34.4,-1.2,52.6)
+ra_fore_bracer = _a_fore_bracer
+la_fore_bracer = _a_fore_bracer | scale(-1,1,1)
+_a_fore_cuff_rim = loft([(16,ms_oct(0.3,0.6,13.5,13.9,2.8)),(18.8,ms_oct(0.3,0.6,13.8,14.2,2.8))],t=0) | bevel(sharp,0.3) | scale(-1,1,1) | rot(-13.3568,0,0) | rot(0,177.732,0) | move(34.4,-1.2,52.6)
+ra_fore_cuff_rim = _a_fore_cuff_rim
+la_fore_cuff_rim = _a_fore_cuff_rim | scale(-1,1,1)
+_a_fore_front_plate = extrude2d([(-4.4,-3.7),(-3.2,-4.9),(3.2,-4.9),(4.4,-3.7),(4.4,3.3),(3.2,4.5),(-3.2,4.5),(-4.4,3.3)],-0.85,0.8) | rot(90,0,0) | bevel(sharp,0.2) | rot(-3,0,0) | move(0.15,6.84,9.4) | scale(-1,1,1) | rot(-13.3568,0,0) | rot(0,177.732,0) | move(34.4,-1.2,52.6)
+ra_fore_front_plate = _a_fore_front_plate
+la_fore_front_plate = _a_fore_front_plate | scale(-1,1,1)
+_a_fore_outer_plate = extrude2d([(-4.5,-3.7),(-3.3,-4.9),(3.3,-4.9),(4.5,-3.7),(4.5,3.3),(3.3,4.5),(-3.3,4.5),(-4.5,3.3)],-0.85,0.9) | rot(90,0,0) | bevel(sharp,0.2) | rot(-3.9,0,0) | rot(0,0,-90) | move(6.21,0.5,9.4) | scale(-1,1,1) | rot(-13.3568,0,0) | rot(0,177.732,0) | move(34.4,-1.2,52.6)
+ra_fore_outer_plate = _a_fore_outer_plate
+la_fore_outer_plate = _a_fore_outer_plate | scale(-1,1,1)
+_a_hand_frame_wrist = loft([(-2,ms_oct(0,0,6,6,1.4)),(2,ms_oct(0,0,6,6,1.4))],t=0) | bevel(sharp,0.3) | scale(-1,1,1) | rot(-11.3072,0,0) | rot(0,-178.727,0) | move(35.2,3.6,32.6)
+ra_hand_frame_wrist = _a_hand_frame_wrist
+la_hand_frame_wrist = _a_hand_frame_wrist | scale(-1,1,1)
+_a_hand_palm = loft([(0.6,ms_oct(0,0,7.4,8.4,1.5)),(2.4,ms_oct(0,0,8.6,9.6,1.7)),(6,ms_oct(0,0,8,9,1.6))],t=0) | bevel(sharp,0.32) | scale(-1,1,1) | rot(-11.3072,0,0) | rot(0,-178.727,0) | move(35.2,3.6,32.6)
+ra_hand_palm = _a_hand_palm
+la_hand_palm = _a_hand_palm | scale(-1,1,1)
+_a_hand_finger_1 = extrude2d([(-3,7.8),(-1.6,10),(3,10),(4.9,8),(4.7,4.6),(-3,4.6)],-0.8,7.1) | rot(90,0,0) | intersect(extrude2d([(-4.1,4.85),(-3.85,4.6),(-2.45,4.6),(-2.2,4.85),(-2.2,9.75),(-2.45,10),(-3.85,10),(-4.1,9.75)],-6,7.9) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.2) | scale(-1,1,1) | rot(-11.3072,0,0) | rot(0,-178.727,0) | move(35.2,3.6,32.6)
+ra_hand_finger_1 = _a_hand_finger_1
+la_hand_finger_1 = _a_hand_finger_1 | scale(-1,1,1)
+_a_hand_finger_2 = extrude2d([(-3,7.8),(-1.6,10),(3,10),(4.9,8),(4.7,4.6),(-3,4.6)],-2.95,4.95) | rot(90,0,0) | intersect(extrude2d([(-1.95,4.85),(-1.7,4.6),(-0.3,4.6),(-0.05,4.85),(-0.05,9.75),(-0.3,10),(-1.7,10),(-1.95,9.75)],-6,7.9) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.2) | scale(-1,1,1) | rot(-11.3072,0,0) | rot(0,-178.727,0) | move(35.2,3.6,32.6)
+ra_hand_finger_2 = _a_hand_finger_2
+la_hand_finger_2 = _a_hand_finger_2 | scale(-1,1,1)
+_a_hand_finger_3 = extrude2d([(-3,7.8),(-1.6,10),(3,10),(4.9,8),(4.7,4.6),(-3,4.6)],-5.1,2.8) | rot(90,0,0) | intersect(extrude2d([(0.2,4.85),(0.45,4.6),(1.85,4.6),(2.1,4.85),(2.1,9.75),(1.85,10),(0.45,10),(0.2,9.75)],-6,7.9) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.2) | scale(-1,1,1) | rot(-11.3072,0,0) | rot(0,-178.727,0) | move(35.2,3.6,32.6)
+ra_hand_finger_3 = _a_hand_finger_3
+la_hand_finger_3 = _a_hand_finger_3 | scale(-1,1,1)
+_a_hand_finger_4 = extrude2d([(-3,7.8),(-1.6,10),(3,10),(4.9,8),(4.7,4.6),(-3,4.6)],-7.25,0.65) | rot(90,0,0) | intersect(extrude2d([(2.35,4.85),(2.6,4.6),(4,4.6),(4.25,4.85),(4.25,9.75),(4,10),(2.6,10),(2.35,9.75)],-6,7.9) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.2) | scale(-1,1,1) | rot(-11.3072,0,0) | rot(0,-178.727,0) | move(35.2,3.6,32.6)
+ra_hand_finger_4 = _a_hand_finger_4
+la_hand_finger_4 = _a_hand_finger_4 | scale(-1,1,1)
+_a_hand_thumb = extrude2d([(-5,3.4),(-4,2.4),(-2.6,2.4),(-2,3),(-2,7.8),(-2.4,8.2),(-4.1,8.2),(-5,7.3)],-8.2,1.6) | rot(90,0,0) | intersect(extrude2d([(1.4,3.3),(2.3,2.4),(4.3,2.4),(5.2,3.3),(5.2,7.3),(4.3,8.2),(2.3,8.2),(1.4,7.3)],-8,1) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.24) | scale(-1,1,1) | rot(-11.3072,0,0) | rot(0,-178.727,0) | move(35.2,3.6,32.6)
+ra_hand_thumb = _a_hand_thumb
+la_hand_thumb = _a_hand_thumb | scale(-1,1,1)

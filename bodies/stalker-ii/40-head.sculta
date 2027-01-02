@@ -1,0 +1,9 @@
+# Sensor head: low wedge block with one narrow lens strip and flat cheeks.
+hd_frame_collar = cyl(6.2,3.4,segs=24,axis=z,at=(0,3,88.7)) | bevel(sharp,0.22)
+hd_block = extrude2d([(-4.6,89.2),(10,89.2),(12,90.6),(11.6,93.4),(7.6,97),(-3.4,97),(-5.6,94)],-7.4,7.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.42)
+hd_glass_strip = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-5.4,0,91.5) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(5.4,0,91.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,7,91.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,12.5,91.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,9.75,91.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,9.75,93.3)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(4.6,12.5,91.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-4.6,12.5,91.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(4.6,7,91.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-4.6,7,91.5)) | bevel(sharp,0.14)
+hd_brow = extrude2d([(5,93),(12.9,93),(12.6,94),(8.4,97.7),(5,97.7)],-6,6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.26)
+_cheek = extrude2d([(-3,90),(7.6,90),(8.8,91.4),(8,94.6),(5.4,96),(-2.6,96),(-3.8,94.6)],6.8,9.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.3)
+hd_rcheek = _cheek
+hd_lcheek = _cheek | scale(-1,1,1)
+hd_top_plate = extrude2d([(-3.8,-2.4),(3.8,-2.4),(4.6,-1.4),(4.6,3.6),(3.6,4.6),(-3.6,4.6),(-4.6,3.6),(-4.6,-1.4)],96.4,98.3) | bevel(sharp,0.24)

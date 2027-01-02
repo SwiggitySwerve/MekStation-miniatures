@@ -1,0 +1,6 @@
+# Low visor set between open cheeks. Clear air left, right and below the glass.
+hd_frame_neck = cyl(3.5,4.4,segs=20,axis=z,at=(0,1,80.4)) | bevel(sharp,0.2)
+hd_skull = extrude2d([(-4.4,81.2),(4.8,81.2),(7,83.2),(6.4,87),(3.4,90.4),(-2.2,91),(-4.4,88.6)],-3.7,3.7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.45)
+hd_glass_visor = extrude2d([(5.4,84.2),(7.6,84.2),(6.9,87),(4.5,89.3),(3.6,88)],-3.05,3.05) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.2)
+hd_brow = extrude2d([(-1,89.3),(4.1,89.5),(5.5,88.9),(4.4,91),(-0.6,92.2)],-2.6,2.6) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.22)
+hd_chin = extrude2d([(3.6,80.8),(6.6,81.3),(8.1,83),(7.4,84.3),(3.6,84.3)],-2.9,2.9) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.25)

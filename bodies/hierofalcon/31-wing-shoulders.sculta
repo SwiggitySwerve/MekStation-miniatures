@@ -1,0 +1,31 @@
+# Side torsos with a flat front fitting face, three fixed feathers behind.
+_xt_core = loft([(-11.4,[(6,60),(8,58),(14.8,58),(16.8,60),(16.8,71.6),(14.8,73.6),(8,73.6),(6,71.6)]),(-8,[(6.2,58.8),(8.4,56.6),(16.6,56.6),(18.8,58.8),(18.8,73.8),(16.6,76),(8.4,76),(6.2,73.8)]),(1,[(6.4,58.8),(8.6,56.6),(17.2,56.6),(19.4,58.8),(19.4,75),(17.2,77.2),(8.6,77.2),(6.4,75)]),(12.8,[(5.4,60.7),(7.1,59),(12.7,59),(14.4,60.7),(14.4,70.7),(12.7,72.4),(7.1,72.4),(5.4,70.7)])],t=0) | bevel(sharp,0.4) | rot(90,0,0)
+rt_core = _xt_core
+lt_core = _xt_core | scale(-1,1,1)
+_xt_front_seat = extrude2d([(-4.3,-3.3),(-1.3,-6.3),(3.5,-6.3),(4.3,-5.5),(4.3,5.5),(3.5,6.3),(-2.7,6.3),(-4.3,4.7)],-0.9,1.1) | bevel(top_rim,0.35) | rot(88.2816,0,0) | rot(0,0,0) | rot(0,0,180) | move(11.6,11.1,65.8)
+rt_front_seat = _xt_front_seat
+lt_front_seat = _xt_front_seat | scale(-1,1,1)
+_xt_frame_joint = cyl(4.2,9,segs=22,axis=x,at=(20.5,0.4,68.4)) | bevel(sharp,0.3)
+rt_frame_joint = _xt_frame_joint
+lt_frame_joint = _xt_frame_joint | scale(-1,1,1)
+_xt_strake = extrude2d([(8.6,13.2),(13,12),(19.6,5),(20.6,-4),(17,-9),(8,-9)],75.2,77.9) | bevel(sharp,0.4)
+rt_strake = _xt_strake
+lt_strake = _xt_strake | scale(-1,1,1)
+_xt_rear_seat = extrude2d([(-3.5,-3.4),(-2.2,-4.7),(2.2,-4.7),(3.5,-3.4),(3.5,3.4),(2.2,4.7),(-2.2,4.7),(-3.5,3.4)],-0.9,1.1) | bevel(top_rim,0.3) | rot(90,0,0) | rot(0,0,0) | rot(0,0,3.4336) | move(10.2,-12.6,65.4)
+rt_rear_seat = _xt_rear_seat
+lt_rear_seat = _xt_rear_seat | scale(-1,1,1)
+_xt_wing_frame_root = loft([(5.4,[(7.6,70.5),(9.1,69),(15.5,69),(17,70.5),(17,75.5),(15.5,77),(9.1,77),(7.6,75.5)]),(14,[(8.4,71.5),(9.9,70),(15.1,70),(16.6,71.5),(16.6,76.1),(15.1,77.6),(9.9,77.6),(8.4,76.1)])],t=0) | bevel(sharp,0.3) | rot(90,0,0)
+rt_wing_frame_root = _xt_wing_frame_root
+lt_wing_frame_root = _xt_wing_frame_root | scale(-1,1,1)
+_xt_wing_feather_1 = extrude2d([(-4.4,0),(2.8,-1),(8.6,13),(8.8,21.6),(6.6,29),(3,23),(-3.6,9)],-0.95,0.95) | bevel(top_rim,0.3) | rot(71.0825,0,0) | rot(0,13.5828,0) | rot(0,0,7.8057) | move(12,-9.8,72.6)
+rt_wing_feather_1 = _xt_wing_feather_1
+lt_wing_feather_1 = _xt_wing_feather_1 | scale(-1,1,1)
+_xt_wing_feather_2 = extrude2d([(-4,0),(2.8,-1.4),(7.8,11.4),(8.2,19.4),(6,25.6),(2.6,20),(-3.2,8)],-0.95,0.95) | bevel(top_rim,0.3) | rot(68.2084,0,0) | rot(0,31.9078,0) | rot(0,0,0.4754) | move(12,-11.9,72.6)
+rt_wing_feather_2 = _xt_wing_feather_2
+lt_wing_feather_2 = _xt_wing_feather_2 | scale(-1,1,1)
+_xt_wing_feather_3 = extrude2d([(-3.6,0),(2.8,-1.6),(7,9.6),(7.2,15.8),(5,20.6),(2,15.6),(-2.8,6)],-0.95,0.95) | bevel(top_rim,0.3) | rot(61.6122,0,0) | rot(0,48.4831,0) | rot(0,0,-9.6231) | move(12,-14,72.6)
+rt_wing_feather_3 = _xt_wing_feather_3
+lt_wing_feather_3 = _xt_wing_feather_3 | scale(-1,1,1)
+_xt_wing_bearing = cyl(2.7,6.7,segs=18,axis=z,at=(0,0,-1.65)) | bevel(sharp,0.25) | rot(71.6308,0,0) | rot(0,0,0) | rot(0,0,12.4074) | move(12.6,-14.4,73.6)
+rt_wing_bearing = _xt_wing_bearing
+lt_wing_bearing = _xt_wing_bearing | scale(-1,1,1)

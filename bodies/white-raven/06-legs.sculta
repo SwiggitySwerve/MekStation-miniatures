@@ -1,0 +1,50 @@
+# Long legs: straight thigh, feathered knee, calf thruster fairing and a three-talon foot.
+_l_thigh_frame_hip = cyl(4.8,8.2,segs=16,axis=x,at=(13.7,-0.4,47.4)) | bevel(sharp,0.25)
+rl_thigh_frame_hip = _l_thigh_frame_hip
+ll_thigh_frame_hip = _l_thigh_frame_hip | scale(-1,1,1)
+rl_thigh_core = loft([(0.4,ms_oct(0,0,8,8.8,1.8)),(4.8,ms_oct(0,0,11.4,14.2,2.7)),(14.6,ms_oct(0,0,12,14.2,2.8)),(19,ms_oct(0,-0.4,8.6,9.8,2.1))],t=0) | bevel(sharp,0.42) | cut(extrude2d([(-3.8,-2.9),(-2.4,-4.3),(2.4,-4.3),(3.8,-2.9),(3.8,2.9),(2.4,4.3),(-2.4,4.3),(-3.8,2.9)],-1.5,1.4) | rot(90,0,0) | move(0,7.1,9.8)) | rot(0,0,-5) | rot(12.5551,0,0) | rot(0,-7.679,0) | move(15.4,3.6,29.6)
+ll_thigh_core = loft([(0.4,ms_oct(0,0,8,8.8,1.8)),(4.8,ms_oct(0,0,11.4,14.2,2.7)),(14.6,ms_oct(0,0,12,14.2,2.8)),(19,ms_oct(0,-0.4,8.6,9.8,2.1))],t=0) | bevel(sharp,0.42) | rot(0,0,-5) | rot(12.5551,0,0) | rot(0,-7.679,0) | move(15.4,3.6,29.6) | scale(-1,1,1)
+ll_thigh_front_plate = extrude2d([(-3.8,-3),(-2.4,-4.4),(2.4,-4.4),(3.8,-3),(3.8,3),(2.4,4.4),(-2.4,4.4),(-3.8,3)],-0.6,0.8) | rot(90,0,0) | bevel(sharp,0.2) | move(0,7.1,9.8) | rot(0,0,-5) | rot(12.5551,0,0) | rot(0,-7.679,0) | move(15.4,3.6,29.6) | scale(-1,1,1)
+rl_thigh_front_panel = extrude2d([(-3.6,-2.82),(-2.32,-4.1),(2.32,-4.1),(3.6,-2.82),(3.6,2.82),(2.32,4.1),(-2.32,4.1),(-3.6,2.82)],0.1,1.75) | rot(90,0,0) | bevel(sharp,0.16) | move(0,7.1,9.8) | rot(0,0,-5) | rot(12.5551,0,0) | rot(0,-7.679,0) | move(15.4,3.6,29.6)
+_l_thigh_outer_scale = extrude2d([(4,3.6),(6.4,3.6),(7.4,8),(7.2,16),(4,16.6)],-8.4,8.4) | rot(90,0,0) | intersect(extrude2d([(-3,3.6),(3,3.6),(5.4,8),(4.6,16.6),(-4.6,16.6),(-5.4,8)],1,10.4) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3) | rot(0,0,-5) | rot(12.5551,0,0) | rot(0,-7.679,0) | move(15.4,3.6,29.6)
+rl_thigh_outer_scale = _l_thigh_outer_scale
+ll_thigh_outer_scale = _l_thigh_outer_scale | scale(-1,1,1)
+_l_shin_frame_knee = cyl(3.8,11.4,segs=16,axis=x,at=(15.7,3.2,29.4)) | bevel(sharp,0.25)
+rl_shin_frame_knee = _l_shin_frame_knee
+ll_shin_frame_knee = _l_shin_frame_knee | scale(-1,1,1)
+_l_shin_knee_plume = extrude2d([(12.4,24),(15.6,20.6),(18.8,24),(19.2,30),(15.6,35),(12,30)],-14,-1) | rot(90,0,0) | intersect(extrude2d([(4,20.6),(7.8,20.6),(11,26.6),(10.4,31),(9.8,35),(8,35),(5.6,31)],9,22.2) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.32)
+rl_shin_knee_plume = _l_shin_knee_plume
+ll_shin_knee_plume = _l_shin_knee_plume | scale(-1,1,1)
+_l_shin_greave = loft([(-0.4,ms_oct(0,0.4,8,8.8,1.8)),(5,ms_oct(0,0.6,10.8,11.6,2.4)),(15.6,ms_oct(0,0.8,12.2,12.8,2.6)),(21.6,ms_oct(0,0,8,9,1.9))],t=0) | bevel(sharp,0.4) | rot(0,0,-5) | rot(-16.9573,0,0) | rot(0,-3.7084,0) | move(16.8,-3,8)
+rl_shin_greave = _l_shin_greave
+ll_shin_greave = _l_shin_greave | scale(-1,1,1)
+_l_shin_front_plate = extrude2d([(-2.6,-6),(2.6,-6),(4,3.6),(2.6,5.8),(-2.6,5.8),(-4,3.6)],-0.7,0.9) | rot(90,0,0) | bevel(sharp,0.2) | rot(-3.6,0,0) | move(0,6.8,10) | rot(0,0,-5) | rot(-16.9573,0,0) | rot(0,-3.7084,0) | move(16.8,-3,8)
+rl_shin_front_plate = _l_shin_front_plate
+ll_shin_front_plate = _l_shin_front_plate | scale(-1,1,1)
+_l_shin_outer_plate = extrude2d([(-3.9,-4.2),(-2.7,-5.4),(2.7,-5.4),(3.9,-4.2),(3.9,4.2),(2.7,5.4),(-2.7,5.4),(-3.9,4.2)],-0.7,0.9) | rot(90,0,0) | bevel(sharp,0.2) | rot(-3.8,0,0) | rot(0,0,-90) | move(5.7,0.7,10.4) | rot(0,0,-5) | rot(-16.9573,0,0) | rot(0,-3.7084,0) | move(16.8,-3,8)
+rl_shin_outer_plate = _l_shin_outer_plate
+ll_shin_outer_plate = _l_shin_outer_plate | scale(-1,1,1)
+_l_shin_fairing = extrude2d([(-3.9,6.4),(-2.5,5),(2.5,5),(3.9,6.4),(3.9,20.2),(2.5,21.6),(-2.5,21.6),(-3.9,20.2)],0,15.4) | rot(90,0,0) | intersect(extrude2d([(-3,5),(-8.4,5),(-10.6,8.6),(-9.6,17),(-12.4,21.6),(-5.6,20.4),(-3,18)],-6.9,6.9) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.34) | rot(0,0,-5) | rot(-16.9573,0,0) | rot(0,-3.7084,0) | move(16.8,-3,8)
+rl_shin_fairing = _l_shin_fairing
+ll_shin_fairing = _l_shin_fairing | scale(-1,1,1)
+_l_shin_jet_frame_bell = loft([(1.6,ms_oct(0,-7.4,5.8,5,1.5)),(6.4,ms_oct(0,-7,4.8,4.2,1.2))],t=0) | bevel(sharp,0.22) | cut(loft([(0,ms_oct(0,-7.4,4.2,3.4,1)),(4,ms_oct(0,-7.4,2.8,2.2,0.6))],t=0)) | rot(0,0,-5) | rot(-16.9573,0,0) | rot(0,-3.7084,0) | move(16.8,-3,8)
+rl_shin_jet_frame_bell = _l_shin_jet_frame_bell
+ll_shin_jet_frame_bell = _l_shin_jet_frame_bell | scale(-1,1,1)
+_l_foot_frame_ankle = cyl(3.5,9.6,segs=16,axis=x,at=(16.8,-2.8,7.6)) | bevel(sharp,0.25)
+rl_foot_frame_ankle = _l_foot_frame_ankle
+ll_foot_frame_ankle = _l_foot_frame_ankle | scale(-1,1,1)
+_l_foot_pad = extrude2d([(10.4,0),(23.2,0),(23.2,2.2),(20.6,6.4),(13,6.4),(10.4,2.2)],-9,12.4) | rot(90,0,0) | intersect(extrude2d([(-9.4,0),(5.4,0),(6,2.6),(2.6,6.4),(-6,6.4),(-9.4,3)],7.4,26.2) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.36)
+rl_foot_pad = _l_foot_pad
+ll_foot_pad = _l_foot_pad | scale(-1,1,1)
+_l_foot_talon_inner = extrude2d([(2.3,0),(2.3,2),(1,5.4),(-1,5.4),(-2.3,2),(-2.3,0)],-13.4,6) | rot(90,0,0) | intersect(extrude2d([(-3,0),(7.4,0),(10.4,1),(9.6,2.6),(3.6,5.4),(-3,5.4)],-5.3,5.3) | rot(90,0,0) | rot(0,0,90)) | intersect(extrude2d([(2.4,-3),(2.4,4),(0.8,10.8),(-0.8,10.8),(-2.4,4),(-2.4,-3)],-3,8.4)) | bevel(sharp,0.28) | rot(0,0,13) | move(12.9,3.4,0.08)
+rl_foot_talon_inner = _l_foot_talon_inner
+ll_foot_talon_inner = _l_foot_talon_inner | scale(-1,1,1)
+_l_foot_talon_middle = extrude2d([(2.3,0),(2.3,2),(1,5.4),(-1,5.4),(-2.3,2),(-2.3,0)],-16.4,6) | rot(90,0,0) | intersect(extrude2d([(-3,0),(10.4,0),(13.4,1),(12.6,2.6),(3.6,5.4),(-3,5.4)],-5.3,5.3) | rot(90,0,0) | rot(0,0,90)) | intersect(extrude2d([(2.4,-3),(2.4,4),(0.8,13.8),(-0.8,13.8),(-2.4,4),(-2.4,-3)],-3,8.4)) | bevel(sharp,0.28) | move(16.8,3.4,0.24)
+rl_foot_talon_middle = _l_foot_talon_middle
+ll_foot_talon_middle = _l_foot_talon_middle | scale(-1,1,1)
+_l_foot_talon_outer = extrude2d([(2.3,0),(2.3,2),(1,5.4),(-1,5.4),(-2.3,2),(-2.3,0)],-13.4,6) | rot(90,0,0) | intersect(extrude2d([(-3,0),(7.4,0),(10.4,1),(9.6,2.6),(3.6,5.4),(-3,5.4)],-5.3,5.3) | rot(90,0,0) | rot(0,0,90)) | intersect(extrude2d([(2.4,-3),(2.4,4),(0.8,10.8),(-0.8,10.8),(-2.4,4),(-2.4,-3)],-3,8.4)) | bevel(sharp,0.28) | rot(0,0,-13) | move(20.7,3.4,0.16)
+rl_foot_talon_outer = _l_foot_talon_outer
+ll_foot_talon_outer = _l_foot_talon_outer | scale(-1,1,1)
+_l_foot_heel_talon = extrude2d([(14.9,1.7),(15.7,0.9),(17.9,0.9),(18.7,1.7),(18.7,5.8),(17.9,6.6),(15.7,6.6),(14.9,5.8)],3,18.4) | rot(90,0,0) | intersect(extrude2d([(-6,0.9),(-13,0.9),(-15.4,2.2),(-9.4,6.6),(-6,6.6)],11.9,21.7) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.28)
+rl_foot_heel_talon = _l_foot_heel_talon
+ll_foot_heel_talon = _l_foot_heel_talon | scale(-1,1,1)

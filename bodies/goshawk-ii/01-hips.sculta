@@ -1,0 +1,11 @@
+# Narrow hips with a prow and a short tail. Below the swivel.
+ct_pelvis_frame_core = loft([(42.5,ms_oct(0,0,8,8,1.6)),(46,ms_oct(0,0,11.6,11,2)),(52.4,ms_oct(0,0,11,10.6,2))],t=0) | bevel(sharp,0.3)
+ct_hip_frame_axle = cyl(3.3,27.2,segs=16,axis=x,at=(0,0,48)) | bevel(sharp,0.25)
+ct_pelvis_prow = extrude2d([(1.4,39.6),(4.6,44.6),(5.4,51),(4.2,52.8),(-4.2,52.8),(-5.4,51),(-4.6,44.6),(-1.4,39.6)],-13.8,1) | rot(90,0,0) | intersect(extrude2d([(2,40.4),(6.4,39.6),(10.8,47.8),(9.6,52.8),(2,52.8)],-8.4,8.4) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+ct_pelvis_tail = extrude2d([(1.6,41.8),(4.4,45.4),(4.8,51.4),(3.4,53),(-3.4,53),(-4.8,51.4),(-4.4,45.4),(-1.6,41.8)],-1,18) | rot(90,0,0) | intersect(extrude2d([(-2,43),(-13.6,41.8),(-15,44),(-7.2,53),(-2,53)],-7.8,7.8) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+_l_thigh_frame_hip = cyl(4.3,7.4,segs=16,axis=x,at=(12.5,0,48)) | bevel(sharp,0.25)
+rl_thigh_frame_hip = _l_thigh_frame_hip
+ll_thigh_frame_hip = _l_thigh_frame_hip | scale(-1,1,1)
+ct_skirt_r = extrude2d([(4.2,46),(7.8,47.2),(8.6,51.4),(4.2,53)],-10.8,9.4) | rot(90,0,0) | intersect(extrude2d([(-6.4,47.4),(-5,46),(6,46),(7.8,47.8),(7.8,51.6),(6.4,53),(-5,53),(-6.4,51.6)],1.2,11.6) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3)
+ct_skirt_l = extrude2d([(4.2,46),(7.8,47.2),(8.6,51.4),(4.2,53)],-10.8,9.4) | rot(90,0,0) | intersect(extrude2d([(-6.4,47.4),(-5,46),(6,46),(7.8,47.8),(7.8,51.6),(6.4,53),(-5,53),(-6.4,51.6)],1.2,11.6) | rot(90,0,0) | rot(0,0,90)) | bevel(sharp,0.3) | scale(-1,1,1)
+ct_waist_bearing = cyl(6.1,4.2,segs=20,axis=z,at=(0,0,53.9)) | bevel(sharp,0.25)

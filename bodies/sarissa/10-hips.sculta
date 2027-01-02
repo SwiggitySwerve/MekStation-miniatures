@@ -1,0 +1,18 @@
+# Narrow pelvis with a belt and hanging straps. Swivel at z 52.
+ct_pelvis_frame_core = box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-90) | move(-7,0,41) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,90) | move(7,0,41)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(0,-5.8,41)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(0,5.8,41)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0,41)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0,50.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,135) | move(5.8,5.8,41)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,225) | move(-5.8,5.8,41)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,45) | move(5.8,-5.8,41)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,-45) | move(-5.8,-5.8,41)) | bevel(sharp,0.28)
+ct_hip_frame_axle = cyl(3.6,25.2,segs=24,axis=x,at=(0,0,46)) | bevel(sharp,0.2)
+ct_pelvis_belt = box(120,120,120,at=(0,0,-60)) | rot(82.2348,0,0) | rot(0,0,-90) | move(-9.4,0,46.6) | intersect(box(120,120,120,at=(0,0,-60)) | rot(82.2348,0,0) | rot(0,0,90) | move(9.4,0,46.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(84.8056,0,0) | rot(0,0,0) | move(0,-7.2,46.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(82.2348,0,0) | rot(0,0,180) | move(0,7.6,46.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0.15,46.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0.15,51)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(79.0847,0,0) | rot(0,0,135) | move(7.4,7.6,46.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(79.0847,0,0) | rot(0,0,225) | move(-7.4,7.6,46.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(80.8703,0,0) | rot(0,0,45) | move(7.4,-7.2,46.6)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(80.8703,0,0) | rot(0,0,-45) | move(-7.4,-7.2,46.6)) | bevel(sharp,0.32)
+ct_pelvis_buckle = extrude2d([(-1.7,46.2),(1.7,46.2),(2.6,47.1),(2.6,50.5),(1.7,51.4),(-1.7,51.4),(-2.6,50.5),(-2.6,47.1)],-8.8,-6.4) | rot(90,0,0) | bevel(sharp,0.22)
+ct_skirt_strap_mid = extrude2d([(5,35),(6.8,34.4),(8.9,45),(7.4,48),(5,48)],-2.2,2.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.26)
+_strap_in = extrude2d([(4.8,36.6),(6.4,36),(8.3,45),(7,48),(4.8,48)],2.6,5.9) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.24)
+ct_skirt_rstrap_in = _strap_in
+ct_skirt_lstrap_in = _strap_in | scale(-1,1,1)
+_strap_out = extrude2d([(3.2,39.2),(4.8,38.6),(7.1,46),(5.6,48),(3.2,48)],6.3,9) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.24)
+ct_skirt_rstrap_out = _strap_out
+ct_skirt_lstrap_out = _strap_out | scale(-1,1,1)
+ct_pelvis_tail_mid = extrude2d([(-5,36),(-6.8,35.4),(-8.7,45),(-7.4,48),(-5,48)],-3.2,3.2) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.26)
+_tail_out = extrude2d([(-4.4,38.4),(-6,37.8),(-7.9,45.6),(-6.8,48),(-4.4,48)],3.6,7) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.24)
+ct_skirt_rtail_out = _tail_out
+ct_skirt_ltail_out = _tail_out | scale(-1,1,1)
+ct_waist_frame_ring = cyl(6.8,4.4,segs=28,axis=z,at=(0,0,51.8)) | bevel(sharp,0.2)
+ct_waist_bearing = cyl(7.7,1,segs=28,axis=z,at=(0,0,51.8)) | bevel(sharp,0.16)

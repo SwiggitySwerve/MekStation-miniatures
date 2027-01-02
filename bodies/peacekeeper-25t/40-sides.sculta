@@ -1,0 +1,13 @@
+# Side torsos are forward-facing drums. The right one is deeper for its twin launcher; both faces are flat.
+rt_drum = cyl(7.8,19,segs=18,axis=y,at=(18.4,0.9,64)) | bevel(sharp,0.6)
+rt_frame_band = cyl(8.2,1.8,segs=18,axis=y,at=(18.4,-1.7,64)) | bevel(sharp,0.14)
+rt_face = cyl(6.9,3.5,segs=18,axis=y,at=(18.4,10.15,64)) | bevel(sharp,0.5)
+rt_frame_back = cyl(6.2,2.6,segs=16,axis=y,at=(18.4,-8.3,64)) | bevel(sharp,0.2)
+rt_back_cap = cyl(4.9,3,segs=14,axis=y,at=(18.4,-9.5,64)) | bevel(sharp,0.45)
+rt_saddle = box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,90) | move(16.8,-0.2,68.6) | intersect(box(120,120,120,at=(0,0,-60)) | rot(95.0425,0,0) | rot(0,0,90) | move(22.75,-0.2,70.3)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(55.9228,0,0) | rot(0,0,90) | move(21.75,-0.2,73.7)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(13.627,0,0) | rot(0,0,90) | move(17.3,-0.2,76.2)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(33.6901,0,0) | rot(0,0,270) | move(12.5,-0.2,76)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,270) | move(11,-0.2,71.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(17.0167,-6.6,72.7667)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(17.0167,6.2,72.7667)) | bevel(sharp,0.4)
+lt_drum = cyl(7.8,17.2,segs=18,axis=y,at=(18.4,0,64)) | bevel(sharp,0.6) | ms_left()
+lt_frame_band = cyl(8.2,1.8,segs=18,axis=y,at=(18.4,-1.7,64)) | bevel(sharp,0.14) | ms_left()
+lt_face = cyl(6.9,3.5,segs=18,axis=y,at=(18.4,8.35,64)) | bevel(sharp,0.5) | ms_left()
+lt_frame_back = cyl(6.2,2.6,segs=16,axis=y,at=(18.4,-8.3,64)) | bevel(sharp,0.2) | ms_left()
+lt_back_cap = cyl(4.9,3,segs=14,axis=y,at=(18.4,-9.5,64)) | bevel(sharp,0.45) | ms_left()
+lt_saddle = box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,90) | move(16.8,-0.2,68.6) | intersect(box(120,120,120,at=(0,0,-60)) | rot(95.0425,0,0) | rot(0,0,90) | move(22.75,-0.2,70.3)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(55.9228,0,0) | rot(0,0,90) | move(21.75,-0.2,73.7)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(13.627,0,0) | rot(0,0,90) | move(17.3,-0.2,76.2)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(33.6901,0,0) | rot(0,0,270) | move(12.5,-0.2,76)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,270) | move(11,-0.2,71.8)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,0) | move(17.0167,-6.6,72.7667)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(90,0,0) | rot(0,0,180) | move(17.0167,6.2,72.7667)) | bevel(sharp,0.4) | ms_left()

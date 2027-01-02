@@ -1,0 +1,60 @@
+# Thigh runs forward, shin runs back to a high hock, foot drops to three talons.
+_xl_thigh_core = loft([(0.4,[(-3.4,-2.5),(-2.3,-3.6),(2.3,-3.6),(3.4,-2.5),(3.4,2.3),(2.3,3.4),(-2.3,3.4),(-3.4,2.3)]),(6.5,[(-4.6,-4.1),(-3.1,-5.6),(3.1,-5.6),(4.6,-4.1),(4.6,3.1),(3.1,4.6),(-3.1,4.6),(-4.6,3.1)]),(15.0711,[(-4.4,-4.9),(-2.7,-6.6),(3.5,-6.6),(5.2,-4.9),(5.2,3.7),(3.5,5.4),(-2.7,5.4),(-4.4,3.7)]),(21.0711,[(-3,-3.2),(-1.6,-4.6),(3,-4.6),(4.4,-3.2),(4.4,2.2),(3,3.6),(-1.6,3.6),(-3,2.2)])],t=0) | bevel(sharp,0.4) | rot(0,0,-2) | rot(39.3963,0,0) | rot(0,-14.9314,0) | move(13.6,9.6,32.6)
+rl_thigh_core = _xl_thigh_core
+ll_thigh_core = _xl_thigh_core | scale(-1,1,1)
+_xl_thigh_frame_hip = cyl(3.6,10.8,segs=20,axis=x,at=(11.2,-0.6,44.6)) | bevel(sharp,0.3)
+rl_thigh_frame_hip = _xl_thigh_frame_hip
+ll_thigh_frame_hip = _xl_thigh_frame_hip | scale(-1,1,1)
+_xl_thigh_hip_bearing = cyl(2.2,1.8,segs=16,axis=x,at=(16.7,-0.6,44.6)) | bevel(sharp,0.22)
+rl_thigh_hip_bearing = _xl_thigh_hip_bearing
+ll_thigh_hip_bearing = _xl_thigh_hip_bearing | scale(-1,1,1)
+_xl_thigh_blade = loft([(4.4,[(-5,4.2),(-3.4,2.6),(2.4,2.6),(4,4.2),(4,16.8711),(2.4,18.4711),(-3.4,18.4711),(-5,16.8711)]),(6.4,[(-3.8,5.4),(-2.4,4),(1.4,4),(2.8,5.4),(2.8,15.6711),(1.4,17.0711),(-2.4,17.0711),(-3.8,15.6711)])],t=0) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,-2) | rot(39.3963,0,0) | rot(0,-14.9314,0) | move(13.6,9.6,32.6)
+rl_thigh_blade = _xl_thigh_blade
+ll_thigh_blade = _xl_thigh_blade | scale(-1,1,1)
+_xl_thigh_frame_knee = cyl(3.1,9.2,segs=20,axis=x,at=(0,0,0)) | bevel(sharp,0.25) | rot(0,0,-2) | rot(39.3963,0,0) | rot(0,-14.9314,0) | move(13.6,9.6,32.6)
+rl_thigh_frame_knee = _xl_thigh_frame_knee
+ll_thigh_frame_knee = _xl_thigh_frame_knee | scale(-1,1,1)
+_xl_thigh_knee_bearing = cyl(1.9,10.8,segs=16,axis=x,at=(0,0,0)) | bevel(sharp,0.22) | rot(0,0,-2) | rot(39.3963,0,0) | rot(0,-14.9314,0) | move(13.6,9.6,32.6)
+rl_thigh_knee_bearing = _xl_thigh_knee_bearing
+ll_thigh_knee_bearing = _xl_thigh_knee_bearing | scale(-1,1,1)
+ll_thigh_cover = extrude2d([(-3.5,-2.1),(-1.3,-4.3),(1.3,-4.3),(3.5,-2.1),(3.5,3.5),(2.7,4.3),(-2.7,4.3),(-3.5,3.5)],-0.8,1.1) | bevel(top_rim,0.3) | rot(85.4261,0,0) | rot(0,0,0) | rot(0,0,180) | move(0,5,9.6) | rot(0,0,-2) | rot(39.3963,0,0) | rot(0,-14.9314,0) | move(13.6,9.6,32.6) | scale(-1,1,1)
+rl_thigh_plate = extrude2d([(-3.5,-2.1),(-1.3,-4.3),(1.3,-4.3),(3.5,-2.1),(3.5,3.5),(2.7,4.3),(-2.7,4.3),(-3.5,3.5)],-0.8,1.1) | bevel(top_rim,0.3) | rot(85.4261,0,0) | rot(0,0,0) | rot(0,0,180) | move(0,5,9.6) | rot(0,0,-2) | rot(39.3963,0,0) | rot(0,-14.9314,0) | move(13.6,9.6,32.6)
+_xl_shin_core = loft([(1,[(-2.6,-1.7),(-1.7,-2.6),(1.7,-2.6),(2.6,-1.7),(2.6,1.7),(1.7,2.6),(-1.7,2.6),(-2.6,1.7)]),(9,[(-3.6,-2.4),(-2.4,-3.6),(2.4,-3.6),(3.6,-2.4),(3.6,2.6),(2.4,3.8),(-2.4,3.8),(-3.6,2.6)]),(18.6,[(-4,-3.1),(-2.7,-4.4),(2.7,-4.4),(4,-3.1),(4,2.9),(2.7,4.2),(-2.7,4.2),(-4,2.9)]),(24.7569,[(-2.6,-2.5),(-1.7,-3.4),(1.7,-3.4),(2.6,-2.5),(2.6,1.9),(1.7,2.8),(-1.7,2.8),(-2.6,1.9)])],t=0) | bevel(sharp,0.35) | rot(0,0,-2) | rot(-55.134,0,0) | rot(0,-4.3323,0) | move(14.6,-9.4,19.4)
+rl_shin_core = _xl_shin_core
+ll_shin_core = _xl_shin_core | scale(-1,1,1)
+_xl_shin_guard = loft([(5,[(-3.2,2.2),(3.2,2.2),(3.4,4),(0.8,5.4),(-0.8,5.4),(-3.4,4)]),(15,[(-4.4,2.4),(4.4,2.4),(4.8,5),(0.9,7.4),(-0.9,7.4),(-4.8,5)]),(25.9569,[(-3.6,2),(3.6,2),(3.8,4),(0.8,6.8),(-0.8,6.8),(-3.8,4)])],t=0) | bevel(sharp,0.38) | rot(0,0,-2) | rot(-55.134,0,0) | rot(0,-4.3323,0) | move(14.6,-9.4,19.4)
+rl_shin_guard = _xl_shin_guard
+ll_shin_guard = _xl_shin_guard | scale(-1,1,1)
+_xl_shin_spur = extrude2d([(-2.4,3),(-5,3.6),(-7.6,11),(-7,17.4),(-4.4,21),(-2.4,20)],-1.5,1.5) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,-2) | rot(-55.134,0,0) | rot(0,-4.3323,0) | move(14.6,-9.4,19.4)
+rl_shin_spur = _xl_shin_spur
+ll_shin_spur = _xl_shin_spur | scale(-1,1,1)
+_xl_shin_cheek = loft([(3,[(-2.8,7.9),(-1.5,6.6),(1.3,6.6),(2.6,7.9),(2.6,17.1),(1.3,18.4),(-1.5,18.4),(-2.8,17.1)]),(4.8,[(-1.8,9.1),(-0.7,8),(0.6,8),(1.7,9.1),(1.7,15.9),(0.6,17),(-0.7,17),(-1.8,15.9)])],t=0) | bevel(sharp,0.3) | rot(90,0,0) | rot(0,0,90) | rot(0,0,-2) | rot(-55.134,0,0) | rot(0,-4.3323,0) | move(14.6,-9.4,19.4)
+rl_shin_cheek = _xl_shin_cheek
+ll_shin_cheek = _xl_shin_cheek | scale(-1,1,1)
+_xl_shin_frame_hock = cyl(2.9,7.8,segs=20,axis=x,at=(0,0,0)) | bevel(sharp,0.25) | rot(0,0,-2) | rot(-55.134,0,0) | rot(0,-4.3323,0) | move(14.6,-9.4,19.4)
+rl_shin_frame_hock = _xl_shin_frame_hock
+ll_shin_frame_hock = _xl_shin_frame_hock | scale(-1,1,1)
+_xl_shin_hock_bearing = cyl(1.7,9.4,segs=16,axis=x,at=(0,0,0)) | bevel(sharp,0.2) | rot(0,0,-2) | rot(-55.134,0,0) | rot(0,-4.3323,0) | move(14.6,-9.4,19.4)
+rl_shin_hock_bearing = _xl_shin_hock_bearing
+ll_shin_hock_bearing = _xl_shin_hock_bearing | scale(-1,1,1)
+_xl_foot_frame_shank = loft([(-1.4,[(-2.3,-1.5),(-1.6,-2.2),(1.6,-2.2),(2.3,-1.5),(2.3,1.5),(1.6,2.2),(-1.6,2.2),(-2.3,1.5)]),(19.5798,[(-2,-1.4),(-1.4,-2),(1.4,-2),(2,-1.4),(2,1.4),(1.4,2),(-1.4,2),(-2,1.4)])],t=0) | bevel(sharp,0.25) | rot(0,0,-5) | rot(31.4556,0,0) | rot(0,-2.8624,0) | move(15.4,0.4,3.4)
+rl_foot_frame_shank = _xl_foot_frame_shank
+ll_foot_frame_shank = _xl_foot_frame_shank | scale(-1,1,1)
+_xl_foot_guard = loft([(3,[(-3.4,-0.2),(-2.4,-1.2),(2.4,-1.2),(3.4,-0.2),(3.4,2.4),(2.4,3.4),(-2.4,3.4),(-3.4,2.4)]),(9,[(-3.8,-0.5),(-2.7,-1.6),(2.7,-1.6),(3.8,-0.5),(3.8,2.9),(2.7,4),(-2.7,4),(-3.8,2.9)]),(16.1798,[(-3,0),(-2,-1),(2,-1),(3,0),(3,2.6),(2,3.6),(-2,3.6),(-3,2.6)])],t=0) | bevel(sharp,0.35) | rot(0,0,-5) | rot(31.4556,0,0) | rot(0,-2.8624,0) | move(15.4,0.4,3.4)
+rl_foot_guard = _xl_foot_guard
+ll_foot_guard = _xl_foot_guard | scale(-1,1,1)
+_xl_foot_pad = loft([(0,[(-5,-3.6),(-3,-5.6),(3,-5.6),(5,-3.6),(5,2.6),(3,4.6),(-3,4.6),(-5,2.6)]),(2.4,[(-5,-3.6),(-3,-5.6),(3,-5.6),(5,-3.6),(5,2.6),(3,4.6),(-3,4.6),(-5,2.6)]),(6.2,[(-3.2,-2.4),(-2,-3.6),(2,-3.6),(3.2,-2.4),(3.2,1.4),(2,2.6),(-2,2.6),(-3.2,1.4)])],t=0) | bevel(sharp,0.35) | rot(0,0,-7) | rot(0,0,0) | rot(0,0,0) | move(15.4,0.4,0)
+rl_foot_pad = _xl_foot_pad
+ll_foot_pad = _xl_foot_pad | scale(-1,1,1)
+_xl_foot_talon_1 = extrude2d([(0.6,0.05),(9.4,0.05),(11.6,0.5),(9.2,2.6),(6.2,4.6),(0.6,5)],-1.7,1.7) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,20) | move(-2.4200000000000004,0,0) | rot(0,0,-7) | rot(0,0,0) | rot(0,0,0) | move(15.4,0.4,0)
+rl_foot_talon_1 = _xl_foot_talon_1
+ll_foot_talon_1 = _xl_foot_talon_1 | scale(-1,1,1)
+_xl_foot_talon_2 = extrude2d([(0.6,0.05),(11.8,0.05),(14,0.5),(11.6,2.6),(8.6,4.6),(0.6,5)],-1.7,1.7) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,0) | move(0,0,0) | rot(0,0,-7) | rot(0,0,0) | rot(0,0,0) | move(15.4,0.4,0)
+rl_foot_talon_2 = _xl_foot_talon_2
+ll_foot_talon_2 = _xl_foot_talon_2 | scale(-1,1,1)
+_xl_foot_talon_3 = extrude2d([(0.6,0.05),(9.4,0.05),(11.6,0.5),(9.2,2.6),(6.2,4.6),(0.6,5)],-1.7,1.7) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,-20) | move(2.4200000000000004,0,0) | rot(0,0,-7) | rot(0,0,0) | rot(0,0,0) | move(15.4,0.4,0)
+rl_foot_talon_3 = _xl_foot_talon_3
+ll_foot_talon_3 = _xl_foot_talon_3 | scale(-1,1,1)
+_xl_foot_dewclaw = extrude2d([(-3.4,0.05),(-8.2,0.05),(-9.6,0.6),(-7,3),(-3.4,4.2)],-1.6,1.6) | bevel(sharp,0.35) | rot(90,0,0) | rot(0,0,90) | rot(0,0,-7) | rot(0,0,0) | rot(0,0,0) | move(15.4,0.4,0)
+rl_foot_dewclaw = _xl_foot_dewclaw
+ll_foot_dewclaw = _xl_foot_dewclaw | scale(-1,1,1)

@@ -1,0 +1,6 @@
+# Slim saddle around a tall swivel.
+ct_pelvis_saddle = ms_side([(-5.4,43),(-2.4,40.4),(3,40.4),(5.6,43),(5.6,47),(-5.4,47)],-90,90) | intersect(ms_front([(-3,40),(3,40),(5.2,43.6),(5.2,47.2),(-5.2,47.2),(-5.2,43.6)],-90,90)) | bevel(sharp,0.3)
+ct_hip_frame_axle = cyl(2.6,22,segs=20,axis=x,at=(0,-1,45)) | bevel(sharp,0.22)
+ct_skirt_tail = ms_side([(-8.6,38.6),(-6.4,38),(-4,42),(-4,46.4),(-8.2,46.4)],-90,90) | intersect(ms_front([(-2.6,37.8),(2.6,37.8),(4.2,46.6),(-4.2,46.6)],-90,90)) | bevel(sharp,0.3)
+ct_waist_frame_column = cyl(5,8,segs=26,axis=z,at=(0,-0.6,50)) | bevel(sharp,0.25)
+ct_waist_rim = cyl(6.2,1.4,segs=26,axis=z,at=(0,-0.6,48.3)) | bevel(sharp,0.22)

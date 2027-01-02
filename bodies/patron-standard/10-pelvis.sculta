@@ -1,0 +1,6 @@
+ct_pelvis_block = loft([(30,ms_oct(0,-1,19,17,2.5)),(35,ms_oct(0,-1,27,20,2.5)),(42,ms_oct(0,-1,27,20,2.5))],t=0) | bevel(sharp,0.4)
+ct_pelvis_apron = extrude2d([(-6.2,-2.8),(6.2,-2.8),(7.5,-1.5),(7.5,1.5),(6.2,2.8),(-6.2,2.8),(-7.5,1.5),(-7.5,-1.5)],-0.6,1.3) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,180) | move(0,9,38.36)
+ct_pelvis_rear_plate = extrude2d([(-7.3,-2.7),(7.3,-2.7),(8.5,-1.5),(8.5,1.5),(7.3,2.7),(-7.3,2.7),(-8.5,1.5),(-8.5,-1.5)],-0.6,1.1) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,0) | move(0,-11,38.5)
+ct_pelvis_frame_axle = cyl(5,38,segs=20,axis=x,at=(0,-1,34.5)) | bevel(sharp,0.3)
+ct_waist_frame_ring = cyl(11.2,4.7,segs=28,axis=z,at=(0,-1,42.85)) | bevel(sharp,0.3)
+ct_waist_rim_race = cyl(12.4,1.5,segs=28,axis=z,at=(0,-1,43.35)) | bevel(sharp,0.25)

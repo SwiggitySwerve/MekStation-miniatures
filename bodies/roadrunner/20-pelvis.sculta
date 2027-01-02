@@ -1,0 +1,6 @@
+# Compact hip yoke below the swivel.
+ct_pelvis_yoke = box(120,120,120,at=(0,0,-60)) | rot(97.6961,0,0) | rot(0,0,270) | move(-4,0,49) | intersect(box(120,120,120,at=(0,0,-60)) | rot(97.6961,0,0) | rot(0,0,90) | move(4,0,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(100.7131,0,0) | rot(0,0,0) | move(0,-4.4,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(100.7131,0,0) | rot(0,0,180) | move(0,4.4,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0,56.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(102.9164,0,0) | rot(0,0,135) | move(2.8,4.4,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(102.9164,0,0) | rot(0,0,225) | move(-2.8,4.4,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(102.9164,0,0) | rot(0,0,45) | move(2.8,-4.4,49)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(102.9164,0,0) | rot(0,0,-45) | move(-2.8,-4.4,49)) | bevel(sharp,0.4)
+ct_waist_frame_race = cyl(4.8,5.4,segs=28,axis=z,at=(0,0,57.7)) | bevel(sharp,0.25)
+ct_waist_bearing = cyl(5.8,1.4,segs=32,axis=z,at=(0,0,57.3)) | bevel(sharp,0.25)
+ct_groin_nose = ms_side([(3.4,47),(5.4,47.4),(7.4,51.6),(7,55),(3.4,55.4)],-2.6,2.6) | bevel(sharp,0.35)
+ct_skirt_heel = ms_side([(-3.4,47.6),(-3.4,55.4),(-7,55),(-7.4,52),(-5.4,48)],-2.6,2.6) | bevel(sharp,0.35)

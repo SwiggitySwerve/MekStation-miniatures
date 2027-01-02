@@ -1,0 +1,8 @@
+# Fauld and tassets below the swivel. The plates hang clear of both thighs.
+ct_pelvis_block = box(120,120,120,at=(0,0,-60)) | rot(100.1915,0,0) | rot(0,0,270) | move(-5.8,0,42.5) | intersect(box(120,120,120,at=(0,0,-60)) | rot(100.1915,0,0) | rot(0,0,90) | move(5.8,0,42.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(101.4337,0,0) | rot(0,0,0) | move(0,-5.8,42.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(101.4337,0,0) | rot(0,0,180) | move(0,5.8,42.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(180,0,0) | rot(0,0,-90) | move(0,0,42.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(0,0,0) | rot(0,0,90) | move(0,0,51.4)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(105.1166,0,0) | rot(0,0,135) | move(4,5.8,42.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(105.1166,0,0) | rot(0,0,225) | move(-4,5.8,42.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(105.1166,0,0) | rot(0,0,45) | move(4,-5.8,42.5)) | intersect(box(120,120,120,at=(0,0,-60)) | rot(105.1166,0,0) | rot(0,0,-45) | move(-4,-5.8,42.5)) | bevel(sharp,0.45)
+ct_waist_frame_race = cyl(6.8,5,segs=32,axis=z,at=(0,0,52.5)) | bevel(sharp,0.3)
+ct_waist_bearing = cyl(8,1.6,segs=36,axis=z,at=(0,0,52.2)) | bevel(sharp,0.3)
+ct_groin_tabard = ms_front([(-1.4,31.5),(1.4,31.5),(4.2,36.4),(4.8,50),(-4.8,50),(-4.2,36.4)],6.8,9.2) | bevel(sharp,0.45)
+ct_groin_mount = box(6.4,2.4,5.6,at=(0,6.2,46.2)) | bevel(sharp,0.3)
+ct_skirt_rear = ms_front([(-2.4,34),(2.4,34),(5,38.4),(5.4,50),(-5.4,50),(-5,38.4)],-9.4,-7) | bevel(sharp,0.45)
+ct_skirt_mount = box(6.8,2.6,5.6,at=(0,-6.3,46.2)) | bevel(sharp,0.3)

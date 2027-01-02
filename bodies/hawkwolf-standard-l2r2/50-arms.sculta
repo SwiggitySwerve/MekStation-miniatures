@@ -1,0 +1,41 @@
+_ra_upper_yoke = loft([(64,ms_oct(38.4,0,12,16,2.4)),(68.6,ms_oct(39,0,14.6,21,2.4)),(77,ms_oct(39,0,14.6,21,2.4)),(83,ms_oct(37.2,-1,9,13,2.4))],t=0) | bevel(sharp,0.48)
+ra_upper_yoke = _ra_upper_yoke
+la_upper_yoke = _ra_upper_yoke | scale(-1,1,1)
+_ra_upper_yoke_plate = extrude2d([(-5.7,-3.1),(5.7,-3.1),(7,-1.8),(7,1.8),(5.7,3.1),(-5.7,3.1),(-7,1.8),(-7,-1.8)],-0.6,1) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,90) | move(46.3,0,72.8)
+ra_upper_yoke_plate = _ra_upper_yoke_plate
+la_upper_yoke_plate = _ra_upper_yoke_plate | scale(-1,1,1)
+_ra_upper_yoke_front = extrude2d([(-3.6,-3),(3.6,-3),(4.8,-1.8),(4.8,1.8),(3.6,3),(-3.6,3),(-4.8,1.8),(-4.8,-1.8)],-0.6,0.9) | bevel(top_rim,0.22) | rot(90,0,0) | rot(0,0,180) | move(39,10.5,72.8)
+ra_upper_yoke_front = _ra_upper_yoke_front
+la_upper_yoke_front = _ra_upper_yoke_front | scale(-1,1,1)
+_ra_upper_shingle_1 = extrude2d([(-6.6,82.4),(-10.4,81.8),(-14.8,73.8),(-12.6,74),(-8.4,77.4)],33,44.4) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.32)
+ra_upper_shingle_1 = _ra_upper_shingle_1
+la_upper_shingle_1 = _ra_upper_shingle_1 | scale(-1,1,1)
+_ra_upper_shingle_2 = extrude2d([(-6.6,76.6),(-10.4,76),(-14,68),(-11.8,68.2),(-8.4,71.6)],33.3,44.1) | rot(90,0,0) | rot(0,0,90) | bevel(sharp,0.32)
+ra_upper_shingle_2 = _ra_upper_shingle_2
+la_upper_shingle_2 = _ra_upper_shingle_2 | scale(-1,1,1)
+_ra_upper_frame_collar = loft([(59.4,ms_oct(39.4,0,10.6,13.4,2)),(66.4,ms_oct(38.8,0,11.6,14.6,2))],t=0) | bevel(sharp,0.3)
+ra_upper_frame_collar = _ra_upper_frame_collar
+la_upper_frame_collar = _ra_upper_frame_collar | scale(-1,1,1)
+_ra_upper_sleeve = loft([(1.4,ms_oct(0,0,10.4,12.4,2)),(7,ms_oct(0,0.3,12.6,15.4,2.2)),(11.6,ms_oct(0,0.3,12.2,14.4,2.2))],t=0) | bevel(sharp,0.42) | rot(0,0,0.0000) | rot(-15.7244,0,0) | rot(0,-4.9697,0) | move(40.8000,-4.6000,48.6000)
+ra_upper_sleeve = _ra_upper_sleeve
+la_upper_sleeve = _ra_upper_sleeve | scale(-1,1,1)
+_ra_upper_frame_elbow = cyl(6,14.8,segs=22,axis=x,at=(40.8,-4.6,48.6)) | bevel(sharp,0.34)
+ra_upper_frame_elbow = _ra_upper_frame_elbow
+la_upper_frame_elbow = _ra_upper_frame_elbow | scale(-1,1,1)
+_ra_upper_rim_elbow = cyl(3.8,16,segs=18,axis=x,at=(40.9,-4.6,48.6)) | bevel(sharp,0.3)
+ra_upper_rim_elbow = _ra_upper_rim_elbow
+la_upper_rim_elbow = _ra_upper_rim_elbow | scale(-1,1,1)
+_ra_upper_cuff = loft([(-3.4,ms_oct(0,0,7.4,6.4,1.4)),(1.4,ms_oct(0,-1,13,12.8,1.7)),(12.62,ms_oct(0,0.2,16.4,17,1.8)),(19.22,ms_oct(0,-0.6,12.6,11.6,2.2))],t=0) | bevel(sharp,0.46) | cut(extrude2d([(-3.3,-4.8),(3.3,-4.8),(5.3,-2.8),(5.3,2.8),(3.3,4.8),(-3.3,4.8),(-5.3,2.8),(-5.3,-2.8)],-1.2,2) | rot(98.6157,0,0) | rot(0,0,90) | move(7.265,-0.46,6.449)) | rot(0,0,0.0000) | rot(24.2460,0,0) | rot(0,-3.4893,0) | move(41.8000,2.8000,32.2000)
+ra_upper_cuff = _ra_upper_cuff
+la_upper_cuff = _ra_upper_cuff | scale(-1,1,1)
+la_upper_side_panel = extrude2d([(-3.216,-4.6),(3.216,-4.6),(5.1,-2.716),(5.1,2.716),(3.216,4.6),(-3.216,4.6),(-5.1,2.716),(-5.1,-2.716)],-1.5,-0.12) | bevel(top_rim,0.16) | rot(98.6157,0,0) | rot(0,0,90) | move(7.265,-0.46,6.449) | rot(0,0,0.0000) | rot(24.2460,0,0) | rot(0,-3.4893,0) | move(41.8000,2.8000,32.2000) | scale(-1,1,1)
+ra_upper_side_panel = extrude2d([(-3.216,-4.6),(3.216,-4.6),(5.1,-2.716),(5.1,2.716),(3.216,4.6),(-3.216,4.6),(-5.1,2.716),(-5.1,-2.716)],-1.5,-0.12) | bevel(top_rim,0.16) | rot(98.6157,0,0) | rot(0,0,90) | move(7.265,-0.46,6.449) | rot(0,0,0.0000) | rot(24.2460,0,0) | rot(0,-3.4893,0) | move(41.8000,2.8000,32.2000)
+_ra_upper_feathers_front = extrude2d([(-6.2,4.6),(6.2,4.6),(6.2,-6.6),(4.7,-11),(2.6,-8),(0,-13.6),(-2.6,-8),(-4.7,-11),(-6.2,-6.6)],-1.1,0.8) | bevel(top_rim,0.24) | rot(106.3896,0,0) | rot(0,0,180) | move(0,7.248,7.6832) | rot(0,0,0.0000) | rot(24.2460,0,0) | rot(0,-3.4893,0) | move(41.8000,2.8000,32.2000)
+ra_upper_feathers_front = _ra_upper_feathers_front
+la_upper_feathers_front = _ra_upper_feathers_front | scale(-1,1,1)
+_ra_upper_feathers_rear = extrude2d([(-6.2,4.6),(6.2,4.6),(6.2,-6.6),(4.7,-11),(2.6,-8),(0,-13.6),(-2.6,-8),(-4.7,-11),(-6.2,-6.6)],-1.1,0.8) | bevel(top_rim,0.24) | rot(94.5861,0,0) | rot(0,0,0) | move(0,-7.904,7.6832) | rot(0,0,0.0000) | rot(24.2460,0,0) | rot(0,-3.4893,0) | move(41.8000,2.8000,32.2000)
+ra_upper_feathers_rear = _ra_upper_feathers_rear
+la_upper_feathers_rear = _ra_upper_feathers_rear | scale(-1,1,1)
+_ra_upper_cover_front = extrude2d([(-4,7),(4,7),(5.8,5),(5.8,-2.4),(0,-6.2),(-5.8,-2.4),(-5.8,5)],-0.6,1.9) | bevel(top_rim,0.36) | rot(106.3896,0,0) | rot(0,0,180) | move(0,7.248,7.6832) | rot(0,0,0.0000) | rot(24.2460,0,0) | rot(0,-3.4893,0) | move(41.8000,2.8000,32.2000)
+ra_upper_cover_front = _ra_upper_cover_front
+la_upper_cover_front = _ra_upper_cover_front | scale(-1,1,1)

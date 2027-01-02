@@ -1,0 +1,3 @@
+# Rear service face between the jet cowls.
+ct_spine_seat = ms_side([(-9,73.9),(-15.3,73.9),(-18.45,75.5),(-14.8,83.7),(-9,84.2)],-6.8,6.8) | bevel(sharp,0.35) | cut(ms_front(ms_oct(0,0,10.4,6.9,1.1),-1,1.4) | rot(24,0,0) | rot(0,0,180) | move(0,-17.2,79.1))
+ct_spine_hatch = ms_front(ms_oct(0,0,9.9,6.4,0.95),-1.7,0) | bevel(sharp,0.16) | rot(24,0,0) | rot(0,0,180) | move(0,-17.2,79.1)

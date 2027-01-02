@@ -1,0 +1,7 @@
+# Chassis cross-member. Swivel at z 49.
+ct_pelvis_beam = ms_side([(-10,47),(9.4,47),(11,43),(8,36),(-8,36),(-11.6,42)],-12.6,12.6) | intersect(ms_front([(-11,47.6),(11,47.6),(11.6,42),(8,35.4),(-8,35.4),(-11.6,42)],-12.6,12)) | bevel(sharp,0.5)
+ct_pelvis_tow_plate = ms_side([(8,45.6),(13,45),(13.6,41),(11.6,34),(6,35)],-6.6,6.6) | intersect(ms_front([(-5.6,46),(5.6,46),(5.6,38),(3.4,33),(-3.4,33),(-5.6,38)],5,14.6)) | bevel(sharp,0.4)
+ct_pelvis_frame_drawbar = ms_side([(10,38.4),(14.2,38),(15.4,36.6),(14,34.6),(10,35.2)],-2.4,2.4) | bevel(sharp,0.3)
+ct_hip_frame_axle = cyl(5,27,segs=24,axis="x") | bevel(sharp,0.22) | move(0,0,41.4)
+ct_waist_frame_ring = cyl(10,6,segs=32,axis="z") | bevel(sharp,0.22) | move(0,-0.6,48.4)
+ct_waist_rim_gear = cyl(11.6,1.9,segs=24,axis="z") | bevel(sharp,0.3) | move(0,-0.6,47.4)

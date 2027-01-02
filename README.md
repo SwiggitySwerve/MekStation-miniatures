@@ -4,7 +4,7 @@ This repository publishes the 3D miniature files that [MekStation](https://githu
 
 The miniatures are fan art. They include original MekStation bodies and weapons and adaptations of community prints. Each adaptation retains its source terms. This project is not affiliated with the holders of the BattleTech trademarks. See [LICENSE.md](LICENSE.md) for the licences and the trademark notice, and [CREDITS.md](CREDITS.md) for the creators.
 
-MekStation downloads the binary glTF models and WebP previews separately to keep the game repository and installer small. Pack 10 contains 2,800 GLB files (2,606.4 MB) and 1,219 WebP files (19.4 MB).
+MekStation downloads the binary glTF models and WebP previews separately to keep the game repository and installer small. Pack 11 contains 3,388 GLB files (2,917.2 MB) and 1,513 WebP files (23.8 MB).
 
 The GLB and WebP files are release assets. Git contains the model sources and built body STLs described in [Bodies](#bodies), and the sources of the [weapon shapes](weapons/README.md).
 
@@ -12,7 +12,8 @@ The GLB and WebP files are release assets. Git contains the model sources and bu
 
 | Release | Format | Download | Use |
 | --- | --- | --- | --- |
-| `pack-10` | 3, Brotli | 1,073 MB | Current |
+| `pack-11` | 3, Brotli | 1,136 MB | Current |
+| `pack-10` | 3, Brotli | 1,073 MB | Kept for MekStation versions that pin it |
 | `pack-9` | 3, Brotli | 1,039 MB | Kept for MekStation versions that pin it |
 | `pack-8` | 3, Brotli | 1,039 MB | Kept for MekStation versions that pin it |
 | `pack-7` | 3, Brotli | 1,039 MB | Kept for MekStation versions that pin it |
@@ -37,10 +38,12 @@ The GLB and WebP files are release assets. Git contains the model sources and bu
 
 [Pack 10](packs/pack-10/BUILD.md) adds swappable bodies for the 74 remaining gallery profiles with fixed prints. It covers 243 stock designs. Each profile gets a shared body, and 50 designs use one of 29 alternate arm or cockpit layouts. Existing adapted models remain selectable by name. The 309 new files replace no earlier files. A complete Pack 9 installation needs 75 bundles (359.8 MB).
 
-GitHub release assets cannot be put in folders, so each asset name starts with its kind and the release page lists them as one flat list:
+[Pack 11](packs/pack-11/BUILD.md) adds 294 original bodies for 638 more Workshop designs. The 216 new chassis and weight profiles include 78 alternate layouts used by 122 designs. Across all 4,263 stock designs, 172 designs use alternate layouts. MekStation stores weapon placements separately. Players can choose alternate housings at some points. Some earlier models and replacement weapons have limited clearance and can overlap nearby parts. Land-Air Mechs appear in walking form. A complete Pack 10 installation keeps all 4,019 files and downloads 217 bundles (81.5 MB) to add 882 files.
+
+GitHub lists all the assets together. The names identify their contents.
 
 - `thumbnails.bin.br`: every gallery `<id>.webp` in manifest order, then every mount `<id>.webp`. Fetch it first; the previews let the app show every model before the meshes arrive.
-- `gallery.<referenceId>.bin.br`: one per gallery body (538). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. One bundle per body lets a reader fetch only the bodies it needs.
+- `gallery.<referenceId>.bin.br`: one per gallery profile (754). For each model in manifest order, `<id>.board.glb` then `<id>.studio.glb`. All models and alternate layouts for the same profile share a bundle.
 - `mounts.<baseId>.bin.br`: one per prepared weapon-mount base (3 today), with the same member order.
 - `weapons.bin.br` (format 3): for each weapon shape in manifest order, `<id>.board.glb` then `<id>.studio.glb`.
 - `index.json`, `gallery-manifest.json`, `mounts-manifest.json`, `weapons-manifest.json` (format 3) and `CREDITS.md`, uncompressed. The manifests are byte-for-byte copies of MekStation's at the release. MekStation keeps the connection points in `src/components/gameplay/miniatureSwaps/points/` and may change them without a new pack; the shapes and their files stay the same.
@@ -50,7 +53,7 @@ A raw bundle is its member files joined end to end in index order, with no heade
 ```json
 {
   "version": 3,
-  "tag": "pack-10",
+  "tag": "pack-11",
   "encoding": "br",
   "thumbnails": { "name": "thumbnails.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] },
   "gallery": [{ "referenceId": "antlion-lk-3d", "name": "gallery.antlion-lk-3d.bin.br", "bytes": 0, "sha256": "...", "rawBytes": 0, "files": [] }],
@@ -98,7 +101,7 @@ certutil -hashfile <file> SHA256   # Windows
 With the verify tool, pass a local folder or a base URL:
 
 ```sh
-node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-10 --index-sha256 67330d5470ffb6d51ea9ec62b8e796cf348ca2c7d8c19df4639f31c3ac34ae28
+node tools/verify-pack.mjs https://github.com/SwiggitySwerve/MekStation-miniatures/releases/download/pack-11 --index-sha256 231356ef66f3e2a98364f39b3512046d73ddbc4ae2b932bfc4b5c0ed0ffcbeab
 ```
 
 The tool reads every format. It first checks that `index.json` is exactly what the manifest copies describe. It then reads every bundle, checks its size and SHA-256, decompresses it within `rawBytes`, cuts it into members and checks every member. A failed download is retried three times. Options:
@@ -109,13 +112,13 @@ The tool reads every format. It first checks that `index.json` is exactly what t
 
 ## Repository layout
 
-- The build tool generates [CREDITS.md](CREDITS.md) from the source records. Pack 10 includes 566 MekStation models from 566 sources, 653 adaptations from 185 other sources and 181 MekStation weapon shapes.
+- The build tool generates [CREDITS.md](CREDITS.md) from the source records. Pack 11 includes 860 MekStation models from 860 sources, 653 adaptations from 185 other sources and 181 MekStation weapon shapes.
 - `bodies/<mech>/` holds a body and the instructions for rebuilding it. See [Bodies](#bodies).
 - `weapons/` holds the source of each weapon shape. See its [README](weapons/README.md).
 - `weapons/points/`: the approved places on each body where weapons stand. See its [README](weapons/points/README.md).
 - `scripts/miniatures/fitting/`: finds, checks and draws those places.
 - `tools/build-body.mjs`: builds and checks a body.
-- `packs/<tag>/`: the committed `index.json` and the manifest copies of each release, so git records what it contains. See the [build record for pack 10](packs/pack-10/BUILD.md) for the inputs, settings and verification steps. Bundles are never committed.
+- `packs/<tag>/`: the committed `index.json` and the manifest copies of each release, so git records what it contains. See the [build record for pack 11](packs/pack-11/BUILD.md) for the inputs, settings and verification steps. Bundles are never committed.
 - `tools/check-packs.mjs`: checks every committed `packs/<tag>/index.json` against its manifest copies.
 - `tools/build-pack.mjs`: builds a pack.
 - `tools/verify-pack.mjs`: checks a pack.
@@ -175,12 +178,12 @@ The source data comes from a MekStation checkout: `public/miniatures/`, `public/
 1. Build with a new tag into an empty folder:
 
    ```sh
-   node tools/build-pack.mjs --src <dir holding the three model folders> --sources <path to sources.json> --tag pack-11 --out <empty output dir> --reuse <folder with pack-10>
+   node tools/build-pack.mjs --src <dir holding the three model folders> --sources <path to sources.json> --tag pack-12 --out <empty output dir> --reuse <folder with pack-11>
    ```
 
    The build refuses to run if any file on disk disagrees with its manifest size or SHA-256. It writes the bundles, `index.json`, the manifest copies and `CREDITS.md` into `--out`. Format 3 is the default; `--format 2` and `--format 1` write the older layouts.
 
-   `--reuse` takes a folder with a published pack, for example from `gh release download pack-10`. Every bundle with the same name and members keeps its published bytes.
+   `--reuse` takes a folder with a published pack, for example from `gh release download pack-11`. Every bundle with the same name and members keeps its published bytes.
 
    Brotli output can change between Node versions, so the same files may compress to different bytes on another machine. Compare a rebuild by its decompressed members (`verify-pack.mjs --compare`), never by `.br` hashes, and record the Node version and settings the build prints in `packs/<tag>/BUILD.md`.
 2. Verify the output against MekStation's `public/` folder. Every member must be identical, and the check fails if `public/` holds a file the pack lacks:
